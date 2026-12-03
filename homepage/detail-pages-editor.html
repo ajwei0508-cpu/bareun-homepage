@@ -3143,6 +3143,28 @@
   </div>
 
   <!-- Client-side Fast Compiler Engine & Exact Card Image Prompts Map (Supports Local & WordPress Online) -->
+  <script src="specialty-motion-shaders.js"></script>
+  <script>
+    if (!window.drawSpecialtyMotionFx) {
+      document.write('<script src="/wp-content/uploads/bareun-studio/specialty-motion-shaders.js"><\\/script>');
+    }
+  </script>
+  <script>
+    if (!window.drawSpecialtyMotionFx) {
+      document.write('<script src="https://cdn.jsdelivr.net/gh/ajwei0508-cpu/bareun-homepage@main/homepage/specialty-motion-shaders.js"><\\/script>');
+    }
+  </script>
+  <script src="specialty-motion-shaders-extra.js"></script>
+  <script>
+    if (!window.drawSpecialtyExtraMotionFx) {
+      document.write('<script src="/wp-content/uploads/bareun-studio/specialty-motion-shaders-extra.js"><\\/script>');
+    }
+  </script>
+  <script>
+    if (!window.drawSpecialtyExtraMotionFx) {
+      document.write('<script src="https://cdn.jsdelivr.net/gh/ajwei0508-cpu/bareun-homepage@main/homepage/specialty-motion-shaders-extra.js"><\\/script>');
+    }
+  </script>
   <script src="bareun-detail-compiler.js"></script>
   <script src="home-story-compiler.js"></script>
   <script>
@@ -11422,8 +11444,7 @@
       const feesCnt = (window.studioClinicGlobalInfo && Array.isArray(window.studioClinicGlobalInfo.nonCoveredFees))
         ? window.studioClinicGlobalInfo.nonCoveredFees.length : 0;
 
-      const detailItemsHtml = masterConfig.pages.map((p, idx) => {
-        if (!p || isHomeStoryPage(p) || isHealthNotesPage(p)) return '';
+      const renderPopBtn = (p, idx) => {
         const cnt = (p.plates || []).filter(c => c && c.enabled !== false).length;
         const cleanLbl = String(p.label || p.slug).replace(/^[0-9]+\s*·\s*/, '');
         const isAct = (ch === 'detail' && idx === currentPageIdx);
@@ -11433,6 +11454,14 @@
             <span class="page-pop-cnt">${cnt}장</span>
           </button>
         `;
+      };
+      const detailItemsHtml = masterConfig.pages.map((p, idx) => {
+        if (!p || isHomeStoryPage(p) || isHealthNotesPage(p) || p.isSpecialty11) return '';
+        return renderPopBtn(p, idx);
+      }).filter(Boolean).join('');
+      const specialtyItemsHtml = masterConfig.pages.map((p, idx) => {
+        if (!p || isHomeStoryPage(p) || isHealthNotesPage(p) || !p.isSpecialty11) return '';
+        return renderPopBtn(p, idx);
       }).filter(Boolean).join('');
 
       pop.innerHTML = `
@@ -11448,10 +11477,15 @@
           </button>
         </div>
 
-        <div class="page-pop-section-title">📑 진료별 안내 페이지</div>
+        <div class="page-pop-section-title">📑 기본 진료 안내 페이지</div>
         <div class="page-pop-grid">
           ${detailItemsHtml}
         </div>
+        ${specialtyItemsHtml ? `
+        <div class="page-pop-section-title">✦ 11대 특화 클리닉 페이지</div>
+        <div class="page-pop-grid">
+          ${specialtyItemsHtml}
+        </div>` : ''}
 
         <div class="page-pop-section-title">🧬 3D 인체모형 · 건강 글</div>
         <div class="page-pop-grid">

@@ -3262,7 +3262,812 @@ const RAW_DISEASE_BLOG_POSTS = [
       }
     ],
     "rawBodyHtml": "<div class=\"bblog-article-body layout-type-e\" data-layout=\"E\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"korean-middle-aged-man-vitality-andropause-prostate-herbal-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"detail_gongjindan_story5_morning_vitality.jpg\" alt=\"아침 햇살이 드는 창가에서 활기차고 자신감 넘치는 표정으로 컨디션을 회복한 한국인 중년 남성\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 아침 햇살이 드는 창가에서 활기차고 자신감 넘치는 표정으로 컨디션을 회복한 한국인 중년 남성</figcaption>\n</figure>\n<div class=\"bblog-lead-box\">\n<div class=\"bblog-lead-badge\">🌿 바른한의원 통합 맞춤 처방 칼럼</div>\n<p>젊을 때는 밤을 새워 일해도 거뜬했는데, 40대 후반~50대에 접어들면서 부쩍 하체에 힘이 빠지고 배뇨 불편감과 함께 남성으로서의 자신감과 활력이 예전 같지 않아 남모르게 위축되시는 분들이 많습니다. 반복되는 불편함의 고리를 끊어내도록 세심하게 <strong>도움드립니다.</strong></p>\n</div>\n<h3>STEP 1. 내 몸에 꼭 필요한 선별 정밀 검사와 1:1 진맥</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"director_exam_card8_vascular_toxin.jpg\" alt=\"남성 활력과 직결되는 말초 혈관 탄력도·혈류 속도 및 내분비 대사 상태를 확인하는 APG 정밀 검사\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">말초 혈관 탄력·혈류(APG) & 내분비·간·당 수치 & 1:1 프라이빗 심층 맥진</h4>\n<p class=\"bblog-split-desc\">말초 혈관(APG) 검사로 하초(골반·해면체)까지 이어지는 동맥 혈관 탄력도와 노화도를 측정하고, 내분비·간 및 당 수치 검사로 대사 건강과 간 안전성을 정밀하게 <strong>검사합니다.</strong> 다른 환자와 마주치지 않는 1:1 독립 진료실에서 대표원장이 직접 眞장부맥학 진맥으로 신양(腎陽)과 원기 저하 정도를 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>STEP 2. 증상이 깊어지는 해부학적·생리학적 기전</h3>\n<p class=\"bblog-sublead\"><strong>전립선·방광 배뇨 기능과 남성 성기능은 같은 신경·혈관 뿌리(하초·腎)를 공유합니다</strong></p>\n<p>전립선과 해면체로 가는 골반 내 동맥 혈류와 자율신경은 하나로 연결되어 있습니다. 전립선 울혈로 골반 혈류가 막히고 야간뇨로 깊은 수면(남성호르몬 테스토스테론이 집중 분비되는 시간)이 깨지면 남성 활력과 발기력도 함께 떨어질 수밖에 없습니다.</p>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 검증 근거 · Prostate Cancer Prostatic Dis & Phytomedicine</div>\n<div class=\"bblog-sci-paper-title\">“보신(補腎) 생약 추출물 및 라이코펜·아연의 전립선 산화 스트레스 억제와 남성 내분비·혈관 내피 산화질소(NO) 활성화 연구”</div>\n<p class=\"bblog-sci-desc\">산수유, 복분자, 오미자, 토사자, 구기자(오자·五子) 및 녹용 추출물이 골반 해면체 혈관 내피의 산화질소(NO) 합성을 돕고 고환 라이디히 세포의 활력을 보호함이 확인되었습니다.</p>\n</div>\n<h3>STEP 3. 안정위 원장 직접 시술 & 심부 온열·물리 치료</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 물리·한약 처방</div>\n<h4 class=\"bblog-physio-title\">원내 직영 보신익정(補腎益精) 맞춤 보약 & 하초 심부 극초단파·자기장·약침</h4>\n<p class=\"bblog-physio-desc\">바른한의원은 다른 환자와 마주치지 않는 프라이빗한 환경에서 대표원장이 직접 정밀 맥진과 체질 진단을 시행하여, 일시적인 화학 확장제가 아닌 내 몸 스스로 호르몬과 하초 혈류를 만들어내는 근본 보신익정(補腎益精) 한약을 처방합니다.</p>\n<div class=\"bblog-physio-highlight\">하복부와 골반 동맥 혈류를 깨우는 대표원장 직접 약침·추나 시술과 <strong>극초단파 심부온열 · 자기장 · IR · 핫팩</strong> 치료를 병행하여 하체 냉증과 만성 피로 해소를 <strong>도움드립니다.</strong> 일시적인 화학 확장제가 아니라 내 몸 스스로 호르몬과 혈류 에너지를 만들어내는 보신익정 한약과 수제 공진단으로 시원한 배뇨와 당당한 남성 활력을 <strong>회복합니다.</strong></div>\n</div>\n<h3>STEP 4. 아침·저녁으로 실천하는 홈케어 처방전</h3>\n<ul class=\"bblog-check-list\">\n<li><strong>✔ 익힌 토마토·호박씨·굴·마늘·산수유 챙겨 드시기</strong>: 올리브유에 살짝 익힌 토마토의 라이코펜과 호박씨·굴의 아연은 전립선 세포를 보호하는 최고의 천연 영양소입니다.</li><li><strong>✔ 하체 대근육을 깨우는 스쿼트와 계단 오르기</strong>: 허벅지와 둔부 근육량이 늘어나면 골반 혈류량과 남성호르몬 분비가 자연스럽게 상승합니다.</li><li><strong>✔ 복부 내장지방 줄이기</strong>: 복부 지방세포는 남성호르몬을 여성호르몬으로 전환시키는 효소(아로마타제)를 분비하므로 뱃살 관리가 곧 남성 활력 관리입니다.</li>\n</ul>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 온전히 회복합니다. 건강한 일상까지 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  /* [BAREUN_SPEC11_BLOG_APPEND_START] */
+  {
+    "id": "spec11-infertility-post",
+    "slug": "daejeon-unexplained-infertility-uterine-warmth-implantation-care",
+    "partId": "uterus",
+    "categorySlug": "blog-uterus",
+    "layoutType": "A",
+    "badge": "난임·착상 특화 칼럼",
+    "title": "검사상 큰 이상이 없다는데 임신이 늦어질 때 — 자궁 온기와 내막 미세혈류부터 살피는 대전 난임 한방 가이드",
+    "enTitle": "Unexplained Infertility & Recurrent Implantation Failure: Supporting Uterine Microcirculation & Endometrial Receptivity",
+    "enSummary": "Explains how infrared thermography (DITI), autonomic HRV evaluation, and menstrual-phase tailored herbal medicine support pelvic microcirculation and implantation readiness alongside IVF or natural conception.",
+    "enKeywords": [
+      "Daejeon Fertility Korean Medicine",
+      "Endometrial Microcirculation",
+      "IVF Implantation Support",
+      "Uterine Coldness Care",
+      "Couple Preconception Herbal Care"
+    ],
+    "dateOffsetDays": 4,
+    "readTime": "4분 칼럼",
+    "sciRef": "Complement Ther Med · Reprod Biomed Online",
+    "heroImg": "spec_infertility_hero.jpg",
+    "subImg": "spec_infertility_c06_exam.jpg",
+    "seoFilename": "daejeon-infertility-uterine-microcirculation-implantation-herbal-care.jpg",
+    "imageAlt": "따뜻한 햇살이 드는 거실에서 서로 손을 맞잡고 임신 준비의 희망을 나누는 한국인 부부",
+    "subImageAlt": "하복부 적외선 체열진단과 자율신경 균형 지표로 자궁 온기와 착상 환경을 살피는 정밀 검진 과정",
+    "summary": "산부인과 검사상 정상 소견이거나 시험관·인공수정 착상 실패를 겪은 부부를 위해, 자궁 내막 미세혈류와 생리주기 4단계 리듬을 살피는 난임 한방 치료 원리와 부부 생활 수칙을 정리했습니다.",
+    "tags": [
+      "대전난임한의원",
+      "원인불명난임",
+      "착상한약",
+      "자궁내막혈류",
+      "시험관착상준비",
+      "부부가임력"
+    ],
+    "tldr": [
+      "핵심 원인: 난소·나팔관 구조가 정상이어도 하복부 미세혈류 저하와 자율신경 과긴장이 겹치면 배아가 뿌리내리는 착상 환경이 차갑고 메마르기 쉽습니다.",
+      "선별 검진: 적외선 체열진단(DITI 하복부·수족 온기), 자율신경 변이도(HRV), 말초혈관 순환 평가 및 대표원장 1:1 진맥으로 부부 체질을 살핍니다.",
+      "맞춤 회복: 월경기·난포기·배란기·황체기 4단계 생리 리듬에 맞춘 식약처 인증 GMP 원내 직탕 한약과 온궁 약침·심부 온열 케어로 착상 환경 개선을 돕습니다."
+    ],
+    "clinicalTable": [
+      [
+        "원인불명 난임 · 반복 착상실패",
+        "DITI 하복부 체열 · HRV 자율신경 · 1:1 진맥",
+        "생리주기 4단계 맞춤 착상 한약 · 온궁 뜸·약침",
+        "하복부·발목 보온, 밤 11시 이전 숙면"
+      ],
+      [
+        "난소 기능 저하(저AMH) · 얇은 내막",
+        "체성분(InBody) · 말초혈관 탄력(APG) · 진맥",
+        "보신익정(補腎益精) 음혈 보강 한약 · 심부 온열",
+        "차가운 생식·아이스 음료 절제, 따뜻한 단백질 식단"
+      ],
+      [
+        "부부 동반 가임력 준비",
+        "부부 자율신경·혈류·간·당 대사 수치 점검",
+        "남편 피로·하초 순환 보강 + 아내 온궁 조율 병행",
+        "금연·절주, 주 3회 가벼운 유산소 순환 운동"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "시험관(IVF)이나 인공수정을 준비하면서 한방 난임 치료를 함께 진행해도 괜찮나요?",
+        "a": "네, 과배란 전 난질과 자궁 내막 혈류를 다지는 준비기부터 배아 이식 전후 착상 유지기까지 시술 일정에 맞춰 단계별로 처방 강도와 시기를 세심하게 조율해 드립니다. 복용 중인 호르몬제나 약물이 있다면 초진 시 꼭 함께 공유해 주세요."
+      },
+      {
+        "q": "난임 진료는 아내 혼자만 받아야 하나요, 남편도 함께 점검하는 것이 좋은가요?",
+        "a": "임신은 두 사람의 컨디션이 함께 만드는 과정이므로, 수면 부족·만성 피로·스트레스가 누적된 남편분의 하초 순환과 활력 상태를 함께 점검하고 생활 습관을 맞추는 것이 건강한 임신 준비에 큰 도움이 됩니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-a\" data-layout=\"A\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-infertility-uterine-microcirculation-implantation-herbal-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_infertility_hero.jpg\" alt=\"따뜻한 햇살이 드는 거실에서 서로 손을 맞잡고 임신 준비의 희망을 나누는 한국인 부부\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 따뜻한 햇살이 드는 거실에서 서로 손을 맞잡고 임신 준비의 희망을 나누는 한국인 부부</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“산부인과 검사에서는 큰 이상이 없다고 하는데 1년 넘게 소식이 없고, 시험관 이식에서도 좋은 배아인데 착상이 되지 않아 마음이 너무 지칩니다. 한의원에서는 어떤 부분을 다르게 살펴보나요?”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>구조적인 이상이 없더라도 하복부와 손발이 차고 스트레스로 교감신경이 긴장되어 있으면 자궁 내막으로 흐르는 미세혈류가 위축되기 쉽습니다. 바른한의원 대전본점은 씨앗(배아)이 편안히 머물 수 있는 <strong>‘따뜻하고 부드러운 토양(자궁 환경)’</strong>을 만드는 데 집중하여 생리주기 리듬과 부부 체질을 1:1로 정밀하게 살피도록 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>건강한 씨앗도 차갑고 메마른 흙에서는 뿌리내리기 어렵습니다 — 자궁동맥 미세혈류와 4단계 주기 리듬</strong></p>\n<p>난임으로 고민하시는 많은 분들이 호르몬 수치와 나팔관 개통 여부는 정상인데도 아랫배가 늘 서늘하거나 생리통·생리혈 덩어리·손발 냉증·불면을 함께 겪고 계십니다. 말초와 골반 깊은 곳의 미세혈류가 정체되면 자궁 내막이 배아를 포근하게 감쌀 만큼 충분히 두텁고 부드럽게 성숙하기 어려워지며, 반복된 과배란과 심리적 압박은 자율신경 불균형을 깊게 만들어 착상 환경을 더욱 예민하게 만듭니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_infertility_c06_exam.jpg\" alt=\"하복부 적외선 체열진단과 자율신경 균형 지표로 자궁 온기와 착상 환경을 살피는 정밀 검진 과정\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">적외선 체열(DITI) · 자율신경(HRV) · 말초혈류(APG) 및 1:1 심층 맥진</h4>\n<p class=\"bblog-split-desc\">적외선 체열진단으로 아랫배·골반과 손발의 온도 편차를 시각화하고, 자율신경(HRV)과 말초혈관 검사로 스트레스에 따른 혈관 수축 정도를 <strong>검사합니다.</strong> 안정위 대표원장이 양 손목 진맥과 복진을 통해 어혈 정체·기혈 부족·하초 냉증 유형을 세밀하게 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">생리주기 4단계 맞춤 GMP 직탕 한약 · 온궁 심부 온열 · 부부 동반 가임력 케어</h4>\n<p class=\"bblog-physio-desc\">월경기에는 묵은 어혈 배출을 돕고, 난포기에는 음혈 보강으로 난포 성숙을 지원하며, 배란기 기혈 소통과 황체기 자궁 온기 보존까지 4단계 주기에 맞춘 원내 직접 탕전 한약을 처방합니다.</p>\n<div class=\"bblog-physio-highlight\">식약처 인증 GMP 청정 약재만을 원내에서 직접 달이며, 처방 전후 간·당 대사 안전성을 꼼꼼히 확인합니다. 하복부 심부 온열·뜸·약침과 골반 순환 추나를 병행해 차가워진 골반 혈류를 부드럽게 열고 편안한 임신 준비 과정을 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · Complement Ther Med & Reprod Biomed Online</div>\n<div class=\"bblog-sci-paper-title\">““난임 여성에서 침구 및 주기별 맞춤 한약 치료가 자궁동맥 혈류 저항(PI) 감소와 자궁 내막 수용성 개선에 미치는 영향””</div>\n<p class=\"bblog-sci-desc\">복수의 임상 연구에서 생리 주기에 맞춘 한약 및 침구 병행 관리가 자궁동맥 혈류 저항 지수를 낮추고 골반 미세순환 및 자율신경 안정도를 높여 착상 친화적 환경 조성에 긍정적 역할을 할 수 있음이 보고되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 배꼽 아래 아랫배와 발목 안쪽 복사뼈 보온 지키기</strong>: 실내에서도 맨발 대신 양말을 챙겨 신고, 취침 1시간 전 38~40℃ 따뜻한 물 족욕으로 하복부 순환을 부드럽게 열어 주세요.</li><li><strong>✔ 아이스 커피·차가운 샐러드 위주 식단 줄이고 따뜻한 단백질 채우기</strong>: 찬 음식은 복부 혈관을 수축시키므로 미지근한 물과 따뜻한 국물·달걀·생선·두부 등 양질의 단백질을 규칙적으로 섭취하는 것이 좋습니다.</li><li><strong>✔ 밤 11시 이전 취침으로 멜라토닌·성호르몬 리듬 보호하기</strong>: 밤늦은 스마트폰 불빛은 난자 보호와 호르몬 균형에 관여하는 멜라토닌 분비를 방해하므로 수면 루틴을 일정하게 맞춰 주세요.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 난임 · 착상 특화 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">자궁 온기·내막 혈류 모션 시뮬레이션과 부부 맞춤 자가체크리스트를 한눈에 확인하실 수 있습니다.</div>\n</div>\n<a href=\"infertility.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 난임 · 착상 특화 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-cold-hands-feet-post",
+    "slug": "daejeon-cold-hands-feet-peripheral-circulation-diti-care",
+    "partId": "uterus",
+    "categorySlug": "blog-uterus",
+    "layoutType": "C",
+    "badge": "수족냉증·말초순환 칼럼",
+    "title": "두꺼운 양말을 신어도 손발이 얼음장 같다면? — 겉보온이 아닌 ‘상열하한과 말초혈관’을 푸는 수족냉증 치료",
+    "enTitle": "Persistent Cold Hands & Feet: Rebalancing Upper-Heat Lower-Cold Thermoregulation & Peripheral Capillary Flow",
+    "enSummary": "Details why thick socks fail to warm chronic cold extremities when autonomic vasoconstriction and upper-heat/lower-cold imbalance restrict capillary perfusion, and how DITI-guided Korean medicine supports deep warmth.",
+    "enKeywords": [
+      "Cold Hands Feet Korea",
+      "Peripheral Microcirculation",
+      "DITI Thermal Imaging Daejeon",
+      "Raynaud Sensitivity Care",
+      "Korean Medicine Circulation"
+    ],
+    "dateOffsetDays": 5,
+    "readTime": "3분 칼럼",
+    "sciRef": "J Altern Complement Med · Auton Neurosci",
+    "heroImg": "spec_cold_hero.jpg",
+    "subImg": "spec_cold_c06_exam.jpg",
+    "seoFilename": "daejeon-cold-hands-feet-diti-microcirculation-warming-care.jpg",
+    "imageAlt": "따뜻한 한방 차가 담긴 도자기 잔을 두 손으로 포근하게 감싸 쥐며 손끝 온기를 느끼는 한국인 여성",
+    "subImageAlt": "적외선 체열진단과 말초혈관 순환 평가로 손발 냉증과 상하 체온 불균형을 살피는 정밀 검진 장면",
+    "summary": "겨울은 물론 여름 에어컨 바람에도 손발이 시리고 저린 만성 수족냉증의 핵심 원인인 자율신경 혈관 수축과 상열하한(上熱下寒) 기전, 정밀 체열 검진과 생활 온기 루틴을 안내합니다.",
+    "tags": [
+      "대전수족냉증",
+      "손발시림",
+      "상열하한",
+      "말초혈액순환",
+      "적외선체열진단",
+      "하복부냉증"
+    ],
+    "tldr": [
+      "핵심 원인: 만성 수족냉증은 외부 추위 때문만이 아니라 교감신경 긴장으로 손발 끝 모세혈관이 좁아지고 상체로만 열이 몰리는 상열하한(上熱下寒) 불균형에서 비롯됩니다.",
+      "선별 검진: 적외선 체열진단(DITI), 말초혈관 노화·혈류 검사(APG), 자율신경(HRV) 검사로 손발 끝 혈류 저하 정도를 객관적으로 확인합니다.",
+      "맞춤 회복: 심부 체온을 올리고 말초 혈관을 부드럽게 여는 온경산한(溫經散寒) 맞춤 한약, 심부 온열 물리치료, 뜸·약침으로 손발 끝 온기 회복을 돕습니다."
+    ],
+    "clinicalTable": [
+      [
+        "상열하한형 수족냉증 (얼굴 열감 + 손발 시림)",
+        "DITI 상하 체온 편차 · HRV 자율신경",
+        "수승화강 조율 한약 · 자율신경 안정 침구",
+        "반신욕·족욕으로 열을 아래로 내리기"
+      ],
+      [
+        "기혈·빈혈 허약형 (피로·어지럼 동반)",
+        "체성분(InBody) · 말초혈관(APG) · 진맥",
+        "보혈온양(補血溫陽) 맞춤 탕약 · 심부 온열",
+        "생강·대추·계피차, 규칙적 단백질 식사"
+      ],
+      [
+        "산후·갱년기·하복부 냉증 동반형",
+        "하복부·수족 DITI · 1:1 체질 복진",
+        "온궁산한 한약 · 하복부 심부 투열·약침",
+        "차가운 음료 절제, 허벅지·종아리 근력 걷기"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "손발이 찬데 얼굴과 가슴은 오히려 화끈거리고 땀이 납니다. 열이 많은 체질 아닌가요?",
+        "a": "한의학에서는 이를 상열하한(上熱下寒)이라 부릅니다. 순환 통로가 막혀 따뜻한 기운이 손발과 아랫배까지 내려가지 못하고 위쪽에만 정체된 상태이므로, 무조건 뜨거운 보약만 먹기보다 막힌 순환을 뚫어 열을 고르게 분배하는 맞춤 처방이 중요합니다."
+      },
+      {
+        "q": "손발이 하얗거나 파랗게 변하며 저린 증상도 검사받아야 하나요?",
+        "a": "추위나 스트레스에 손가락 색이 하얗게 변했다가 붉어지는 레이노 현상이나 갑상선·빈혈 등 기저 요인이 동반될 수 있으므로 적외선 체열과 말초혈류 검사를 통해 정확한 원인을 감별하는 것이 안전합니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-c\" data-layout=\"C\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-cold-hands-feet-diti-microcirculation-warming-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_cold_hero.jpg\" alt=\"따뜻한 한방 차가 담긴 도자기 잔을 두 손으로 포근하게 감싸 쥐며 손끝 온기를 느끼는 한국인 여성\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 따뜻한 한방 차가 담긴 도자기 잔을 두 손으로 포근하게 감싸 쥐며 손끝 온기를 느끼는 한국인 여성</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“잠잘 때 수면 양말을 두 겹씩 신어도 발이 시려서 잠이 오질 않아요. 혈액순환제를 먹어도 그때뿐인데, 손발 끝까지 근본적으로 따뜻해질 수 있을까요?”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>두꺼운 양말은 바깥 찬바람만 막아 줄 뿐, 스스로 열을 만들어 손발 끝까지 보내는 심부 엔진이 식어 있으면 발은 계속 차가울 수밖에 없습니다. 적외선 체열진단과 말초혈류 검사로 왜 혈관이 좁아졌는지 정확히 찾아 <strong>심부 온기와 말초 순환</strong>을 함께 열어 주도록 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>심장은 뛰고 있지만 손발 끝 모세혈관의 문이 닫혀 있습니다 — 자율신경 수축과 상열하한</strong></p>\n<p>우리 몸의 열은 심장과 근육에서 만들어져 혈액을 타고 손끝·발끝까지 전달됩니다. 하지만 만성 스트레스, 수면 부족, 근육량 저하, 찬 음식 습관이 겹치면 교감신경이 과도하게 긴장해 말초 세동맥을 조여 버립니다. 그 결과 머리·가슴은 답답하고 열감이 오르는데 손발과 아랫배는 빙판처럼 식어 가는 상열하한 악순환이 굳어집니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_cold_c06_exam.jpg\" alt=\"적외선 체열진단과 말초혈관 순환 평가로 손발 냉증과 상하 체온 불균형을 살피는 정밀 검진 장면\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">적외선 체열진단(DITI) · 말초혈관 혈류(APG) · 자율신경(HRV) 정밀 검사</h4>\n<p class=\"bblog-split-desc\">방사선 걱정 없는 적외선 체열진단으로 손끝·발끝·아랫배·상체의 온도 분포를 컬러 영상으로 확인하고, 말초혈관 검사(APG)와 자율신경(HRV)으로 혈관 탄력도와 긴장도를 <strong>검사합니다.</strong> 대표원장 1:1 진맥으로 냉증의 체질적 뿌리를 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">온경산한(溫經散寒) 맞춤 한약 · 수승화강 침구·약침 · 심부 투열 온열 요법</h4>\n<p class=\"bblog-physio-desc\">단순히 겉만 데우는 것이 아니라 위장·하복부 심부 대사열을 깨우고 좁아진 말초 혈관의 긴장을 풀어 주는 체질 맞춤 원내 직탕 한약과 경락 온열 시술을 병행합니다.</p>\n<div class=\"bblog-physio-highlight\">대표원장 1:1 침구·약침 시술과 <strong>극초단파 심부온열 · 적외선(IR) · 온열 순환 물리치료</strong>를 통해 굳어진 어깨·골반 혈류 길목을 열어 손발 끝까지 부드러운 온기가 퍼지도록 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · J Altern Complement Med & Auton Neurosci</div>\n<div class=\"bblog-sci-paper-title\">““당귀사역가오수유생강탕 계열 온경 한약 및 침구 자극이 말초 피부 미세혈류와 적외선 체열 회복에 미치는 영향””</div>\n<p class=\"bblog-sci-desc\">임상 관찰 연구에서 온경산한 계열 한약 처방과 경혈 온열 자극이 교감신경성 말초 혈관 수축을 완화하고 수족부 피부 온도와 자각적 냉감 지표 개선에 유의한 도움을 줄 수 있음이 보고되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 잠들기 1시간 전 38~40℃ 따뜻한 물 15분 족욕 후 즉시 양말 신기</strong>: 발목 복사뼈 위 10cm까지 잠기게 데운 뒤 물기를 완전히 닦고 보온해야 확장된 말초 혈관의 온기가 오래 유지됩니다.</li><li><strong>✔ 허벅지·종아리 근육을 깨우는 하루 20분 빠른 걷기와 발목 펌프</strong>: 우리 몸 열의 상당 부분은 하체 근육에서 만들어지므로 종아리 펌프를 움직여야 발끝 정맥 순환이 살아납니다.</li><li><strong>✔ 카페인 과다·차가운 탄산음료 대신 따뜻한 생강·대추차 마시기</strong>: 니코틴과 과도한 카페인은 말초 혈관을 즉각 수축시키므로 미지근하거나 따뜻한 수분 섭취 습관이 중요합니다.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 수족냉증 특화 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">상열하한 열화상 순환 모션과 체질별 수족냉증 자가체크리스트를 확인해 보세요.</div>\n</div>\n<a href=\"cold-hands-feet.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 수족냉증 특화 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-traffic-accident-post",
+    "slug": "daejeon-traffic-accident-whiplash-micro-stasis-chuna-care",
+    "partId": "cervical",
+    "categorySlug": "blog-cervical",
+    "layoutType": "B",
+    "badge": "교통사고 후유증·자보 칼럼",
+    "title": "사고 당일은 멀쩡했는데 3일 뒤부터 목·허리가 쑤시고 어지럽다면? — X-ray에 안 잡히는 편타성 손상과 어혈 치료",
+    "enTitle": "Delayed Neck & Back Pain After a Car Accident: Addressing Whiplash Soft-Tissue Strain & Micro-Stasis",
+    "enSummary": "Explains why whiplash symptoms often emerge 24 to 72 hours after a collision despite normal X-ray findings, and how Korean medicine Chuna manual therapy, pharmacopuncture, and auto-insurance coverage support safe recovery.",
+    "enKeywords": [
+      "Daejeon Traffic Accident Clinic",
+      "Whiplash Neck Injury Korea",
+      "Auto Insurance Korean Medicine",
+      "Micro Stasis Herbal Therapy",
+      "Chuna Post Accident Care"
+    ],
+    "dateOffsetDays": 6,
+    "readTime": "4분 칼럼",
+    "sciRef": "Spine · J Manipulative Physiol Ther",
+    "heroImg": "spec_traffic_hero.jpg",
+    "subImg": "spec_traffic_c06_exam.jpg",
+    "seoFilename": "daejeon-traffic-accident-whiplash-chuna-auto-insurance-care.jpg",
+    "imageAlt": "교통사고 이후 뒤늦게 찾아온 뒷목과 어깨 뻐근함을 조심스럽게 살피는 한국인 성인 여성",
+    "subImageAlt": "근골격계 초음파와 체형 균형 검사로 X-ray에 안 보이는 인대 긴장과 경추 편위를 살피는 정밀 검진",
+    "summary": "가벼운 접촉사고 뒤 2~3일 지나 갑자기 목·어깨 결림, 두통, 메스꺼움, 불면이 시작되는 편타성 손상(채찍질 증후군)의 원인과 자동차보험 적용 한방 통합 치료 절차를 안내합니다.",
+    "tags": [
+      "대전교통사고한의원",
+      "교통사고후유증",
+      "편타성손상",
+      "교통사고추나",
+      "어혈한약",
+      "자동차보험한의원"
+    ],
+    "tldr": [
+      "핵심 원인: 충돌 순간 고개가 채찍처럼 앞뒤로 꺾이면서 뼈가 부러지지 않아도 깊은 인대·근막 미세 손상과 어혈(瘀血)이 남아 24~72시간 뒤 지연 통증이 시작됩니다.",
+      "선별 검진: 근골격 초음파, 적외선 체열(DITI), 모아레 체형 측정, 자율신경(HRV) 검사로 숨은 연부조직 손상과 충격성 긴장을 세밀히 확인합니다.",
+      "맞춤 회복: 자동차보험 접수번호만으로 대표원장 1:1 수기 추나, 정제 약침, 어혈 해소 한약, 심부 물리치료를 체계적으로 받으실 수 있습니다."
+    ],
+    "clinicalTable": [
+      [
+        "급성기 (사고 후 1~2주 · 붓기·어혈)",
+        "근골격 초음파 · DITI 염증 열감 · 진맥",
+        "어혈 배출 한약 · 부드러운 근막 이완 추나 · 약침",
+        "초기 48시간 무리한 스트레칭 금지, 충분한 휴식"
+      ],
+      [
+        "아급성기 (2~4주 · 목·허리·어깨 결림)",
+        "모아레 체형 정렬 · 관절 가동범위 평가",
+        "경추·골반 정렬 수기 추나 · 심부 물리치료",
+        "바른 운전 자세, 높은 베개 피하기"
+      ],
+      [
+        "자율신경형 (두통·어지럼·불면·놀람)",
+        "HRV 자율신경 변이도 · 1:1 심층 문진",
+        "심신 안정·순환 한약 · 경추 긴장 완화 약침",
+        "야간 카페인 절제, 취침 전 깊은 복식 호흡"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "한의원 교통사고 치료도 자동차보험 적용이 되나요? 어떤 서류가 필요한가요?",
+        "a": "네, 자동차보험 적용이 가능합니다. 대인사고 접수번호와 상대 보험사(또는 담당자 연락처)만 알고 계시면 별도 복잡한 서류 없이 내원 즉시 지불보증 확인 후 추나·약침·한약·물리치료를 받으실 수 있습니다."
+      },
+      {
+        "q": "X-ray에서 뼈에 이상이 없다는데 계속 목이 뻣뻣하고 두통이 옵니다. 치료받아야 할까요?",
+        "a": "X-ray는 골절 여부를 확인하는 검사로, 근육·인대 미세 파열이나 디스크 주변 압박, 미세 어혈은 보이지 않는 경우가 많습니다. 사고 후 2~4주 골든타임에 초기에 적절히 관리해야 만성 후유증으로 굳어지는 부담을 줄일 수 있습니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-b\" data-layout=\"B\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-traffic-accident-whiplash-chuna-auto-insurance-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_traffic_hero.jpg\" alt=\"교통사고 이후 뒤늦게 찾아온 뒷목과 어깨 뻐근함을 조심스럽게 살피는 한국인 성인 여성\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 교통사고 이후 뒤늦게 찾아온 뒷목과 어깨 뻐근함을 조심스럽게 살피는 한국인 성인 여성</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“뒤에서 살짝 받힌 접촉사고라 당일엔 별 증상이 없었는데, 사흘째 아침부터 목이 안 돌아가고 머리가 지끈거리며 속도 울렁거립니다. X-ray는 정상이라는데 왜 이런가요?”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>사고 직후에는 놀란 몸에서 아드레날린이 분비돼 통증을 잠시 못 느끼다가, 긴장이 풀리는 2~3일 뒤부터 미세하게 찢어진 인대와 뭉친 어혈(瘀血) 염증이 본격적으로 신호를 보내기 때문입니다. 초기 골든타임에 <strong>연부조직 손상과 경추 틀어짐</strong>을 바로잡아 만성 후유증 부담을 줄이도록 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>뼈는 멀쩡해도 인대와 근막은 채찍처럼 꺾였습니다 — 지연성 편타 손상과 미세 어혈</strong></p>\n<p>저속 추돌에서도 자동차의 충격 에너지는 탑승자의 목과 허리에 그대로 전달됩니다. 고개가 순간적으로 뒤로 젖혀졌다 앞으로 튕기는 편타성 손상(Whiplash)이 발생하면 경추 관절을 잡는 심부 인대와 근막에 미세 출혈과 부종이 생기고, 혈액 순환이 정체되는 어혈이 쌓여 야간 통증·두통·어지럼·팔 저림·불면으로 번지기 쉽습니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_traffic_c06_exam.jpg\" alt=\"근골격계 초음파와 체형 균형 검사로 X-ray에 안 보이는 인대 긴장과 경추 편위를 살피는 정밀 검진\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">근골격 초음파 · 적외선 체열(DITI) · 모아레 체형 및 자율신경(HRV) 검사</h4>\n<p class=\"bblog-split-desc\">X-ray에 잡히지 않는 인대·근막 부종을 초음파와 체열진단으로 확인하고, 충격으로 틀어진 경추·골반 정렬과 자율신경 과각성(놀람·불면) 상태를 종합적으로 <strong>검사합니다.</strong> 대표원장이 1:1 촉진과 맥진으로 급성기 손상 깊이를 정확히 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">대표원장 1:1 감압 추나 · 어혈 해소 원내 직탕 한약 · 정제 약침 & 심부 물리치료</h4>\n<p class=\"bblog-physio-desc\">급성기에는 과도한 힘 없이 부드러운 근막 이완과 감압 수기 추나로 눌린 신경과 관절을 풀어 주며, 뭉친 미세 어혈을 풀어내는 맞춤 한약과 정제 약침을 단계별로 병행합니다.</p>\n<div class=\"bblog-physio-highlight\">자동차보험 적용 하에 대표원장 직접 추나·약침 시술과 <strong>간섭파(ICT) · 초음파 · 심부 온열 물리치료</strong>, 식약처 인증 GMP 원내 직탕 어혈 한약을 통합 설계하여 일상으로의 안정적인 복귀를 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · Spine & J Manipulative Physiol Ther</div>\n<div class=\"bblog-sci-paper-title\">““편타성 경추 손상(WAD) 초기 환자에서 수기 관절 가동술 및 통합 한방 치료의 경부 장애 지수(NDI) 및 통증 개선 연구””</div>\n<p class=\"bblog-sci-desc\">임상 보고에서 교통사고 후 초기 2~4주 이내 부드러운 수기 교정과 침구·한약 통합 관리를 시행한 환자군에서 경부 가동 범위 회복과 만성 통증 이행 감소 경향이 확인되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 사고 직후 1~2주는 무리한 목 돌리기나 강한 마사지 피하기</strong>: 미세 손상된 인대를 억지로 꺾거나 강하게 누르면 오히려 염증과 부종이 커질 수 있으므로 가벼운 휴식과 전문가 지도를 따르세요.</li><li><strong>✔ 높은 베개 대신 목 C자 커브를 받치는 낮은 경추 베개 사용하기</strong>: 수면 중 목이 과하게 꺾이지 않도록 뒷목 아래가 편안히 지지되는 높이를 유지하는 것이 회복에 좋습니다.</li><li><strong>✔ 증상이 가볍더라도 최소 2주간 몸의 변화 기록하기</strong>: 두통·어지럼·손 저림·소화불량·불면 등 지연 증상이 나타나면 놓치지 말고 진료 시 함께 알려 주세요.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 교통사고 후유증 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">편타성 경추 감압 모션과 자동차보험 이용 절차·자가체크리스트를 확인하실 수 있습니다.</div>\n</div>\n<a href=\"traffic-accident.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 교통사고 후유증 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-headache-dizziness-post",
+    "slug": "daejeon-chronic-headache-dizziness-cervical-autonomic-care",
+    "partId": "syncope",
+    "categorySlug": "blog-syncope",
+    "layoutType": "A",
+    "badge": "두통·어지럼증 특화 칼럼",
+    "title": "MRI·이비인후과 검사 정상인데 반복되는 편두통과 핑 도는 어지럼증 — 목 뇌혈류와 자율신경에서 답을 찾다",
+    "enTitle": "Recurrent Migraine & Dizziness Despite Normal Brain MRI: Evaluating Cervicogenic Blood Flow & Autonomic Balance",
+    "enSummary": "Explores how upper cervical tension, vertebral artery compression, and autonomic nervous system dysregulation trigger recurring headaches and dizziness even when brain imaging is clear.",
+    "enKeywords": [
+      "Daejeon Headache Clinic",
+      "Chronic Dizziness Korean Medicine",
+      "Cervicogenic Headache Chuna",
+      "Autonomic HRV Dizziness",
+      "Vestibular Balance Care"
+    ],
+    "dateOffsetDays": 7,
+    "readTime": "4분 칼럼",
+    "sciRef": "Cephalalgia · J Headache Pain",
+    "heroImg": "spec_headache_hero.jpg",
+    "subImg": "spec_headache_c06_exam.jpg",
+    "seoFilename": "daejeon-headache-dizziness-autonomic-cervical-bloodflow-care.jpg",
+    "imageAlt": "오후 햇살 아래 지끈거리는 관자놀이를 지긋이 누르며 두통과 어지럼 불편감을 호소하는 한국인 여성",
+    "subImageAlt": "자율신경 변이도(HRV)와 말초혈류·체형 검진으로 두통과 어지럼증의 신경·혈류 원인을 분석하는 장면",
+    "summary": "뇌 MRI와 귀 검사에서 이상이 없다는데도 진통제를 달고 살게 만드는 만성 편두통·긴장성 두통·핑 도는 어지럼증의 경추성·자율신경성 원인과 비약물 의존 관리법을 소개합니다.",
+    "tags": [
+      "대전두통한의원",
+      "만성어지럼증",
+      "경추성두통",
+      "자율신경어지럼",
+      "편두통한방치료",
+      "진통제과용두통"
+    ],
+    "tldr": [
+      "핵심 원인: 뇌에 큰 병변이 없어도 상부 경추(목 1~2번) 근육 경직에 의한 뇌혈류·신경 압박과 자율신경 실조가 겹치면 만성 두통과 어지럼이 반복됩니다.",
+      "선별 검진: 자율신경 변이도(HRV), 말초혈관 혈류(APG), 모아레 경추 체형 분석, 적외선 체열(DITI) 검사로 원인을 다각도로 감별합니다.",
+      "맞춤 회복: 상부 경추 감압 수기 추나, 뒷목 심부 정제 약침, 청뇌·보혈 맞춤 한약으로 진통제 의존 부담을 줄이고 맑은 머리 컨디션 회복을 돕습니다."
+    ],
+    "clinicalTable": [
+      [
+        "경추성 두통 · 뒷목 뻣뻣함 동반",
+        "모아레 체형 분석 · 경추 촉진 · DITI",
+        "상부 경추 감압 추나 · 뒷목 심부 약침",
+        "모니터 눈높이 맞추기, 50분마다 턱 당기기"
+      ],
+      [
+        "자율신경·스트레스성 어지럼 · 멍함",
+        "HRV 자율신경 변이도 · APG 혈류 검사",
+        "자율신경 안정·청뇌 한약 · 두부 순환 침구",
+        "아침 물 한 잔, 일정한 수면·식사 시간 유지"
+      ],
+      [
+        "담음·소화불량 동반 편두통(울렁거림)",
+        "복진 · 진맥 · 체열진단",
+        "담음 해소·위장 소통 한약 · 복부 온열",
+        "공복 커피·야식 줄이기, 천천히 씹어 먹기"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "진통제를 거의 매일 먹다시피 하는데, 약을 많이 먹어도 오히려 두통이 심해질 수 있나요?",
+        "a": "네, 진통제를 주 2~3회 이상 장기간 반복 복용하면 뇌의 통증 조절 회로가 예민해지는 ‘약물과용두통’이 생길 수 있습니다. 무조건 참기보다 두통의 근본 유발 원인을 찾아 진통제 복용 빈도를 서서히 줄여 나가는 치료가 안전합니다."
+      },
+      {
+        "q": "갑자기 말이 어눌해지거나 한쪽 팔다리 힘이 빠지는 두통도 한의원에 먼저 가도 되나요?",
+        "a": "아니요, 난생처음 겪는 벼락 같은 극심한 두통, 마비, 언어 장애, 시야 결손, 고열이 동반된다면 뇌혈관 응급 질환 가능성이 있으므로 즉시 대학병원 응급실 진료를 받으셔야 합니다. 응급 소견이 배제된 만성·반복 두통과 어지럼을 안전하게 진료합니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-a\" data-layout=\"A\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-headache-dizziness-autonomic-cervical-bloodflow-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_headache_hero.jpg\" alt=\"오후 햇살 아래 지끈거리는 관자놀이를 지긋이 누르며 두통과 어지럼 불편감을 호소하는 한국인 여성\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 오후 햇살 아래 지끈거리는 관자놀이를 지긋이 누르며 두통과 어지럼 불편감을 호소하는 한국인 여성</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“큰 병원에서 뇌 MRI랑 귀 검사까지 다 받았는데 이상이 없대요. 그런데 오후만 되면 관자놀이가 욱신거리고 가끔 땅이 흔들리는 것처럼 어지러워 일상생활이 너무 힘듭니다.”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>영상 검사에서 뇌졸중이나 종양 같은 중대한 병변이 없는 것은 정말 다행이지만, 그렇다고 증상이 없는 것은 아닙니다. 머리로 올라가는 <strong>목뼈 1~2번 혈류 길목의 압박과 자율신경 과긴장</strong>이 겹쳐 생기는 기능성 두통·어지럼을 정밀 검진으로 찾아 차분히 풀어 드리도록 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>뇌는 정상이지만 뇌로 가는 길목(경추 혈류)과 평형 조율기(자율신경)가 지쳐 있습니다</strong></p>\n<p>장시간 스마트폰·PC 업무로 목이 앞으로 빠지면 뒷머리 바로 아래 깊은 근육들이 돌처럼 굳어 두피 신경과 뇌로 올라가는 혈관 흐름을 압박합니다. 여기에 수면 부족, 스트레스, 소화 기능 저하(담음)가 더해지면 혈관 수축·이완을 조절하는 자율신경과 귀 속 평형 감각이 예민해져 편두통, 눈알 빠질 듯한 통증, 붕 뜨는 어지럼이 끊임없이 반복됩니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_headache_c06_exam.jpg\" alt=\"자율신경 변이도(HRV)와 말초혈류·체형 검진으로 두통과 어지럼증의 신경·혈류 원인을 분석하는 장면\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">자율신경(HRV) · 말초혈류(APG) · 모아레 경추 정렬 · 체열(DITI) 정밀 검진</h4>\n<p class=\"bblog-split-desc\">자율신경 변이도(HRV)로 교감·부교감 신경의 균형과 피로도를 수치화하고, 경추 체형 분석과 체열진단으로 뒷목 긴장 및 두부 열 정체 양상을 <strong>검사합니다.</strong> 대표원장이 1:1 진맥과 경추 촉진으로 경추성·혈관성·담음성 유형을 정밀 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">상부 경추 감압 수기 추나 · 뒷목 심부 정제 약침 · 청뇌·자율신경 안정 한약</h4>\n<p class=\"bblog-physio-desc\">강한 충격 없이 상부 경추의 미세 틀어짐을 부드럽게 정렬하는 대표원장 수기 추나와 뒷목 심부 압박 지점을 풀어 주는 약침, 체질별 뇌혈류·자율신경 조율 한약을 결합합니다.</p>\n<div class=\"bblog-physio-highlight\">뒷목과 귀 주변의 경직된 신경 압박을 풀어 주는 <strong>대표원장 직접 경추 추나·약침</strong>과 심부 이완 물리치료, 원내 GMP 직탕 맞춤 한약으로 진통제 의존 부담을 줄이고 맑고 편안한 하루를 되찾도록 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · Cephalalgia & J Headache Pain</div>\n<div class=\"bblog-sci-paper-title\">““경추성 두통 및 만성 편두통 환자에서 상부 경추 수기 교정과 침구 치료의 두통 빈도·강도 감소 효과에 관한 체계적 고찰””</div>\n<p class=\"bblog-sci-desc\">국제 두통 학술지 보고에서 상부 경추 가동성 개선 수기 치료와 침구 요법의 병행이 경추성 두통과 만성 편두통의 월간 발생 일수 및 통증 강도 완화에 유의한 보조 효과를 보임이 보고되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 일어설 때 발목을 3~4번 까딱인 뒤 천천히 기립하기</strong>: 하체로 쏠린 혈액을 종아리 펌프로 먼저 올려 주면 기립 직후 눈앞이 아찔해지는 어지럼을 줄이는 데 도움이 됩니다.</li><li><strong>✔ 빈속 커피·에너지음료 줄이고 아침 미지근한 물 한 잔 채우기</strong>: 탈수와 공복 카페인은 뇌혈관 반동 수축과 교감신경 흥분을 유발해 오후 편두통의 흔한 방아쇠가 됩니다.</li><li><strong>✔ 50분마다 시선을 화면에서 떼고 턱을 부드럽게 당겨 뒷목 펴기</strong>: 거북목 자세가 1cm 앞으로 나올 때마다 뒷목 하중이 급증하므로 짧은 자세 리셋 습관이 가장 좋은 예방입니다.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 두통 · 어지럼증 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">뇌혈류·전정 평형 실시간 기전 모션과 두통·어지럼 유형별 자가체크리스트를 확인해 보세요.</div>\n</div>\n<a href=\"headache-dizziness.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 두통 · 어지럼증 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-chuna-yakchim-post",
+    "slug": "daejeon-chuna-yakchim-synergy-spine-joint-pain-care",
+    "partId": "lumbar",
+    "categorySlug": "blog-lumbar",
+    "layoutType": "D",
+    "badge": "추나·약침 2중 시너지 칼럼",
+    "title": "뼈만 맞추면 다시 틀어지고 주사만 맞으면 다시 아픈 이유 — 수기 추나와 정제 약침의 2중 병행 치료 원리",
+    "enTitle": "Why Combining Manual Chuna Alignment with Purified Pharmacopuncture Sustains Spine & Joint Relief",
+    "enSummary": "Explains the complementary biomechanics of structural spinal realignment via Chuna manual therapy and deep localized anti-inflammatory recovery via purified herbal pharmacopuncture.",
+    "enKeywords": [
+      "Daejeon Chuna Yakchim",
+      "Spinal Alignment Pharmacopuncture",
+      "Non Surgical Disc Care Korea",
+      "Health Insurance Chuna Therapy",
+      "Deep Ligament Recovery"
+    ],
+    "dateOffsetDays": 8,
+    "readTime": "4분 칼럼",
+    "sciRef": "J Pain Res · Spine J",
+    "heroImg": "spec_chuna_yakchim_hero.jpg",
+    "subImg": "spec_chuna_yakchim_c07_care.jpg",
+    "seoFilename": "daejeon-chuna-yakchim-dual-synergy-spinal-decompression-care.jpg",
+    "imageAlt": "한의사가 수기 추나요법으로 환자의 등과 척추 분절 정렬 상태를 세심하게 촉진하고 이완하는 진료 장면",
+    "subImageAlt": "틀어진 척추와 관절 정렬 교정 및 심부 염증 완화를 위한 정제 약침·한방 통합 치료 준비 과정",
+    "summary": "허리·목 디스크, 협착증, 만성 어깨·골반 통증이 매번 재발하는 구조적·염증적 이유와 대표원장 1:1 수기 추나(건강보험 연 20회) × 정제 약침 병행 치료의 시너지 원리를 알기 쉽게 정리했습니다.",
+    "tags": [
+      "대전추나약침",
+      "추나요법건강보험",
+      "정제약침",
+      "비수술디스크치료",
+      "척추골반교정",
+      "만성허리통증"
+    ],
+    "tldr": [
+      "핵심 원인: 통증 부위의 ‘구조적 틀어짐(압박)’과 ‘속 염증·인대 약화’ 중 한쪽만 다루면 남은 원인이 다시 통증을 불러옵니다.",
+      "선별 검진: 모아레 체형 측정, 근골격 초음파, 적외선 체열(DITI) 검사 및 대표원장 수기 분절 촉진으로 눌린 마디와 염증 부위를 함께 확인합니다.",
+      "맞춤 회복: 건강보험 적용(연 20회) 대표원장 1:1 수기 추나로 압박을 열고, 정제 약침으로 심부 염증을 진정시켜 안정적인 회복을 돕습니다."
+    ],
+    "clinicalTable": [
+      [
+        "허리·목 디스크 · 신경근 압박 저림",
+        "근골격 초음파 · 모아레 체형 · 이학적 검사",
+        "감압 수기 추나(건보) + 신경 주변 정제 약침",
+        "바닥 양반다리·장시간 구부정 착석 피하기"
+      ],
+      [
+        "골반 틀어짐 · 만성 요통 · 굽은 등",
+        "체형 균형 측정 · 족압·하지 길이 평가",
+        "골반·천장관절 교정 추나 + 인대 보강 약침",
+        "다리 꼬기 금지, 50분마다 기립 스트레칭"
+      ],
+      [
+        "어깨·팔꿈치·근막 만성 염증 통증",
+        "초음파 병변 확인 · DITI 열감 검사",
+        "관절 가동 추나 + 국소 정제 약침 · 심부 물리치료",
+        "무리한 반복 동작 줄이고 시술 후 온찜질"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "추나요법은 건강보험이 적용되나요? 약침과 함께 받아도 부담이 크지 않을까요?",
+        "a": "네, 추나요법은 국민건강보험 급여 항목으로 1인당 연간 20회까지 건강보험 혜택을 받으실 수 있으며, 가입하신 실손보험 약관 기준에 따라 청구도 가능합니다. 약침은 비급여 항목으로 증상 부위와 용량에 맞춰 사전에 투명하게 안내해 드립니다."
+      },
+      {
+        "q": "추나를 받을 때 뼈에서 우두둑 소리가 크게 나거나 아프지는 않나요?",
+        "a": "억지로 꺾어 소리를 내는 것이 좋은 추나가 아닙니다. 연령, 골밀도, 디스크 돌출 정도에 따라 부드럽게 관절 간격을 열어 주는 근막·감압 추나 위주로 대표원장이 1:1 직접 강도를 세심하게 조절해 시행합니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-d\" data-layout=\"D\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-chuna-yakchim-dual-synergy-spinal-decompression-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_chuna_yakchim_hero.jpg\" alt=\"한의사가 수기 추나요법으로 환자의 등과 척추 분절 정렬 상태를 세심하게 촉진하고 이완하는 진료 장면\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 한의사가 수기 추나요법으로 환자의 등과 척추 분절 정렬 상태를 세심하게 촉진하고 이완하는 진료 장면</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“도수나 마사지를 받으면 며칠 시원하다가 금방 다시 뭉치고, 주사를 맞으면 통증은 줄지만 허리가 계속 삐딱한 느낌이 남습니다. 추나랑 약침을 같이 받으면 뭐가 다른가요?”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>문틀이 비틀어진 채로 경첩에 기름만 칠하면 문이 계속 뻑뻑하고, 문틀만 바로 세워도 녹슨 경첩이 남아 있으면 소리가 납니다. <strong>수기 추나로 눌린 척추·관절의 압박을 열고(구조 교정), 정제 약침으로 속 염증을 잠재우는(조직 회복)</strong> 2중 병행 접근으로 재발 부담을 줄이도록 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>구조적 압박(틀어짐)과 생화학적 염증(부종)은 서로를 악화시키는 톱니바퀴입니다</strong></p>\n<p>척추와 골반 정렬이 틀어지면 특정 디스크 마디와 후관절에 체중이 편중되면서 미세 염증과 부종이 쌓입니다. 반대로 염증으로 심부 근육이 방어성 경직을 일으키면 뼈를 더 강하게 잡아당겨 정렬이 더 틀어집니다. 따라서 구조 감압과 심부 염증 진정을 동시에 설계해야 치료 유지력이 높아집니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_chuna_yakchim_c07_care.jpg\" alt=\"틀어진 척추와 관절 정렬 교정 및 심부 염증 완화를 위한 정제 약침·한방 통합 치료 준비 과정\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">모아레 체형 분석 · 근골격 초음파 · 적외선 체열(DITI) & 분절 촉진</h4>\n<p class=\"bblog-split-desc\">모아레 체형 분석으로 척추 측만·골반 기울기를 파악하고, 초음파와 체열진단으로 심부 인대 염증 및 신경 자극 분포를 <strong>검사합니다.</strong> 안정위 대표원장이 직접 분절 가동성을 손끝으로 확인해 추나 교정 방향과 약침 지점을 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">대표원장 1:1 수기 추나요법(건강보험 연 20회) × 멸균 정제 약침 병행</h4>\n<p class=\"bblog-physio-desc\">페이닥터나 기계에 맡기지 않고 대표원장이 직접 수기 추나로 좁아진 관절 간격을 감압한 뒤, 천연 한약재 유효 성분을 멸균 정제한 약침으로 깊은 염증 부위를 부드럽게 진정시킵니다.</p>\n<div class=\"bblog-physio-highlight\">건강보험 급여가 적용되는 <strong>대표원장 1:1 수기 추나</strong>와 정제 약침, 그리고 <strong>심부 자기장 · ICT · 초음파 물리치료</strong> 및 필요 시 인대·연골 보강 한약을 결합해 탄탄한 척추 지지력을 되찾도록 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · J Pain Res & Spine J</div>\n<div class=\"bblog-sci-paper-title\">““만성 요통 및 요추 추간판 탈출증 환자에서 추나요법과 약침 병행 치료의 통증(VAS)·기능 장애(ODI) 개선 비교 연구””</div>\n<p class=\"bblog-sci-desc\">다기관 임상 연구에서 수기 추나요법과 정제 약침을 병행한 치료군이 단일 보존 요법 대비 통증 강도 감소와 허리 기능 지수 회복 측면에서 유리한 임상 경향을 보임이 보고되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 시술 당일 과격한 운동·사우나·음주 피하고 충분히 수분 섭취하기</strong>: 교정된 관절과 약침이 스며든 조직이 안정적으로 자리 잡을 수 있도록 하루 정도는 가벼운 산책 위주로 쉬어 주세요.</li><li><strong>✔ 의자에 앉을 때 엉덩이를 등받이 끝까지 넣고 다리 꼬지 않기</strong>: 다리 꼬기와 짝다리는 교정해 둔 골반을 가장 빠르게 다시 비트는 습관입니다.</li><li><strong>✔ 아침 기상 직후 갑자기 허리를 숙여 세수하지 않기</strong>: 밤사이 수분을 머금은 허리 조직이 아침엔 예민하므로 무릎을 살짝 굽혀 하중을 분산하는 습관이 안전합니다.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 추나 · 약침 특화 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">추나 정렬 × 약침 진정 2중 기전 모션과 건강보험 추나 안내를 자세히 확인하실 수 있습니다.</div>\n</div>\n<a href=\"chuna-yakchim.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 추나 · 약침 특화 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-ultrasound-yakchim-post",
+    "slug": "daejeon-ultrasound-guided-yakchim-precision-pain-care",
+    "partId": "lumbar",
+    "categorySlug": "blog-lumbar",
+    "layoutType": "B",
+    "badge": "초음파 약침 정밀 시술 칼럼",
+    "title": "대전 초음파 약침, 일반 약침과 무엇이 다를까? — 혈관·신경을 눈으로 피하고 병변에 닿는 실시간 초음파 가이드 원리",
+    "enTitle": "Ultrasound-Guided Pharmacopuncture in Daejeon: Real-Time Visualization for Safe Deep-Lesion Precision",
+    "enSummary": "Compares blind palpation versus real-time diagnostic ultrasound guidance during pharmacopuncture, highlighting vascular/nerve avoidance and 1mm-level target confirmation for shoulder, spine, and joint pain.",
+    "enKeywords": [
+      "Daejeon Ultrasound Yakchim",
+      "Ultrasound Guided Pharmacopuncture",
+      "Safe Deep Joint Injection Korea",
+      "Rotator Cuff Ultrasound Korean Medicine",
+      "Precision Pain Care Daejeon"
+    ],
+    "dateOffsetDays": 9,
+    "readTime": "4분 칼럼",
+    "sciRef": "J Ultrasound Med · Acupunct Med",
+    "heroImg": "spec_sono_yakchim_hero.jpg",
+    "subImg": "spec_sono_yakchim_c06_exam.jpg",
+    "seoFilename": "daejeon-ultrasound-guided-yakchim-real-time-precision-care.jpg",
+    "imageAlt": "진단용 초음파 프로브로 어깨와 관절 깊은 병변을 실시간 모니터로 확인하며 정밀하게 시술 준비하는 장면",
+    "subImageAlt": "초음파 실시간 단면 화면을 통해 힘줄 염증 층과 혈관 위치를 정밀하게 구분해 확인하는 검진 과정",
+    "summary": "어깨 회전근개, 척추 심부 후관절, 무릎·팔꿈치 힘줄처럼 손으로만 짚기 어려운 깊은 통증 부위를 진단용 초음파 화면으로 직접 보면서 안전하게 시술하는 초음파 약침의 원리와 장점을 안내합니다.",
+    "tags": [
+      "대전초음파약침",
+      "초음파유도약침",
+      "어깨석회화건염",
+      "회전근개통증",
+      "척추후관절약침",
+      "정밀약침시술"
+    ],
+    "tldr": [
+      "핵심 원리: 손 감각에만 의존하던 기존 맹목 시술의 한계를 넘어, 진단용 초음파 화면으로 혈관·신경·힘줄·염증 층을 실시간 확인하며 1mm 단위로 정밀 시술합니다.",
+      "선별 검진: 근골격 고해상도 초음파 스캔(도플러 혈류 확인 포함)으로 염증 위치, 삼출물, 힘줄 손상 깊이를 먼저 정확히 파악합니다.",
+      "맞춤 회복: 식약처 기준 멸균 정제 약침을 대표원장이 직접 초음파 화면을 보며 시술해 안전성을 높이고 불필요한 자극을 줄입니다."
+    ],
+    "clinicalTable": [
+      [
+        "어깨 회전근개 · 석회화건염 · 오십견",
+        "어깨 동적 초음파 · 힘줄·점액낭 확인",
+        "초음파 유도 점액낭·힘줄 주변 정제 약침",
+        "통증 범위 내 진자 운동, 야간 옆으로 눕기 주의"
+      ],
+      [
+        "척추 심부 후관절 · 좌골신경 주변",
+        "척추 심부 초음파 · 체형 정렬 평가",
+        "초음파 가이드 심부 약침 + 감압 수기 추나",
+        "장시간 운전·좌식 시 50분마다 기립 이완"
+      ],
+      [
+        "팔꿈치(테니스·골프엘보) · 손목·발바닥",
+        "건 부착부 고해상도 초음파 스캔",
+        "힘줄 미세 손상 부위 정밀 약침 · 소노 물리치료",
+        "반복 비틀기 작업 줄이기, 보호대 활용"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "초음파 검사와 초음파 약침 시술은 방사선 피폭 걱정이 없나요?",
+        "a": "네, 초음파는 X-ray나 CT와 달리 인체에 무해한 음파를 이용하므로 방사선 피폭이 전혀 없습니다. 임산부나 반복 경과 확인이 필요한 환자분도 안심하고 받으실 수 있습니다."
+      },
+      {
+        "q": "일반 약침보다 초음파 약침이 더 아프지는 않나요?",
+        "a": "오히려 혈관이나 예민한 신경, 불필요한 근막을 피해서 정확한 목표 층에 한 번에 도달하도록 돕기 때문에 멍이나 시술 후 뻐근함 부담을 줄이는 데 유리합니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-b\" data-layout=\"B\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-ultrasound-guided-yakchim-real-time-precision-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_sono_yakchim_hero.jpg\" alt=\"진단용 초음파 프로브로 어깨와 관절 깊은 병변을 실시간 모니터로 확인하며 정밀하게 시술 준비하는 장면\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 진단용 초음파 프로브로 어깨와 관절 깊은 병변을 실시간 모니터로 확인하며 정밀하게 시술 준비하는 장면</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“어깨랑 허리 깊숙한 곳이 몇 달째 콕콕 쑤셔서 일반 침과 물리치료를 오래 받았는데 그 깊은 지점에 딱 닿는 느낌이 없어요. 초음파 약침은 무엇이 다른가요?”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>피부 아래 3~5cm 깊이에 숨은 힘줄·점액낭·척추 후관절은 사람마다 근육 두께와 혈관 주행이 달라 손 감각만으로는 정확히 닿기 어렵습니다. <strong>진단용 초음파 화면으로 혈관과 신경을 실시간 눈으로 확인하며 목표 병변에 1mm 단위로 정밀하게 접근</strong>하는 것이 초음파 약침의 핵심 가치입니다.</p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>눈으로 보지 않고 깊은 병변을 찾는 한계를 넘어 — 실시간 초음파 가이드 정밀 시술</strong></p>\n<p>어깨 회전근개 염증, 오십견 관절낭 유착, 척추 후관절 증후군, 팔꿈치 힘줄 손상 등은 통증의 진원지가 피부 표면이 아닌 깊은 연부조직에 있습니다. 정확한 층에 약침액이 도달하지 않으면 효과가 더디고, 반대로 중요한 혈관이나 신경을 건드리면 멍이나 자극감이 커질 수 있어 실시간 영상 유도가 안전성과 정확도를 크게 높여 줍니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_sono_yakchim_c06_exam.jpg\" alt=\"초음파 실시간 단면 화면을 통해 힘줄 염증 층과 혈관 위치를 정밀하게 구분해 확인하는 검진 과정\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">근골격 고해상도 진단 초음파(도플러 혈류 확인) & 대표원장 1:1 동적 평가</h4>\n<p class=\"bblog-split-desc\">초음파 프로브를 통증 부위에 대고 관절을 직접 움직여 보며 힘줄이 걸리는 지점, 물(삼출물)이 고인 부위, 피해야 할 혈관 경로를 실시간으로 <strong>검사합니다.</strong> 대표원장이 영상 판독과 촉진을 결합해 시술 깊이와 각도를 정밀하게 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">대표원장 직접 실시간 초음파 가이드 정제 약침 × 맞춤 수기 추나·물리치료</h4>\n<p class=\"bblog-physio-desc\">초음파 모니터를 보면서 바늘 끝 위치와 약침액이 목표 염증 층에 고르게 퍼지는 과정을 실시간 확인하며 멸균 정제 약침을 정밀 주입합니다.</p>\n<div class=\"bblog-physio-highlight\"><strong>방사선 피폭 없는 진단용 초음파 유도</strong> 하에 대표원장이 직접 시술하며, 멸균 조제 정제 약침과 관절 가동 추나·심부 물리치료를 연계해 안전하고 정교한 통증 회복을 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · J Ultrasound Med & Acupunct Med</div>\n<div class=\"bblog-sci-paper-title\">““근골격계 통증 시술에서 실시간 초음파 유도(Ultrasound-Guided) 방식의 표적 정확도 향상 및 혈관·신경 손상 예방 효과””</div>\n<p class=\"bblog-sci-desc\">다수의 근골격 초음파 임상 연구에서 해부학적 랜드마크 촉진 단독 방식 대비 실시간 초음파 유도 시술이 목표 조직 도달 정확도를 유의하게 높이고 시술 관련 합병증 위험을 낮춤이 확인되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 시술 후 24시간 동안 시술 부위 사우나·탕목욕·강한 문지름 피하기</strong>: 미세 시술 부위의 감염 예방과 조직 안정을 위해 당일은 가벼운 샤워 정도만 권장합니다.</li><li><strong>✔ 통증이 줄었다고 시술 직후 무거운 물건을 들거나 급격히 운동하지 않기</strong>: 염증이 가라앉은 직후 힘줄은 회복 중이므로 점진적으로 가동 범위를 늘려 가는 것이 재발을 막습니다.</li><li><strong>✔ 항응고제·아스피린 등 혈전약을 복용 중이라면 시술 전 반드시 알리기</strong>: 복용 중인 약물을 미리 공유해 주시면 멍과 출혈을 최소화하는 안전한 시술 계획을 세울 수 있습니다.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 초음파 약침 특화 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">실시간 초음파 팬 빔·혈관 회피 기전 모션과 적용 질환별 가이드를 확인해 보세요.</div>\n</div>\n<a href=\"ultrasound-yakchim.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 초음파 약침 특화 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-knee-joint-post",
+    "slug": "daejeon-knee-osteoarthritis-effusion-nonsurgical-care",
+    "partId": "knee",
+    "categorySlug": "blog-knee",
+    "layoutType": "A",
+    "badge": "무릎 관절·연골 비수술 칼럼",
+    "title": "계단 내려갈 때 시큰거리고 물이 차는 무릎 — 수술을 서두르기 전 ‘관절 감압과 인대·활막 진정’을 먼저 살펴야 하는 이유",
+    "enTitle": "Knee Pain on Stairs & Recurrent Joint Effusion: Non-Surgical Decompression, Synovial Calming & Ligament Support",
+    "enSummary": "Details why repeated fluid aspiration alone often leads to recurrent knee swelling, and how ultrasound-guided synovial calming, lower-limb alignment Chuna, and cartilage-supporting herbal care help preserve natural knee function.",
+    "enKeywords": [
+      "Daejeon Knee Pain Korean Medicine",
+      "Knee Effusion Swelling Care",
+      "Non Surgical Osteoarthritis Korea",
+      "Knee Ultrasound Pharmacopuncture",
+      "Joint Preservation Daejeon"
+    ],
+    "dateOffsetDays": 10,
+    "readTime": "4분 칼럼",
+    "sciRef": "Osteoarthritis Cartilage · Phytomedicine",
+    "heroImg": "spec_knee_hero.jpg",
+    "subImg": "spec_knee_c06_exam.jpg",
+    "seoFilename": "daejeon-knee-joint-osteoarthritis-nonsurgical-decompression-care.jpg",
+    "imageAlt": "숲속 산책로에서 무릎 부담 없이 가볍고 편안한 발걸음으로 걸으며 미소 짓는 한국인 중장년 여성",
+    "subImageAlt": "근골격 초음파로 무릎 관절강 내 삼출물 붓기와 연골·인대 주변 염증 상태를 확인하는 정밀 검진 장면",
+    "summary": "무릎에 물이 차서 빼내도 다시 붓고 계단 오르내리기가 두려운 퇴행성 무릎 관절염·반월상 연골 부담을 비수술 관절 감압, 초음파 확인 약침, 허벅지 근육 보강으로 관리하는 법을 안내합니다.",
+    "tags": [
+      "대전무릎한의원",
+      "퇴행성무릎관절염",
+      "무릎에물이찰때",
+      "비수술무릎치료",
+      "계단무릎통증",
+      "관절연골한약"
+    ],
+    "tldr": [
+      "핵심 원인: 무릎에 물(삼출물)이 차는 것은 관절 안쪽 활막 염증이 식지 않았기 때문이며, 틀어진 골반·발목 하중이 무릎 내측 연골을 계속 짓누르면 붓기가 재발합니다.",
+      "선별 검진: 무릎 정밀 초음파로 관절액(삼출물)과 인대·활막 부종을 확인하고, 모아레 체형 측정으로 골반·무릎 정렬 편중을 살핍니다.",
+      "맞춤 회복: 관절 감압 추나, 무릎 주변 정제 약침, 활막 염증 진정 및 연골·인대 보강 한약으로 내 무릎으로 오래 걷는 일상을 돕습니다."
+    ],
+    "clinicalTable": [
+      [
+        "무릎 삼출물 붓기 · 뻣뻣함·열감",
+        "무릎 초음파 삼출물 스캔 · DITI 열감",
+        "활막 염증 진정 약침 · 거습소종 한약 · 냉/온 조절",
+        "쪼그려 앉기·양반다리 금지, 무리한 등산 중단"
+      ],
+      [
+        "계단 내려갈 때 시큰거림 · 초기~중기 퇴행성",
+        "관절 정렬·체성분(하지 근육량) 평가",
+        "골반·무릎 감압 추나 · 인대 보강 약침",
+        "의자 앉아 허벅지 앞쪽 펴기(대퇴사두근 운동)"
+      ],
+      [
+        "오래 서거나 걸은 뒤 무릎 안쪽 묵직함",
+        "족부·골반 균형 검사 · 1:1 진맥",
+        "보근건골(補筋健骨) 맞춤 한약 · 심부 물리치료",
+        "쿠션 좋은 운동화 착용, 평지 20분 분할 걷기"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "무릎에 물이 차면 무조건 주사기로 빼야 하나요?",
+        "a": "붓기가 심해 구부리기조차 힘든 급성기에는 배액이 일시적으로 필요할 수 있지만, 근본 원인인 관절 속 활막 염증과 하중 불균형을 진정시키지 않으면 물이 다시 차기 쉽습니다. 초음파로 삼출물 정도를 확인하며 염증을 줄여 자연 흡수를 돕는 치료가 중요합니다."
+      },
+      {
+        "q": "무릎이 아픈데 운동을 아예 안 해야 하나요, 걸어야 하나요?",
+        "a": "완전히 안 움직이면 무릎을 보호하는 허벅지 근육이 빠르게 빠져 관절 부담이 더 커집니다. 쪼그려 앉기·계단·경사 등산은 피하시고, 앉아서 다리를 쭉 펴 허벅지에 힘을 주는 운동이나 평지 가벼운 걷기를 통증 없는 범위에서 꾸준히 하시는 것이 좋습니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-a\" data-layout=\"A\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-knee-joint-osteoarthritis-nonsurgical-decompression-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_knee_hero.jpg\" alt=\"숲속 산책로에서 무릎 부담 없이 가볍고 편안한 발걸음으로 걸으며 미소 짓는 한국인 중장년 여성\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 숲속 산책로에서 무릎 부담 없이 가볍고 편안한 발걸음으로 걸으며 미소 짓는 한국인 중장년 여성</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“계단을 내려갈 때마다 무릎 안쪽이 찌릿하고, 조금만 걸어도 무릎이 퉁퉁 부어 물을 두 번이나 뺐는데 또 찹니다. 결국 인공관절 수술까지 가야 할까 봐 너무 무섭습니다.”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>무릎이 붓고 물이 차는 것은 관절이 스스로를 보호하려고 염증에 반응해 보내는 구조 신호입니다. 수술이 꼭 필요한 말기 상태가 아니라면, <strong>초음파로 관절 속 붓기와 염증을 살피고 무릎 내측에 쏠린 체중 압력을 분산시켜</strong> 내 관절을 오래 지킬 수 있도록 정성껏 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>무릎만의 문제가 아닙니다 — 골반·발목 정렬 불균형과 활막 염증의 악순환</strong></p>\n<p>좌식 생활, 쪼그려 앉기, 체중 증가, 허벅지 근육 약화가 겹치면 무릎 안쪽 관절 간격이 좁아지면서 연골과 활막이 반복 마찰을 겪습니다. 마찰로 염증이 생기면 관절액이 과다 분비되어 무릎이 무겁게 붓고, 통증 때문에 덜 움직이게 되면 허벅지 근육이 더 약해져 관절 하중이 배로 늘어나는 악순환에 빠집니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_knee_c06_exam.jpg\" alt=\"근골격 초음파로 무릎 관절강 내 삼출물 붓기와 연골·인대 주변 염증 상태를 확인하는 정밀 검진 장면\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">무릎 정밀 초음파 · 적외선 체열(DITI) · 체성분(하지 근육량) & 정렬 검진</h4>\n<p class=\"bblog-split-desc\">진단용 초음파로 무릎 관절강 내 삼출물 붓기, 힘줄·인대 주변 염증을 실시간으로 <strong>검사합니다.</strong> 체성분과 체형 분석으로 좌우 허벅지 근육 불균형과 골반 틀어짐이 무릎에 주는 압박을 함께 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">비수술 관절 감압 추나 · 무릎 정제 약침 · 보근건골(補筋健骨) 맞춤 한약</h4>\n<p class=\"bblog-physio-desc\">골반·고관절·무릎·발목으로 이어지는 하지 중심축을 부드럽게 정렬해 무릎 내측 압력을 덜어 주고, 무릎 주변 인대와 활막 염증을 다스리는 정제 약침과 관절 보강 한약을 병행합니다.</p>\n<div class=\"bblog-physio-highlight\">대표원장의 <strong>1:1 관절 감압 추나·정제 약침 시술</strong>과 심부 온열·초음파·ICT 물리치료, 식약처 인증 GMP 원내 직탕 관절 보강 한약으로 계단과 산책이 한결 편안한 무릎 컨디션 회복을 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · Osteoarthritis Cartilage & Phytomedicine</div>\n<div class=\"bblog-sci-paper-title\">““슬관절 골관절염 환자에서 침구·약침 및 보근건골 한약 복합 치료의 WOMAC 통증·관절 기능 지표 개선에 관한 임상 연구””</div>\n<p class=\"bblog-sci-desc\">국제 관절염 학술지 연구들에서 한방 침구·약침과 항염·연골 보호 생약 처방의 병행이 퇴행성 무릎 관절염 환자의 통증 감소와 보행·계단 기능 지수(WOMAC) 개선에 유의한 도움을 줄 수 있음이 보고되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 방바닥 양반다리·쪼그려 앉기·무릎 꿇기 멈추고 의자·침대 생활하기</strong>: 쪼그려 앉을 때 무릎 관절에는 체중의 7~8배 하중이 실리므로 생활 자세 전환만으로도 연골 마모를 크게 줄일 수 있습니다.</li><li><strong>✔ 의자에 앉아 다리 쭉 펴고 5초 버티기 (하루 20회)</strong>: 관절에 체중을 싣지 않으면서 무릎의 천연 보호대인 허벅지 앞쪽 근육을 안전하게 강화하는 최고의 루틴입니다.</li><li><strong>✔ 무릎이 후끈하게 부은 날은 냉찜질, 뻣뻣하고 시린 날은 온찜질 구분하기</strong>: 열감과 붓기가 심한 급성 염증기에는 뜨거운 찜질이나 사우나를 피하고 시원하게 진정시키는 것이 안전합니다.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 무릎 관절 · 연골 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">무릎 연골 감압·윤활 기전 모션과 무릎 단계별 자가체크리스트를 확인해 보세요.</div>\n</div>\n<a href=\"knee-joint.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 무릎 관절 · 연골 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-gastritis-reflux-post",
+    "slug": "daejeon-chronic-gastritis-gerd-damjeok-motility-care",
+    "partId": "digest",
+    "categorySlug": "blog-digest",
+    "layoutType": "C",
+    "badge": "위염·역류성식도염·담적 칼럼",
+    "title": "제산제를 끊으면 다시 타오르는 속쓰림과 목 이물감 — 위산만 억누르지 않고 ‘위장 운동성과 점막’을 되살리는 법",
+    "enTitle": "Rebound Acid Reflux & Chronic Gastritis: Restoring Gastric Motility, Esophageal Barrier & Autonomic Digestion",
+    "enSummary": "Explains why acid-suppressing medication alone often leads to rebound symptoms when gastric motility is stiffened (Damjeok), and how HRV evaluation, abdominal thermography, and mucosal-protective herbal care restore comfortable digestion.",
+    "enKeywords": [
+      "Daejeon Gastritis Clinic",
+      "Acid Reflux GERD Korean Medicine",
+      "Damjeok Gastric Motility",
+      "Globus Throat Sensation Care",
+      "Chronic Indigestion Daejeon"
+    ],
+    "dateOffsetDays": 11,
+    "readTime": "4분 칼럼",
+    "sciRef": "World J Gastroenterol · J Ethnopharmacol",
+    "heroImg": "spec_gastritis_hero.jpg",
+    "subImg": "spec_gastritis_c06_exam.jpg",
+    "seoFilename": "daejeon-gastritis-reflux-damjeok-gastric-motility-care.jpg",
+    "imageAlt": "따뜻한 보리차를 천천히 마시며 속이 편안하고 여유로운 오후 일상을 보내는 한국인 여성",
+    "subImageAlt": "복부 체열진단과 자율신경 검진으로 위장 운동 저하와 명치 담적 경직 상태를 확인하는 정밀 검진 장면",
+    "summary": "위내시경은 가벼운 위염이라는데 명치 답답함, 신물 역류, 목에 가래 낀 듯한 이물감(매핵기)이 끊이지 않는 만성 위염·역류성식도염의 담적·운동성 원인과 근본 한방 관리법을 안내합니다.",
+    "tags": [
+      "대전위염한의원",
+      "역류성식도염",
+      "담적병증상",
+      "목이물감매핵기",
+      "만성소화불량",
+      "제산제반동"
+    ],
+    "tldr": [
+      "핵심 원인: 역류성식도염과 만성 위염의 재발은 위산 과다보다 위장 근육이 굳어 음식물이 아래로 잘 내려가지 못하는 ‘배출 지연(담적)’과 자율신경 불균형에서 비롯되는 경우가 많습니다.",
+      "선별 검진: 자율신경 변이도(HRV), 복부 적외선 체열(DITI), 대표원장 1:1 복진·진맥으로 명치 경직도와 위장 냉열 패턴을 정밀 확인합니다.",
+      "맞춤 회복: 굳은 위장 연동 운동을 깨우고 위·식도 점막을 보호하는 맞춤 직탕 한약, 복부 심부 온열·약침으로 편안한 소화 리듬 회복을 돕습니다."
+    ],
+    "clinicalTable": [
+      [
+        "역류성식도염 · 신물·가슴 쓰림 · 목 이물감",
+        "HRV 자율신경 · 복부 DITI · 복진",
+        "위장 연동 촉진·점막 보호 한약 · 복부 약침",
+        "취침 3시간 전 금식, 식후 바로 눕지 않기"
+      ],
+      [
+        "담적 경직형 (명치 돌덩이 · 트림 · 조기 포만)",
+        "복부 압통·경결 촉진 · 체열 분석",
+        "담적 연화·이기소도(理氣消導) 한약 · 심부 온열",
+        "첫 세 입 30번 씹기, 탄산·밀가루·야식 절제"
+      ],
+      [
+        "신경성·스트레스 위염 (긴장 시 복통·울렁)",
+        "HRV 교감신경 과항진 평가 · 진맥",
+        "간위조화(肝胃調和) 자율신경 안정 한약",
+        "식사 중 스마트폰 내려놓기, 복식 호흡"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "역류성식도염 약(PPI·제산제)을 오래 먹고 있는데, 한약을 먹으면 바로 끊어도 되나요?",
+        "a": "장기간 복용하던 위산억제제를 하루아침에 갑자기 중단하면 위산이 반동으로 더 많이 분비되어 속쓰림이 심해질 수 있습니다. 현재 복용 중인 약을 공유해 주시면 위장 운동성과 점막이 안정되는 경과를 살피며 안전하게 병행·조율하도록 안내해 드립니다."
+      },
+      {
+        "q": "이비인후과에서 목에는 이상이 없다는데 계속 목에 무언가 걸린 느낌이 납니다.",
+        "a": "위산이나 위 내용물이 미세하게 올라와 인후두 점막을 자극하거나, 자율신경 긴장으로 식도 주변 근육이 예민해진 ‘인후두 역류·매핵기’에서 매우 흔한 증상입니다. 위장 배출 기능과 자율신경을 함께 다스리면 목 이물감도 점차 편안해집니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-c\" data-layout=\"C\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-gastritis-reflux-damjeok-gastric-motility-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_gastritis_hero.jpg\" alt=\"따뜻한 보리차를 천천히 마시며 속이 편안하고 여유로운 오후 일상을 보내는 한국인 여성\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 따뜻한 보리차를 천천히 마시며 속이 편안하고 여유로운 오후 일상을 보내는 한국인 여성</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“내시경에서는 가벼운 만성 위염이라고만 하는데, 조금만 먹어도 명치가 꽉 막히고 자려고 누우면 신물이 올라오며 목에 가래가 걸린 듯 답답해요. 약을 먹으면 그때뿐인데 왜 자꾸 재발할까요?”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>위산억제제는 지금 올라오는 산만 잠시 약하게 만들 뿐, 음식물을 아래로 내려보내야 할 위장 근육의 힘이 떨어져 있으면 음식이 오래 머물며 다시 역류할 수밖에 없습니다. <strong>굳어진 위장 운동성(담적)을 부드럽게 풀고 약해진 위·식도 점막과 자율신경을 함께 회복</strong>시켜 편안한 식사 일상을 되찾도록 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>위산이 너무 많아서가 아니라 ‘내려보내는 힘’이 약해져 위로 역류하는 경우가 많습니다</strong></p>\n<p>바쁜 식사, 과도한 스트레스, 잦은 야식과 카페인이 반복되면 위장을 감싼 매끈한 근육층이 뻣뻣하게 굳어지고(담적), 위장 운동을 지휘하는 미주신경 신호가 둔해집니다. 음식이 제때 십이지장으로 내려가지 못하고 위 안에 고여 가스를 만들면 복압이 올라가면서 식도 입구가 느슨해지고 신물·가슴 쓰림·목 이물감이 만성화됩니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_gastritis_c06_exam.jpg\" alt=\"복부 체열진단과 자율신경 검진으로 위장 운동 저하와 명치 담적 경직 상태를 확인하는 정밀 검진 장면\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">자율신경(HRV) · 복부 적외선 체열(DITI) · 대표원장 1:1 복진 및 진맥</h4>\n<p class=\"bblog-split-desc\">자율신경 검사(HRV)로 소화기관을 지배하는 부교감 신경 활성도를 확인하고, 복부 체열진단으로 명치와 아랫배의 순환 냉열 상태를 <strong>검사합니다.</strong> 대표원장이 직접 복진으로 명치 경결(담적)과 압통 부위를 세밀하게 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">위장 연동 회복·점막 보호 원내 GMP 직탕 한약 × 복부 심부 온열·침구·약침</h4>\n<p class=\"bblog-physio-desc\">위산을 무작정 없애는 대신 뭉친 명치 담적을 부드럽게 풀고 위장의 자연스러운 하행 연동파를 살려 주며, 헐어 있는 위·식도 점막을 감싸 보호하는 체질 맞춤 한약을 처방합니다.</p>\n<div class=\"bblog-physio-highlight\">식약처 인증 GMP 청정 약재로 원내에서 직접 달인 맞춤 한약과 <strong>복부 심부 온열 · 중완·내관 경혈 침구·약침</strong>을 병행하여 속쓰림·더부룩함·목 이물감의 반복 고리를 끊어 내도록 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · World J Gastroenterol & J Ethnopharmacol</div>\n<div class=\"bblog-sci-paper-title\">““기능성 소화불량 및 역류성식도염(GERD) 환자에서 반하사심탕·육군자탕 계열 한약의 위 배출능 개선 및 점막 보호 기전 연구””</div>\n<p class=\"bblog-sci-desc\">소화기 국제 학술지 연구들에서 한방 위장 처방이 위장 평활근의 협조 운동과 위 배출 속도를 촉진하고 식도·위 점막의 산화 스트레스와 염증 반응을 완화하는 데 유의한 역할을 함이 보고되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 잠들기 최소 3시간 전에는 식사와 야식 마치기</strong>: 위에 음식이 남은 채 누우면 중력 도움이 사라져 식도 역류가 가장 쉽게 발생합니다.</li><li><strong>✔ 식사 첫 세 입을 평소보다 두 배 천천히 꼭꼭 씹어 삼키기</strong>: 충분한 저작 활동은 침 속 소화 효소를 늘리고 위장에 “곧 음식이 들어온다”는 부드러운 연동 준비 신호를 보냅니다.</li><li><strong>✔ 식사 직후 10분 가볍게 걷고 꽉 조이는 벨트·바지 피하기</strong>: 복부 압력을 낮추고 가벼운 보행을 더하면 위장 배출이 빨라져 트림과 명치 답답함이 크게 줄어듭니다.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 위염 · 역류성식도염 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">위장 연동파·괄약근 보호 기전 모션과 담적·역류 자가체크리스트를 확인해 보세요.</div>\n</div>\n<a href=\"gastritis-reflux.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 위염 · 역류성식도염 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-rhinitis-post",
+    "slug": "daejeon-chronic-rhinitis-nasal-congestion-endoscopy-care",
+    "partId": "cervical",
+    "categorySlug": "blog-cervical",
+    "layoutType": "A",
+    "badge": "비염·코막힘·호흡면역 칼럼",
+    "title": "약 먹을 때만 잠시 뚫리고 졸린 만성 비염 — 비강 내시경으로 점막부터 확인하는 근본 코 호흡 회복 가이드",
+    "enTitle": "Chronic Rhinitis & Mouth Breathing: Endoscopic Mucosal Assessment & Non-Drowsy Nasal Immunity Recovery",
+    "enSummary": "Explains how nasal endoscopy differentiates swollen allergic mucosa, dry atrophic mucosa, and sinus congestion, supporting restful nasal breathing without chronic antihistamine drowsiness.",
+    "enKeywords": [
+      "Daejeon Rhinitis Korean Medicine",
+      "Nasal Endoscopy Clinic",
+      "Non Drowsy Allergy Care",
+      "Pediatric Mouth Breathing Rhinitis",
+      "Sinus Immunity Recovery"
+    ],
+    "dateOffsetDays": 12,
+    "readTime": "4분 칼럼",
+    "sciRef": "Allergy · Evid Based Complement Alternat Med",
+    "heroImg": "spec_rhinitis_hero.jpg",
+    "subImg": "spec_rhinitis_c06_exam.jpg",
+    "seoFilename": "daejeon-rhinitis-nasal-endoscopy-mucosal-immunity-care.jpg",
+    "imageAlt": "맑은 아침 창가에서 코막힘 없이 깊고 시원하게 코로 숨을 들이쉬며 상쾌해하는 한국인 성인",
+    "subImageAlt": "이비인후 비강 내시경 화면으로 콧속 하비갑개 부종과 점막 색깔·분비물 상태를 정밀 확인하는 검진 과정",
+    "summary": "아침마다 터지는 재채기·맑은 콧물, 밤마다 막혀 입으로 숨 쉬게 만드는 만성·알레르기 비염을 비강 내시경 검진과 점막 면역 강화 한방 치료로 다스리는 원리를 정리했습니다.",
+    "tags": [
+      "대전비염한의원",
+      "만성코막힘",
+      "비강내시경",
+      "알레르기비염",
+      "소아비염구강호흡",
+      "비강점막면역"
+    ],
+    "tldr": [
+      "핵심 원인: 비염은 단순히 콧물만 마르게 한다고 해결되지 않으며, 차고 건조한 공기나 온도 차에 과민하게 부어오르는 ‘비강 점막의 온도·습도 조절력 저하’가 핵심입니다.",
+      "선별 검진: 고해상도 이비인후 비강 내시경으로 콧속 하비갑개 부종, 창백·충혈 색조, 후비루 분비물을 직접 눈으로 확인합니다.",
+      "맞춤 회복: 졸림 부담을 줄인 비강 점막 진정·배농 요법과 폐·비위 면역 보강 맞춤 한약으로 깊은 코 호흡과 숙면을 돕습니다."
+    ],
+    "clinicalTable": [
+      [
+        "알레르기·수양성 비염 (아침 재채기·물콧물)",
+        "비강 내시경(창백 부종) · 체열(DITI)",
+        "온폐산한(溫肺散寒) 면역 한약 · 비강 점막 진정",
+        "아침 기상 직후 목·코 따뜻하게, 실내 습도 50%"
+      ],
+      [
+        "만성 비후성 코막힘 · 야간 구강호흡",
+        "비강 내시경(하비갑개 비대) · 경추 정렬",
+        "점막 부종 진정·배농 요법 · 경추 순환 침구",
+        "잠들기 전 생리식염수 미온 세척, 찬 음료 절제"
+      ],
+      [
+        "소아·학생 비염 (집중력 저하 · 성장 방해)",
+        "소아 비강 내시경 · 체성분·성장 평가",
+        "순한 소아 호흡기 면역 한약 · 무통 비강 케어",
+        "취침 시 입벌림 점검, 규칙적 침구류 세탁"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "코막힘이 너무 답답해서 약국 비강 스프레이(혈관수축제)를 매일 뿌리고 있는데 괜찮나요?",
+        "a": "혈관수축제 성분 스프레이를 5~7일 이상 연속 사용하면 오히려 약효가 떨어질 때 코 점막이 더 심하게 부어오르는 ‘약물성 비염’이 생길 수 있습니다. 장기 사용은 피하시고 비강 내시경으로 점막 손상 여부를 확인한 뒤 안전한 점막 회복 치료로 전환하는 것이 좋습니다."
+      },
+      {
+        "q": "아이가 비염 때문에 입을 벌리고 자는데 키 성장이나 집중력에도 영향이 있나요?",
+        "a": "밤에 코가 막혀 입으로 숨 쉬면 산소 공급이 불안정해져 깊은 숙면 구간이 깨지기 쉽고, 낮 동안 피로와 집중력 저하로 이어질 수 있습니다. 소아 비강 내시경으로 자극 없이 점막 상태를 확인하고 아이 체질에 맞는 순한 호흡기 면역 관리가 큰 도움이 됩니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-a\" data-layout=\"A\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-rhinitis-nasal-endoscopy-mucosal-immunity-care.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_rhinitis_hero.jpg\" alt=\"맑은 아침 창가에서 코막힘 없이 깊고 시원하게 코로 숨을 들이쉬며 상쾌해하는 한국인 성인\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 맑은 아침 창가에서 코막힘 없이 깊고 시원하게 코로 숨을 들이쉬며 상쾌해하는 한국인 성인</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“환절기만 되면 아침마다 휴지 한 통을 다 쓰고, 밤에는 코가 꽉 막혀 입을 벌리고 자다 보니 목이 바싹 마르고 늘 피곤합니다. 비염약을 먹으면 너무 졸려서 일에 집중이 안 되는데 다른 방법이 있을까요?”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>항히스타민제는 콧물 신호를 잠시 꺼 줄 뿐, 예민하게 부어오른 코 점막 자체를 튼튼하게 바꾸지는 못합니다. <strong>비강 내시경으로 콧속 점막 상태를 직접 확인</strong>하고, 코가 본래의 천연 가습·온도 조절 필터 기능을 되찾도록 점막 면역과 순환을 함께 다스려 드리도록 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>코는 우리 몸의 천연 에어컨이자 가습기 — 점막의 온도·습도 조절력이 지치면 코가 부어오릅니다</strong></p>\n<p>건강한 비강 점막은 차갑고 건조한 공기가 들어와도 순식간에 따뜻하고 촉촉하게 데워 폐로 보냅니다. 하지만 피로, 수면 부족, 냉한 체질, 상열(얼굴·코 주변 열 정체)이 쌓이면 점막이 작은 온도 변화나 먼지에도 과민하게 반응해 하비갑개가 붓고 콧물·코막힘·후비루가 만성화됩니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_rhinitis_c06_exam.jpg\" alt=\"이비인후 비강 내시경 화면으로 콧속 하비갑개 부종과 점막 색깔·분비물 상태를 정밀 확인하는 검진 과정\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">고해상도 이비인후 비강 내시경 · 적외선 체열(DITI) · 1:1 호흡기 진맥</h4>\n<p class=\"bblog-split-desc\">비강 내시경으로 콧속 하비갑개가 얼마나 부어 있는지, 점막이 차갑고 창백한지 혹은 붉고 건조하게 충혈됐는지, 목 뒤로 넘어가는 농성 분비물(후비루)이 있는지 직접 화면으로 <strong>검사합니다.</strong> 대표원장이 체열과 맥진을 종합해 비염 체질 유형을 정확히 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">비강 점막 진정·배농 케어 × 폐·비위 호흡기 면역 강화 원내 GMP 직탕 한약</h4>\n<p class=\"bblog-physio-desc\">내시경 소견에 맞춰 부은 점막을 진정시키는 비강 외치 케어와 호흡기 점막 자생력을 높이는 맞춤 한약, 코 주변 혈류를 여는 침구·경추 순환 치료를 병행합니다.</p>\n<div class=\"bblog-physio-highlight\">졸림 부담이 적은 <strong>식약처 인증 GMP 청정 원내 직탕 한약</strong>과 자극을 최소화한 비강 점막 진정 요법·호흡기 순환 침구로 밤새 입 벌리지 않고 편안하게 숨 쉬는 숙면 일상을 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · Allergy & Evid Based Complement Alternat Med</div>\n<div class=\"bblog-sci-paper-title\">““통년성·계절성 알레르기 비염 환자에서 한약 복합 처방 및 비강 경혈 침구 치료의 총 비염 증상 점수(TNSS) 및 삶의 질 개선 연구””</div>\n<p class=\"bblog-sci-desc\">다수의 무작위 대조 임상 연구에서 한의학적 체질 맞춤 처방과 침구 병행 관리가 알레르기 비염 환자의 코막힘·재채기·수양성 콧물 점수와 수면의 질 개선에 유의한 효과를 보임이 보고되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 실내 습도 45~55% 유지 & 잠들기 전 미온 생리식염수 코 세척하기</strong>: 너무 차갑거나 수돗물 그대로는 점막을 자극하므로 체온과 비슷한 미온 생리식염수로 부드럽게 세척해 주세요.</li><li><strong>✔ 아침 기상 직후 찬물 세수·찬 음료 대신 미지근한 물로 목과 코 깨우기</strong>: 잠에서 깬 직후 급격한 온도 차는 비염 재채기를 유발하는 가장 흔한 방아쇠입니다.</li><li><strong>✔ 코막힘이 심한 쪽 반대 방향으로 옆으로 눕고 베개를 살짝 높이기</strong>: 머리 위치가 너무 낮으면 비강 정맥 울혈이 심해져 야간 코막힘이 악화되기 쉽습니다.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 비염 · 코막힘 특화 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">비강 통기·점막 진정 기전 모션과 비염 유형별 자가체크리스트를 확인해 보세요.</div>\n</div>\n<a href=\"rhinitis.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 비염 · 코막힘 특화 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-tmj-asymmetry-post",
+    "slug": "daejeon-tmj-disorder-facial-asymmetry-cervical-chuna-care",
+    "partId": "cervical",
+    "categorySlug": "blog-cervical",
+    "layoutType": "C",
+    "badge": "턱관절·안면비대칭 특화 칼럼",
+    "title": "입 벌릴 때 턱에서 ‘딱’ 소리가 나고 사진 속 얼굴이 비뚤어 보인다면? — 턱관절과 경추 1·2번을 함께 맞추는 교정 원리",
+    "enTitle": "Jaw Clicking (TMJ Disorder) & Facial Asymmetry: Realigning the Temporomandibular Joint & Upper Cervical Axis",
+    "enSummary": "Explains the biomechanical link between TMJ disc displacement, unilateral chewing habits, upper cervical (C1-C2) rotation, and facial asymmetry, and how gentle TMJ-cervical Chuna and myofascial release restore balanced symmetry.",
+    "enKeywords": [
+      "Daejeon TMJ Clinic",
+      "Facial Asymmetry Korean Medicine",
+      "Jaw Clicking Chuna Therapy",
+      "Upper Cervical C1 C2 Alignment",
+      "Non Surgical TMJ Care"
+    ],
+    "dateOffsetDays": 13,
+    "readTime": "4분 칼럼",
+    "sciRef": "J Oral Rehabil · Cranio",
+    "heroImg": "spec_tmj_hero.jpg",
+    "subImg": "spec_tmj_c06_exam.jpg",
+    "seoFilename": "daejeon-tmj-jaw-clicking-facial-asymmetry-cervical-chuna.jpg",
+    "imageAlt": "거울 앞에서 턱관절 균형과 자연스러운 얼굴 좌우 대칭 라인을 편안하게 살피는 한국인 여성",
+    "subImageAlt": "안면·경추 정렬 분석과 턱관절 개구 궤적 평가로 좌우 비대칭 원인을 정밀 확인하는 검진 장면",
+    "summary": "하품하거나 음식을 씹을 때 턱에서 딱딱 소리가 나고 입이 잘 안 벌어지며, 어느 순간 사진 속 입꼬리·눈썹 높이가 달라진 턱관절 장애와 안면비대칭의 경추 1·2번 연동 원리를 알기 쉽게 설명합니다.",
+    "tags": [
+      "대전턱관절한의원",
+      "안면비대칭교정",
+      "턱에서딱소리",
+      "개구장애",
+      "경추1번2번추나",
+      "이악물기턱통증"
+    ],
+    "tldr": [
+      "핵심 원인: 턱관절은 단독으로 움직이지 않고 바로 뒤쪽 경추 1·2번(상부 목뼈)을 축으로 회전하므로, 목·골반이 틀어지면 턱 디스크 압박과 안면비대칭이 함께 진행됩니다.",
+      "선별 검진: 안면 대칭·개구 궤적 평가, 모아레 체형 측정, 저작근·측두근 촉진 및 자율신경(HRV) 검사로 턱-목-골반 연쇄 변위를 파악합니다.",
+      "맞춤 회복: 대표원장 1:1 턱관절·상부 경추 수기 추나, 저작근 심부 이완 약침·안면 정안침으로 턱 통증 완화와 자연스러운 좌우 균형 회복을 돕습니다."
+    ],
+    "clinicalTable": [
+      [
+        "1~2기 (턱에서 딱·모래 소리 · 뻐근함)",
+        "개구 궤적·저작근 촉진 · 체형 분석",
+        "턱관절-경추 1·2번 수기 추나 · 저작근 이완 침구",
+        "질긴 음식·턱 괴기·한쪽 씹기 중단"
+      ],
+      [
+        "3기 (입이 안 벌어짐 · 귀 앞·관자놀이 통증)",
+        "턱관절 가동범위 · DITI 염증·긴장 확인",
+        "부드러운 턱관절 감압 추나 · 심부 약침 · 온열",
+        "억지로 입 크게 벌리지 않기, 온찜질 이완"
+      ],
+      [
+        "안면비대칭 (입꼬리·턱선·광대 좌우 차이)",
+        "안면 중심선·모아레 경추·골반 정렬 평가",
+        "경추-두개-턱관절 통합 추나 · 안면 근막 정안침",
+        "양쪽 어금니 고르게 씹기, 바로 누워 자기"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "치과에서 마우스피스(스플린트)를 끼고 있는데도 뒷목이 아프고 얼굴 비대칭이 신경 쓰입니다.",
+        "a": "스플린트는 수면 중 이갈이·이악물기로부터 치아와 턱관절의 직접 충격을 완충하는 데 유용하지만, 이미 굳어진 저작근·측두근의 좌우 비대칭 긴장과 틀어진 상부 경추(목 1·2번) 축까지 풀어 주지는 못합니다. 턱관절·경추 수기 교정과 근육 이완을 병행하면 시너지가 좋습니다."
+      },
+      {
+        "q": "수술 없이 한방 교정만으로 안면비대칭이 좋아질 수 있나요?",
+        "a": "선천적인 뼈 자체의 큰 기형은 외과적 영역이지만, 성인이 된 뒤 서서히 심해진 후천적·근육성·관절성 안면비대칭(한쪽 씹기, 턱 괴기, 거북목, 턱관절 편위)은 턱관절 중심축과 안면·경추 근육 균형을 바로잡아 자연스러운 대칭 회복을 기대할 수 있습니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-c\" data-layout=\"C\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-tmj-jaw-clicking-facial-asymmetry-cervical-chuna.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_tmj_hero.jpg\" alt=\"거울 앞에서 턱관절 균형과 자연스러운 얼굴 좌우 대칭 라인을 편안하게 살피는 한국인 여성\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 거울 앞에서 턱관절 균형과 자연스러운 얼굴 좌우 대칭 라인을 편안하게 살피는 한국인 여성</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“언제부턴가 밥 먹을 때 왼쪽 턱에서 딱딱 소리가 나더니, 요즘은 귀 앞쪽이 뻐근하고 증명사진을 찍으면 턱 끝과 입꼬리가 한쪽으로 기울어 보여 너무 스트레스입니다.”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>턱관절은 우리 몸에서 양쪽이 하나로 연결되어 동시에 움직이는 유일한 쌍관절이며, 그 회전 중심축이 바로 <strong>목뼈 1·2번(상부 경추)</strong>에 있습니다. 턱만 보지 않고 <strong>턱관절·저작근·경추·골반의 중심축을 함께 정렬</strong>하여 턱 통증 완화와 자연스러운 좌우 대칭 회복을 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>턱관절의 회전축은 경추 1·2번에 있습니다 — 턱 소리·편두통·안면비대칭은 하나의 연결고리입니다</strong></p>\n<p>한쪽으로만 씹는 습관, 턱 괴기, 스트레스성 이악물기, 거북목이 쌓이면 한쪽 턱관절 디스크가 앞쪽으로 밀려나면서 입을 벌릴 때 ‘딱’ 소리가 나고 턱이 지그재그로 벌어집니다. 이 불균형이 지속되면 한쪽 씹는 근육은 과도하게 발달하고 반대쪽은 처지면서 눈썹·광대·입꼬리 높이가 달라지고, 상부 경추 긴장이 동반되어 만성 두통·이명·어깨 결림으로까지 이어집니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_tmj_c06_exam.jpg\" alt=\"안면·경추 정렬 분석과 턱관절 개구 궤적 평가로 좌우 비대칭 원인을 정밀 확인하는 검진 장면\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">턱관절 개구 궤적 평가 · 안면 중심축 분석 · 모아레 경추·골반 정렬 검진</h4>\n<p class=\"bblog-split-desc\">입을 벌리고 닫을 때 턱이 어느 쪽으로 치우치는지, 좌우 저작근·측두근·흉쇄유돌근의 긴장 차이와 상부 경추·골반 틀어짐을 입체적으로 <strong>검사합니다.</strong> 대표원장이 1:1 촉진으로 관절성·근육성·경추성 원인을 정밀 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">대표원장 1:1 턱관절·경추 수기 추나 × 저작근 이완 약침 & 안면 정안침</h4>\n<p class=\"bblog-physio-desc\">압박된 턱관절 공간을 부드럽게 열어 주고 경추 1·2번 축을 바르게 정렬하는 수기 추나와, 과긴장된 저작근·측두근을 풀어 좌우 근육 밸런스를 맞추는 정안침·약침을 병행합니다.</p>\n<div class=\"bblog-physio-highlight\"><strong>턱관절·경추 통합 수기 추나(건보 기준 적용 가능 구간 안내)</strong>와 안면 근막 이완 정안침·심부 온열 물리치료로 턱 소리·통증 완화와 편안한 좌우 대칭 균형을 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · J Oral Rehabil & Cranio</div>\n<div class=\"bblog-sci-paper-title\">““턱관절 장애(TMD) 환자에서 턱관절 및 상부 경추 수기 교정과 저작근 침구 치료의 개구량 증가 및 통증 완화 효과””</div>\n<p class=\"bblog-sci-desc\">구강안면통증 국제 학술지 연구들에서 턱관절 단독 처치보다 상부 경추 수기 교정과 저작근 이완 침구 치료를 병행했을 때 통증 감소와 최대 개구량(MMO) 회복에서 유의한 개선이 보고되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 평소 위아래 어금니가 살짝 떨어져 있게 유지하기 (“N” 발음 혀 위치)</strong>: 입을 다물고 있을 때 치아가 맞물려 있으면 턱관절이 24시간 압박받습니다. 혀끝을 윗니 뒤 입천장에 가볍게 대면 턱 긴장이 풀립니다.</li><li><strong>✔ 오징어·견과류·얼음 깨물기·껌 씹기와 한쪽 턱 괴기 습관 멈추기</strong>: 단단하고 질긴 음식과 비대칭 압박 습관은 턱 디스크를 밀어내는 가장 직접적인 원인입니다.</li><li><strong>✔ 옆으로 엎드려 자지 않고 천장을 보고 바르게 누워 자기</strong>: 한쪽 뺨을 베개에 오래 누르고 자면 밤새 턱관절과 광대가 한쪽으로 밀려 비대칭이 깊어집니다.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 턱관절 · 안면비대칭 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">턱관절·경추 대칭 센터링 기전 모션과 안면비대칭 자가체크리스트를 확인해 보세요.</div>\n</div>\n<a href=\"tmj-asymmetry.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 턱관절 · 안면비대칭 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
+  },
+  {
+    "id": "spec11-hifu-lifting-post",
+    "slug": "daejeon-face-hifu-lifting-hanbang-smas-contour-beauty",
+    "partId": "cervical",
+    "categorySlug": "blog-cervical",
+    "layoutType": "E",
+    "badge": "얼굴 하이푸 리프팅·한방 미용 칼럼",
+    "title": "볼 패임·어색한 당김이 걱정된다면? — SMAS 근막 초음파 리프팅과 한방 순환 윤곽 디자인의 자연스러운 시너지",
+    "enTitle": "Non-Surgical Face HIFU Lifting & Korean Medicine Contour Design: Natural SMAS Elasticity Without Hollow Cheeks",
+    "enSummary": "Explains how custom facial-contour mapping combines targeted SMAS ultrasound lifting with Korean medicine microcirculation and lymphatic de-puffing care to achieve natural, balanced elasticity.",
+    "enKeywords": [
+      "Daejeon HIFU Lifting",
+      "SMAS Ultrasound Lifting Korean Medicine",
+      "Natural Contour Lifting Korea",
+      "Facial Edema Circulation Beauty",
+      "Non Invasive Elasticity Care"
+    ],
+    "dateOffsetDays": 14,
+    "readTime": "4분 칼럼",
+    "sciRef": "Dermatol Surg · J Cosmet Laser Ther",
+    "heroImg": "spec_hifu_hero.jpg",
+    "subImg": "spec_hifu_c06_exam.jpg",
+    "seoFilename": "daejeon-hifu-smas-lifting-hanbang-facial-contour-design.jpg",
+    "imageAlt": "자연광 아래 또렷하고 자연스러운 턱선과 맑은 안색으로 우아하게 미소 짓는 한국인 여성",
+    "subImageAlt": "얼굴 지방 분포와 피부 탄력·윤곽 대칭을 정밀 진단해 개인별 맞춤 리프팅 에너지를 설계하는 검진 장면",
+    "summary": "절개나 긴 회복 기간 부담 없이 처진 턱선·팔자·이중턱 탄력을 정돈하면서도, 공장형 일괄 시술로 인한 볼 패임·어색함을 피하는 1:1 윤곽 진단 기반 하이푸×한방 순환 리프팅 원리를 안내합니다.",
+    "tags": [
+      "대전하이프리프팅",
+      "얼굴하이푸",
+      "SMAS근막리프팅",
+      "한방리프팅미용",
+      "볼패임없는리프팅",
+      "턱선윤곽관리"
+    ],
+    "tldr": [
+      "핵심 원리: 피부 겉면 손상 부담을 줄이면서 깊은 진피·SMAS 근막층에 초음파 열 에너지를 정밀 전달하고, 한방 순환·부종 케어를 더해 자연스러운 탄력과 맑은 안색을 함께 설계합니다.",
+      "선별 검진: 얼굴 지방 분포(볼살 여유/패임 부위), 좌우 비대칭, 턱·목 림프 순환 및 체열 상태를 먼저 분석해 부위별 깊이·샷 강도를 다르게 설계합니다.",
+      "맞춤 회복: 일괄 공장형 프로토콜이 아닌 대표원장 1:1 윤곽 디자인 시술로 티 덜 나게 자연스러운 탄력 리프팅과 일상 복귀를 돕습니다."
+    ],
+    "clinicalTable": [
+      [
+        "턱선 흐림 · 이중턱 · 심부볼 처짐",
+        "윤곽·지방 두께 진단 · 좌우 대칭 평가",
+        "SMAS 심부 타겟 하이푸 + 림프 순환 한방 케어",
+        "고개 숙인 스마트폰 자세 줄이기, 턱·목 스트레칭"
+      ],
+      [
+        "볼 살이 적은 얼굴 · 팔자·입가 탄력 저하",
+        "볼 패임 취약 구역 마핑 · 피부 두께 확인",
+        "얕은 진피 탄력 카트리지 선별 + 한방 안면 순환침",
+        "충분한 수분·콜라겐 단백질 섭취, 자외선 차단"
+      ],
+      [
+        "아침 부종 · 칙칙한 안색 · 턱 뭉침 동반",
+        "안면·경추 체열(DITI) · 턱·목 근육 촉진",
+        "목·쇄골 림프 순환 이완 + 윤곽 하이푸 디자인",
+        "저녁 짠 음식 줄이기, 미온수 세안 및 보습"
+      ]
+    ],
+    "faqs": [
+      {
+        "q": "얼굴에 살이 적은 편인데 하이푸 리프팅을 받으면 볼 패임이 생기지 않을까요?",
+        "a": "볼 패임은 얼굴 부위별 지방 두께를 구분하지 않고 옆볼까지 일률적으로 강한 심부 에너지를 조사할 때 발생하기 쉽습니다. 시술 전 꺼지기 쉬운 옆볼·관자 구역은 피하거나 얕은 진피층 탄력 모드로 세심하게 조절해 1:1 맞춤 디자인으로 시행합니다."
+      },
+      {
+        "q": "시술 후 바로 일상생활이나 화장이 가능한가요? 효과는 언제쯤 느껴지나요?",
+        "a": "피부 표면을 절개하지 않는 비침습 초음파 방식이므로 시술 직후 가벼운 붉어짐이나 뻐근함 외에 큰 다운타임 없이 세안·화장·일상 복귀가 가능합니다. 개인차는 있으나 시술 직후의 긴장감에 이어 4~8주에 걸쳐 콜라겐 리모델링과 함께 서서히 탄력이 정돈됩니다."
+      }
+    ],
+    "isEncyclopediaMaster": false,
+    "postType": "column",
+    "rawBodyHtml": "<div class=\"bblog-article-body layout-type-e\" data-layout=\"E\">\n<figure class=\"bblog-hero-figure\" data-seo-filename=\"daejeon-hifu-smas-lifting-hanbang-facial-contour-design.jpg\">\n<div class=\"bblog-hero-img-wrap\">\n<img src=\"spec_hifu_hero.jpg\" alt=\"자연광 아래 또렷하고 자연스러운 턱선과 맑은 안색으로 우아하게 미소 짓는 한국인 여성\" class=\"bblog-hero-img\" loading=\"lazy\" />\n</div>\n<figcaption class=\"bblog-hero-caption\">▲ 자연광 아래 또렷하고 자연스러운 턱선과 맑은 안색으로 우아하게 미소 짓는 한국인 여성</figcaption>\n</figure>\n<div class=\"bblog-qa-box\">\n<div class=\"bblog-qa-q\"><strong>💬 환자분의 실제 질문</strong><p>“사진을 찍으면 예전보다 턱선이 무뎌지고 팔자랑 입가가 처져 보여 리프팅을 고민 중이에요. 그런데 너무 인위적으로 당겨지거나 볼이 푹 패여 보일까 봐 선뜻 결정하기가 망설여집니다.”</p></div>\n<div class=\"bblog-qa-a\"><strong>👨‍⚕️ 안정위 대표원장 핵심 답변</strong><p>자연스러운 리프팅의 핵심은 무조건 강하게 쏘는 것이 아니라, <strong>올려야 할 곳(처진 턱선·심부볼)과 지켜야 할 곳(볼륨이 필요한 옆볼)을 정확히 구분하는 1:1 윤곽 설계</strong>입니다. 초음파 SMAS 근막 리프팅에 <strong>한방 안면 순환·부종·경추 이완 디자인</strong>을 더해 가장 나다운 건강한 탄력을 가꾸도록 <strong>도움드립니다.</strong></p></div>\n</div>\n<h3>1. 왜 이런 증상이 반복될까요? — 우리 몸이 보내는 원인 신호</h3>\n<p class=\"bblog-sublead\"><strong>피부 탄력 저하는 겉 피부만이 아니라 깊은 SMAS 근막 이완과 목·얼굴 순환 정체가 함께 만듭니다</strong></p>\n<p>나이가 들며 피부 속 진피 콜라겐과 그 아래 근육을 감싸는 지지대인 SMAS 근막층이 서서히 느슨해지면 중력 방향으로 턱선과 입가가 내려앉습니다. 여기에 거북목과 턱 근육 뭉침으로 얼굴 림프·혈류 순환까지 막히면 아침마다 붓기가 쌓이고 안색이 칙칙해져 탄력 저하가 더욱 도드라집니다.</p>\n<h3>2. 이 증상에 꼭 필요한 선별 정밀 검사와 진단 과정</h3>\n<div class=\"bblog-visual-split-card\">\n<div class=\"bblog-visual-split-img-wrap\">\n<img src=\"spec_hifu_c06_exam.jpg\" alt=\"얼굴 지방 분포와 피부 탄력·윤곽 대칭을 정밀 진단해 개인별 맞춤 리프팅 에너지를 설계하는 검진 장면\" class=\"bblog-visual-split-img\" loading=\"lazy\" />\n</div>\n<div class=\"bblog-visual-split-text\">\n<div class=\"bblog-split-kicker\">🩺 증상별 맞춤 정밀 검진 & 1:1 진맥 진단</div>\n<h4 class=\"bblog-split-title\">얼굴 윤곽·지방 두께 마핑 · 좌우 비대칭 평가 & 안면·경추 순환 진단</h4>\n<p class=\"bblog-split-desc\">시술 전 얼굴 부위별 지방 두께, 처짐 방향, 볼 패임 주의 구역과 목·턱 림프 순환 상태를 입체적으로 <strong>검사합니다.</strong> 안정위 대표원장이 개인별 얼굴형에 맞춘 카트리지 깊이와 에너지 강도를 1:1로 <strong>진단합니다.</strong></p>\n</div>\n</div>\n<h3>3. 대표원장 1:1 직접 시술과 맞춤 한방 치료 설계</h3>\n<div class=\"bblog-physio-card\">\n<div class=\"bblog-physio-kicker\">⚡ 안정위 대표원장 1:1 직접 시술 & 맞춤 처방</div>\n<h4 class=\"bblog-physio-title\">1:1 윤곽 디자인 얼굴 하이푸(SMAS·진피 다층) × 한방 안면 순환·부종 미용 케어</h4>\n<p class=\"bblog-physio-desc\">피부 표면 손상 부담을 줄이면서 진피층과 깊은 SMAS 근막층에 부위별 맞춤 초음파 에너지를 전달하고, 한방 안면 미세순환·경추 림프 이완 케어를 결합해 붓기 없이 매끄러운 윤곽과 맑은 안색을 함께 도모합니다.</p>\n<div class=\"bblog-physio-highlight\">공장형 일괄 시술을 배제하고 <strong>대표원장 1:1 맞춤 윤곽 설계 하이푸</strong>와 한방 순환 미용침·진정 보습 관리를 병행하여 시술 직후부터 시간이 흐를수록 자연스럽게 차오르는 건강한 탄력을 <strong>도움드립니다.</strong></div>\n</div>\n<div class=\"bblog-sci-callout\">\n<div class=\"bblog-sci-label\">📚 국제 학술지(SCI급) 논문 참고 근거 · Dermatol Surg & J Cosmet Laser Ther</div>\n<div class=\"bblog-sci-paper-title\">““비침습 집속 초음파(MFU/HIFU)의 진피·SMAS 근막층 콜라겐 재생 및 하안면·턱선 탄력 개선에 관한 임상 평가””</div>\n<p class=\"bblog-sci-desc\">피부외과 및 미용 레이저 학술지 연구들에서 집속 초음파가 표피 손상 없이 진피 하부 및 SMAS 층에 미세 열응고점을 형성해 수 주에 걸친 자연스러운 콜라겐 신생과 하안면 탄력 개선에 도움을 줄 수 있음이 보고되었습니다.</p>\n</div>\n<h3>4. 오늘부터 바로 실천하는 가정 내 생활 관리 수칙 3가지</h3>\n<ul class=\"bblog-check-list\"><li><strong>✔ 시술 후 1주일간 충분한 보습·자외선 차단 및 사우나·과음 피하기</strong>: 열 에너지로 콜라겐 재생이 시작되는 시기이므로 피부 장벽을 촉촉하게 지켜 주는 것이 탄력 유지에 좋습니다.</li><li><strong>✔ 고개를 푹 숙이고 스마트폰을 오래 보지 않기</strong>: 목을 숙이는 자세는 이중턱과 목 주름을 깊게 만들고 얼굴 하부 림프 배출을 방해합니다.</li><li><strong>✔ 세안 시 얼굴을 강하게 문지르지 않고 쇄골·귀 아래 림프 라인을 부드럽게 쓸어주기</strong>: 과도한 마찰은 피부 탄력 섬유를 지치게 하므로 부드러운 순환 터치가 훨씬 유익합니다.</li></ul>\n<div class=\"bblog-qna-invite-banner\" style=\"margin:20px 0 18px;padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,#171512 0%,#1F3A2D 100%);border:1.5px solid #D4AF37;color:#FDFBF7;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;\">\n<div>\n<div style=\"font-size:0.76rem;font-weight:800;letter-spacing:0.08em;color:#E8C26A;margin-bottom:4px;\">✦ SPECIALTY CLINIC GUIDE · 특화 클리닉 상세 안내</div>\n<div style=\"font-size:1.02rem;font-weight:800;color:#FFFFFF;margin-bottom:3px;\">바른 얼굴 하이푸 리프팅 · 미용 클리닉</div>\n<div style=\"font-size:0.86rem;color:rgba(245,240,232,0.86);\">SMAS 다층 근막 리프팅 기전 모션과 얼굴 윤곽 자가체크리스트를 확인해 보세요.</div>\n</div>\n<a href=\"hifu-lifting.html\" style=\"padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#E8C26A 0%,#B88732 100%);color:#161310 !important;font-size:0.86rem;font-weight:800;text-decoration:none !important;white-space:nowrap;\">바른 얼굴 하이푸 리프팅 · 미용 클리닉 자세히 보기 →</a>\n</div>\n<div class=\"bblog-doctor-sign\">\n<strong>글·의학감수 : 바른한의원 대전본점 안정위 대표원장 (아빠 한의사)</strong><br/>\n<span>“보이지 않는 원인까지 정밀하게 검사합니다. 내 가족을 살피듯 바르게 진단합니다. 정성 어린 직접 시술로 건강한 일상 회복을 끝까지 도움드립니다.”</span>\n</div>\n</div>"
   }
+  /* [BAREUN_SPEC11_BLOG_APPEND_END] */
 ];
 
 function escAttr(str) {

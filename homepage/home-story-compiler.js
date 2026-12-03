@@ -179,16 +179,27 @@
         decls.push(`color: ${ov.color} !important`);
         cssRules.push(`${bSel} .dialogue-char, ${bSel} .dialogue-char.lit, ${bSel} .dialogue-char.gold-accent, ${bSel} > p, ${bSel} > strong, ${bSel} > td, ${bSel} > td strong, ${bSel} > th, ${bSel} .skt-card-title, ${bSel} .skt-card-desc, ${bSel} > span:not(.hl-gold):not(.title-key-em):not(.logo-gem):not(.concept-dot):not(.tap-pill-arrow):not(.brand-logo-mark) { color: ${ov.color} !important; transition: none !important; }`);
       }
+      const isImageBearingSel = /\.(?:skt-img-box|hairloss-type-thumb|skt-spec11-thumb)\b/i.test(sel);
       if (ov.bgGradient && gradPresets[ov.bgGradient]) {
-        decls.push(`background: ${gradPresets[ov.bgGradient]} !important`);
-        if (ov.bgGradient === 'glass') decls.push('backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important');
+        if (!isImageBearingSel) {
+          decls.push(`background: ${gradPresets[ov.bgGradient]} !important`);
+          if (ov.bgGradient === 'glass') decls.push('backdrop-filter: blur(12px) !important; -webkit-backdrop-filter: blur(12px) !important');
+        }
       } else if (ov.bgColor) {
         if (ov.bgColor === 'transparent') {
-          decls.push('background: transparent !important; background-image: none !important; background-color: transparent !important');
+          if (isImageBearingSel) {
+            decls.push('background-color: transparent !important');
+          } else {
+            decls.push('background: transparent !important; background-image: none !important; background-color: transparent !important');
+          }
         } else {
           const alpha = (ov.bgOpacity != null && ov.bgOpacity !== '') ? Math.max(0, Math.min(1, Number(ov.bgOpacity) / 100)) : 1;
           const colStr = alpha < 1 ? hexToRgba(ov.bgColor, alpha.toFixed(2)) : ov.bgColor;
-          decls.push(`background-image: none !important; background-color: ${colStr} !important; background: ${colStr} !important`);
+          if (isImageBearingSel) {
+            decls.push(`background-color: ${colStr} !important`);
+          } else {
+            decls.push(`background-image: none !important; background-color: ${colStr} !important; background: ${colStr} !important`);
+          }
         }
       }
       if (ov.borderStyle === 'none') {
@@ -206,7 +217,7 @@
         const px = (ov.padX != null && ov.padX !== '') ? `${Number(ov.padX)}px` : 'inherit';
         decls.push(`padding: ${py} ${px} !important`);
       }
-      if (ov.opacity != null && ov.opacity !== '' && Number(ov.opacity) < 100) {
+      if (!isImageBearingSel && ov.opacity != null && ov.opacity !== '' && Number(ov.opacity) < 100) {
         decls.push(`opacity: ${(Math.max(5, Math.min(100, Number(ov.opacity))) / 100).toFixed(2)} !important`);
       }
       if (decls.length > 0) {
@@ -383,7 +394,7 @@
       }).join('\n');
 
       out = out.replace(
-        /(<div class="skt-bento-grid" id="skt-bento-grid">)[\s\S]*?(<\/div>\s*<\/section>)/i,
+        /(<div class="skt-bento-grid" id="skt-bento-grid">)[\s\S]*?(<\/div>\s*(?:<!-- \[BAREUN_SPEC11_HOME_START\] -->|<\/section>))/i,
         `$1\n${bentoHtml}\n    $2`
       );
     }

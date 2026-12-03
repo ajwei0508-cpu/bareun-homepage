@@ -1,23 +1,23 @@
 {
-  "executedAt": "2026-11-22 17:00:12",
-  "todayKst": "2026-11-22",
+  "executedAt": "2026-12-04 06:52:22",
+  "todayKst": "2026-12-04",
   "addedNotesCount": 0,
   "totalNotesByPart": {
-    "knee": 8,
-    "cervical": 8,
-    "lumbar": 8,
+    "knee": 10,
+    "cervical": 16,
+    "lumbar": 12,
     "gongjindan": 8,
-    "syncope": 8,
-    "digest": 8,
+    "syncope": 10,
+    "digest": 10,
     "gut": 8,
-    "uterus": 8,
+    "uterus": 12,
     "prostate": 8
   },
   "auditPassedAll": true,
   "auditErrors": [],
   "llmsTxtGenerated": true,
-  "healthNoteSeoPayloadsCount": 72,
+  "healthNoteSeoPayloadsCount": 94,
   "blogCategoriesCount": 9,
-  "clinicalBlogPostsCount": 36,
+  "clinicalBlogPostsCount": 47,
   "flagshipPostSlug": "integrative-autonomic-circadian-gut-spine-health-review"
 }

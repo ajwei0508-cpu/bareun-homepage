@@ -28,6 +28,7 @@ class Bareun_Member_Private_QnA_V6_Plugin {
     const OPT_EXT_SYNC_CACHE  = 'bareun_ext_analytics_cache_v1';
     const OPT_DRAFT_QUEUE     = 'bareun_cron_2day_draft_queue_v3';
     const CRON_HOOK_NOTES     = 'bareun_cron_2day_body_notes';
+    const CANONICAL_ORIGIN    = 'https://www.bareunhaniwon.com';
 
     public static function init() {
         add_filter('cron_schedules', array(__CLASS__, 'register_two_day_cron_schedule'));
@@ -749,6 +750,11 @@ class Bareun_Member_Private_QnA_V6_Plugin {
                 }
             }
             clean_post_cache($id);
+            if (class_exists('Bareun_Master_SEO_Engine_V1')) {
+                try {
+                    Bareun_Master_SEO_Engine_V1::sync_physical_xml_sitemaps();
+                } catch (\Throwable $e) {}
+            }
         }
 
         return new \WP_REST_Response(array(
@@ -3708,20 +3714,24 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             }
         }
 
-        // Selective page cache purge ONLY for /body-explorer/ & this note (avoids site-wide TTFB spike!)
+        // Selective page cache purge ONLY for /body-explorer/ & this note (isolated try/catch so cache helpers can NEVER abort sitemap or rotation!)
         if (function_exists('wpsc_delete_url_cache')) {
-            @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/body-explorer/');
-            @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/health-note-' . $clean_nid . '/');
-            @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/feed/');
+            try {
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/body-explorer/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/health-note-' . $clean_nid . '/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/feed/');
+            } catch (\Throwable $e) {}
         }
 
         // 4) Refresh physical /wp-sitemap.xml immediately so new auto-post is discoverable before pinging!
         if (class_exists('Bareun_Master_SEO_Engine_V1')) {
-            Bareun_Master_SEO_Engine_V1::sync_physical_xml_sitemaps();
-            Bareun_Master_SEO_Engine_V1::ping_all_search_engines(array(
-                'https://www.bareunhaniwon.com/body-explorer/',
-                'https://www.bareunhaniwon.com/health-note-' . $clean_nid . '/'
-            ));
+            try {
+                Bareun_Master_SEO_Engine_V1::sync_physical_xml_sitemaps();
+                Bareun_Master_SEO_Engine_V1::ping_all_search_engines(array(
+                    self::CANONICAL_ORIGIN . '/body-explorer/',
+                    self::CANONICAL_ORIGIN . '/health-note-' . $clean_nid . '/'
+                ));
+            } catch (\Throwable $e) {}
         }
     }
 
@@ -4197,6 +4207,65 @@ class Bareun_Member_Private_QnA_V6_Plugin {
         delete_transient('bareun_cron_2day_running_lock');
     }
 
+    /**
+     * One-time self-healing for stuck 2-day rotation index (caused prior to CANONICAL_ORIGIN fix)
+     * and non-destructive backfill of any recent OPT_BODY_NOTES entries into bareun_health_notes_cfg_v1.
+     */
+    public static function heal_stuck_two_day_rotation_and_notes_once() {
+        $meta_list  = self::get_body_part_meta_list();
+        $part_count = count($meta_list);
+        if ($part_count <= 0) return;
+
+        $notes = get_option(self::OPT_BODY_NOTES, array());
+        if (!is_array($notes)) $notes = array();
+
+        // 1) Advance rotation index if it is still pointing at the exact same partId that was most recently published
+        if (!empty($notes) && is_array($notes[0]) && !empty($notes[0]['partId'])) {
+            $latest_part = (string) $notes[0]['partId'];
+            $rot_idx     = max(0, (int) get_option('bareun_cron_2day_rotation_idx', 0));
+            $cur_part    = (string) ($meta_list[$rot_idx % $part_count]['partId'] ?? '');
+            if ($cur_part === $latest_part) {
+                $next_idx = ($rot_idx + 1) % $part_count;
+                update_option('bareun_cron_2day_rotation_idx', $next_idx, false);
+            }
+        }
+        delete_transient('bareun_cron_2day_running_lock');
+
+        // 2) Ensure every live auto-posted note in OPT_BODY_NOTES is also present in bareun_health_notes_cfg_v1
+        if (!empty($notes) && class_exists('Bareun_Custom_Studio_Engine_V4')) {
+            $hn_cfg = Bareun_Custom_Studio_Engine_V4::load_health_notes_cfg_php(false);
+            if (!is_array($hn_cfg)) {
+                $hn_cfg = array('schemaVersion' => '9.0.0-fullset-3slot-empathy-seo', 'notes' => array());
+            }
+            if (empty($hn_cfg['notes']) || !is_array($hn_cfg['notes'])) {
+                $hn_cfg['notes'] = array();
+            }
+            $existing_ids = array();
+            foreach ($hn_cfg['notes'] as $en) {
+                if (is_array($en) && !empty($en['id'])) {
+                    $existing_ids[strtolower((string) $en['id'])] = true;
+                }
+            }
+            $merged_any = false;
+            foreach (array_reverse($notes) as $bn) {
+                if (!is_array($bn) || empty($bn['id'])) continue;
+                $bid = strtolower(preg_replace('/[^a-z0-9\-]/i', '', (string) $bn['id']));
+                if ($bid === '' || isset($existing_ids[$bid])) continue;
+                array_unshift($hn_cfg['notes'], $bn);
+                $existing_ids[$bid] = true;
+                $merged_any = true;
+            }
+            if ($merged_any) {
+                $hn_cfg['updatedAt'] = gmdate('c');
+                update_option('bareun_health_notes_cfg_v1', $hn_cfg, false);
+                $upload_dir = wp_upload_dir();
+                $target_dir = $upload_dir['basedir'] . '/bareun-studio';
+                wp_mkdir_p($target_dir);
+                @file_put_contents($target_dir . '/health-notes-custom-config.json', wp_json_encode($hn_cfg, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+            }
+        }
+    }
+
     private static function compute_next_two_day_kst($today_kst) {
         $latest_pub = '';
         $stored = get_option(self::OPT_BODY_NOTES, array());
@@ -4588,34 +4657,70 @@ class Bareun_Master_SEO_Engine_V1 {
     public static function build_flat_xml_sitemap_string($mode = 'all') {
         $now_iso = gmdate('Y-m-d\TH:i:s+00:00');
         $core_pages = array(
-            array('loc' => self::CANONICAL_ORIGIN . '/',                    'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/growth/',             'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/chuna/',              'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/diet-zero/',          'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/hairloss/',           'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-male/',      'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-alopecia/',  'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-female/',    'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-seborrheic/','lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/gongjindan/',         'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/prostate/',           'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/director/',           'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/body-explorer/',      'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/location/',           'lastmod' => '2026-11-18T12:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/lifting-compare/',    'lastmod' => '2026-11-18T12:00:00+09:00')
+            array('loc' => self::CANONICAL_ORIGIN . '/',                    'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/growth/',             'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/chuna/',              'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/diet-zero/',          'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/hairloss/',           'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-male/',      'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-alopecia/',  'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-female/',    'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-seborrheic/','lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/gongjindan/',         'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/prostate/',           'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/director/',           'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/body-explorer/',      'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/location/',           'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/lifting-compare/',    'lastmod' => '2026-12-04T09:00:00+09:00')
         );
 
-        $post_items = array(
-            array('loc' => self::CANONICAL_ORIGIN . '/integrative-autonomic-circadian-gut-spine-health-review/', 'lastmod' => '2026-11-15T10:30:00+09:00')
-        );
         $seen_locs = array();
         foreach ($core_pages as $cp) {
             $seen_locs[$cp['loc']] = true;
         }
+
+        // Also include deployed specialty clinic pages from bareun_detail_pages_cfg_v1 (strictly excluding b2b/sample/sales-pitch)
+        $detail_cfg = get_option('bareun_detail_pages_cfg_v1', null);
+        if (is_array($detail_cfg) && !empty($detail_cfg['pages']) && is_array($detail_cfg['pages'])) {
+            foreach ($detail_cfg['pages'] as $dp) {
+                if (!is_array($dp) || empty($dp['slug'])) continue;
+                $dslug = strtolower(preg_replace('/[^a-z0-9\-]/i', '', (string) $dp['slug']));
+                if ($dslug === '' || in_array($dslug, array('home', 'b2b', 'sample', 'sales-pitch', 'ask-doctor', 'story-3d'), true)) continue;
+                $dloc = self::CANONICAL_ORIGIN . '/' . $dslug . '/';
+                if (isset($seen_locs[$dloc])) continue;
+                // Only include in sitemap if the WP page is actually published
+                $wp_pg = get_page_by_path($dslug, OBJECT, 'page');
+                if ($wp_pg && ($wp_pg->post_status ?? '') === 'publish') {
+                    $seen_locs[$dloc] = true;
+                    $core_pages[] = array('loc' => $dloc, 'lastmod' => '2026-12-04T09:00:00+09:00');
+                }
+            }
+        }
+
+        $post_items = array(
+            array('loc' => self::CANONICAL_ORIGIN . '/integrative-autonomic-circadian-gut-spine-health-review/', 'lastmod' => '2026-11-15T10:30:00+09:00')
+        );
         foreach ($post_items as $pi) {
             $seen_locs[$pi['loc']] = true;
         }
 
+        // 1) Add recent live auto-posted notes from OPT_BODY_NOTES FIRST (guaranteed newest auto-posts at top!)
+        $body_notes = get_option('bareun_body_3d_notes_v1', array());
+        if (is_array($body_notes)) {
+            foreach ($body_notes as $bn) {
+                if (!is_array($bn) || empty($bn['id'])) continue;
+                $nid = strtolower(preg_replace('/[^a-z0-9\-]/i', '', (string) $bn['id']));
+                if ($nid === '') continue;
+                $loc = self::CANONICAL_ORIGIN . '/health-note-' . rawurlencode($nid) . '/';
+                if (isset($seen_locs[$loc])) continue;
+                $seen_locs[$loc] = true;
+                $rev_d = !empty($bn['publishDate']) ? trim((string) $bn['publishDate']) : (!empty($bn['lastReviewed']) ? trim((string) $bn['lastReviewed']) : '2026-12-02');
+                $lastmod = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rev_d) ? ($rev_d . 'T09:30:00+09:00') : $now_iso;
+                $post_items[] = array('loc' => $loc, 'lastmod' => $lastmod);
+            }
+        }
+
+        // 2) Add all configured Health Notes from bareun_health_notes_cfg_v1
         $hn_cfg = get_option('bareun_health_notes_cfg_v1', null);
         if (is_array($hn_cfg) && !empty($hn_cfg['notes']) && is_array($hn_cfg['notes'])) {
             foreach ($hn_cfg['notes'] as $hn) {
@@ -4629,6 +4734,28 @@ class Bareun_Master_SEO_Engine_V1 {
                 $seen_locs[$loc] = true;
                 $rev_d = !empty($hn['publishDate']) ? trim((string) $hn['publishDate']) : (!empty($hn['lastReviewed']) ? trim((string) $hn['lastReviewed']) : '2026-11-11');
                 $lastmod = preg_match('/^\d{4}-\d{2}-\d{2}$/', $rev_d) ? ($rev_d . 'T09:30:00+09:00') : $now_iso;
+                $post_items[] = array('loc' => $loc, 'lastmod' => $lastmod);
+            }
+        }
+
+        // 3) Safety net: also include any published WP 'post' with health-note-* slug not yet in options
+        $wp_hn_posts = get_posts(array(
+            'post_type'      => 'post',
+            'post_status'    => 'publish',
+            'posts_per_page' => 200,
+            'orderby'        => 'date',
+            'order'          => 'DESC',
+            'fields'         => 'all'
+        ));
+        if (is_array($wp_hn_posts)) {
+            foreach ($wp_hn_posts as $wp_p) {
+                $pslug = isset($wp_p->post_name) ? strtolower(trim((string) $wp_p->post_name)) : '';
+                if (strpos($pslug, 'health-note-') !== 0) continue;
+                $loc = self::CANONICAL_ORIGIN . '/' . rawurlencode($pslug) . '/';
+                if (isset($seen_locs[$loc])) continue;
+                $seen_locs[$loc] = true;
+                $pdate = !empty($wp_p->post_date) ? substr((string) $wp_p->post_date, 0, 10) : '';
+                $lastmod = preg_match('/^\d{4}-\d{2}-\d{2}$/', $pdate) ? ($pdate . 'T09:30:00+09:00') : $now_iso;
                 $post_items[] = array('loc' => $loc, 'lastmod' => $lastmod);
             }
         }
@@ -4662,8 +4789,12 @@ class Bareun_Master_SEO_Engine_V1 {
     }
 
     public static function maybe_sync_htaccess_headers() {
-        if (get_option(self::OPT_HTACCESS_VER) === '12') {
+        if (get_option(self::OPT_HTACCESS_VER) === '13') {
             return;
+        }
+        // Heal stuck 2-day rotation index (from pre-fix CANONICAL_ORIGIN fatal) & merge recent auto-posts before rebuilding sitemaps
+        if (class_exists('Bareun_Member_Private_QnA_V6_Plugin') && method_exists('Bareun_Member_Private_QnA_V6_Plugin', 'heal_stuck_two_day_rotation_and_notes_once')) {
+            Bareun_Member_Private_QnA_V6_Plugin::heal_stuck_two_day_rotation_and_notes_once();
         }
         // Ensure default verified Naver & Google tokens are stored in wp_options if empty
         $cur_v = get_option(self::OPT_VERIFY_CODES, array());
@@ -4726,7 +4857,7 @@ class Bareun_Master_SEO_Engine_V1 {
             @wp_cache_clean_cache(isset($file_prefix) ? $file_prefix : 'wp-cache-', true);
         }
 
-        update_option(self::OPT_HTACCESS_VER, '12');
+        update_option(self::OPT_HTACCESS_VER, '13');
     }
 
     private static function is_request_https() {
@@ -9273,8 +9404,36 @@ class Bareun_Custom_Studio_Engine_V4 {
             file_put_contents($target_dir . '/detail-pages-config.json', json_encode($params['config'], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
         }
         if (!empty($params['healthNotesConfig']) && is_array($params['healthNotesConfig']) && isset($params['healthNotesConfig']['notes'])) {
-            update_option(self::OPT_HEALTH_NOTES_CFG, $params['healthNotesConfig'], false);
-            file_put_contents($target_dir . '/health-notes-custom-config.json', json_encode($params['healthNotesConfig'], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+            // Non-destructive merge: NEVER wipe live 2-day cron auto-posted articles when deploying from local!
+            $incoming_hn = $params['healthNotesConfig'];
+            $live_hn     = get_option(self::OPT_HEALTH_NOTES_CFG, null);
+            $live_body   = get_option('bareun_body_3d_notes_v1', array());
+            $in_ids      = array();
+            foreach ((array) $incoming_hn['notes'] as $in_n) {
+                if (is_array($in_n) && !empty($in_n['id'])) {
+                    $in_ids[strtolower((string) $in_n['id'])] = true;
+                }
+            }
+            $preserved_live = array();
+            $sources_to_keep = array();
+            if (is_array($live_body)) {
+                foreach ($live_body as $bn) { $sources_to_keep[] = $bn; }
+            }
+            if (is_array($live_hn) && !empty($live_hn['notes']) && is_array($live_hn['notes'])) {
+                foreach ($live_hn['notes'] as $ln) { $sources_to_keep[] = $ln; }
+            }
+            foreach ($sources_to_keep as $kn) {
+                if (!is_array($kn) || empty($kn['id'])) continue;
+                $kid = strtolower((string) $kn['id']);
+                if (isset($in_ids[$kid])) continue;
+                $in_ids[$kid] = true;
+                $preserved_live[] = $kn;
+            }
+            if (!empty($preserved_live)) {
+                $incoming_hn['notes'] = array_merge($preserved_live, (array) $incoming_hn['notes']);
+            }
+            update_option(self::OPT_HEALTH_NOTES_CFG, $incoming_hn, false);
+            file_put_contents($target_dir . '/health-notes-custom-config.json', json_encode($incoming_hn, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
         }
         if (!empty($params['healthNotesDefaultConfig']) && is_array($params['healthNotesDefaultConfig']) && isset($params['healthNotesDefaultConfig']['notes'])) {
             file_put_contents($target_dir . '/health-notes-custom-config.default.json', json_encode($params['healthNotesDefaultConfig'], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
@@ -9290,7 +9449,7 @@ class Bareun_Custom_Studio_Engine_V4 {
                 @file_put_contents($installed_plugin_file, (string)$params['pluginPhp']);
             }
         }
-        if (!empty($params['syncSitemaps']) && class_exists('Bareun_Master_SEO_Engine_V1')) {
+        if (class_exists('Bareun_Master_SEO_Engine_V1')) {
             Bareun_Master_SEO_Engine_V1::sync_physical_xml_sitemaps();
         }
 

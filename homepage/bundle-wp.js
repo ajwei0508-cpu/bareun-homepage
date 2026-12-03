@@ -124,10 +124,11 @@ function enrichStandaloneHtml(rawHtml, seoKey, srcFile) {
       if (!/\bheight\s*=/i.test(newAttrs)) newAttrs += ` height="${h}"`;
     }
     const isRealPhoto = Boolean(srcMatch && srcMatch[1] && !srcMatch[1].startsWith('data:'));
+    const forceEager = /\bdata-eager\s*=\s*["']1["']/i.test(newAttrs);
     newAttrs = newAttrs.replace(/\s*\bloading\s*=\s*["'][^"']*["']/gi, '');
     if (isRealPhoto) {
       realPhotoIdx += 1;
-      if (realPhotoIdx <= 3) {
+      if (forceEager || realPhotoIdx <= 3) {
         newAttrs += ' loading="eager"';
         if (realPhotoIdx === 1 && !/\bfetchpriority\s*=/i.test(newAttrs)) {
           newAttrs += ' fetchpriority="high"';
@@ -231,7 +232,7 @@ function stripOuterDocumentForWP(fullHtml, slug) {
 }
 
 function rewriteAssetsForWP(html, label) {
-  const assetPrefix = '(?:b2b-assets\\/|brochure\\/|webp\\/|ba_|illust_|prev_life_|life_|bareun_|card_|detail_|director_exam_|director_|diet_minimal_|diet-|diet_|chuna_minimal_|chuna-|chuna_|gongjindan|prostate_minimal_|prostate-|prostate_|growth-|growth_|hairloss-|hairloss_|empathy-|empathy_|efficacy-|studio_|im_|custom_)';
+  const assetPrefix = '(?:b2b-assets\\/|brochure\\/|webp\\/|ba_|illust_|prev_life_|life_|bareun_|card_|detail_|director_exam_|director_|diet_minimal_|diet-|diet_|chuna_minimal_|chuna-|chuna_|gongjindan|prostate_minimal_|prostate-|prostate_|growth-|growth_|hairloss-|hairloss_|empathy-|empathy_|efficacy-|studio_|im_|custom_|spec_)';
   const extraSlugs = [];
   try {
     const dCfg = JSON.parse(fs.readFileSync(path.join(dir, 'detail-pages-config.json'), 'utf8'));
@@ -247,11 +248,11 @@ function rewriteAssetsForWP(html, label) {
     .replace(/<script\s+src="clinic-template-config\.js"><\/script>/gi, () => clinicConfigCode ? `<script>\n${clinicConfigCode}\n</script>` : '')
     .replace(/<script\s+src="visit-tracker\.js"><\/script>/gi, () => visitTrackerCode ? `<script>\n${visitTrackerCode}\n</script>` : '')
     .replace(/<script\s+src="soften-ko\.js"><\/script>/gi, () => softenKoCode ? `<script>\n${softenKoCode}\n</script>` : '')
-    // Rewrite image & asset paths to compressed <92KB WebP on GitHub Raw CDN
-    .replace(new RegExp("(src|img|before|after|beforeImg|afterImg):\\s*'(" + assetPrefix + "[^']+)'", 'g'), (_, k, p) => `${k}: '${toGhWebpOrRaw(p)}'`)
-    .replace(new RegExp('"(src|img|before|after|beforeImg|afterImg)":"(' + assetPrefix + '[^"]+)"', 'g'), (_, k, p) => `"${k}":"${toGhWebpOrRaw(p)}"`)
-    .replace(/"(illustration|illustImg|baBeforeImg|baAfterImg)":"((?:illust_|ba_)[^"]+)"/g, (_, k, p) => `"${k}":"${toGhWebpOrRaw(p)}"`)
-    .replace(new RegExp('"(heroImg|subImg|deepIllustImg|defaultIllustImg)":"(' + assetPrefix + '[^"]+)"', 'g'), (_, k, p) => `"${k}":"${toGhWebpOrRaw(p)}"`)
+    // Rewrite image & asset paths to compressed <92KB WebP on GitHub Raw CDN (supports optional JSON whitespace)
+    .replace(new RegExp("(src|img|imgSrc|before|after|beforeImg|afterImg)\\s*:\\s*'(" + assetPrefix + "[^']+)'", 'g'), (_, k, p) => `${k}: '${toGhWebpOrRaw(p)}'`)
+    .replace(new RegExp('"(src|img|imgSrc|before|after|beforeImg|afterImg)"\\s*:\\s*"(' + assetPrefix + '[^"]+)"', 'g'), (_, k, p) => `"${k}":"${toGhWebpOrRaw(p)}"`)
+    .replace(/"(illustration|illustImg|baBeforeImg|baAfterImg)"\s*:\s*"((?:illust_|ba_)[^"]+)"/g, (_, k, p) => `"${k}":"${toGhWebpOrRaw(p)}"`)
+    .replace(new RegExp('"(heroImg|subImg|deepIllustImg|defaultIllustImg)"\\s*:\\s*"(' + assetPrefix + '[^"]+)"', 'g'), (_, k, p) => `"${k}":"${toGhWebpOrRaw(p)}"`)
     .replace(new RegExp("'((?:chuna_minimal_card|diet_minimal_card|prostate_minimal_card|life_1|card_5_|webp\\/)[^']+\\.(?:jpg|webp|png))'", 'g'), (_, p) => `'${toGhWebpOrRaw(p)}'`)
     .replace(new RegExp('src=\\\\"(' + assetPrefix + '[^\\\\"]+)\\\\"', 'g'), (_, p) => 'src=\\"' + toGhWebpOrRaw(p) + '\\"')
     .replace(/setDecoderPath\('draco\/'\)/g, "setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/')")
