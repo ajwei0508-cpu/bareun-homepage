@@ -20,7 +20,9 @@ const softenKoCode = fs.existsSync(path.join(dir, 'soften-ko.js'))
 const wpReset = [
   '',
   '/* WORDPRESS & ASTRA THEME CONTAINER RESET */',
-  '.site-header, .site-footer, #masthead, #colophon, .entry-header, .ast-breadcrumbs-wrapper, .post-thumb, .post-thumb-img-content, .ast-single-post-order, #ast-scroll-top { display: none !important; }',
+  '.site-header, .site-footer, #masthead, #colophon, .entry-header, .ast-mobile-header-wrap, .ast-main-header-wrap, .ast-breadcrumbs-wrapper, .post-thumb, .post-thumb-img-content, .ast-single-post-order, #ast-scroll-top { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+  '.entry-content > style, .entry-content > script, .entry-content > link, .entry-content > p:empty, .entry-content > br { display: none !important; margin: 0 !important; padding: 0 !important; height: 0 !important; }',
+  '.entry-content > *, .ast-page-builder-template .entry-content[data-ast-blocks-layout] > * { margin-top: 0 !important; margin-bottom: 0 !important; }',
   '.entry-content a, .ast-container a, .site-content a { text-decoration: none !important; }',
   '.dark h1, .dark h2, .dark h3, .dark h4, .sb-title { color: #FDFBF7 !important; }',
   '#page, #content, #primary, #main, .entry-content, .ast-container, .site-content, article.page, .ast-plain-container, .ast-separate-container, .ast-separate-container #primary, .ast-separate-container .ast-article-single, .ast-article-single, .ast-article-post, .type-page,',
@@ -36,19 +38,22 @@ const wpReset = [
   '.ast-page-builder-template .entry-content[data-ast-blocks-layout] > :not(.wp-block-group):where(:not(.uagb-is-root-container):not(.spectra-is-root-container)) > * {',
   '  margin-left: 0;',
   '  margin-right: 0;',
+  '  margin-top: 0 !important;',
   '}',
   ''
 ].join('\n');
 
 const ghBase = 'https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/';
+const ASSET_VER = 'art2612';
 
 function toGhWebpOrRaw(relPath) {
   const clean = String(relPath || '').replace(/^\/+/, '');
   const qIdx = clean.indexOf('?');
   const baseRel = qIdx >= 0 ? clean.slice(0, qIdx) : clean;
   const querySuffix = qIdx >= 0 ? clean.slice(qIdx) : '';
+  const sep = querySuffix ? '&' : '?';
   if (imageDims[baseRel] && imageDims[baseRel].webp) {
-    return ghBase + imageDims[baseRel].webp + querySuffix;
+    return ghBase + imageDims[baseRel].webp + querySuffix + sep + 'v=' + ASSET_VER;
   }
   return ghBase + clean;
 }
@@ -228,7 +233,7 @@ function stripOuterDocumentForWP(fullHtml, slug) {
     geoDossierTop = buildGeoEntityDossierHtml(slug || 'home');
   } catch (e) {}
 
-  return (geoDossierTop ? geoDossierTop + '\n' : '') + preservedHeadParts.join('\n') + '\n' + cleanBodyInner;
+  return (geoDossierTop ? geoDossierTop + '\n' : '') + '<div class="bareun-wp-head-assets" style="display:none!important;height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;">' + preservedHeadParts.join('') + '</div>\n' + cleanBodyInner;
 }
 
 function rewriteAssetsForWP(html, label) {

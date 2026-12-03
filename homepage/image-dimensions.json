@@ -472,12 +472,9 @@
     "kb": 14.6
   },
   "chuna_minimal_card1_core_align_b.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/chuna_minimal_card1_core_align_b.webp",
-    "kb": 66
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/chuna_minimal_card1_core_align_b.webp"
   },
   "chuna_minimal_card1_core_align_c.jpg": {
     "origW": 1376,
@@ -488,12 +485,9 @@
     "kb": 19.2
   },
   "chuna_minimal_card2_painkiller_limit.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/chuna_minimal_card2_painkiller_limit.webp",
-    "kb": 48.4
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/chuna_minimal_card2_painkiller_limit.webp"
   },
   "chuna_minimal_card3_pelvis_aligned_c.jpg": {
     "origW": 1376,
@@ -544,12 +538,9 @@
     "kb": 31.2
   },
   "chuna_minimal_card6_physiotherapy.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/chuna_minimal_card6_physiotherapy.webp",
-    "kb": 45.9
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/chuna_minimal_card6_physiotherapy.webp"
   },
   "chuna_minimal_card6_stats_satisfaction.jpg": {
     "origW": 1376,
@@ -560,12 +551,9 @@
     "kb": 45.9
   },
   "chuna_minimal_card7_hand_palpation_herb.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/chuna_minimal_card7_hand_palpation_herb.webp",
-    "kb": 47.8
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/chuna_minimal_card7_hand_palpation_herb.webp"
   },
   "chuna_minimal_card8_upright_posture.jpg": {
     "origW": 1376,
@@ -824,12 +812,9 @@
     "kb": 60.6
   },
   "detail_director_consult.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/detail_director_consult.webp",
-    "kb": 68.5
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/detail_director_consult.webp"
   },
   "detail_director_herbs.jpg": {
     "origW": 1376,
@@ -872,12 +857,9 @@
     "kb": 67.8
   },
   "detail_director_story2_clean.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/detail_director_story2_clean.webp",
-    "kb": 80.9
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/detail_director_story2_clean.webp"
   },
   "detail_director_story3_clean.jpg": {
     "origW": 1376,
@@ -896,12 +878,9 @@
     "kb": 80.3
   },
   "detail_director_story4_clean.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/detail_director_story4_clean.webp",
-    "kb": 89.4
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/detail_director_story4_clean.webp"
   },
   "detail_director_story4_decoction_lab.jpg": {
     "origW": 1376,
@@ -936,12 +915,9 @@
     "kb": 60
   },
   "detail_director_story5_no_director.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/detail_director_story5_no_director.webp",
-    "kb": 73.8
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/detail_director_story5_no_director.webp"
   },
   "detail_gongjindan_ingredients_macro.jpg": {
     "origW": 1376,
@@ -1200,20 +1176,14 @@
     "kb": 29.9
   },
   "diet_minimal_card1_muscle_burn_c.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/diet_minimal_card1_muscle_burn_c.webp",
-    "kb": 26.3
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/diet_minimal_card1_muscle_burn_c.webp"
   },
   "diet_minimal_card2_starvation_muscle_loss.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/diet_minimal_card2_starvation_muscle_loss.webp",
-    "kb": 24.6
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/diet_minimal_card2_starvation_muscle_loss.webp"
   },
   "diet_minimal_card3_edema_full_a.jpg": {
     "origW": 1376,
@@ -1408,12 +1378,9 @@
     "kb": 85.7
   },
   "director_exam_card6_autonomic_hrv.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/director_exam_card6_autonomic_hrv.webp",
-    "kb": 66.4
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/director_exam_card6_autonomic_hrv.webp"
   },
   "director_exam_card7_endocrine_liver_glucose.jpg": {
     "origW": 1376,
@@ -1424,12 +1391,9 @@
     "kb": 88.9
   },
   "director_exam_card8_vascular_toxin.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/director_exam_card8_vascular_toxin.webp",
-    "kb": 74.7
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/director_exam_card8_vascular_toxin.webp"
   },
   "director_exam_card9_growth_check.jpg": {
     "origW": 1376,
@@ -1584,12 +1548,9 @@
     "kb": 91.3
   },
   "gongjindan_card9_frame3_pov_gift.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/gongjindan_card9_frame3_pov_gift.webp",
-    "kb": 87.4
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/gongjindan_card9_frame3_pov_gift.webp"
   },
   "gongjindan_hero_gold.jpg": {
     "origW": 896,
@@ -1632,12 +1593,9 @@
     "kb": 32.1
   },
   "gongjindan_minimal_card3_circulation_a.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/gongjindan_minimal_card3_circulation_a.webp",
-    "kb": 71.8
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/gongjindan_minimal_card3_circulation_a.webp"
   },
   "gongjindan_minimal_card3_circulation_b.jpg": {
     "origW": 1376,
@@ -1672,20 +1630,14 @@
     "kb": 59.8
   },
   "gongjindan_minimal_card5_stage1_brain_calm.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/gongjindan_minimal_card5_stage1_brain_calm.webp",
-    "kb": 75.9
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/gongjindan_minimal_card5_stage1_brain_calm.webp"
   },
   "gongjindan_minimal_card8_vitality_finale.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/gongjindan_minimal_card8_vitality_finale.webp",
-    "kb": 76.6
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/gongjindan_minimal_card8_vitality_finale.webp"
   },
   "gongjindan_minimal_card9_trouble_2_brainfog.jpg": {
     "origW": 1376,
@@ -1976,12 +1928,9 @@
     "kb": 60.3
   },
   "growth_minimal_card7_ultrasound_noface.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/growth_minimal_card7_ultrasound_noface.webp",
-    "kb": 65.6
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/growth_minimal_card7_ultrasound_noface.webp"
   },
   "growth_minimal_card9_picky_eating.jpg": {
     "origW": 1376,
@@ -2048,12 +1997,9 @@
     "kb": 81.5
   },
   "illust_cervical_hairloss.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/illust_cervical_hairloss.webp",
-    "kb": 16.4
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/illust_cervical_hairloss.webp"
   },
   "illust_gongjindan_heart_brain.jpg": {
     "origW": 1376,
@@ -2544,20 +2490,14 @@
     "kb": 69.2
   },
   "prostate_minimal_card6_pelvic_chuna_care.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/prostate_minimal_card6_pelvic_chuna_care.webp",
-    "kb": 78.8
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/prostate_minimal_card6_pelvic_chuna_care.webp"
   },
   "prostate_minimal_card7_pulse_custom_herb.jpg": {
-    "origW": 1376,
-    "origH": 768,
-    "w": 1280,
-    "h": 714,
-    "webp": "webp/prostate_minimal_card7_pulse_custom_herb.webp",
-    "kb": 59.4
+    "w": 1376,
+    "h": 768,
+    "webp": "webp/prostate_minimal_card7_pulse_custom_herb.webp"
   },
   "prostate_minimal_card8_vitality_finale.jpg": {
     "origW": 1376,

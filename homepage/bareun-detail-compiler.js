@@ -6812,8 +6812,9 @@ function buildPageHtml(page) {
     .son-original-full-img {
       height: 100%;
       width: 100%;
-      object-fit: cover;
-      object-position: 39% 18%;
+      object-fit: contain;
+      object-position: center center;
+      background: #14110e;
       display: block;
       transform: scale(1.0);
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -9157,7 +9158,7 @@ function buildPageHtml(page) {
       box-shadow: 0 30px 72px rgba(45, 90, 67, 0.24), 0 0 0 2px rgba(45, 90, 67, 0.16);
     }
 
-    /* 1. 상단 순수 비주얼 영역 (글자/어두운 그라데이션 0% - 피사체 100% 선명 노출) */
+    /* 1. 상단 순수 비주얼 영역 (글자/어두운 그라데이션 0% - 피사체 100% 선명 노출 + 아티스트 갤러리 주변부 비네팅 처리) */
     .project-details-item.has-separated-editorial .pure-visual-zone {
       position: relative;
       flex: 1 1 auto;
@@ -9168,6 +9169,24 @@ function buildPageHtml(page) {
       overflow: hidden;
       background: #14110e;
       border-bottom: 1.5px solid var(--sa-divider, rgba(212, 175, 55, 0.36));
+    }
+    .project-details-item.has-separated-editorial .pure-visual-zone::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: radial-gradient(ellipse 84% 80% at 50% 48%, rgba(20, 17, 14, 0) 58%, rgba(16, 13, 10, 0.22) 84%, rgba(12, 9, 7, 0.50) 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(212, 175, 55, 0.20),
+        inset 0 18px 28px -18px rgba(0, 0, 0, 0.42),
+        inset 0 -22px 32px -18px rgba(0, 0, 0, 0.48);
+    }
+    body.theme-hanji .project-details-item.has-separated-editorial .pure-visual-zone::after {
+      background: radial-gradient(ellipse 86% 82% at 50% 48%, rgba(246, 242, 234, 0) 62%, rgba(44, 34, 24, 0.11) 88%, rgba(28, 22, 16, 0.26) 100%);
+      box-shadow:
+        inset 0 0 0 1px rgba(197, 160, 89, 0.24),
+        inset 0 0 26px rgba(32, 24, 16, 0.14);
     }
 
     .project-details-item.has-separated-editorial .lusion-clean-media.is-contain-fit {
