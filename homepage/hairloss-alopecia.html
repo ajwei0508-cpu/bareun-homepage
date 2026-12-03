@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>대전 원형탈모 · 자가면역 두피 복원 클리닉 | 바른한의원 대전본점</title>
   <meta name="description" content="스테로이드 의존과 재발 걱정 없이 자율신경(HRV) 안정과 모낭 주위 자가면역 균형 회복으로 동전 모양 단발성·다발성·사행성 원형탈모의 뿌리를 치료하는 면역 복원 클리닉입니다.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -3913,20 +3913,23 @@
         line-height: 1 !important;
       }
       #header .header-talk-btn {
-        padding: 2px 8px !important;
-        gap: 4px !important;
+        padding: 4px 11px !important;
+        gap: 5px !important;
+        min-height: 34px !important;
+        height: 34px !important;
+        max-height: 34px !important;
       }
       .talk-btn-title {
-        font-size: 0.62rem !important;
-        line-height: 1.1 !important;
+        font-size: 0.7rem !important;
+        line-height: 1.12 !important;
       }
       .talk-btn-subview {
-        font-size: 0.48rem !important;
-        line-height: 1.05 !important;
+        font-size: 0.54rem !important;
+        line-height: 1.08 !important;
       }
       .talk-btn-arrow {
-        width: 10px !important;
-        height: 10px !important;
+        width: 11px !important;
+        height: 11px !important;
       }
       #header #header-body-explorer-link,
       #header a#header-body-explorer-link,
@@ -3934,20 +3937,20 @@
         display: none !important;
       }
       .floating-hanji-btn {
-        right: 14px !important;
-        bottom: 70px !important;
-        width: 38px !important;
-        height: 38px !important;
-        font-size: 16px !important;
-        z-index: 10001 !important;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35) !important;
+        display: none !important;
+      }
+      body #bareun-geo-ssr-top-dossier:not(.is-open) {
+        bottom: 6px !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
       }
       #project-details {
         flex-direction: column !important;
         height: auto !important;
         min-height: 100dvh !important;
         padding-top: 52px !important;
-        padding-bottom: 56px !important;
+        padding-bottom: 68px !important;
+        margin-top: 0 !important;
         overflow: visible !important;
       }
       #project-details-meta, body.high-visibility-mode #project-details-meta {
@@ -3956,7 +3959,8 @@
         max-width: 100% !important;
         height: auto !important;
         max-height: none !important;
-        padding: 16px 14px 20px !important;
+        margin-top: 0 !important;
+        padding: 12px 14px 18px !important;
         overflow: visible !important;
         border-right: none !important;
         border-bottom: 1px solid var(--border-subtle) !important;
@@ -3986,12 +3990,16 @@
         padding: 12px 12px;
       }
       .empathy-checklist-header {
-        gap: 6px;
-        flex-wrap: nowrap;
+        gap: 6px 8px !important;
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
       }
       .empathy-checklist-title {
-        font-size: 0.82rem;
-        white-space: nowrap;
+        font-size: 0.82rem !important;
+        white-space: normal !important;
+        word-break: keep-all !important;
+        flex: 1 1 200px !important;
+        line-height: 1.38 !important;
         letter-spacing: -0.02em;
       }
       .empathy-count-badge {
@@ -4189,7 +4197,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 6px 8px;
       margin-bottom: 8px;
     }
     .hairloss-subtype-title {
@@ -4197,15 +4206,24 @@
       font-weight: 800;
       color: #FDE68A;
       letter-spacing: -0.01em;
+      word-break: keep-all;
+      line-height: 1.35;
+      flex: 1 1 160px;
     }
     .hairloss-subtype-modal-btn {
-      padding: 3px 8px;
+      padding: 6px 12px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: 999px;
-      background: rgba(212, 175, 55, 0.2);
-      border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(212, 175, 55, 0.22);
+      border: 1px solid rgba(212, 175, 55, 0.58);
       color: #FEF3C7;
-      font-size: 0.65rem;
+      font-size: 0.72rem;
       font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
       transition: all 0.2s ease;
     }
@@ -7098,9 +7116,25 @@
       .project-details-item.has-separated-editorial .pure-visual-zone {
         width: 100% !important;
         height: auto !important;
-        aspect-ratio: 16 / 10 !important;
-        min-height: 215px !important;
+        aspect-ratio: 16 / 9 !important;
+        min-height: 196px !important;
         flex: none !important;
+      }
+
+      .project-details-item.has-separated-editorial .lusion-clean-media {
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center 18% !important;
+      }
+
+      .project-details-item.is-ba-scan-plate .lusion-clean-media {
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        object-position: center 12% !important;
       }
 
       .project-details-item.has-separated-editorial .lusion-clean-media.is-contain-fit {
@@ -7683,16 +7717,22 @@
       }
     }
     /* [BAREUN_FAQ_CSS_END] */
+    @media (max-width: 768px) {
+      #header .header-studio-btn,
+      #header a#btn-open-detail-studio {
+        display: none !important;
+      }
+      .son-growth-visual-col {
+        height: 268px !important;
+        max-height: 290px !important;
+      }
+    }
     @media (max-width: 640px) {
       .header-studio-btn .studio-btn-text {
         display: none !important;
       }
       #header .header-studio-btn {
-        padding: 0 7px !important;
-        width: 32px !important;
-        min-width: 32px !important;
-        max-width: 32px !important;
-        justify-content: center !important;
+        display: none !important;
       }
     }
     @media (max-width: 520px) {

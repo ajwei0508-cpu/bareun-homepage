@@ -6,7 +6,7 @@
 <style>.site-header, .site-footer, #masthead, #colophon, .entry-header, .ast-breadcrumbs-wrapper, .post-thumb, .post-thumb-img-content, .ast-single-post-order, #ast-scroll-top { display: none !important; }
 .entry-content a, .ast-container a, .site-content a { text-decoration: none !important; }
 .dark h1, .dark h2, .dark h3, .dark h4, .sb-title { color: #FDFBF7 !important; }
-#page, #content, #primary, #main, .entry-content, .ast-container, .site-content, article.page, .ast-plain-container,
+#page, #content, #primary, #main, .entry-content, .ast-container, .site-content, article.page, .ast-plain-container, .ast-separate-container, .ast-separate-container #primary, .ast-separate-container .ast-article-single, .ast-article-single, .ast-article-post, .type-page,
 .elementor, .elementor-section-wrap, .wp-block-group {
 padding: 0 !important;
 margin: 0 !important;
@@ -1373,7 +1373,7 @@ flex-shrink: 0;
 left: 14px;
 right: 14px;
 top: auto;
-bottom: 48px;
+bottom: 102px;
 transform: none;
 width: auto;
 max-width: calc(100vw - 28px);
@@ -1387,6 +1387,26 @@ margin-bottom: 10px;
 left: 14px;
 right: 14px;
 bottom: 12px;
+gap: 6px;
+}
+.bareun-home-legal-strip {
+font-size: 9.2px !important;
+line-height: 1.38 !important;
+gap: 2px 8px !important;
+margin-top: 2px !important;
+}
+#bareun-floating-visit-dock {
+display: none !important;
+}
+body #bareun-geo-ssr-top-dossier {
+bottom: auto !important;
+top: 84px !important;
+left: 10px !important;
+z-index: 44 !important;
+}
+body.skt-cards-open #bareun-geo-ssr-top-dossier {
+opacity: 0 !important;
+pointer-events: none !important;
 }
 .skt-finale-stage {
 padding: 86px 10px 104px !important;
@@ -1465,18 +1485,24 @@ width: 100% !important;
 max-width: 100% !important;
 display: grid !important;
 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-gap: 5px !important;
+gap: 6px !important;
 box-sizing: border-box !important;
+}
+#btn-jump-specialty-11 {
+grid-column: 1 / -1 !important;
+padding: 9px 12px !important;
+font-size: 12px !important;
 }
 .skt-ctrl-btn {
 width: 100% !important;
 min-width: 0 !important;
+min-height: 36px !important;
 display: inline-flex !important;
 align-items: center !important;
 justify-content: center !important;
 text-align: center !important;
-padding: 6px 6px !important;
-font-size: clamp(10px, 2.7vw, 11.5px) !important;
+padding: 7px 8px !important;
+font-size: clamp(10.5px, 2.8vw, 12px) !important;
 white-space: nowrap !important;
 overflow: hidden !important;
 text-overflow: ellipsis !important;
@@ -1486,29 +1512,35 @@ box-sizing: border-box !important;
 width: 100% !important;
 max-width: 100% !important;
 grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+grid-auto-flow: dense !important;
 grid-template-rows: auto !important;
 grid-auto-rows: auto !important;
 height: auto !important;
 min-height: 0 !important;
-gap: 8px !important;
+gap: 9px !important;
 padding-bottom: 24px !important;
 margin: 0 auto !important;
 box-sizing: border-box !important;
 }
 .skt-bento-grid > .skt-card-item:nth-child(1) {
 grid-column: 1 / -1 !important;
-height: 156px !important;
-min-height: 156px !important;
+height: 164px !important;
+min-height: 164px !important;
 }
 .skt-bento-grid > .skt-card-item:nth-child(n+2) {
 grid-column: span 1 !important;
-height: 152px !important;
-min-height: 152px !important;
+height: 156px !important;
+min-height: 156px !important;
 }
-.skt-bento-grid > .skt-card-item:nth-child(4),
 .skt-bento-grid > .skt-card-item:nth-child(5) {
-height: 166px !important;
-min-height: 166px !important;
+grid-column: 1 / -1 !important;
+height: 178px !important;
+min-height: 178px !important;
+}
+.skt-bento-grid > .skt-card-item:nth-child(7) {
+grid-column: 1 / -1 !important;
+height: 158px !important;
+min-height: 158px !important;
 }
 .skt-bento-grid > .skt-card-item:nth-child(n+4) .skt-card-box {
 padding: 10px 11px !important;

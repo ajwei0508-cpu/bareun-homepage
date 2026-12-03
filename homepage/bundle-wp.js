@@ -23,7 +23,7 @@ const wpReset = [
   '.site-header, .site-footer, #masthead, #colophon, .entry-header, .ast-breadcrumbs-wrapper, .post-thumb, .post-thumb-img-content, .ast-single-post-order, #ast-scroll-top { display: none !important; }',
   '.entry-content a, .ast-container a, .site-content a { text-decoration: none !important; }',
   '.dark h1, .dark h2, .dark h3, .dark h4, .sb-title { color: #FDFBF7 !important; }',
-  '#page, #content, #primary, #main, .entry-content, .ast-container, .site-content, article.page, .ast-plain-container,',,
+  '#page, #content, #primary, #main, .entry-content, .ast-container, .site-content, article.page, .ast-plain-container, .ast-separate-container, .ast-separate-container #primary, .ast-separate-container .ast-article-single, .ast-article-single, .ast-article-post, .type-page,',
   '.elementor, .elementor-section-wrap, .wp-block-group {',
   '  padding: 0 !important;',
   '  margin: 0 !important;',
