@@ -4679,8 +4679,8 @@ class Bareun_Master_SEO_Engine_V1 {
             $seen_locs[$cp['loc']] = true;
         }
 
-        // Also include deployed specialty clinic pages from bareun_detail_pages_cfg_v1 (strictly excluding b2b/sample/sales-pitch)
-        $detail_cfg = get_option('bareun_detail_pages_cfg_v1', null);
+        // Also include deployed specialty clinic pages from bareun_detail_pages_config_v1 (strictly excluding b2b/sample/sales-pitch)
+        $detail_cfg = get_option('bareun_detail_pages_config_v1', null);
         if (is_array($detail_cfg) && !empty($detail_cfg['pages']) && is_array($detail_cfg['pages'])) {
             foreach ($detail_cfg['pages'] as $dp) {
                 if (!is_array($dp) || empty($dp['slug'])) continue;
@@ -4789,7 +4789,7 @@ class Bareun_Master_SEO_Engine_V1 {
     }
 
     public static function maybe_sync_htaccess_headers() {
-        if (get_option(self::OPT_HTACCESS_VER) === '13') {
+        if (get_option(self::OPT_HTACCESS_VER) === '14') {
             return;
         }
         // Heal stuck 2-day rotation index (from pre-fix CANONICAL_ORIGIN fatal) & merge recent auto-posts before rebuilding sitemaps
@@ -4857,7 +4857,7 @@ class Bareun_Master_SEO_Engine_V1 {
             @wp_cache_clean_cache(isset($file_prefix) ? $file_prefix : 'wp-cache-', true);
         }
 
-        update_option(self::OPT_HTACCESS_VER, '13');
+        update_option(self::OPT_HTACCESS_VER, '14');
     }
 
     private static function is_request_https() {
