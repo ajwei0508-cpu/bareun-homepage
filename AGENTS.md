@@ -35,3 +35,8 @@ This version has breaking changes — APIs, conventions, and file structure may 
    - 수정이 필요할 때는 **반드시 수정 전 🔴 강력 경고장**을 출력하고, 수정 시 나타날 수 있는 모든 부작용·순위 변동·크롤링/색인 문제점을 상세히 설명한 뒤 사용자의 명시적 승인을 받아야 함.
 2. **B2B 상세페이지 및 샘플 페이지 완전 독립 분리**:
    - `b2b-landing.html`, `sample.html`, `sales-pitch.html` 등 B2B·샘플 관련 코드는 한의원 공식 홈페이지(`www.bareunhaniwon.com`)의 코드·SEO·RSS·사이트맵·번들·배포 파이프라인과 **절대로 연결해서 잡지 말고 완전 별도로 분리** 관리함.
+3. **이미지 생성 · 유료 API 과금 원천 차단 절대 규칙 (2026-12-05 · 영구 적용)**:
+   - 에이전트 작업 시 모든 이미지 생성·교체·업그레이드는 **반드시 Antigravity 내장 `image-generator` 도구만 사용 (원장님 API 비용 0원)**.
+   - **절대 사용자의 개인 유료 API 키(`GEMINI_API_KEY`, `googleApiKey`, `falKey`, `OPENAI_API_KEY`, `imagemaker/data/settings.json`, `.env.local` 등)를 스크립트(Node/Python/curl)로 직접 호출하지 말 것**.
+   - 특히 `gemini-3-pro-image`, `gemini-nano-banana-2.1`, `gemini-2.5-flash-image`, `imagen-*`, `fal-ai/*` 등 유료 이미지 생성 API를 배치 스크립트로 돌리는 행위를 **전면 금지**함.
+   - 유료 API 호출이 불가피하거나 사용자가 직접 요청한 경우에도 **호출 전 예상 횟수·사용 모델·예상 비용을 먼저 안내하고 명시적 승인**을 받아야 하며, `HTTP 429`/`402` 발생 시 폴백 모델 연쇄 재시도 없이 **즉시 중단**할 것.
