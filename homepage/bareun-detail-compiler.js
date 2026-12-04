@@ -10285,12 +10285,11 @@ function buildPageHtml(page) {
         padding: 6px 11px;
       }
       html body.is-spec11-page #bareun-geo-ssr-top-dossier {
-        position: static !important;
-        left: auto !important;
-        bottom: auto !important;
-        margin: 10px 14px 78px !important;
-        max-width: calc(100% - 28px) !important;
-        pointer-events: auto !important;
+        position: fixed !important;
+        left: 10px !important;
+        bottom: 6px !important;
+        margin: 0 !important;
+        max-width: calc(100vw - 20px) !important;
         z-index: 20 !important;
       }
     }

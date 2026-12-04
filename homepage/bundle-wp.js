@@ -44,7 +44,7 @@ const wpReset = [
 ].join('\n');
 
 const ghBase = 'https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/';
-const ASSET_VER = 'art2612';
+const ASSET_VER = 'art2612p2';
 
 function toGhWebpOrRaw(relPath) {
   const clean = String(relPath || '').replace(/^\/+/, '');
