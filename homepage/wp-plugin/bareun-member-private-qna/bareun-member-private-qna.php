@@ -4549,7 +4549,12 @@ class Bareun_Master_SEO_Engine_V1 {
                 $decoded['clinicBaseOrg']['hasMap'] = 'https://map.naver.com/p/entry/place/70885113';
                 $decoded['clinicBaseOrg']['areaServed'] = array(
                     array('@type' => 'AdministrativeArea', 'name' => '대전광역시'),
-                    array('@type' => 'AdministrativeArea', 'name' => '대덕구')
+                    array('@type' => 'AdministrativeArea', 'name' => '대덕구'),
+                    array('@type' => 'AdministrativeArea', 'name' => '대전광역시 동구'),
+                    array('@type' => 'AdministrativeArea', 'name' => '대전광역시 중구'),
+                    array('@type' => 'AdministrativeArea', 'name' => '대전광역시 서구'),
+                    array('@type' => 'AdministrativeArea', 'name' => '대전광역시 유성구'),
+                    array('@type' => 'AdministrativeArea', 'name' => '세종특별자치시')
                 );
                 $decoded['clinicBaseOrg']['availableService'] = array(
                     array('@type' => 'MedicalTherapy', 'name' => '바른 추나요법 · 비수술 척추·골반·디스크·교통사고 클리닉', 'url' => self::CANONICAL_ORIGIN . '/chuna/'),
@@ -4568,6 +4573,8 @@ class Bareun_Master_SEO_Engine_V1 {
                     $decoded['clinicBaseOrg']['sameAs'] = array();
                 }
                 $official_same_as = array(
+                    'https://share.google/GXb5sQmA57Xl5AEIW',
+                    'https://g.co/kg/g/1hc1qpgh6',
                     'https://map.naver.com/p/entry/place/70885113',
                     'https://m.place.naver.com/hospital/70885113/home',
                     'https://naver.me/5U1ELn8L',
@@ -5432,7 +5439,12 @@ class Bareun_Master_SEO_Engine_V1 {
                     ),
                     'areaServed'    => array(
                         array('@type' => 'AdministrativeArea', 'name' => '대전광역시'),
-                        array('@type' => 'AdministrativeArea', 'name' => '대덕구')
+                        array('@type' => 'AdministrativeArea', 'name' => '대덕구'),
+                        array('@type' => 'AdministrativeArea', 'name' => '대전광역시 동구'),
+                        array('@type' => 'AdministrativeArea', 'name' => '대전광역시 중구'),
+                        array('@type' => 'AdministrativeArea', 'name' => '대전광역시 서구'),
+                        array('@type' => 'AdministrativeArea', 'name' => '대전광역시 유성구'),
+                        array('@type' => 'AdministrativeArea', 'name' => '세종특별자치시')
                     ),
                     'availableService' => array(
                         array('@type' => 'MedicalTherapy', 'name' => '바른 추나요법 · 비수술 척추·골반·디스크·교통사고 클리닉', 'url' => self::CANONICAL_ORIGIN . '/chuna/'),
@@ -5443,6 +5455,8 @@ class Bareun_Master_SEO_Engine_V1 {
                         array('@type' => 'MedicalTherapy', 'name' => '만성 전립선염 · 전립선비대증 · 야간뇨 · 과민성방광 클리닉', 'url' => self::CANONICAL_ORIGIN . '/prostate/')
                     ),
                     'sameAs'        => array(
+                        'https://share.google/GXb5sQmA57Xl5AEIW',
+                        'https://g.co/kg/g/1hc1qpgh6',
                         'https://map.naver.com/p/entry/place/70885113',
                         'https://m.place.naver.com/hospital/70885113/home',
                         'https://naver.me/5U1ELn8L',
