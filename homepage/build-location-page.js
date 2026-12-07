@@ -2,14 +2,14 @@
  * Builds standalone `location.html` (/location/) from `clinic-global-info.json`
  * Also syncs `clinic-template-config.js` with the latest `clinic-global-info.json` values.
  *
- * Design Architecture: Quiet Luxury Editorial ("Hanji Atelier")
- * Inspired by Awwwards SOTD hospitality/clinic sanctuaries (Aman, Aesop, Monocle).
- * - Zero Unicode emojis, zero nested rounded-card AI slop, zero Tailwind candy colors.
- * - Strict 4-color hanji/ink/forest/brass palette + 1px architectural hairline grids.
- * - 3-tier typography: Noto Serif KR + Cormorant Garamond + Pretendard + Space Mono.
- * - Live KST Daejeon clinic status telemetry + editorial-toned cartography + monochrome 4-nav dock.
- * - Accessible hairline tabs (`hidden="until-found"` + `beforematch`) & container-query fee ledger.
- * - 100% compatible with Custom Studio live sync IDs/classes & WordPress Astra bundling.
+ * Design Architecture: Concept B — "Monocle Sticky Concierge Split"
+ * - Left 41% Sticky Deep Botanical Forest Rail (#1B2B23): Live KST telemetry, warm-toned map,
+ *   street address copy, monochrome 4-app nav dock, consultation timetable, pinned 3-channel booking.
+ * - Right 59% Warm Ivory Magazine Column (#FAF7F1): Ultra-slim sticky nav, Director welcome letter,
+ *   dual archival diptych (Director portrait + Hanji tea sanctuary), 03/07/12 min hub monograph,
+ *   100% visible semantic regional access index (Zero hidden text — preserves GEO formula 100%),
+ *   and container-query Medical Law Art. 45 non-covered fee ledger.
+ * - Strictly preserves GEO/AEO/SEO formula & all Custom Studio live-sync IDs/classes.
  */
 const fs = require('fs');
 const path = require('path');
@@ -130,22 +130,23 @@ function buildLocationHtml(info) {
   const regionalGroups = Array.isArray(info.regionalDirections) ? info.regionalDirections : [];
   const hn = info.holidayNotice || { enabled: false, badge: '진료 안내', text: '' };
 
-  const tabShortNames = {
+  const groupShortNames = {
     'daejeon-city': '대전 시내권',
     'chungcheong-ic': '충청 · 광역 IC',
     'ktx-national': '전국 KTX · SRT'
   };
 
-  const regionalTabsHtml = regionalGroups.map((g, idx) => {
+  /* 100% Visible Semantic Multi-Origin Index (Zero Hidden Text — Preserves GEO Formula 100%) */
+  const regionalJumpHtml = regionalGroups.map((g, idx) => {
     const gid = esc(g.groupId || ('group-' + idx));
     const count = Array.isArray(g.routes) ? g.routes.length : 0;
-    const label = tabShortNames[g.groupId] || g.badge || g.title || ('권역 ' + (idx + 1));
+    const label = groupShortNames[g.groupId] || g.badge || g.title || ('권역 ' + (idx + 1));
     const num = String(idx + 1).padStart(2, '0');
-    return `<button type="button" class="reg-tab-btn" role="tab" id="tab-reg-${gid}" data-reg-target="reg-${gid}" aria-selected="${idx === 0 ? 'true' : 'false'}"${idx === 0 ? ' focusgroupstart' : ''}>` +
-      `<span class="reg-tab-num">${num}</span>` +
-      `<span class="reg-tab-label">${esc(label)}</span>` +
-      `<span class="reg-tab-count">${count}</span>` +
-    `</button>`;
+    return `<a class="reg-jump-link${idx === 0 ? ' is-active' : ''}" href="#reg-${gid}" data-reg-jump="reg-${gid}">` +
+      `<span class="reg-jump-num">${num}</span>` +
+      `<span class="reg-jump-label">${esc(label)}</span>` +
+      `<span class="reg-jump-cnt">${count}</span>` +
+    `</a>`;
   }).join('');
 
   const regionalGroupsHtml = regionalGroups.map((g, idx) => {
@@ -174,17 +175,15 @@ function buildLocationHtml(info) {
     `).join('');
 
     return `
-      <div class="reg-group-block" id="reg-${gid}" role="tabpanel" aria-labelledby="tab-reg-${gid}"${idx === 0 ? ' tabindex="0"' : ' hidden="until-found"'}>
-        <div class="reg-panel-inner">
-          <div class="reg-group-head">
-            <div class="reg-group-title-wrap">
-              <span class="reg-group-badge">${esc(g.badge)}</span>
-              <h3 class="reg-group-title">${esc(g.title)}</h3>
-            </div>
-            <p class="reg-group-summary">${esc(g.summary || '')}</p>
+      <div class="reg-group-block" id="reg-${gid}">
+        <div class="reg-group-head">
+          <div class="reg-group-title-wrap">
+            <span class="reg-group-badge">${esc(g.badge)}</span>
+            <h3 class="reg-group-title">${esc(g.title)}</h3>
           </div>
-          <div class="reg-route-grid">${cardsHtml}</div>
+          <p class="reg-group-summary">${esc(g.summary || '')}</p>
         </div>
+        <div class="reg-route-grid">${cardsHtml}</div>
       </div>
     `;
   }).join('');
@@ -235,20 +234,30 @@ function buildLocationHtml(info) {
   <script src="clinic-template-config.js"></script>
   <style>
     :root {
-      --hanji: #F5F1E8;
-      --hanji-deep: #EBE4D6;
-      --hanji-paper: #FAF7F1;
+      /* Left Deep Botanical Forest Concierge Rail */
+      --rail-bg: #1B2B23;
+      --rail-surface: #22352B;
+      --rail-ink: #F5F1E8;
+      --rail-muted: rgba(245, 241, 232, 0.68);
+      --rail-rule: rgba(245, 241, 232, 0.14);
+      --rail-rule-strong: rgba(200, 167, 102, 0.34);
+      --gold: #C8A766;
+      --gold-bright: #D6B97D;
+
+      /* Right Warm Ivory Hanji Magazine Canvas */
+      --cream: #FAF7F1;
+      --cream-deep: #EFE9DC;
+      --cream-paper: #FFFFFF;
       --ink: #171614;
       --ink-body: #3A342E;
-      --ink-muted: #6E6256;
+      --ink-muted: #6C6258;
       --forest: #234736;
-      --forest-hover: #1A3729;
-      --forest-tint: rgba(35, 71, 54, 0.08);
-      --brass: #9A7839;
       --amber-ink: #845214;
       --amber-tint: rgba(132, 82, 20, 0.08);
-      --rule: rgba(23, 22, 20, 0.13);
+      --rule: rgba(23, 22, 20, 0.12);
       --rule-strong: rgba(23, 22, 20, 0.28);
+
+      --rail-width: clamp(390px, 40vw, 540px);
       --font-serif: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
       --font-display: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
       --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -264,26 +273,36 @@ function buildLocationHtml(info) {
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--hanji);
+      background-color: var(--cream);
     }
 
     body.theme-hanji,
     body.bareun-location-page {
       font-family: var(--font-sans);
-      background-color: var(--hanji) !important;
+      background-color: var(--cream) !important;
       color: var(--ink) !important;
       line-height: 1.7;
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      padding-bottom: 112px;
-      margin: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Keep existing GEO summary pill 100% visible & untouched, seated cleanly in right pane on desktop */
+    @media (min-width: 1080px) {
+      body.bareun-location-page #bareun-geo-ssr-top-dossier:not(.is-open) {
+        left: calc(var(--rail-width) + 20px) !important;
+        bottom: 12px !important;
+      }
     }
 
     .bareun-loc-shell {
-      background-color: var(--hanji);
-      color: var(--ink);
+      display: grid;
+      grid-template-columns: var(--rail-width) minmax(0, 1fr);
       min-height: 100vh;
+      background: var(--cream);
+      color: var(--ink);
     }
 
     .bareun-loc-shell a {
@@ -309,55 +328,414 @@ function buildLocationHtml(info) {
     }
 
     /* =========================================================================
-       00. ULTRA-SLIM ARCHITECTURAL HEADER
+       LEFT STICKY CONCIERGE RAIL (40% · DEEP BOTANICAL FOREST)
        ========================================================================= */
-    #header.loc-header {
+    .concierge-rail {
       position: sticky;
       top: 0;
-      z-index: 1200;
-      background: rgba(245, 241, 232, 0.92);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--rule);
-      transition: background-color 0.3s var(--ease-atelier), border-color 0.3s var(--ease-atelier);
+      height: 100dvh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(200, 167, 102, 0.35) transparent;
+      background: var(--rail-bg);
+      color: var(--rail-ink);
+      border-right: 1px solid rgba(200, 167, 102, 0.22);
+      padding: 26px 34px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 60;
     }
 
-    .loc-header-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 15px 32px;
+    .concierge-rail::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .concierge-rail::-webkit-scrollbar-thumb {
+      background: rgba(200, 167, 102, 0.32);
+    }
+
+    .rail-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-    }
-
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      min-width: 0;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rail-rule);
     }
 
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-family: var(--font-serif);
-      font-weight: 600;
+      font-weight: 500;
       font-size: 15.5px;
       letter-spacing: -0.02em;
-      color: var(--ink);
+      color: var(--rail-ink);
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
     .brand-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--forest);
+      background: var(--gold);
       flex-shrink: 0;
+    }
+
+    .live-pulse-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .live-pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7EE2A8;
+      flex-shrink: 0;
+    }
+
+    .live-pulse-status.is-lunch .live-pulse-dot,
+    .live-pulse-status.is-notice .live-pulse-dot {
+      background: var(--gold);
+    }
+
+    .live-pulse-status.is-closed .live-pulse-dot {
+      background: rgba(245, 241, 232, 0.45);
+    }
+
+    .rail-live-sub {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0 0;
+      font-size: 12px;
+      color: var(--rail-muted);
+    }
+
+    #loc-live-status-text {
+      color: var(--rail-ink);
+      font-weight: 500;
+    }
+
+    .map-frame-wrap {
+      margin-top: 14px;
+      border: 1px solid var(--rail-rule-strong);
+      height: clamp(196px, 26vh, 268px);
+      background: var(--rail-surface);
+      overflow: hidden;
+    }
+
+    .map-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      filter: sepia(20%) saturate(70%) contrast(96%) brightness(0.94);
+      transition: filter 0.45s var(--ease-atelier);
+    }
+
+    .map-frame-wrap:hover iframe,
+    .map-frame-wrap:focus-within iframe {
+      filter: none;
+    }
+
+    .addr-copy-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--rail-rule);
+    }
+
+    .addr-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--rail-muted);
+      margin-bottom: 3px;
+    }
+
+    #loc-address-text {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--rail-ink);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+
+    .addr-copy-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--rail-rule-strong);
+      color: var(--gold);
+      padding: 7px 12px;
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: background-color 0.25s var(--ease-atelier), color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .addr-copy-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #171614;
+    }
+
+    /* Monochrome 4-App Navigation Dock inside Rail */
+    .nav-app-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--rail-rule);
+    }
+
+    .nav-app-btn {
+      position: relative;
+      appearance: none;
+      border: 0;
+      border-right: 1px solid var(--rail-rule);
+      background: transparent;
+      padding: 13px 6px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.25s var(--ease-atelier);
+    }
+
+    .nav-app-btn:last-child {
+      border-right: 0;
+    }
+
+    .nav-app-btn::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--nav-accent, var(--gold));
+      transform: scaleX(0);
+      transition: transform 0.28s var(--ease-atelier);
+    }
+
+    .nav-app-btn:hover,
+    .nav-app-btn:focus-visible {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-app-btn:hover::after,
+    .nav-app-btn:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .nav-app-meta strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--rail-ink);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-app-meta span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-top: 2px;
+    }
+
+    /* Consultation Hours inside Rail */
+    .loc-hours-card {
+      padding: 14px 0 4px;
+    }
+
+    .hours-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--rail-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .loc-hour-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--rail-rule);
+      transition: padding-left 0.2s ease;
+    }
+
+    .loc-hour-row:last-child {
+      border-bottom: 0;
+    }
+
+    .loc-hour-row.is-today {
+      padding-left: 10px;
+      padding-right: 10px;
+      border-left: 2px solid var(--gold);
+      background: rgba(200, 167, 102, 0.11);
+    }
+
+    .loc-hour-day {
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--rail-muted);
+    }
+
+    .loc-hour-row.is-today .loc-hour-day {
+      color: var(--gold-bright);
+      font-weight: 600;
+    }
+
+    .loc-hour-right {
+      text-align: right;
+    }
+
+    .loc-hour-time {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .loc-hour-note {
+      display: block;
+      font-size: 10.5px;
+      color: rgba(245, 241, 232, 0.56);
+      margin-top: 1px;
+    }
+
+    /* Pinned Bottom 3-Channel Reservation Dock */
+    .reserve-3btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rail-rule);
+    }
+
+    .res-ch-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background-color 0.25s var(--ease-atelier), color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .res-ch-naver {
+      grid-column: 1 / -1;
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: #171614 !important;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .res-ch-naver:hover {
+      background: var(--gold-bright);
+      border-color: var(--gold-bright);
+    }
+
+    .res-ch-tel,
+    .res-ch-kakao {
+      background: transparent;
+      border: 1px solid var(--rail-rule);
+      color: var(--rail-ink) !important;
+    }
+
+    .res-ch-tel:hover,
+    .res-ch-kakao:hover {
+      border-color: var(--gold);
+      background: rgba(200, 167, 102, 0.1);
+    }
+
+    .res-ch-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      opacity: 0.78;
+    }
+
+    /* =========================================================================
+       RIGHT EDITORIAL MAGAZINE COLUMN (60% · WARM IVORY HANJI)
+       ========================================================================= */
+    .editorial-pane {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--cream);
+      padding-bottom: 108px;
+    }
+
+    /* Sticky Minimalist Header inside Right Column */
+    #header.ed-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 241, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ed-header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .ed-mobile-brand {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .ed-mobile-brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--forest);
     }
 
     .header-nav {
@@ -379,7 +757,6 @@ function buildLocationHtml(info) {
       padding: 4px 0;
       font-size: 13px;
       font-weight: 500;
-      letter-spacing: -0.01em;
       color: var(--ink-muted);
       white-space: nowrap;
       transition: color 0.25s ease;
@@ -395,7 +772,7 @@ function buildLocationHtml(info) {
       background: var(--ink);
       transform: scaleX(0);
       transform-origin: left center;
-      transition: transform 0.3s var(--ease-atelier);
+      transition: transform 0.28s var(--ease-atelier);
     }
 
     .nav-pill:hover,
@@ -413,203 +790,77 @@ function buildLocationHtml(info) {
       font-weight: 600;
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-shrink: 0;
-    }
-
-    .header-tel {
+    .ed-header-stamp {
       font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.02em;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      transition: color 0.2s ease;
-    }
-
-    .header-tel:hover {
-      color: var(--ink);
-    }
-
-    .header-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 9px 18px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: var(--hanji) !important;
-      font-size: 12.5px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      transition: background-color 0.28s var(--ease-atelier), border-color 0.28s var(--ease-atelier);
-    }
-
-    .header-cta:hover {
-      background: var(--forest);
-      border-color: var(--forest);
-    }
-
-    /* =========================================================================
-       MAIN ARCHITECTURAL CONTAINER
-       ========================================================================= */
-    .loc-container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 0 32px 40px;
-    }
-
-    /* =========================================================================
-       01. ARCHITECTURAL MASTHEAD & DIRECTOR'S WELCOME LETTER
-       ========================================================================= */
-    .telemetry-rail {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--rule);
-      font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 0.1em;
-      text-transform: uppercase;
       color: var(--ink-muted);
-    }
-
-    .telemetry-coords {
-      color: var(--ink-muted);
-    }
-
-    .live-pulse-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      text-transform: none;
-      color: var(--ink);
-    }
-
-    .live-pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--forest);
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .live-pulse-status.is-lunch .live-pulse-dot,
-    .live-pulse-status.is-notice .live-pulse-dot {
-      background: var(--brass);
+    .ed-mobile-cta {
+      display: none;
+      padding: 7px 13px;
+      background: var(--ink);
+      color: var(--cream) !important;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
     }
 
-    .live-pulse-status.is-closed .live-pulse-dot {
-      background: var(--ink-muted);
+    .ed-container {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 48px;
     }
 
-    .live-pulse-clock {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--ink-muted);
-      padding-left: 8px;
-      border-left: 1px solid var(--rule);
-    }
-
+    /* 01. Welcome Editorial & Dual Archival Diptych */
     .greeting-hero {
-      padding: 56px 0 52px;
+      padding: 44px 0 40px;
       border-bottom: 1px solid var(--rule);
-      display: grid;
-      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.92fr);
-      gap: 64px;
-      align-items: center;
-    }
-
-    .greeting-letter-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
     }
 
     .greeting-eyebrow {
       font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 400;
-      letter-spacing: 0.12em;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--forest);
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .greeting-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.68rem, 2.95vw, 2.48rem);
+      font-size: clamp(1.62rem, 2.5vw, 2.24rem);
       font-weight: 400;
       line-height: 1.44;
       letter-spacing: -0.025em;
       color: var(--ink);
-      margin-bottom: 26px;
-      max-width: 23ch;
+      margin-bottom: 28px;
     }
 
-    .greeting-body {
-      font-size: clamp(0.95rem, 1.12vw, 1.03rem);
-      font-weight: 400;
-      color: var(--ink-body);
-      line-height: 1.92;
-      max-width: 54ch;
-      margin-bottom: 34px;
+    .ed-photo-diptych {
+      display: grid;
+      grid-template-columns: 1.24fr 0.76fr;
+      gap: 14px;
+      margin-bottom: 28px;
     }
 
-    .greeting-sign {
-      width: 100%;
-      padding-top: 22px;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .greeting-sign-name {
-      font-family: var(--font-serif);
-      font-size: 14.5px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: var(--ink);
-    }
-
-    .greeting-sign-meta {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      letter-spacing: 0.02em;
-    }
-
-    .greeting-portrait-col {
+    .archival-mat {
+      background: var(--cream-paper);
+      border: 1px solid var(--rule);
+      padding: 10px 10px 12px;
       display: flex;
       flex-direction: column;
     }
 
-    .archival-mat {
-      background: var(--hanji-paper);
-      padding: 14px 14px 16px;
-      border: 1px solid var(--rule);
-    }
-
     .archival-photo-wrap {
-      position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      height: 236px;
       overflow: hidden;
-      background: var(--hanji-deep);
+      background: var(--cream-deep);
     }
 
     .archival-photo-wrap img {
@@ -618,45 +869,74 @@ function buildLocationHtml(info) {
       object-fit: cover;
       object-position: center 22%;
       display: block;
-      filter: contrast(0.98) saturate(0.95);
       transition: transform 0.9s var(--ease-atelier);
     }
 
     .archival-mat:hover .archival-photo-wrap img {
-      transform: scale(1.025);
+      transform: scale(1.028);
     }
 
     .archival-caption {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 13px;
-      margin-top: 12px;
+      gap: 8px;
+      padding-top: 9px;
+      margin-top: 9px;
       border-top: 1px solid var(--rule);
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 9.5px;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
       text-transform: uppercase;
     }
 
-    /* Quiet Editorial Notice Strip */
+    .greeting-body {
+      font-size: 15px;
+      color: var(--ink-body);
+      line-height: 1.9;
+      max-width: 58ch;
+      margin-bottom: 26px;
+    }
+
+    .greeting-sign {
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .greeting-sign-name {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .greeting-sign-meta {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Quiet Operation Notice */
     .holiday-banner {
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 16px 0;
+      gap: 14px;
+      padding: 15px 0;
       border-bottom: 1px solid var(--rule);
-      font-size: 13.5px;
-      font-weight: 400;
+      font-size: 13px;
       color: var(--ink-body);
       background: transparent;
     }
 
     .holiday-banner.is-alert {
       background: var(--amber-tint);
-      padding: 16px 20px;
+      padding: 15px 18px;
       border-bottom-color: rgba(132, 82, 20, 0.24);
       color: var(--amber-ink);
     }
@@ -670,9 +950,8 @@ function buildLocationHtml(info) {
       font-family: var(--font-mono);
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       flex-shrink: 0;
-      background: transparent;
     }
 
     .holiday-banner.is-alert .holiday-badge {
@@ -680,47 +959,52 @@ function buildLocationHtml(info) {
       color: var(--amber-ink);
     }
 
-    /* =========================================================================
-       SHARED SECTION ARCHITECTURE
-       ========================================================================= */
-    .atelier-section {
-      padding: 68px 0;
+    /* Shared Editorial Section Architecture */
+    .ed-section {
+      padding: 54px 0;
       border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 66px;
     }
 
-    .atelier-section:last-of-type {
+    .ed-section:last-of-type {
       border-bottom: 0;
     }
 
     .sec-head {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      align-items: end;
-      gap: 18px 28px;
-      margin-bottom: 36px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .sec-head-left {
+      display: flex;
+      align-items: flex-end;
+      gap: 18px;
     }
 
     .sec-num {
       font-family: var(--font-display);
-      font-size: clamp(2.1rem, 3.4vw, 3rem);
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
       font-weight: 400;
-      line-height: 0.9;
-      color: var(--brass);
-      letter-spacing: -0.02em;
+      line-height: 0.88;
+      color: #9A7839;
     }
 
     .sec-kicker {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .sec-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.36rem, 2.2vw, 1.82rem);
+      font-size: clamp(1.26rem, 1.9vw, 1.62rem);
       font-weight: 400;
       line-height: 1.35;
       letter-spacing: -0.025em;
@@ -729,322 +1013,78 @@ function buildLocationHtml(info) {
 
     .sec-aside {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--ink-muted);
-      text-align: right;
-      line-height: 1.5;
     }
 
-    /* =========================================================================
-       02. 60:40 SPLIT CARTOGRAPHY & CONCIERGE HOURS
-       ========================================================================= */
-    .loc-two-col {
+    /* 02. 03/07/12 min Proximity Monograph + Parking & Landmark */
+    .hub-highlight-strip {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
-      gap: 48px;
-      align-items: start;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 28px;
     }
 
-    .map-column {
+    .hub-highlight-item {
+      padding: 22px 16px 22px 0;
+      border-right: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
+      gap: 8px;
     }
 
-    .map-frame-wrap {
-      position: relative;
-      border: 1px solid var(--rule-strong);
-      height: 410px;
-      background: var(--hanji-deep);
-      overflow: hidden;
+    .hub-highlight-item:not(:first-child) {
+      padding-left: 18px;
     }
 
-    .map-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-      filter: sepia(18%) saturate(78%) contrast(96%) brightness(1.01);
-      transition: filter 0.45s var(--ease-atelier);
+    .hub-highlight-item:last-child {
+      border-right: 0;
+      padding-right: 0;
     }
 
-    .map-frame-wrap:hover iframe,
-    .map-frame-wrap:focus-within iframe {
-      filter: none;
-    }
-
-    .map-plaque {
-      position: absolute;
-      left: 16px;
-      bottom: 16px;
-      pointer-events: none;
-      background: rgba(245, 241, 232, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid var(--rule-strong);
-      padding: 10px 14px;
-      transition: opacity 0.3s ease;
-    }
-
-    .map-frame-wrap:hover .map-plaque {
-      opacity: 0.22;
-    }
-
-    .map-plaque-kicker {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      letter-spacing: 0.12em;
-      color: var(--forest);
-      text-transform: uppercase;
-    }
-
-    .map-plaque-title {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-      margin-top: 2px;
-    }
-
-    .addr-copy-bar {
+    .hub-highlight-num {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 18px 0;
-      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+      gap: 4px;
     }
 
-    .addr-label {
+    .hub-num-big {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.4vw, 3rem);
+      font-weight: 400;
+      line-height: 0.9;
+      color: var(--ink);
+    }
+
+    .hub-num-unit {
       font-family: var(--font-mono);
       font-size: 10.5px;
       letter-spacing: 0.1em;
-      color: var(--ink-muted);
+      color: var(--forest);
       text-transform: uppercase;
+    }
+
+    .hub-highlight-copy strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
       margin-bottom: 3px;
     }
 
-    #loc-address-text {
+    .hub-highlight-copy span {
       display: block;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-    }
-
-    .addr-copy-btn {
-      appearance: none;
-      background: transparent;
-      border: 1px solid var(--rule-strong);
-      color: var(--ink);
-      padding: 8px 16px;
       font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      transition: background-color 0.25s var(--ease-atelier), color 0.25s ease, border-color 0.25s ease;
-    }
-
-    .addr-copy-btn:hover {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: var(--hanji);
-    }
-
-    /* Monochrome 4-App Architectural Navigation Dock */
-    .nav-dock-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 0 10px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
       color: var(--ink-muted);
-    }
-
-    .nav-app-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      border-top: 1px solid var(--rule-strong);
-      border-left: 1px solid var(--rule-strong);
-      background: var(--hanji-paper);
-    }
-
-    .nav-app-btn {
-      position: relative;
-      appearance: none;
-      border: 0;
-      border-right: 1px solid var(--rule-strong);
-      border-bottom: 1px solid var(--rule-strong);
-      background: transparent;
-      padding: 18px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      cursor: pointer;
-      text-align: left;
-      transition: background-color 0.28s var(--ease-atelier);
-    }
-
-    .nav-app-btn::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      background: var(--nav-accent, var(--ink));
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.32s var(--ease-atelier);
-    }
-
-    .nav-app-btn:hover,
-    .nav-app-btn:focus-visible {
-      background: #FFFFFF;
-    }
-
-    .nav-app-btn:hover::after,
-    .nav-app-btn:focus-visible::after {
-      transform: scaleX(1);
-    }
-
-    .nav-app-top {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .nav-app-icon {
-      width: 28px;
-      height: 28px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--ink);
-      transition: color 0.28s ease;
-    }
-
-    .nav-app-btn:hover .nav-app-icon {
-      color: var(--nav-accent, var(--ink));
-    }
-
-    .nav-app-arrow {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      color: var(--ink-muted);
-      transition: transform 0.28s var(--ease-atelier), color 0.28s ease;
-    }
-
-    .nav-app-btn:hover .nav-app-arrow {
-      transform: translate(2px, -2px);
-      color: var(--ink);
-    }
-
-    .nav-app-meta strong {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-    }
-
-    .nav-app-meta span {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
-
-    /* Right Column: Concierge Hours + Arrival + Hierarchical Reservation */
-    .concierge-column {
-      display: flex;
-      flex-direction: column;
-      gap: 30px;
-    }
-
-    .loc-hours-card {
-      border-top: 1px solid var(--ink);
-      padding-top: 18px;
-    }
-
-    .hours-kicker {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 14px;
-    }
-
-    .loc-hour-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--rule);
-      transition: padding-left 0.25s ease;
-    }
-
-    .loc-hour-row.is-today {
-      padding-left: 12px;
-      border-left: 2px solid var(--forest);
-      background: var(--forest-tint);
-      padding-right: 12px;
-    }
-
-    .loc-hour-day {
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink-body);
-    }
-
-    .loc-hour-row.is-today .loc-hour-day {
-      color: var(--forest);
-      font-weight: 600;
-    }
-
-    .loc-hour-right {
-      text-align: right;
-    }
-
-    .loc-hour-time {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.01em;
-    }
-
-    .loc-hour-note {
-      display: block;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-      margin-top: 2px;
+      line-height: 1.55;
     }
 
     .guide-grid {
       display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
     }
 
     .guide-box {
@@ -1053,12 +1093,11 @@ function buildLocationHtml(info) {
     }
 
     .guide-box-num {
+      display: block;
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
-      color: var(--brass);
-      text-transform: uppercase;
-      display: block;
+      color: #9A7839;
       margin-bottom: 4px;
     }
 
@@ -1076,187 +1115,13 @@ function buildLocationHtml(info) {
       line-height: 1.75;
     }
 
-    /* Hierarchical 3-Channel Booking (Primary Solid + 2 Hairline Outlines) */
-    .reserve-3btn-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 6px;
-    }
-
-    .res-ch-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 15px 18px;
-      font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      transition: background-color 0.28s var(--ease-atelier), color 0.28s ease, border-color 0.28s ease;
-    }
-
-    .res-ch-naver {
-      grid-column: 1 / -1;
-      background: var(--ink);
-      border: 1px solid var(--ink);
-      color: var(--hanji) !important;
-      padding: 17px 22px;
-      font-size: 14px;
-    }
-
-    .res-ch-naver:hover {
-      background: var(--forest);
-      border-color: var(--forest);
-    }
-
-    .res-ch-tel,
-    .res-ch-kakao {
-      background: transparent;
-      border: 1px solid var(--rule-strong);
-      color: var(--ink) !important;
-      font-size: 13px;
-    }
-
-    .res-ch-tel:hover,
-    .res-ch-kakao:hover {
-      background: var(--hanji-deep);
-      border-color: var(--ink);
-    }
-
-    .res-ch-sub {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      opacity: 0.72;
-    }
-
-    /* =========================================================================
-       03. SANCTUARY INTERLUDE & 3 MAJOR HUB MONOGRAPH
-       ========================================================================= */
-    .sanctuary-interlude {
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.38fr);
-      gap: 52px;
-      align-items: stretch;
-    }
-
-    .sanctuary-visual {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: var(--hanji-paper);
-      border: 1px solid var(--rule);
-      padding: 14px;
-    }
-
-    .sanctuary-img-box {
-      width: 100%;
-      flex: 1;
-      min-height: 230px;
-      overflow: hidden;
-      background: var(--hanji-deep);
-    }
-
-    .sanctuary-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 1s var(--ease-atelier);
-    }
-
-    .sanctuary-visual:hover .sanctuary-img-box img {
-      transform: scale(1.03);
-    }
-
-    .sanctuary-caption {
-      padding-top: 12px;
-      margin-top: 12px;
-      border-top: 1px solid var(--rule);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-    }
-
-    .hub-monograph {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .hub-highlight-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--ink);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .hub-highlight-item {
-      padding: 26px 20px 26px 0;
-      border-right: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .hub-highlight-item:not(:first-child) {
-      padding-left: 22px;
-    }
-
-    .hub-highlight-item:last-child {
-      border-right: 0;
-      padding-right: 0;
-    }
-
-    .hub-highlight-num {
-      display: flex;
-      align-items: baseline;
-      gap: 5px;
-      color: var(--ink);
-    }
-
-    .hub-num-big {
-      font-family: var(--font-display);
-      font-size: clamp(2.5rem, 4.2vw, 3.6rem);
-      font-weight: 400;
-      line-height: 0.9;
-      letter-spacing: -0.03em;
-    }
-
-    .hub-num-unit {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--forest);
-    }
-
-    .hub-highlight-copy strong {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 4px;
-    }
-
-    .hub-highlight-copy span {
-      display: block;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      line-height: 1.55;
-    }
-
     .arrival-ritual {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      padding-top: 24px;
+      gap: 18px;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
     }
 
     .ritual-step {
@@ -1269,240 +1134,216 @@ function buildLocationHtml(info) {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
-      color: var(--brass);
+      color: var(--forest);
     }
 
     .ritual-step strong {
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--ink);
     }
 
     .ritual-step span {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       line-height: 1.55;
     }
 
-    /* =========================================================================
-       04. REGIONAL & KTX ACCESS — ACCESSIBLE HAIRLINE TABS (hidden="until-found")
-       ========================================================================= */
-    .reg-tablist {
+    /* 03. Regional & KTX Index — 100% Visible Semantic Multi-Origin Directory */
+    .reg-jump-bar {
       display: flex;
       align-items: stretch;
-      gap: 32px;
+      gap: 24px;
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 32px;
+      margin-bottom: 30px;
       overflow-x: auto;
       scrollbar-width: none;
-      scroll-snap-type: inline proximity;
     }
 
-    .reg-tablist::-webkit-scrollbar {
+    .reg-jump-bar::-webkit-scrollbar {
       display: none;
     }
 
-    .reg-tab-btn {
+    .reg-jump-link {
       position: relative;
-      appearance: none;
-      border: 0;
-      background: transparent;
-      padding: 14px 2px 16px;
       display: inline-flex;
       align-items: baseline;
-      gap: 9px;
+      gap: 7px;
+      padding: 11px 0 13px;
       flex: none;
-      scroll-snap-align: start;
-      cursor: pointer;
       color: var(--ink-muted);
       transition: color 0.25s ease;
     }
 
-    .reg-tab-btn::after {
+    .reg-jump-link::after {
       content: "";
       position: absolute;
-      inset: auto 0 -1px 0;
-      border-block-end: 2px solid transparent;
-      transition: border-color 0.28s var(--ease-atelier);
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.25s ease;
     }
 
-    .reg-tab-btn:hover {
+    .reg-jump-link:hover,
+    .reg-jump-link.is-active {
       color: var(--ink);
     }
 
-    .reg-tab-btn[aria-selected="true"] {
-      color: var(--ink);
+    .reg-jump-link.is-active::after {
+      border-bottom-color: var(--ink);
     }
 
-    .reg-tab-btn[aria-selected="true"]::after {
-      border-block-end-color: var(--ink);
-    }
-
-    .reg-tab-num {
+    .reg-jump-num {
       font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--brass);
+      font-size: 10.5px;
+      color: #9A7839;
     }
 
-    .reg-tab-label {
+    .reg-jump-label {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 14.5px;
       font-weight: 500;
-      letter-spacing: -0.015em;
     }
 
-    .reg-tab-count {
+    .reg-jump-cnt {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--ink-muted);
     }
 
-    /* All panels share 1 grid cell so hidden="until-found" leaves zero empty gap */
-    #loc-regional-groups {
-      display: grid;
-    }
-
     .reg-group-block {
-      grid-area: 1 / 1;
-      scroll-margin-top: 96px;
+      margin-bottom: 38px;
+      scroll-margin-top: 76px;
     }
 
-    .reg-group-block[hidden] {
-      pointer-events: none;
-    }
-
-    .reg-panel-inner {
-      display: block;
+    .reg-group-block:last-child {
+      margin-bottom: 0;
     }
 
     .reg-group-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 20px;
+      gap: 14px;
       flex-wrap: wrap;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 6px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--ink);
+      margin-bottom: 2px;
     }
 
     .reg-group-badge {
       display: block;
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.12em;
+      font-size: 10px;
+      letter-spacing: 0.1em;
       color: var(--forest);
-      text-transform: uppercase;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .reg-group-title {
       font-family: var(--font-serif);
-      font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+      font-size: 1.12rem;
       font-weight: 500;
       color: var(--ink);
       letter-spacing: -0.02em;
     }
 
     .reg-group-summary {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-muted);
-      max-width: 48ch;
-      line-height: 1.65;
+      max-width: 46ch;
+      line-height: 1.6;
     }
 
     .reg-route-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 44px;
+      column-gap: 30px;
     }
 
     .reg-route-card {
-      padding: 22px 0;
+      padding: 18px 0;
       border-bottom: 1px solid var(--rule);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .reg-route-top {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .reg-origin-wrap {
       display: inline-flex;
       align-items: baseline;
-      gap: 10px;
+      gap: 8px;
     }
 
     .reg-route-index {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--brass);
+      font-size: 10px;
+      color: #9A7839;
     }
 
     .reg-origin-name {
       font-family: var(--font-serif);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--ink);
     }
 
     .reg-eta-pill {
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
       color: var(--forest);
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.01em;
     }
 
     .reg-route-details {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .reg-route-row {
       display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 12px;
+      grid-template-columns: 68px 1fr;
+      gap: 10px;
       align-items: baseline;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-body);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
     .reg-mode-tag {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.04em;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
       color: var(--ink-muted);
       white-space: nowrap;
     }
 
-    /* =========================================================================
-       05. MEDICAL LAW ARTICLE 45 — EDITORIAL TREATMENT LEDGER (RESPONSIVE TABLE)
-       ========================================================================= */
+    /* 04. Medical Law Art. 45 Editorial Treatment Ledger (Container Query Responsive Table) */
     .fee-intro {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--ink-muted);
-      max-width: 72ch;
       line-height: 1.75;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .fee-filter-bar {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
       overflow-x: auto;
       scrollbar-width: none;
       border-bottom: 1px solid var(--rule);
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       padding-bottom: 2px;
     }
 
@@ -1515,8 +1356,8 @@ function buildLocationHtml(info) {
       appearance: none;
       border: 0;
       background: transparent;
-      padding: 10px 0 12px;
-      font-size: 13px;
+      padding: 9px 0 11px;
+      font-size: 12.5px;
       font-weight: 500;
       color: var(--ink-muted);
       white-space: nowrap;
@@ -1549,9 +1390,9 @@ function buildLocationHtml(info) {
 
     .fee-filter-cnt {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--ink-muted);
-      margin-left: 3px;
+      margin-left: 2px;
     }
 
     .fee-table-wrap {
@@ -1571,7 +1412,7 @@ function buildLocationHtml(info) {
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font-size: 13.5px;
+      font-size: 13px;
       text-align: left;
       --label-spec: "기준 · 규격";
       --label-price: "비용 안내";
@@ -1585,13 +1426,13 @@ function buildLocationHtml(info) {
     }
 
     .fee-table th {
-      background: var(--hanji-deep);
+      background: var(--cream-deep);
       color: var(--ink-muted);
-      padding: 13px 14px;
+      padding: 12px 12px;
       font-family: var(--font-sans);
       font-weight: 600;
       font-size: 11.5px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       border-bottom: 1px solid var(--rule-strong);
       white-space: nowrap;
     }
@@ -1599,15 +1440,14 @@ function buildLocationHtml(info) {
     .fee-table tbody th,
     .fee-table tbody td {
       background: transparent;
-      padding: 16px 14px;
+      padding: 14px 12px;
       border-bottom: 1px solid var(--rule);
       vertical-align: middle;
       color: var(--ink-body);
       font-family: var(--font-sans);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 400;
       letter-spacing: -0.01em;
-      text-transform: none;
     }
 
     .fee-table tbody tr:last-child th,
@@ -1615,12 +1455,8 @@ function buildLocationHtml(info) {
       border-bottom: 0;
     }
 
-    .fee-table tbody tr {
-      transition: background-color 0.2s ease;
-    }
-
     .fee-table tbody tr:hover {
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.52);
     }
 
     .fee-table tbody tr.is-filtered-out {
@@ -1632,7 +1468,6 @@ function buildLocationHtml(info) {
       font-family: var(--font-sans);
       font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: -0.01em;
       color: var(--forest);
       white-space: nowrap;
     }
@@ -1654,7 +1489,7 @@ function buildLocationHtml(info) {
     .fee-price-cell.is-consult {
       font-family: var(--font-serif);
       font-weight: 500;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
     }
 
@@ -1663,13 +1498,12 @@ function buildLocationHtml(info) {
     }
 
     .fee-note-cell {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       line-height: 1.55;
     }
 
-    /* Container-Query Stacked Mobile Ledger (Zero horizontal scroll) */
-    @container (width < 640px) {
+    @container (width < 600px) {
       .fee-table,
       .fee-table thead,
       .fee-table tbody,
@@ -1685,7 +1519,7 @@ function buildLocationHtml(info) {
       }
 
       .fee-table tbody tr {
-        padding: 18px 0;
+        padding: 16px 0;
         border-bottom: 1px solid var(--rule);
       }
 
@@ -1701,13 +1535,9 @@ function buildLocationHtml(info) {
         text-align: left;
       }
 
-      .fee-col-cat {
-        margin-bottom: 2px;
-      }
-
       .fee-col-name {
-        font-size: 15px;
-        margin-bottom: 8px;
+        font-size: 14.5px;
+        margin-bottom: 6px;
       }
 
       .fee-table tbody td:nth-child(3)::before,
@@ -1739,25 +1569,23 @@ function buildLocationHtml(info) {
       }
     }
 
-    /* =========================================================================
-       06. QUIET ARCHITECTURAL COLOPHON FOOTER
-       ========================================================================= */
+    /* Colophon Footer */
     .legal-footer {
       border-top: 1px solid var(--ink);
-      padding: 30px 0 18px;
+      padding: 28px 0 12px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       line-height: 1.8;
     }
 
     .footer-brand-name {
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--ink);
       display: block;
@@ -1767,18 +1595,16 @@ function buildLocationHtml(info) {
     .footer-right-meta {
       text-align: right;
       font-family: var(--font-mono);
-      font-size: 11.5px;
+      font-size: 11px;
     }
 
-    /* =========================================================================
-       PROGRESSIVE SCROLL-DRIVEN EDITORIAL REVEAL (Baseline 2026 + Safe Fallback)
-       ========================================================================= */
+    /* Progressive Scroll-Driven Editorial Reveal */
     @media (prefers-reduced-motion: no-preference) {
       @supports ((animation-timeline: view()) and (animation-range: entry)) {
-        @keyframes atelier-reveal {
+        @keyframes monocle-reveal {
           from {
-            opacity: 0.82;
-            transform: translateY(14px);
+            opacity: 0.84;
+            transform: translateY(12px);
           }
           to {
             opacity: 1;
@@ -1787,7 +1613,7 @@ function buildLocationHtml(info) {
         }
 
         .reveal-on-scroll {
-          animation: atelier-reveal linear both;
+          animation: monocle-reveal linear both;
           animation-timeline: view();
           animation-range: entry 0% entry 18%;
         }
@@ -1795,87 +1621,53 @@ function buildLocationHtml(info) {
     }
 
     /* =========================================================================
-       RESPONSIVE BREAKPOINTS (Tablet & Mobile 390x844 Optimized)
+       TABLET & MOBILE RESPONSIVE ADAPTATION (<= 1079px)
        ========================================================================= */
-    @media (max-width: 1024px) {
-      .greeting-hero,
-      .loc-two-col,
-      .sanctuary-interlude {
-        grid-template-columns: 1fr;
-        gap: 36px;
-      }
-
-      .greeting-title {
-        max-width: none;
-      }
-
-      .header-tel {
-        display: none;
-      }
-
-      .sec-head {
-        grid-template-columns: auto 1fr;
-      }
-
-      .sec-aside {
-        grid-column: 1 / -1;
-        text-align: left;
-      }
-
-      .reg-route-grid {
+    @media (max-width: 1079px) {
+      .bareun-loc-shell {
         grid-template-columns: 1fr;
       }
-    }
 
-    @media (max-width: 768px) {
-      .loc-header-inner {
-        padding: 12px 18px;
-        gap: 12px;
-      }
-
-      .header-left {
-        gap: 14px;
-        flex: 1;
-        min-width: 0;
-      }
-
-      .header-nav {
-        gap: 14px;
-      }
-
-      .header-cta {
-        padding: 7px 12px;
-        font-size: 11.5px;
-      }
-
-      .loc-container {
-        padding: 0 18px 36px;
-      }
-
-      .telemetry-rail {
-        padding: 14px 0;
-        gap: 8px;
-      }
-
-      .telemetry-coords {
-        display: none;
-      }
-
-      .greeting-hero {
-        padding: 32px 0 36px;
-        gap: 28px;
-      }
-
-      .atelier-section {
-        padding: 46px 0;
+      .concierge-rail {
+        position: static;
+        height: auto;
+        overflow: visible;
+        border-right: 0;
+        border-bottom: 1px solid rgba(200, 167, 102, 0.25);
+        padding: 22px 20px 24px;
       }
 
       .map-frame-wrap {
-        height: 300px;
+        height: 260px;
       }
 
-      .nav-app-grid {
-        grid-template-columns: repeat(2, 1fr);
+      .ed-header-inner {
+        padding: 13px 20px;
+      }
+
+      .ed-header-stamp {
+        display: none;
+      }
+
+      .ed-container {
+        padding: 0 20px;
+      }
+
+      .editorial-pane {
+        padding-bottom: 124px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .ed-photo-diptych,
+      .guide-grid,
+      .reg-route-grid,
+      .arrival-ritual {
+        grid-template-columns: 1fr;
+      }
+
+      .archival-photo-wrap {
+        height: 210px;
       }
 
       .hub-highlight-strip {
@@ -1885,11 +1677,11 @@ function buildLocationHtml(info) {
       .hub-highlight-item {
         border-right: 0;
         border-bottom: 1px solid var(--rule);
-        padding: 20px 0 !important;
+        padding: 16px 0 !important;
         flex-direction: row;
         align-items: baseline;
         justify-content: space-between;
-        gap: 18px;
+        gap: 14px;
       }
 
       .hub-highlight-item:last-child {
@@ -1900,450 +1692,376 @@ function buildLocationHtml(info) {
         text-align: right;
       }
 
-      .arrival-ritual {
-        grid-template-columns: 1fr;
-        gap: 14px;
+      .nav-app-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-app-btn {
+        border-bottom: 1px solid var(--rail-rule);
+      }
+
+      .nav-app-btn:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .nav-app-btn:nth-child(n+3) {
+        border-bottom: 0;
       }
 
       .reserve-3btn-grid {
         grid-template-columns: 1fr;
       }
 
-      .reg-tablist {
-        gap: 22px;
-      }
-
-      .reg-tab-label {
-        font-size: 14.5px;
-      }
-
       .footer-right-meta {
         text-align: left;
       }
-
-      body.theme-hanji,
-      body.bareun-location-page {
-        padding-bottom: 124px;
-      }
-    }
-
-    .mobile-subnav {
-      display: none;
     }
 
     @media (max-width: 480px) {
+      .rail-top-bar {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
       .brand-logo {
-        font-size: 14px;
+        font-size: 14.5px;
+      }
+
+      .ed-header-inner {
+        padding: 11px 18px;
       }
 
       .header-nav {
-        display: none;
+        gap: 15px;
       }
 
-      .mobile-subnav {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 9px 18px;
-        border-top: 1px solid var(--rule);
-        overflow-x: auto;
-        scrollbar-width: none;
+      .greeting-hero {
+        padding: 32px 0 30px;
       }
 
-      .mobile-subnav::-webkit-scrollbar {
-        display: none;
-      }
-
-      .mobile-subnav a {
-        font-size: 12px;
-        font-weight: 500;
-        color: var(--ink-muted);
-        white-space: nowrap;
-        flex: none;
-      }
-
-      .mobile-subnav a.nav-pill-accent {
-        color: var(--forest);
-        font-weight: 600;
+      .ed-section {
+        padding: 40px 0;
       }
 
       .reg-route-row {
-        grid-template-columns: 64px 1fr;
-        gap: 10px;
+        grid-template-columns: 60px 1fr;
       }
     }
   </style>
 </head>
 <body class="theme-hanji bareun-location-page">
   <div class="bareun-loc-shell">
-    <!-- 00. ULTRA-SLIM ARCHITECTURAL HEADER -->
-    <header id="header" class="loc-header">
-      <div class="loc-header-inner">
-        <div class="header-left">
+    <!-- =======================================================================
+         LEFT STICKY CONCIERGE RAIL (40% · DEEP BOTANICAL FOREST)
+         ======================================================================= -->
+    <aside class="concierge-rail" aria-label="바른한의원 위치 지도 · 자동 길안내 · 진료시간 · 빠른 예약">
+      <div>
+        <div class="rail-top-bar">
           <a class="brand-logo" href="index.html">
             <span class="brand-dot" aria-hidden="true"></span>
             <span data-clinic-field="clinicName">${esc(info.clinicName)}</span>
           </a>
+          <span class="live-pulse-status" id="loc-live-pulse">
+            <span class="live-pulse-dot" aria-hidden="true"></span>
+            <span id="loc-live-clock">DAEJEON KST</span>
+          </span>
+        </div>
+
+        <div class="rail-live-sub">
+          <span id="loc-live-status-text">평일 09:00–19:00 · 토·공휴일 09:00–14:00</span>
+          <a href="${esc(telHref)}" style="font-family:var(--font-mono);font-size:11px;color:var(--gold);">${esc(phone)}</a>
+        </div>
+
+        <div class="map-frame-wrap">
+          <iframe
+            id="loc-google-map-iframe"
+            title="바른한의원 대전본점 위치 지도"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=${lat},${lng}&z=17&hl=ko&output=embed"></iframe>
+        </div>
+
+        <div class="addr-copy-bar">
+          <div>
+            <div class="addr-label">${esc(coordText)} · 우 ${esc(info.postalCode || '34417')}</div>
+            <strong id="loc-address-text">${esc(info.address)}</strong>
+          </div>
+          <button type="button" class="addr-copy-btn" onclick="window.copyBareunClinicAddress && window.copyBareunClinicAddress(this)">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span>주소 복사</span>
+          </button>
+        </div>
+
+        <!-- 4 Brand One-Click Auto-Navigation Dock -->
+        <div class="nav-app-grid" role="group" aria-label="4대 지도 앱 원클릭 길안내">
+          <button type="button" class="nav-app-btn" style="--nav-accent:#03C75A;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('naver')">
+            <span class="nav-app-meta">
+              <strong>네이버지도</strong>
+              <span>NAVER ↗</span>
+            </span>
+          </button>
+          <button type="button" class="nav-app-btn" style="--nav-accent:#60A5FA;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('google')">
+            <span class="nav-app-meta">
+              <strong>구글지도</strong>
+              <span>GOOGLE ↗</span>
+            </span>
+          </button>
+          <button type="button" class="nav-app-btn" style="--nav-accent:#A78BFA;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('tmap')">
+            <span class="nav-app-meta">
+              <strong>티맵</strong>
+              <span>TMAP ↗</span>
+            </span>
+          </button>
+          <button type="button" class="nav-app-btn" style="--nav-accent:#FACC15;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('kakao')">
+            <span class="nav-app-meta">
+              <strong>카카오맵</strong>
+              <span>KAKAO ↗</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Consultation Schedule -->
+        <div class="loc-hours-card">
+          <div class="hours-kicker">
+            <span>CONSULTATION HOURS</span>
+            <span>예약 우선 진료</span>
+          </div>
+          <div id="loc-hours-list">${hoursRowsHtml}</div>
+        </div>
+      </div>
+
+      <!-- Strictly 3 Approved Reservation Channels ONLY (Zero Naver TalkTalk) -->
+      <div class="reserve-3btn-grid">
+        <a class="res-ch-btn res-ch-naver" href="${esc(naverBookingUrl)}" target="_blank" rel="noopener noreferrer">
+          <span>네이버 빠른 예약</span>
+          <span class="res-ch-sub">BOOKING ↗</span>
+        </a>
+        <a class="res-ch-btn res-ch-tel" href="${esc(telHref)}">
+          <span>전화 상담</span>
+          <span class="res-ch-sub">${esc(phone)}</span>
+        </a>
+        <a class="res-ch-btn res-ch-kakao" href="${esc(kakaoUrl)}" target="_blank" rel="noopener noreferrer">
+          <span>카카오톡</span>
+          <span class="res-ch-sub">1:1 CHAT ↗</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- =======================================================================
+         RIGHT EDITORIAL MAGAZINE COLUMN (60% · WARM IVORY HANJI)
+         ======================================================================= -->
+    <div class="editorial-pane">
+      <header id="header" class="ed-header">
+        <div class="ed-header-inner">
           <nav class="header-nav" aria-label="주요 메뉴">
             <a class="nav-pill" href="index.html?cards=1">전체 진료</a>
             <a class="nav-pill" href="director.html">대표원장</a>
             <a class="nav-pill nav-pill-accent" href="body-explorer.html">3D 건강백과</a>
+            <a class="nav-pill" href="#arrival-guide">주차 · 거점</a>
             <a class="nav-pill" href="#regional-directions">권역 오시는길</a>
             <a class="nav-pill" href="#non-covered-fees">비급여 안내</a>
           </nav>
+          <span class="ed-header-stamp">DAEJEON MAIN · 2F</span>
         </div>
-        <div class="header-right">
-          <a class="header-tel" href="${esc(telHref)}">${esc(phone)}</a>
-          <a class="header-cta" href="${esc(naverBookingUrl)}" target="_blank" rel="noopener noreferrer">네이버 예약 <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <nav class="mobile-subnav" aria-label="모바일 빠른 메뉴">
-        <a href="index.html?cards=1">전체 진료</a>
-        <a href="director.html">대표원장</a>
-        <a class="nav-pill-accent" href="body-explorer.html">3D 건강백과</a>
-        <a href="#visit-concierge">지도 · 진료시간</a>
-        <a href="#regional-directions">권역 오시는길</a>
-        <a href="#non-covered-fees">비급여 안내</a>
-      </nav>
-    </header>
+      </header>
 
-    <main class="loc-container">
-      <!-- LIVE DAEJEON TELEMETRY RAIL -->
-      <div class="telemetry-rail" aria-label="대전본점 위치 좌표 및 실시간 진료 상태">
-        <span>01 / VISIT &amp; SANCTUARY · DAEJEON MAIN</span>
-        <span class="telemetry-coords">${esc(coordText)}</span>
-        <span class="live-pulse-status" id="loc-live-pulse">
-          <span class="live-pulse-dot" aria-hidden="true"></span>
-          <span id="loc-live-status-text">평일 09:00–19:00 · 토·공휴일 09:00–14:00</span>
-          <span class="live-pulse-clock" id="loc-live-clock">DAEJEON KST</span>
-        </span>
-      </div>
-
-      <!-- 01. ARCHITECTURAL MASTHEAD & DIRECTOR'S WELCOME LETTER -->
-      <section class="greeting-hero" aria-label="대표원장 환영 인사말">
-        <div class="greeting-letter-col">
+      <main class="ed-container">
+        <!-- 01. Welcome Letter & Dual Archival Diptych -->
+        <section class="greeting-hero" aria-label="대표원장 환영 인사말">
           <div class="greeting-eyebrow" id="loc-greeting-eyebrow">${esc(info.greetingEyebrow)}</div>
           <h1 class="greeting-title" id="loc-greeting-title">${esc(info.greetingTitle)}</h1>
+
+          <div class="ed-photo-diptych">
+            <figure class="archival-mat">
+              <div class="archival-photo-wrap">
+                <img src="director_hero_consult_clean.jpg" alt="바른한의원 대전본점 안정위 대표원장 진료실 맞이 모습" fetchpriority="high">
+              </div>
+              <figcaption class="archival-caption">
+                <span>DIRECTOR AHN JEONG-WI</span>
+                <span>15Y CLINICAL HERITAGE</span>
+              </figcaption>
+            </figure>
+
+            <figure class="archival-mat">
+              <div class="archival-photo-wrap">
+                <img src="detail_director_story1_enter_clean.jpg" alt="한지 창호 너머 햇살과 따뜻한 약차가 준비된 바른한의원 진료 공간">
+              </div>
+              <figcaption class="archival-caption">
+                <span>HANJI SANCTUARY</span>
+                <span>DAEJEON 2F</span>
+              </figcaption>
+            </figure>
+          </div>
+
           <p class="greeting-body" id="loc-greeting-body">${esc(info.greetingBody)}</p>
+
           <div class="greeting-sign">
             <span class="greeting-sign-name" id="loc-greeting-sign">${esc(info.greetingSign)}</span>
             <span class="greeting-sign-meta">${esc(phone)} · ${esc(info.shortAddress)}</span>
           </div>
+        </section>
+
+        <!-- Quiet Operation Notice -->
+        <div class="holiday-banner${hn.enabled ? ' is-alert' : ''}" id="loc-holiday-banner">
+          <span class="holiday-badge" id="loc-holiday-badge">${esc(hn.badge || '진료 안내')}</span>
+          <span id="loc-holiday-text">${esc(hn.text || '평일 09:00~19:00 · 토요일/공휴일 09:00~14:00(점심시간 없이 연속 진료) · 일요일 정기 휴진')}</span>
         </div>
 
-        <figure class="greeting-portrait-col">
-          <div class="archival-mat">
-            <div class="archival-photo-wrap">
-              <img src="director_hero_consult_clean.jpg" alt="바른한의원 대전본점 안정위 대표원장 진료실 맞이 모습" fetchpriority="high">
-            </div>
-            <figcaption class="archival-caption">
-              <span>DIRECTOR AHN JEONG-WI</span>
-              <span>15Y CLINICAL HERITAGE</span>
-            </figcaption>
-          </div>
-        </figure>
-      </section>
-
-      <!-- QUIET EDITORIAL OPERATION NOTICE -->
-      <div class="holiday-banner${hn.enabled ? ' is-alert' : ''}" id="loc-holiday-banner">
-        <span class="holiday-badge" id="loc-holiday-badge">${esc(hn.badge || '진료 안내')}</span>
-        <span id="loc-holiday-text">${esc(hn.text || '평일 09:00~19:00 · 토요일/공휴일 09:00~14:00(점심시간 없이 연속 진료) · 일요일 정기 휴진')}</span>
-      </div>
-
-      <!-- 02. 60:40 SPLIT CARTOGRAPHY & CONCIERGE HOURS -->
-      <section class="atelier-section" id="visit-concierge" aria-label="자동 길안내 및 진료시간">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">02</span>
-          <div>
-            <div class="sec-kicker">CARTOGRAPHY &amp; CONCIERGE HOURS</div>
-            <h2 class="sec-title">오시는 길과 진료 시간</h2>
-          </div>
-          <div class="sec-aside">원하시는 지도 앱을 누르시면<br>즉시 길안내가 연결됩니다</div>
-        </div>
-
-        <div class="loc-two-col">
-          <!-- Left 60%: Warm-toned Map + Address Copy + Monochrome 4-App Dock -->
-          <div class="map-column">
-            <div class="map-frame-wrap">
-              <iframe
-                id="loc-google-map-iframe"
-                title="바른한의원 대전본점 위치 지도"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                src="https://maps.google.com/maps?q=${lat},${lng}&z=17&hl=ko&output=embed"></iframe>
-            </div>
-
-            <div class="addr-copy-bar">
+        <!-- 02. 03/07/12 min Hub Monograph + Parking & Landmark Guide -->
+        <section class="ed-section reveal-on-scroll" id="arrival-guide" aria-label="광역 거점 · 주차 및 대중교통 안내">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-num" aria-hidden="true">02</span>
               <div>
-                <div class="addr-label">STREET ADDRESS · 우편번호 ${esc(info.postalCode || '34417')}</div>
-                <strong id="loc-address-text">${esc(info.address)}</strong>
+                <div class="sec-kicker">ARRIVAL &amp; PROXIMITY MONOGRAPH</div>
+                <h2 class="sec-title">대전IC 3분, 전국 어디서나 편하게 닿는 진입 동선</h2>
               </div>
-              <button type="button" class="addr-copy-btn" onclick="window.copyBareunClinicAddress && window.copyBareunClinicAddress(this)">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                  <rect x="9" y="9" width="13" height="13"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-                <span>도로명 주소 복사</span>
-              </button>
+            </div>
+            <span class="sec-aside">대전IC 3분 · 터미널 7분 · 대전역 12분</span>
+          </div>
+
+          <div class="hub-highlight-strip">
+            <div class="hub-highlight-item">
+              <div class="hub-highlight-num">
+                <span class="hub-num-big">03</span>
+                <span class="hub-num-unit">min</span>
+              </div>
+              <div class="hub-highlight-copy">
+                <strong>경부고속도로 대전IC</strong>
+                <span>톨게이트 진출 후 비래동로 1.3km 직결</span>
+              </div>
             </div>
 
-            <div class="nav-dock-head">
-              <span>ONE-CLICK NAVIGATION DOCK</span>
-              <span>MOBILE APP &amp; PC ROUTE</span>
+            <div class="hub-highlight-item">
+              <div class="hub-highlight-num">
+                <span class="hub-num-big">07</span>
+                <span class="hub-num-unit">min</span>
+              </div>
+              <div class="hub-highlight-copy">
+                <strong>대전복합터미널 · B1 BRT</strong>
+                <span>시외·고속버스 및 세종 BRT 하차 2.4km</span>
+              </div>
             </div>
 
-            <div class="nav-app-grid" role="group" aria-label="4대 지도 앱 원클릭 길안내">
-              <button type="button" class="nav-app-btn" style="--nav-accent:#03C75A;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('naver')">
-                <div class="nav-app-top">
-                  <span class="nav-app-icon" aria-hidden="true">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-                      <path d="M5 4.5h4.2l5.6 8V4.5H19v15h-4.2l-5.6-8v8H5v-15z" fill="currentColor"/>
-                    </svg>
-                  </span>
-                  <span class="nav-app-arrow" aria-hidden="true">↗</span>
-                </div>
-                <span class="nav-app-meta">
-                  <strong>네이버지도</strong>
-                  <span>NAVER MAP</span>
-                </span>
-              </button>
-
-              <button type="button" class="nav-app-btn" style="--nav-accent:#4285F4;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('google')">
-                <div class="nav-app-top">
-                  <span class="nav-app-icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                      <path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 14.9 12 21 12 21z"/>
-                      <circle cx="12" cy="9.8" r="2.4"/>
-                    </svg>
-                  </span>
-                  <span class="nav-app-arrow" aria-hidden="true">↗</span>
-                </div>
-                <span class="nav-app-meta">
-                  <strong>구글지도</strong>
-                  <span>GOOGLE MAPS</span>
-                </span>
-              </button>
-
-              <button type="button" class="nav-app-btn" style="--nav-accent:#5B3DF5;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('tmap')">
-                <div class="nav-app-top">
-                  <span class="nav-app-icon" aria-hidden="true">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-                      <path d="M4.5 6h15v3.2h-5.7V19h-3.6V9.2H4.5V6z" fill="currentColor"/>
-                    </svg>
-                  </span>
-                  <span class="nav-app-arrow" aria-hidden="true">↗</span>
-                </div>
-                <span class="nav-app-meta">
-                  <strong>티맵</strong>
-                  <span>TMAP NAVI</span>
-                </span>
-              </button>
-
-              <button type="button" class="nav-app-btn" style="--nav-accent:#B58D00;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('kakao')">
-                <div class="nav-app-top">
-                  <span class="nav-app-icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                      <polygon points="3 11 22 2 13 21 11 13 3 11"/>
-                    </svg>
-                  </span>
-                  <span class="nav-app-arrow" aria-hidden="true">↗</span>
-                </div>
-                <span class="nav-app-meta">
-                  <strong>카카오맵</strong>
-                  <span>KAKAO MAP</span>
-                </span>
-              </button>
+            <div class="hub-highlight-item">
+              <div class="hub-highlight-num">
+                <span class="hub-num-big">12</span>
+                <span class="hub-num-unit">min</span>
+              </div>
+              <div class="hub-highlight-copy">
+                <strong>대전역 KTX · SRT</strong>
+                <span>대전역 동광장 택시 승강장 기준 5.2km</span>
+              </div>
             </div>
           </div>
 
-          <!-- Right 40%: Concierge Timetable + Parking/Access + Hierarchical Booking -->
-          <div class="concierge-column">
-            <div class="loc-hours-card">
-              <div class="hours-kicker">
-                <span>CONSULTATION SCHEDULE</span>
-                <span>KST · 예약 우선</span>
-              </div>
-              <div id="loc-hours-list">${hoursRowsHtml}</div>
+          <div class="guide-grid">
+            <div class="guide-box">
+              <span class="guide-box-num">01 / PARKING</span>
+              <h3>자가용 · 무료 주차 안내</h3>
+              <p id="loc-parking-guide">${esc(info.parkingGuide)}</p>
             </div>
-
-            <div class="guide-grid">
-              <div class="guide-box">
-                <span class="guide-box-num">01 / PARKING</span>
-                <h3>자가용 · 무료 주차 안내</h3>
-                <p id="loc-parking-guide">${esc(info.parkingGuide)}</p>
-              </div>
-              <div class="guide-box">
-                <span class="guide-box-num">02 / LANDMARK</span>
-                <h3>대중교통 · 주변 기준점</h3>
-                <p id="loc-transit-guide">${esc(info.transitGuide)}</p>
-              </div>
-            </div>
-
-            <!-- Strictly 3 Approved Channels ONLY: 네이버예약 / 전화 / 카톡 -->
-            <div class="reserve-3btn-grid">
-              <a class="res-ch-btn res-ch-naver" href="${esc(naverBookingUrl)}" target="_blank" rel="noopener noreferrer">
-                <span>네이버 빠른 예약 바로가기</span>
-                <span class="res-ch-sub">NAVER BOOKING ↗</span>
-              </a>
-              <a class="res-ch-btn res-ch-tel" href="${esc(telHref)}">
-                <span>전화 상담</span>
-                <span class="res-ch-sub">${esc(phone)}</span>
-              </a>
-              <a class="res-ch-btn res-ch-kakao" href="${esc(kakaoUrl)}" target="_blank" rel="noopener noreferrer">
-                <span>카카오톡 문의</span>
-                <span class="res-ch-sub">1:1 CHAT ↗</span>
-              </a>
+            <div class="guide-box">
+              <span class="guide-box-num">02 / LANDMARK</span>
+              <h3>대중교통 · 주변 기준점</h3>
+              <p id="loc-transit-guide">${esc(info.transitGuide)}</p>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- 03. SANCTUARY INTERLUDE & 3 MAJOR HUB MONOGRAPH -->
-      <section class="atelier-section reveal-on-scroll" aria-label="광역 교통 거점 및 내원 여정">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">03</span>
+          <div class="arrival-ritual" aria-label="초진 내원 3단계 안내">
+            <div class="ritual-step">
+              <span class="ritual-step-code">STEP 01</span>
+              <strong>비래동로7번길 1 진입</strong>
+              <span>비래동 행정복지센터 인근, 대로 직결 동선으로 초행길도 수월합니다.</span>
+            </div>
+            <div class="ritual-step">
+              <span class="ritual-step-code">STEP 02</span>
+              <strong>편안한 무료 주차</strong>
+              <span>건물 전용 및 인근 공영 주차 무료 이용. 도착 전 전화 시 가장 편한 자리를 안내해 드립니다.</span>
+            </div>
+            <div class="ritual-step">
+              <span class="ritual-step-code">STEP 03</span>
+              <strong>2층 1:1 초진 맞이</strong>
+              <span>사전 예약 후 내원하시면 대기 없이 정밀 검진과 대표원장 심층 상담으로 이어집니다.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 03. Regional & National KTX Access Index (100% Visible Semantic Cards, Zero Hidden Text) -->
+        <section class="ed-section reveal-on-scroll" id="regional-directions" aria-label="권역별 및 광역 교통 오시는길 안내">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-num" aria-hidden="true">03</span>
+              <div>
+                <div class="sec-kicker">REGIONAL &amp; KTX ACCESS INDEX</div>
+                <h2 class="sec-title">출발 권역별 상세 오시는 길</h2>
+              </div>
+            </div>
+            <span class="sec-aside">대전 시내 · 충청 광역 · 전국 KTX 12개 거점</span>
+          </div>
+
+          <nav class="reg-jump-bar" id="loc-regional-jump-bar" aria-label="출발 권역 바로가기">
+            ${regionalJumpHtml}
+          </nav>
+
+          <div id="loc-regional-groups">${regionalGroupsHtml}</div>
+        </section>
+
+        <!-- 04. Medical Law Article 45 Non-Covered Fee Ledger -->
+        <section class="ed-section reveal-on-scroll" id="non-covered-fees" aria-label="비급여 진료비용 안내">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-num" aria-hidden="true">04</span>
+              <div>
+                <div class="sec-kicker">MEDICAL LAW ARTICLE 45 · TRANSPARENCY LEDGER</div>
+                <h2 class="sec-title">비급여 진료비용 및 제증명 수수료 안내</h2>
+              </div>
+            </div>
+            <span class="sec-aside" id="loc-fee-updated">최종 고지 기준일 ${esc(info.nonCoveredUpdatedDate || '2026-11-15')}</span>
+          </div>
+
+          <p class="fee-intro">
+            의료법 제45조 및 동법 시행규칙 제42조의2에 의거하여 건강보험 비급여 대상 항목을 투명하게 고지합니다. 실제 처방 및 시술 비용은 증상의 중증도, 체질, 약재 구성(녹용·사향 등)과 치료 기간에 따라 대표원장 1:1 진찰 후 상세히 안내해 드립니다.
+          </p>
+
+          <div class="fee-filter-bar" id="loc-fee-filter-bar" role="group" aria-label="비급여 항목 분류 필터">
+            ${feeFilterHtml}
+          </div>
+
+          <div class="fee-table-wrap" tabindex="0" role="region" aria-labelledby="fee-table-caption">
+            <table class="fee-table">
+              <caption id="fee-table-caption" class="sr-only">바른한의원 대전본점 비급여 진료비용 및 제증명 수수료 안내표</caption>
+              <thead>
+                <tr>
+                  <th scope="col">분류</th>
+                  <th scope="col">비급여 항목명</th>
+                  <th scope="col">기준 · 규격</th>
+                  <th scope="col" class="fee-th-price">비용 안내</th>
+                  <th scope="col">비고 안내</th>
+                </tr>
+              </thead>
+              <tbody id="loc-fee-tbody">${feeRowsHtml}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Colophon Footer -->
+        <footer class="legal-footer">
           <div>
-            <div class="sec-kicker">ARRIVAL &amp; PROXIMITY MONOGRAPH</div>
-            <h2 class="sec-title">대전IC 3분, 전국 어디서나 닿는 고요한 진입 동선</h2>
+            <span class="footer-brand-name">${esc(info.clinicName)}</span>
+            <span>대표원장 ${esc(info.directorName)} · 사업자등록번호 ${esc(info.businessRegNo)}</span><br>
+            <span>${esc(info.address)}</span>
           </div>
-          <div class="sec-aside">경부선 · 고속터미널 · KTX 직결</div>
-        </div>
-
-        <div class="sanctuary-interlude">
-          <figure class="sanctuary-visual">
-            <div class="sanctuary-img-box">
-              <img src="detail_director_story1_enter_clean.jpg" alt="한지 창호 너머 햇살과 따뜻한 약차가 준비된 바른한의원 진료 공간">
-            </div>
-            <figcaption class="sanctuary-caption">
-              <span>THE ARRIVAL RITUAL</span>
-              <span>WARM HANJI SANCTUARY</span>
-            </figcaption>
-          </figure>
-
-          <div class="hub-monograph">
-            <div class="hub-highlight-strip">
-              <div class="hub-highlight-item">
-                <div class="hub-highlight-num">
-                  <span class="hub-num-big">03</span>
-                  <span class="hub-num-unit">min</span>
-                </div>
-                <div class="hub-highlight-copy">
-                  <strong>경부고속도로 대전IC</strong>
-                  <span>톨게이트 진출 후 비래동로 방면 약 1.3km 직결</span>
-                </div>
-              </div>
-
-              <div class="hub-highlight-item">
-                <div class="hub-highlight-num">
-                  <span class="hub-num-big">07</span>
-                  <span class="hub-num-unit">min</span>
-                </div>
-                <div class="hub-highlight-copy">
-                  <strong>대전복합터미널 · B1 BRT</strong>
-                  <span>시외·고속버스 및 세종 BRT 하차 후 약 2.4km</span>
-                </div>
-              </div>
-
-              <div class="hub-highlight-item">
-                <div class="hub-highlight-num">
-                  <span class="hub-num-big">12</span>
-                  <span class="hub-num-unit">min</span>
-                </div>
-                <div class="hub-highlight-copy">
-                  <strong>대전역 KTX · SRT</strong>
-                  <span>대전역 동광장 택시 승강장 기준 약 5.2km</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="arrival-ritual" aria-label="초진 내원 3단계 안내">
-              <div class="ritual-step">
-                <span class="ritual-step-code">STEP 01</span>
-                <strong>비래동로7번길 1 진입</strong>
-                <span>비래동 행정복지센터 인근, 대로에서 진입이 단순해 초행길도 수월합니다.</span>
-              </div>
-              <div class="ritual-step">
-                <span class="ritual-step-code">STEP 02</span>
-                <strong>편안한 무료 주차</strong>
-                <span>건물 전용 및 인근 공영 주차 이용. 거동이 불편하시면 도착 전 전화로 안내받으실 수 있습니다.</span>
-              </div>
-              <div class="ritual-step">
-                <span class="ritual-step-code">STEP 03</span>
-                <strong>2층 1:1 초진 맞이</strong>
-                <span>사전 예약 후 내원하시면 대기 없이 정밀 검진과 대표원장 심층 상담으로 이어집니다.</span>
-              </div>
-            </div>
+          <div class="footer-right-meta">
+            <div>TEL. <a href="${esc(telHref)}">${esc(phone)}</a></div>
+            <div>${esc(coordText)}</div>
           </div>
-        </div>
-      </section>
-
-      <!-- 04. REGIONAL & NATIONAL KTX ACCESS (ACCESSIBLE HAIRLINE TABS) -->
-      <section class="atelier-section reveal-on-scroll" id="regional-directions" aria-label="권역별 및 광역 교통 오시는길 안내">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">04</span>
-          <div>
-            <div class="sec-kicker">REGIONAL &amp; KTX ACCESS INDEX</div>
-            <h2 class="sec-title">출발 권역별 상세 오시는 길</h2>
-          </div>
-          <div class="sec-aside">12개 주요 출발지 · 자가용 및 대중교통</div>
-        </div>
-
-        <div class="reg-tablist" id="loc-regional-tablist" role="tablist" focusgroup="tablist nomemory" aria-label="출발 권역 선택">
-          ${regionalTabsHtml}
-        </div>
-
-        <div id="loc-regional-groups">${regionalGroupsHtml}</div>
-      </section>
-
-      <!-- 05. MEDICAL LAW ARTICLE 45 — EDITORIAL TREATMENT LEDGER -->
-      <section class="atelier-section reveal-on-scroll" id="non-covered-fees" aria-label="비급여 진료비용 안내">
-        <div class="sec-head">
-          <span class="sec-num" aria-hidden="true">05</span>
-          <div>
-            <div class="sec-kicker">MEDICAL LAW ARTICLE 45 · TRANSPARENCY LEDGER</div>
-            <h2 class="sec-title">비급여 진료비용 및 제증명 수수료 안내</h2>
-          </div>
-          <div class="sec-aside" id="loc-fee-updated">최종 고지 기준일 ${esc(info.nonCoveredUpdatedDate || '2026-11-15')}</div>
-        </div>
-
-        <p class="fee-intro">
-          의료법 제45조 및 동법 시행규칙 제42조의2에 의거하여 건강보험 비급여 대상 항목을 투명하게 고지합니다. 실제 처방 및 시술 비용은 증상의 중증도, 체질, 약재 구성(녹용·사향 등)과 치료 기간에 따라 대표원장 1:1 진찰 후 상세히 안내해 드립니다.
-        </p>
-
-        <div class="fee-filter-bar" id="loc-fee-filter-bar" role="group" aria-label="비급여 항목 분류 필터">
-          ${feeFilterHtml}
-        </div>
-
-        <div class="fee-table-wrap" tabindex="0" role="region" aria-labelledby="fee-table-caption">
-          <table class="fee-table">
-            <caption id="fee-table-caption" class="sr-only">바른한의원 대전본점 비급여 진료비용 및 제증명 수수료 안내표</caption>
-            <thead>
-              <tr>
-                <th scope="col">분류</th>
-                <th scope="col">비급여 항목명</th>
-                <th scope="col">기준 · 규격</th>
-                <th scope="col" class="fee-th-price">비용 안내</th>
-                <th scope="col">비고 안내</th>
-              </tr>
-            </thead>
-            <tbody id="loc-fee-tbody">${feeRowsHtml}</tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- 06. QUIET ARCHITECTURAL COLOPHON FOOTER -->
-      <footer class="legal-footer">
-        <div>
-          <span class="footer-brand-name">${esc(info.clinicName)}</span>
-          <span>대표원장 ${esc(info.directorName)} · 사업자등록번호 ${esc(info.businessRegNo)}</span><br>
-          <span>${esc(info.address)}</span>
-        </div>
-        <div class="footer-right-meta">
-          <div>TEL. <a href="${esc(telHref)}">${esc(phone)}</a></div>
-          <div>${esc(coordText)}</div>
-        </div>
-      </footer>
-    </main>
+        </footer>
+      </main>
+    </div>
   </div>
 
   <script>
@@ -2374,26 +2092,26 @@ function buildLocationHtml(info) {
         var now = new Date();
         var kstMs = now.getTime() + (now.getTimezoneOffset() * 60000) + (9 * 3600000);
         var kst = new Date(kstMs);
-        var day = kst.getDay(); // 0=Sun, 1..5=Mon..Fri, 6=Sat
+        var day = kst.getDay();
         var h = kst.getHours();
         var m = kst.getMinutes();
         var mins = h * 60 + m;
         var hh = String(h).padStart(2, '0');
         var mm = String(m).padStart(2, '0');
         var dayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-        clockEl.textContent = 'DAEJEON ' + dayNames[day] + ' ' + hh + ':' + mm + ' KST';
+        clockEl.textContent = 'LIVE · ' + dayNames[day] + ' ' + hh + ':' + mm + ' KST';
 
         statusWrap.classList.remove('is-lunch', 'is-closed', 'is-notice');
 
         if (holidayNotice && holidayNotice.enabled) {
           statusWrap.classList.add('is-notice');
-          statusTxt.textContent = holidayNotice.badge ? (holidayNotice.badge + ' · 하단 공지 확인') : '임시 휴진 공지 확인';
+          statusTxt.textContent = holidayNotice.badge ? (holidayNotice.badge + ' · 우측 공지 확인') : '임시 휴진 공지 확인';
         } else if (day === 0) {
           statusWrap.classList.add('is-closed');
           statusTxt.textContent = '일요일 정기 휴진 · 월요일 09:00 개원';
         } else if (day === 6) {
           if (mins >= 540 && mins < 840) {
-            statusTxt.textContent = '현재 연속 진료 중 · 오늘 14:00 마감';
+            statusTxt.textContent = '현재 토요일 연속 진료 중 · 14:00 마감';
           } else if (mins < 540) {
             statusWrap.classList.add('is-closed');
             statusTxt.textContent = '오늘 토요일 09:00–14:00 연속 진료 예정';
@@ -2418,7 +2136,6 @@ function buildLocationHtml(info) {
           }
         }
 
-        /* Highlight today's row inside consultation hours table */
         var rows = document.querySelectorAll('#loc-hours-list .loc-hour-row');
         rows.forEach(function (row) {
           var dayLabel = (row.querySelector('.loc-hour-day') || {}).textContent || '';
@@ -2430,76 +2147,39 @@ function buildLocationHtml(info) {
         });
       }
 
-      /* 2. Accessible Regional Tabs (hidden="until-found" + beforematch + keyboard arrows) */
-      function initRegionalTabs() {
-        var tablist = document.getElementById('loc-regional-tablist');
-        var groupWrap = document.getElementById('loc-regional-groups');
-        if (!tablist || !groupWrap) return;
+      /* 2. Regional Quick-Jump Active Highlight (All 12 Origins 100% Visible) */
+      function initRegionalJumpSpy() {
+        var bar = document.getElementById('loc-regional-jump-bar');
+        if (!bar) return;
+        var links = Array.prototype.slice.call(bar.querySelectorAll('.reg-jump-link'));
+        if (!links.length) return;
 
-        var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-        var panels = Array.prototype.slice.call(groupWrap.querySelectorAll('[role="tabpanel"]'));
-        if (!tabs.length || !panels.length) return;
-
-        function selectTab(targetTab, shouldScrollTab) {
-          var targetId = targetTab.getAttribute('data-reg-target');
-          tabs.forEach(function (t) {
-            var active = (t === targetTab);
-            t.setAttribute('aria-selected', active ? 'true' : 'false');
-            t.toggleAttribute('focusgroupstart', active);
+        function setActive(id) {
+          links.forEach(function (lnk) {
+            lnk.classList.toggle('is-active', lnk.getAttribute('data-reg-jump') === id);
           });
-          panels.forEach(function (p) {
-            var active = (p.id === targetId);
-            if (active) {
-              p.removeAttribute('hidden');
-              p.setAttribute('tabindex', '0');
-            } else {
-              p.setAttribute('hidden', 'until-found');
-              p.removeAttribute('tabindex');
-            }
-          });
-          if (shouldScrollTab && typeof targetTab.scrollIntoView === 'function') {
-            try {
-              targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-            } catch (e) {}
-          }
         }
 
-        tabs.forEach(function (tab, idx) {
-          tab.onclick = function () {
-            selectTab(tab, true);
-          };
-          tab.onkeydown = function (e) {
-            var nextIdx = idx;
-            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
-            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
-            else if (e.key === 'Home') nextIdx = 0;
-            else if (e.key === 'End') nextIdx = tabs.length - 1;
-            else return;
-            e.preventDefault();
-            tabs[nextIdx].focus();
-            selectTab(tabs[nextIdx], true);
+        links.forEach(function (lnk) {
+          lnk.onclick = function () {
+            setActive(lnk.getAttribute('data-reg-jump'));
           };
         });
 
-        panels.forEach(function (panel) {
-          panel.addEventListener('beforematch', function () {
-            var matchTab = tabs.find(function (t) { return t.getAttribute('data-reg-target') === panel.id; });
-            if (matchTab) selectTab(matchTab, true);
-          });
-        });
-
-        /* Support direct hash deep-links like #reg-ktx-national */
-        function syncFromHash() {
-          var h = (location.hash || '').replace(/^#/, '');
-          if (!h) return;
-          var matchTab = tabs.find(function (t) { return t.getAttribute('data-reg-target') === h; });
-          if (matchTab) selectTab(matchTab, true);
+        if (typeof IntersectionObserver === 'function') {
+          var blocks = document.querySelectorAll('#loc-regional-groups .reg-group-block');
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (ent) {
+              if (ent.isIntersecting && ent.target && ent.target.id) {
+                setActive(ent.target.id);
+              }
+            });
+          }, { rootMargin: '-20% 0px -65% 0px', threshold: 0.05 });
+          blocks.forEach(function (b) { io.observe(b); });
         }
-        window.addEventListener('hashchange', syncFromHash);
-        syncFromHash();
       }
 
-      /* 3. Editorial Non-Covered Fee Category Filter + External Hydrator Guard */
+      /* 3. Editorial Non-Covered Fee Filter + External Hydrator Guard */
       var activeFeeCategory = 'all';
       var isNormalizingFeeDom = false;
 
@@ -2586,7 +2266,7 @@ function buildLocationHtml(info) {
         }
       }
 
-      /* 4. Live Clinic Info Sync (Local API / WordPress REST + Custom Studio Compatible) */
+      /* 4. Live Clinic Info Sync (Local API / WP REST / Studio Compatible) */
       function applyLiveClinicInfo(info) {
         if (!info || typeof info !== 'object') return;
         window.CLINIC_TEMPLATE_CONFIG = Object.assign({}, window.CLINIC_TEMPLATE_CONFIG || {}, info);
@@ -2658,22 +2338,22 @@ function buildLocationHtml(info) {
 
         if (Array.isArray(info.regionalDirections) && info.regionalDirections.length) {
           var rg = document.getElementById('loc-regional-groups');
-          var tList = document.getElementById('loc-regional-tablist');
+          var jBar = document.getElementById('loc-regional-jump-bar');
           var shortMap = {
             'daejeon-city': '대전 시내권',
             'chungcheong-ic': '충청 · 광역 IC',
             'ktx-national': '전국 KTX · SRT'
           };
-          if (tList) {
-            tList.innerHTML = info.regionalDirections.map(function (g, idx) {
+          if (jBar) {
+            jBar.innerHTML = info.regionalDirections.map(function (g, idx) {
               var gid = escH(g.groupId || ('group-' + idx));
               var cnt = Array.isArray(g.routes) ? g.routes.length : 0;
               var lbl = shortMap[g.groupId] || g.badge || g.title || ('권역 ' + (idx + 1));
               var num = String(idx + 1).padStart(2, '0');
-              return '<button type="button" class="reg-tab-btn" role="tab" id="tab-reg-' + gid + '" data-reg-target="reg-' + gid + '" aria-selected="' + (idx === 0 ? 'true' : 'false') + '"' + (idx === 0 ? ' focusgroupstart' : '') + '>' +
-                '<span class="reg-tab-num">' + num + '</span>' +
-                '<span class="reg-tab-label">' + escH(lbl) + '</span>' +
-                '<span class="reg-tab-count">' + cnt + '</span></button>';
+              return '<a class="reg-jump-link' + (idx === 0 ? ' is-active' : '') + '" href="#reg-' + gid + '" data-reg-jump="reg-' + gid + '">' +
+                '<span class="reg-jump-num">' + num + '</span>' +
+                '<span class="reg-jump-label">' + escH(lbl) + '</span>' +
+                '<span class="reg-jump-cnt">' + cnt + '</span></a>';
             }).join('');
           }
           if (rg) {
@@ -2687,13 +2367,12 @@ function buildLocationHtml(info) {
                   '<div class="reg-route-row"><span class="reg-mode-tag reg-mode-transit">대중교통</span><p>' + escH(r.transit) + '</p></div>' +
                   '</div></article>';
               }).join('');
-              return '<div class="reg-group-block" id="reg-' + gid + '" role="tabpanel" aria-labelledby="tab-reg-' + gid + '"' + (idx === 0 ? ' tabindex="0"' : ' hidden="until-found"') + '>' +
-                '<div class="reg-panel-inner">' +
+              return '<div class="reg-group-block" id="reg-' + gid + '">' +
                 '<div class="reg-group-head"><div class="reg-group-title-wrap"><span class="reg-group-badge">' + escH(g.badge) + '</span><h3 class="reg-group-title">' + escH(g.title) + '</h3></div><p class="reg-group-summary">' + escH(g.summary || '') + '</p></div>' +
-                '<div class="reg-route-grid">' + cards + '</div></div></div>';
+                '<div class="reg-route-grid">' + cards + '</div></div>';
             }).join('');
           }
-          initRegionalTabs();
+          initRegionalJumpSpy();
         }
       }
 
@@ -2701,7 +2380,7 @@ function buildLocationHtml(info) {
       setInterval(function () {
         updateLiveClinicPulse(window.CLINIC_TEMPLATE_CONFIG && window.CLINIC_TEMPLATE_CONFIG.holidayNotice);
       }, 60000);
-      initRegionalTabs();
+      initRegionalJumpSpy();
       initFeeFilters();
       normalizeFeeRowsDom();
       installExternalSyncGuards();
@@ -2737,7 +2416,7 @@ function run() {
   const html = buildLocationHtml(info);
   const outPath = path.join(dir, 'location.html');
   fs.writeFileSync(outPath, html, 'utf8');
-  console.log('[build-location-page] Generated location.html (' + html.length + ' bytes) & synced clinic-template-config.js');
+  console.log('[build-location-page] Generated Concept B location.html (' + html.length + ' bytes) & synced clinic-template-config.js');
 }
 
 if (require.main === module) {
