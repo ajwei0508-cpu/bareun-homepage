@@ -501,6 +501,8 @@
     style.textContent = [
       /* Hide internal Custom Studio menu button across local preview & live clinic pages */
       '#btn-open-detail-studio, #header a#btn-open-detail-studio, #header .header-studio-btn, .header-studio-btn { display: none !important; visibility: hidden !important; pointer-events: none !important; }',
+      /* Keep bottom-left GEO summary pill clear of left sidebar HUD widget on Desktop detail pages */
+      '@media (min-width: 1025px) { body:has(#project-details-meta) #bareun-geo-ssr-top-dossier:not(.is-open) { left: calc(var(--left-col-width, 455px) + 18px) !important; bottom: 10px !important; } }',
 
       /* PHASE 1: Cross-Document View Transitions (Zero-JS MPA Silk Dissolve) */
       '@view-transition { navigation: auto; }',
