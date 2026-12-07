@@ -10,6 +10,9 @@ const imageDims = fs.existsSync(dimsPath) ? JSON.parse(fs.readFileSync(dimsPath,
 const visitTrackerCode = fs.existsSync(path.join(dir, 'visit-tracker.js'))
   ? fs.readFileSync(path.join(dir, 'visit-tracker.js'), 'utf8')
   : '';
+const luxuryMotionCode = fs.existsSync(path.join(dir, 'bareun-luxury-motion.js'))
+  ? fs.readFileSync(path.join(dir, 'bareun-luxury-motion.js'), 'utf8')
+  : '';
 const clinicConfigCode = fs.existsSync(path.join(dir, 'clinic-template-config.js'))
   ? fs.readFileSync(path.join(dir, 'clinic-template-config.js'), 'utf8')
   : '';
@@ -79,6 +82,9 @@ function enrichStandaloneHtml(rawHtml, seoKey, srcFile) {
   let html = rawHtml;
   if (srcFile === 'lifting-compare.html' && !html.includes('visit-tracker.js')) {
     html = html.replace('</body>', '  <script src="visit-tracker.js"></script>\r\n</body>');
+  }
+  if (luxuryMotionCode && !html.includes('bareun-luxury-motion.js') && /<\/body>/i.test(html)) {
+    html = html.replace(/<\/body>/i, '  <script src="bareun-luxury-motion.js"></script>\r\n</body>');
   }
 
   // 1. Replace SEO tags in <head> with Single Source of Truth
@@ -252,6 +258,7 @@ function rewriteAssetsForWP(html, label) {
     // Inline local JS configs first so zero external raw.githubusercontent.com JS requests happen
     .replace(/<script\s+src="clinic-template-config\.js"><\/script>/gi, () => clinicConfigCode ? `<script>\n${clinicConfigCode}\n</script>` : '')
     .replace(/<script\s+src="visit-tracker\.js"><\/script>/gi, () => visitTrackerCode ? `<script>\n${visitTrackerCode}\n</script>` : '')
+    .replace(/<script\s+src="bareun-luxury-motion\.js"><\/script>/gi, () => luxuryMotionCode ? `<script>\n${luxuryMotionCode}\n</script>` : '')
     .replace(/<script\s+src="soften-ko\.js"><\/script>/gi, () => softenKoCode ? `<script>\n${softenKoCode}\n</script>` : '')
     // Rewrite image & asset paths to compressed <92KB WebP on GitHub Raw CDN (supports optional JSON whitespace)
     .replace(new RegExp("(src|img|imgSrc|before|after|beforeImg|afterImg)\\s*:\\s*'(" + assetPrefix + "[^']+)'", 'g'), (_, k, p) => `${k}: '${toGhWebpOrRaw(p)}'`)
