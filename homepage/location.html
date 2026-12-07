@@ -143,11 +143,11 @@
       background: var(--rail-bg);
       color: var(--rail-ink);
       border-right: 1px solid rgba(200, 167, 102, 0.22);
-      padding: 26px 34px 28px;
+      padding: 20px 32px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 12px;
       z-index: 60;
     }
 
@@ -232,9 +232,9 @@
     }
 
     .map-frame-wrap {
-      margin-top: 14px;
+      margin-top: 12px;
       border: 1px solid var(--rail-rule-strong);
-      height: clamp(196px, 26vh, 268px);
+      height: clamp(174px, 22.5vh, 236px);
       background: var(--rail-surface);
       overflow: hidden;
     }
@@ -302,7 +302,7 @@
       color: #171614;
     }
 
-    /* Monochrome 4-App Navigation Dock inside Rail */
+    /* Luxury Enamel Crest 4-App Brand Icon Dock inside Rail */
     .nav-app-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -315,14 +315,15 @@
       border: 0;
       border-right: 1px solid var(--rail-rule);
       background: transparent;
-      padding: 13px 6px 12px;
+      padding: 10px 6px 9px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 5px;
       cursor: pointer;
       text-align: center;
-      transition: background-color 0.25s var(--ease-atelier);
+      transition: background-color 0.25s var(--ease-atelier), transform 0.18s ease;
     }
 
     .nav-app-btn:last-child {
@@ -343,7 +344,7 @@
 
     .nav-app-btn:hover,
     .nav-app-btn:focus-visible {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .nav-app-btn:hover::after,
@@ -351,26 +352,71 @@
       transform: scaleX(1);
     }
 
+    .nav-app-btn:active {
+      transform: scale(0.975);
+    }
+
+    .nav-app-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(245, 241, 232, 0.22);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      filter: saturate(0.92) brightness(0.97);
+      transition: transform 0.25s var(--ease-atelier), filter 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .nav-app-btn:hover .nav-app-icon,
+    .nav-app-btn:focus-visible .nav-app-icon {
+      transform: translateY(-1px);
+      filter: saturate(1.04) brightness(1.02);
+      border-color: var(--gold);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+    }
+
+    .nav-icon-naver {
+      background: #03C75A;
+      color: #FFFFFF;
+    }
+
+    .nav-icon-google {
+      background: #FAF7F1;
+    }
+
+    .nav-icon-tmap {
+      background: linear-gradient(135deg, #FF2D55 0%, #6E3AFF 54%, #00C7BE 100%);
+      color: #FFFFFF;
+    }
+
+    .nav-icon-kakao {
+      background: #F6DF19;
+    }
+
     .nav-app-meta strong {
       display: block;
       font-size: 12px;
       font-weight: 500;
       color: var(--rail-ink);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      line-height: 1.25;
     }
 
     .nav-app-meta span {
       display: block;
       font-family: var(--font-mono);
       font-size: 9px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: var(--gold);
       margin-top: 2px;
     }
 
     /* Consultation Hours inside Rail */
     .loc-hours-card {
-      padding: 14px 0 4px;
+      padding: 10px 0 2px;
     }
 
     .hours-kicker {
@@ -381,7 +427,7 @@
       font-size: 10px;
       letter-spacing: 0.1em;
       color: var(--rail-muted);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       text-transform: uppercase;
     }
 
@@ -390,7 +436,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 10px;
-      padding: 9px 0;
+      padding: 7px 0;
       border-bottom: 1px solid var(--rail-rule);
       transition: padding-left 0.2s ease;
     }
@@ -1437,11 +1483,12 @@
         overflow: visible;
         border-right: 0;
         border-bottom: 1px solid rgba(200, 167, 102, 0.25);
-        padding: 22px 20px 24px;
+        padding: 18px 18px 22px;
+        gap: 14px;
       }
 
       .map-frame-wrap {
-        height: 260px;
+        height: 215px;
       }
 
       .ed-header-inner {
@@ -1497,18 +1544,42 @@
 
       .nav-app-grid {
         grid-template-columns: repeat(2, 1fr);
-      }
-
-      .nav-app-btn {
+        gap: 8px;
+        padding: 12px 0;
         border-bottom: 1px solid var(--rail-rule);
       }
 
-      .nav-app-btn:nth-child(2n) {
-        border-right: 0;
+      .nav-app-btn {
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        gap: 11px;
+        min-height: 58px;
+        padding: 10px 12px;
+        border: 1px solid var(--rail-rule);
+        border-right: 1px solid var(--rail-rule) !important;
+        border-bottom: 1px solid var(--rail-rule) !important;
+        background: rgba(255, 255, 255, 0.04);
       }
 
-      .nav-app-btn:nth-child(n+3) {
-        border-bottom: 0;
+      .nav-app-btn:active {
+        border-color: var(--gold) !important;
+        background: rgba(200, 167, 102, 0.14);
+      }
+
+      .nav-app-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+
+      .nav-app-meta strong {
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .nav-app-meta span {
+        font-size: 9.5px;
       }
 
       .reserve-3btn-grid {
@@ -1598,27 +1669,55 @@
           </button>
         </div>
 
-        <!-- 4 Brand One-Click Auto-Navigation Dock -->
+        <!-- 4 Brand One-Click Auto-Navigation Dock (Luxury Enamel Crest SVG Icons) -->
         <div class="nav-app-grid" role="group" aria-label="4대 지도 앱 원클릭 길안내">
-          <button type="button" class="nav-app-btn" style="--nav-accent:#03C75A;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('naver')">
+          <button type="button" class="nav-app-btn" style="--nav-accent:#03C75A;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('naver')" aria-label="네이버지도로 길안내 시작">
+            <span class="nav-app-icon nav-icon-naver" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M5 4.5h4.3l5.4 7.8V4.5H19v15h-4.3L9.3 11.7v7.8H5v-15z" fill="#FFFFFF"/>
+              </svg>
+            </span>
             <span class="nav-app-meta">
               <strong>네이버지도</strong>
               <span>NAVER ↗</span>
             </span>
           </button>
-          <button type="button" class="nav-app-btn" style="--nav-accent:#60A5FA;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('google')">
+
+          <button type="button" class="nav-app-btn" style="--nav-accent:#60A5FA;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('google')" aria-label="구글지도로 길안내 시작">
+            <span class="nav-app-icon nav-icon-google" aria-hidden="true">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 5.25 7.5 12.5 7.5 12.5s7.5-7.25 7.5-12.5C19.5 5.36 16.14 2 12 2z" fill="#EA4335"/>
+                <path d="M12 2C7.86 2 4.5 5.36 4.5 9.5c0 1.78.64 3.42 1.7 4.7L15.8 4.6A7.46 7.46 0 0 0 12 2z" fill="#4285F4"/>
+                <path d="M15.8 4.6L12 9.5l5.8 4.7A7.46 7.46 0 0 0 19.5 9.5c0-1.9-.71-3.63-1.88-4.95L15.8 4.6z" fill="#FBBC05"/>
+                <path d="M6.2 14.2C8.08 17.55 12 22 12 22s2.15-2.08 4.18-4.88L8.8 9.75l-2.6 4.45z" fill="#34A853"/>
+                <circle cx="12" cy="9.5" r="3.1" fill="#FFFFFF"/>
+              </svg>
+            </span>
             <span class="nav-app-meta">
               <strong>구글지도</strong>
               <span>GOOGLE ↗</span>
             </span>
           </button>
-          <button type="button" class="nav-app-btn" style="--nav-accent:#A78BFA;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('tmap')">
+
+          <button type="button" class="nav-app-btn" style="--nav-accent:#A78BFA;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('tmap')" aria-label="티맵 내비게이션 시작">
+            <span class="nav-app-icon nav-icon-tmap" aria-hidden="true">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+                <path d="M4.5 6h15v3.4h-5.6V19h-3.8V9.4H4.5V6z" fill="#FFFFFF"/>
+              </svg>
+            </span>
             <span class="nav-app-meta">
               <strong>티맵</strong>
               <span>TMAP ↗</span>
             </span>
           </button>
-          <button type="button" class="nav-app-btn" style="--nav-accent:#FACC15;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('kakao')">
+
+          <button type="button" class="nav-app-btn" style="--nav-accent:#F6DF19;" onclick="window.launchBareunMapNav && window.launchBareunMapNav('kakao')" aria-label="카카오맵으로 길안내 시작">
+            <span class="nav-app-icon nav-icon-kakao" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.5C7.58 2.5 4 6.08 4 10.5c0 5.55 8 11 8 11s8-5.45 8-11c0-4.42-3.58-8-8-8z" fill="#1866FF"/>
+                <circle cx="12" cy="10.2" r="3.2" fill="#F6DF19"/>
+              </svg>
+            </span>
             <span class="nav-app-meta">
               <strong>카카오맵</strong>
               <span>KAKAO ↗</span>
