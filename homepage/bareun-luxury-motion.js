@@ -499,6 +499,9 @@
     var style = document.createElement('style');
     style.id = 'bareun-luxury-motion-css';
     style.textContent = [
+      /* Hide internal Custom Studio menu button across local preview & live clinic pages */
+      '#btn-open-detail-studio, #header a#btn-open-detail-studio, #header .header-studio-btn, .header-studio-btn { display: none !important; visibility: hidden !important; pointer-events: none !important; }',
+
       /* PHASE 1: Cross-Document View Transitions (Zero-JS MPA Silk Dissolve) */
       '@view-transition { navigation: auto; }',
       '::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.34s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }',

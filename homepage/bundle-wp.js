@@ -23,7 +23,7 @@ const softenKoCode = fs.existsSync(path.join(dir, 'soften-ko.js'))
 const wpReset = [
   '',
   '/* WORDPRESS & ASTRA THEME CONTAINER RESET */',
-  '.site-header, .site-footer, #masthead, #colophon, .entry-header, .ast-mobile-header-wrap, .ast-main-header-wrap, .ast-breadcrumbs-wrapper, .post-thumb, .post-thumb-img-content, .ast-single-post-order, #ast-scroll-top { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+  '.site-header, .site-footer, #masthead, #colophon, .entry-header, .ast-mobile-header-wrap, .ast-main-header-wrap, .ast-breadcrumbs-wrapper, .post-thumb, .post-thumb-img-content, .ast-single-post-order, #ast-scroll-top, #btn-open-detail-studio, .header-studio-btn { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
   '.entry-content > style, .entry-content > script, .entry-content > link, .entry-content > p:empty, .entry-content > br { display: none !important; margin: 0 !important; padding: 0 !important; height: 0 !important; }',
   '.entry-content > *, .ast-page-builder-template .entry-content[data-ast-blocks-layout] > * { margin-top: 0 !important; margin-bottom: 0 !important; }',
   '.entry-content a, .ast-container a, .site-content a { text-decoration: none !important; }',
@@ -255,6 +255,8 @@ function rewriteAssetsForWP(html, label) {
   const pageSlugUnion = '(' + Array.from(new Set(baseSlugs.concat(extraSlugs))).join('|') + ')';
 
   let out = html
+    // Strip internal local-only Custom Studio button from live WordPress bundles
+    .replace(/<a\b[^>]*id=["']btn-open-detail-studio["'][^>]*>[\s\S]*?<\/a>/gi, '')
     // Inline local JS configs first so zero external raw.githubusercontent.com JS requests happen
     .replace(/<script\s+src="clinic-template-config\.js"><\/script>/gi, () => clinicConfigCode ? `<script>\n${clinicConfigCode}\n</script>` : '')
     .replace(/<script\s+src="visit-tracker\.js"><\/script>/gi, () => visitTrackerCode ? `<script>\n${visitTrackerCode}\n</script>` : '')
