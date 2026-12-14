@@ -23,6 +23,8 @@
   let isMasterAuthenticated = false;
   let activeLocationTab = 'location';
   let activeMasterTab = 'overview';
+  let healthReportCache = null;
+  let healthReportLoading = false;
   let sessionAttribution = { referrer: '', landingSearch: '', aiHint: '', platform: '', aiEngine: '' };
 
   function initSessionAttribution() {
@@ -953,6 +955,87 @@
         box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
       }
 
+      .bv-health-table-wrap {
+        overflow: auto;
+        max-inline-size: 100%;
+        max-block-size: min(400px, 60vh);
+        container-type: inline-size;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        background: #FFFFFF;
+      }
+      .bv-health-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 12px;
+        --label-2: "발행일";
+        --label-3: "분량";
+        --label-4: "검수";
+      }
+      .bv-health-table caption {
+        text-align: left;
+        padding: 10px 12px 6px;
+        font-size: 12px;
+        font-weight: 800;
+        color: #334155;
+      }
+      .bv-health-table thead {
+        position: sticky;
+        inset-block-start: 0;
+        z-index: 1;
+        background: #F8FAFC;
+      }
+      .bv-health-table th, .bv-health-table td {
+        padding: 9px 11px;
+        border-bottom: 1px solid #E2E8F0;
+        text-align: left;
+        vertical-align: middle;
+      }
+      .bv-health-table tbody th {
+        position: sticky;
+        inset-inline-start: 0;
+        background: #FFFFFF;
+        font-weight: 700;
+        color: #0F172A;
+      }
+      @container (width < 580px) {
+        .bv-health-table, .bv-health-table thead, .bv-health-table tbody,
+        .bv-health-table tr, .bv-health-table th, .bv-health-table td {
+          display: block;
+        }
+        .bv-health-table thead {
+          display: none;
+        }
+        .bv-health-table tr {
+          margin-block-end: 10px;
+          border: 1px solid #CBD5E1;
+          border-radius: 10px;
+          overflow: hidden;
+        }
+        .bv-health-table tbody th {
+          position: sticky;
+          inset-block-start: 0;
+          z-index: 2;
+          background: #F1F5F9;
+        }
+        .bv-health-table td:nth-child(2)::before {
+          content: var(--label-2) ": ";
+          font-weight: 800;
+          color: #475569;
+        }
+        .bv-health-table td:nth-child(3)::before {
+          content: var(--label-3) ": ";
+          font-weight: 800;
+          color: #475569;
+        }
+        .bv-health-table td:nth-child(4)::before {
+          content: var(--label-4) ": ";
+          font-weight: 800;
+          color: #475569;
+        }
+      }
+
       .bv-hour-bars {
         display: grid;
         grid-template-columns: repeat(24, 1fr);
@@ -1812,8 +1895,81 @@
     return latestStats;
   }
 
+  async function loadBareunHealthPostReport(force) {
+    if (healthReportLoading) return healthReportCache;
+    if (healthReportCache && !force) return healthReportCache;
+    healthReportLoading = true;
+    try {
+      const tok = getAuthToken();
+      const hdr = tok ? { 'Accept': 'application/json', 'X-Bareun-Token': tok } : { 'Accept': 'application/json' };
+      const [postsRes, qnaRes] = await Promise.all([
+        fetch('/wp-json/wp/v2/posts?per_page=10&_fields=id,date,link,title,content&_t=' + Date.now(), { cache: 'no-store' }),
+        fetch('/wp-json/bareun/v1/qna?part=all&_t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin', headers: hdr })
+      ]);
+      const totalPosts = Number(postsRes.headers.get('X-WP-Total') || 0);
+      const rawPosts = postsRes.ok ? await postsRes.json() : [];
+      const qnaData = qnaRes.ok ? await qnaRes.json() : {};
+      const forbiddenRx = /(100%\s*완치|무조건\s*완치|부작용\s*전혀\s*없|최고의\s*명의)/;
+      const posts = (Array.isArray(rawPosts) ? rawPosts : []).map(function (p) {
+        const html = String((p.content && p.content.rendered) || '');
+        const plain = html.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+        const title = String((p.title && p.title.rendered) || '').replace(/&#8211;/g, '–').replace(/&#038;/g, '&').replace(/<[^>]+>/g, '').trim();
+        return {
+          id: p.id,
+          date: String(p.date || '').slice(0, 10),
+          dateTime: String(p.date || '').slice(0, 16).replace('T', ' '),
+          title: title,
+          link: p.link || '#',
+          charLen: plain.length,
+          has042: /042-\d{3,4}-\d{4}/.test(html),
+          hasLawRisk: forbiddenRx.test(plain)
+        };
+      });
+      let daysSince = null;
+      if (posts[0] && posts[0].date) {
+        const ms = Date.parse(posts[0].date + 'T00:00:00+09:00');
+        if (!isNaN(ms)) daysSince = Math.max(0, Math.floor((Date.now() - ms) / 86400000));
+      }
+      const qnaItems = Array.isArray(qnaData.items) ? qnaData.items : [];
+      const waitingQnas = qnaItems.filter(function (q) { return q.status !== 'answered'; });
+      healthReportCache = {
+        fetchedAt: new Date().toLocaleTimeString('ko-KR'),
+        totalPosts: totalPosts || posts.length,
+        daysSinceLastPost: daysSince,
+        posts: posts,
+        waitingQnaCount: waitingQnas.length,
+        waitingQnaFirst: waitingQnas[0] || null
+      };
+    } catch (e) {
+      healthReportCache = healthReportCache || { error: true, totalPosts: 0, daysSinceLastPost: null, posts: [], waitingQnaCount: 0 };
+    } finally {
+      healthReportLoading = false;
+      if (activeMasterTab === 'health_report' && latestStats) {
+        renderVisitModalContent(latestStats);
+      }
+    }
+    return healthReportCache;
+  }
+
+  window.refreshBareunHealthReportTab = async function () {
+    await loadBareunHealthPostReport(true);
+    showBareunToast('📰 건강글 발행 · 노출 리포트를 최신 실서버 데이터로 갱신했습니다.');
+  };
+
+  window.copyBareunHealthReportSms = function () {
+    const el = document.getElementById('bv-health-sms-preview');
+    const txt = el ? el.textContent : '';
+    if (!txt) return;
+    navigator.clipboard.writeText(txt).then(function () {
+      showBareunToast('📋 건강글 · 노출 요약 리포트를 클립보드에 복사했습니다.');
+    }).catch(function () {});
+  };
+
   window.switchBareunMasterAnalyticsTab = function (tab) {
     activeMasterTab = tab || 'overview';
+    if (activeMasterTab === 'health_report' && !healthReportCache) {
+      loadBareunHealthPostReport(false);
+    }
     renderVisitModalContent(latestStats);
   };
 
@@ -1925,6 +2081,7 @@
     const tabsNavHtml =
       '<div class="bv-master-tabs">' +
         '<button type="button" class="bv-mtab-btn' + (activeMasterTab === 'overview' ? ' active' : '') + '" onclick="window.switchBareunMasterAnalyticsTab(\'overview\')">📊 종합 · 시간대 · 플랫폼</button>' +
+        '<button type="button" class="bv-mtab-btn' + (activeMasterTab === 'health_report' ? ' active' : '') + '" onclick="window.switchBareunMasterAnalyticsTab(\'health_report\')">📰 건강글 · 노출 리포트</button>' +
         '<button type="button" class="bv-mtab-btn' + (activeMasterTab === 'geo_ai' ? ' active' : '') + '" onclick="window.switchBareunMasterAnalyticsTab(\'geo_ai\')">🤖 GEO AI 검색 · 봇 분석</button>' +
         '<button type="button" class="bv-mtab-btn' + (activeMasterTab === 'keywords_demo' ? ' active' : '') + '" onclick="window.switchBareunMasterAnalyticsTab(\'keywords_demo\')">🔍 키워드 · 연령 · 성별</button>' +
         '<button type="button" class="bv-mtab-btn' + (activeMasterTab === 'conversions_ip' ? ' active' : '') + '" onclick="window.switchBareunMasterAnalyticsTab(\'conversions_ip\')">🎯 예약 전환 · 실시간 IP</button>' +
@@ -2047,6 +2204,117 @@
             '<div class="bv-chip-list">' + devsHtml + '</div>' +
           '</div>' +
         '</div>';
+    }
+
+    // =========================================================================
+    // TAB 1.5: HEALTH POST AUTOPUBLISH & SEO/GEO EXPOSURE REPORT
+    // =========================================================================
+    else if (activeMasterTab === 'health_report') {
+      if (!healthReportCache && !healthReportLoading) {
+        loadBareunHealthPostReport(false);
+      }
+      const hr = healthReportCache;
+      const byBot = Array.isArray(botStats.byBot) ? botStats.byBot : [];
+      const getBotCnt = function (kw) {
+        const f = byBot.find(function (b) { return String(b.bot || '').toLowerCase().indexOf(kw) >= 0; });
+        return f ? Number(f.total || 0) : 0;
+      };
+      const platArr = Array.isArray(stats.platforms) ? stats.platforms : [];
+      const getPlatCnt = function (kw) {
+        const f = platArr.find(function (p) { return String(p.platform || '').indexOf(kw) >= 0; });
+        return f ? Number(f.count || 0) : 0;
+      };
+      const healthTopPages = (Array.isArray(stats.topPages) ? stats.topPages : []).filter(function (tp) {
+        return String(tp.slug || '').indexOf('health-note') === 0 || tp.slug === 'body-explorer';
+      }).slice(0, 6);
+
+      if (!hr) {
+        tabPaneHtml = '<div class="bv-panel" style="text-align:center;padding:32px;font-weight:800;color:#475569;">📰 실서버 건강글 발행 기록 및 노출 지표를 집계 중입니다...</div>';
+      } else {
+        const days = hr.daysSinceLastPost;
+        const postHealthOk = days !== null && days <= 3;
+        const lawIssues = (hr.posts || []).filter(function (p) { return p.hasLawRisk || p.has042; }).length;
+        const latestP = hr.posts && hr.posts[0];
+        const smsSummaryText = [
+          '[바른한의원 건강글·노출 리포트]',
+          '■ 발행: 총 ' + hr.totalPosts + '편 (최근 ' + (latestP ? latestP.date : '-') + ' · ' + (days !== null ? days + '일 전' : '-') + ')',
+          latestP ? ('  └ ' + latestP.title) : '',
+          '■ 크롤링: AI·검색봇 누적 ' + fmtNum(botStats.totalHits) + '회 (오늘 +' + fmtNum(botStats.todayHits) + ' / Yeti ' + getBotCnt('yeti') + ' · Bing ' + getBotCnt('bingbot') + ' · ChatGPT ' + getBotCnt('oai-searchbot') + ')',
+          '■ 유입: 오늘 ' + fmtNum(stats.todayPv) + 'PV · 7일 ' + fmtNum(stats.weekPv) + 'PV (네이버 ' + getPlatCnt('네이버 통합검색') + ' · 구글 ' + getPlatCnt('구글 검색') + ' · AI ' + fmtNum(geoAi.totalHumanVisits) + ')',
+          '■ 검수: 의료법·구042 위반 ' + lawIssues + '건 · 미답변 Q&A ' + hr.waitingQnaCount + '건'
+        ].filter(Boolean).join('\n');
+
+        const rowsHtml = (hr.posts || []).map(function (p) {
+          const clean = !p.hasLawRisk && !p.has042;
+          return '<tr>' +
+            '<th scope="row"><a href="' + escHtml(p.link) + '" target="_blank" rel="noopener noreferrer" style="color:#0F172A;text-decoration:underline;">' + escHtml(p.title) + '</a></th>' +
+            '<td>' + escHtml(p.dateTime) + '</td>' +
+            '<td>' + fmtNum(p.charLen) + '자</td>' +
+            '<td>' + (clean ? '<span style="background:#DCFCE7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">청정 통과</span>' : '<span style="background:#FEE2E2;color:#991B1B;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;">점검 필요</span>') + '</td>' +
+          '</tr>';
+        }).join('');
+
+        tabPaneHtml =
+          '<div class="bv-panel">' +
+            '<div class="bv-panel-head">' +
+              '<span class="bv-panel-title">📰 2일 자동포스팅 건강글 · SEO/GEO 실측 성적표</span>' +
+              '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+                '<button type="button" onclick="window.copyBareunHealthReportSms()" style="padding:6px 12px;border-radius:999px;border:1px solid #C5A059;background:#FAF5EA;color:#855B16;font-size:11.5px;font-weight:800;cursor:pointer;">📋 요약 리포트 복사</button>' +
+                '<button type="button" onclick="window.refreshBareunHealthReportTab()" style="padding:6px 12px;border-radius:999px;border:1px solid #2D5A43;background:#E8F2EC;color:#2D5A43;font-size:11.5px;font-weight:800;cursor:pointer;">🔄 실서버 재점검</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px;">' +
+              '<div style="padding:12px 14px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;">' +
+                '<div style="font-size:11px;font-weight:800;color:#64748B;">누적 발행 건강글</div>' +
+                '<div style="font-size:21px;font-weight:900;color:#0F172A;margin-top:3px;">' + fmtNum(hr.totalPosts) + '편</div>' +
+                '<div style="font-size:11px;color:#047857;font-weight:700;">최근 발행: ' + escHtml(latestP ? latestP.date : '-') + '</div>' +
+              '</div>' +
+              '<div style="padding:12px 14px;border-radius:12px;background:' + (postHealthOk ? '#ECFDF5' : '#FEF2F2') + ';border:1px solid ' + (postHealthOk ? '#A7F3D0' : '#FECACA') + ';">' +
+                '<div style="font-size:11px;font-weight:800;color:#64748B;">2일 자동발행 주기</div>' +
+                '<div style="font-size:21px;font-weight:900;color:' + (postHealthOk ? '#065F46' : '#991B1B') + ';margin-top:3px;">' + (days !== null ? (days + '일 전') : '확인') + '</div>' +
+                '<div style="font-size:11px;font-weight:700;color:' + (postHealthOk ? '#047857' : '#B91C1C') + ';">' + (postHealthOk ? '✅ 정상 순환 중' : '🚨 3일 초과 점검 필요') + '</div>' +
+              '</div>' +
+              '<div style="padding:12px 14px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;">' +
+                '<div style="font-size:11px;font-weight:800;color:#64748B;">검색·AI 봇 크롤링</div>' +
+                '<div style="font-size:21px;font-weight:900;color:#1D4ED8;margin-top:3px;">' + fmtNum(botStats.totalHits) + '회</div>' +
+                '<div style="font-size:11px;color:#475569;font-weight:700;">오늘 +' + fmtNum(botStats.todayHits) + ' · Yeti ' + getBotCnt('yeti') + ' · Bing ' + getBotCnt('bingbot') + '</div>' +
+              '</div>' +
+              '<div style="padding:12px 14px;border-radius:12px;background:' + (hr.waitingQnaCount === 0 ? '#ECFDF5' : '#FFF1F2') + ';border:1px solid ' + (hr.waitingQnaCount === 0 ? '#A7F3D0' : '#FECDD3') + ';">' +
+                '<div style="font-size:11px;font-weight:800;color:#64748B;">미답변 1:1 Q&amp;A</div>' +
+                '<div style="font-size:21px;font-weight:900;color:' + (hr.waitingQnaCount === 0 ? '#065F46' : '#BE123C') + ';margin-top:3px;">' + hr.waitingQnaCount + '건</div>' +
+                '<div style="font-size:11px;font-weight:700;"><a href="/body-explorer/?tab=qna" style="color:#1D4ED8;text-decoration:underline;">Q&amp;A 바로가기 ↗</a></div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div tabindex="0" role="region" aria-labelledby="bv-health-table-caption" class="bv-health-table-wrap">' +
+              '<table class="bv-health-table">' +
+                '<caption id="bv-health-table-caption">최근 2일 자동포스팅 발행 건강글 10편 (의료법·구042 자동 검수)</caption>' +
+                '<thead><tr><th scope="col">건강글 제목</th><th scope="col">발행 시각</th><th scope="col">분량</th><th scope="col">검수</th></tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>' +
+            '</div>' +
+
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px;">' +
+              '<div style="padding:13px 15px;border-radius:12px;background:#F8FAFC;border:1px solid #E2E8F0;">' +
+                '<div style="font-size:12px;font-weight:800;color:#0F172A;margin-bottom:8px;">🔥 건강글 · 인체모형 실유입 TOP</div>' +
+                (healthTopPages.length
+                  ? healthTopPages.map(function (tp) {
+                      return '<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed #E2E8F0;font-size:11.5px;">' +
+                        '<span style="color:#334155;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escHtml(tp.title || tp.slug) + '</span>' +
+                        '<strong style="color:#0F172A;white-space:nowrap;">' + fmtNum(tp.pv) + ' PV</strong>' +
+                      '</div>';
+                    }).join('')
+                  : '<div style="font-size:12px;color:#64748B;">건강글 유입 집계 중입니다.</div>') +
+                '<div style="margin-top:8px;font-size:11px;color:#475569;">GSC 연동: <code>' + escHtml(extCfg.gscSiteUrl || 'https://www.bareunhaniwon.com/') + '</code> (' + (kwObj.gscKeywords ? kwObj.gscKeywords.length : 0) + '개 키워드)</div>' +
+              '</div>' +
+              '<div style="padding:13px 15px;border-radius:12px;background:#111815;border:1px solid #C5A059;color:#F5F1E8;">' +
+                '<div style="font-size:12px;font-weight:800;color:#E5C67E;margin-bottom:7px;">📱 원장님 휴대폰(010-5631-1275) 문자 보고 미리보기</div>' +
+                '<pre id="bv-health-sms-preview" style="margin:0;white-space:pre-wrap;font-family:inherit;font-size:11.5px;line-height:1.55;color:#E2E8F0;">' + escHtml(smsSummaryText) + '</pre>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
     }
 
     // =========================================================================
