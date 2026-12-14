@@ -4,87 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>BAREUN DIGITAL TOWER — 바른한의원 AI 홈페이지 본사 관제실</title>
+  <title>바른한의원 AI 본사 · BAREUN DIGITAL TOWER (7F 통합 가상 기업빌딩)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --sky-top: #070C0A;
-      --sky-mid: #0E1915;
-      --sky-low: #14231D;
-      --steel: #182821;
-      --steel-elev: #1E3229;
-      --glass: rgba(24, 40, 33, 0.78);
+      --bg-night: #080E0C;
+      --bg-panel: #101B16;
+      --bg-card: #15241E;
+      --hanji: #F5F1E8;
+      --hanji-soft: #EDE7DA;
+      --hanji-ink: #161816;
+      --hanji-muted: #5C5F5B;
+      --hanji-rule: rgba(22, 24, 22, 0.14);
       --brass: #C8A766;
-      --brass-bright: #E2C687;
-      --brass-line: rgba(200, 167, 102, 0.28);
-      --brass-soft: rgba(200, 167, 102, 0.12);
-      --ink: #F5F1E8;
-      --ink-muted: rgba(245, 241, 232, 0.64);
-      --rule: rgba(245, 241, 232, 0.12);
-
+      --brass-bright: #E7CE93;
+      --brass-soft: rgba(200, 167, 102, 0.14);
+      --brass-line: rgba(200, 167, 102, 0.34);
+      --ink: #F3EFE5;
+      --ink-muted: #9BA9A2;
+      --rule: rgba(243, 239, 229, 0.12);
       --ok: #34D399;
-      --ok-bg: rgba(52, 211, 153, 0.12);
+      --ok-bg: rgba(52, 211, 153, 0.14);
       --warn: #FBBF24;
-      --warn-bg: rgba(251, 191, 36, 0.14);
+      --warn-bg: rgba(251, 191, 36, 0.15);
       --alert: #FB7185;
-      --alert-bg: rgba(251, 113, 133, 0.15);
-
-      --hanji: #FAF7F1;
-      --hanji-ink: #171614;
-      --hanji-muted: #6C6258;
-      --hanji-rule: rgba(23, 22, 20, 0.12);
-
-      --font-serif: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
-      --font-display: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
-      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      --font-mono: 'Space Mono', 'Pretendard', -apple-system, sans-serif;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --alert-bg: rgba(251, 113, 133, 0.16);
+      --font-sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Noto Serif KR", Georgia, serif;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-mono: "JetBrains Mono", monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
-    html, body {
-      min-height: 100%;
-      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-low) 100%);
+    body {
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 80% 55% at 18% 0%, rgba(28, 62, 47, 0.34), transparent 70%),
+        radial-gradient(ellipse 65% 45% at 88% 12%, rgba(200, 167, 102, 0.11), transparent 65%),
+        var(--bg-night);
       color: var(--ink);
       font-family: var(--font-sans);
-      line-height: 1.6;
-      word-break: keep-all;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
 
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; color: inherit; cursor: pointer; }
+    button { font-family: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--brass-bright); outline-offset: 2px; }
 
-    /* =========================================================================
-       TOP EXECUTIVE COMMAND BAR
-       ========================================================================= */
+    /* ================================================================
+       TOP EXECUTIVE BAR
+       ================================================================ */
     .hq-topbar {
       position: sticky;
       top: 0;
-      z-index: 80;
-      background: rgba(7, 12, 10, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--brass-line);
-    }
-
-    .hq-topbar-inner {
-      max-width: 1460px;
-      margin: 0 auto;
-      padding: 13px 28px;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
+      padding: 12px 24px;
+      background: rgba(8, 14, 12, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--brass-line);
       flex-wrap: wrap;
     }
 
@@ -92,32 +79,33 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
-    .hq-crest {
-      width: 34px;
-      height: 34px;
+    .hq-emblem {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
       border: 1px solid var(--brass);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: linear-gradient(145deg, rgba(200, 167, 102, 0.24), rgba(16, 28, 23, 0.94));
+      display: grid;
+      place-items: center;
       font-family: var(--font-display);
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 600;
-      color: var(--brass);
-      background: rgba(200, 167, 102, 0.08);
+      color: var(--brass-bright);
     }
 
-    .hq-brand-text strong {
-      display: block;
+    .hq-title-stack h1 {
       font-family: var(--font-serif);
-      font-size: 15px;
+      font-size: clamp(1rem, 0.88rem + 0.55vw, 1.25rem);
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
     }
 
-    .hq-brand-text span {
-      display: block;
+    .hq-title-stack p {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
@@ -128,7 +116,7 @@
     .hq-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -143,84 +131,81 @@
     .hq-btn {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 15px;
-      font-size: 12.5px;
-      font-weight: 500;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 600;
       border: 1px solid var(--brass-line);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(200, 167, 102, 0.08);
       color: var(--ink);
-      transition: all 0.25s var(--ease);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
     }
 
     .hq-btn:hover {
+      background: rgba(200, 167, 102, 0.2);
       border-color: var(--brass);
-      background: var(--brass-soft);
     }
 
-    .hq-btn-primary {
+    .hq-btn.is-primary {
       background: var(--brass);
+      color: #0E1613;
       border-color: var(--brass);
-      color: #111311;
-      font-weight: 600;
     }
 
-    .hq-btn-primary:hover {
-      background: var(--brass-bright);
-      border-color: var(--brass-bright);
-    }
+    .hq-btn.is-primary:hover { background: var(--brass-bright); }
+    .hq-btn:disabled { opacity: 0.55; cursor: wait; }
 
-    .hq-btn:disabled {
-      opacity: 0.55;
-      cursor: wait;
-    }
-
-    /* =========================================================================
-       MAIN 2-COLUMN WORKSPACE: LEFT VIRTUAL TOWER / RIGHT EXECUTIVE CONSOLE
-       ========================================================================= */
-    .hq-grid {
-      max-width: 1460px;
+    /* ================================================================
+       MAIN SPLIT STAGE (LEFT 7F LIVING TOWER · RIGHT INTEGRATED CONSOLE)
+       ================================================================ */
+    .hq-workspace {
+      max-width: 1580px;
       margin: 0 auto;
-      padding: 26px 28px 48px;
+      padding: 20px 24px 48px;
       display: grid;
-      grid-template-columns: minmax(430px, 47%) minmax(0, 53%);
-      gap: 32px;
+      grid-template-columns: minmax(520px, 760px) minmax(0, 1fr);
+      gap: 24px;
       align-items: start;
     }
 
-    /* =========================================================================
-       LEFT: INTERACTIVE 7-FLOOR ARCHITECTURAL CORPORATE BUILDING
-       ========================================================================= */
-    .tower-stage {
-      position: relative;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(200, 167, 102, 0.13) 0%, transparent 58%),
-        linear-gradient(180deg, rgba(14, 25, 21, 0.92) 0%, rgba(10, 17, 14, 0.98) 100%);
-      border: 1px solid var(--brass-line);
-      padding: 26px 24px 22px;
-      overflow: hidden;
+    /* LEFT TOWER STAGE */
+    .tower-column {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .tower-sky-meta {
+    .tower-frame {
+      position: relative;
+      border: 1px solid var(--brass-line);
+      background: linear-gradient(180deg, #0A1310 0%, #0D1814 100%);
+      padding: 12px 12px 14px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.56);
+    }
+
+    .tower-meta-bar {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 0 4px;
       font-family: var(--font-mono);
       font-size: 10px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       color: var(--ink-muted);
-      text-transform: uppercase;
+      flex-wrap: wrap;
     }
 
-    .tower-sky-badge {
+    .tower-live-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       color: var(--ok);
     }
 
-    .signal-dot {
+    .pulse-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
@@ -228,412 +213,188 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .signal-dot {
-        animation: hq-pulse 2.2s ease-in-out infinite;
+      .pulse-dot {
+        animation: hq-soft-pulse 2.4s ease-in-out infinite;
       }
-      @keyframes hq-pulse {
+      @keyframes hq-soft-pulse {
         0%, 100% { opacity: 1; transform: scale(1); }
         50% { opacity: 0.45; transform: scale(0.85); }
       }
     }
 
-    /* Rooftop Spire & Crown */
-    .tower-crown {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      margin-bottom: 2px;
-    }
-
-    .tower-spire {
-      width: 2px;
-      height: 22px;
-      background: linear-gradient(180deg, var(--brass-bright) 0%, rgba(200, 167, 102, 0.2) 100%);
+    /* HiDPI Cutaway Canvas Container */
+    .sim-canvas-wrap {
       position: relative;
-    }
-
-    .tower-spire::before {
-      content: "";
-      position: absolute;
-      top: -4px;
-      left: -3px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--brass-bright);
-      box-shadow: 0 0 12px var(--brass);
-    }
-
-    .tower-roof-cap {
-      width: 88%;
-      padding: 8px 16px;
-      background: linear-gradient(90deg, #13211B, #1D3128, #13211B);
-      border: 1px solid var(--brass-line);
-      border-bottom: 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      color: var(--brass);
-    }
-
-    /* Tower Core with Elevator Shaft + 7 Cutaway Floors */
-    .tower-edifice {
-      display: grid;
-      grid-template-columns: 44px 1fr;
-      border: 1px solid var(--brass-line);
-      background: #0D1613;
-      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
-    }
-
-    /* Glass Elevator Shaft */
-    .elevator-shaft {
-      position: relative;
-      background: linear-gradient(180deg, rgba(200, 167, 102, 0.08), rgba(7, 12, 10, 0.92));
-      border-right: 1px solid var(--brass-line);
-      overflow: hidden;
-    }
-
-    .elevator-rail {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 50%;
-      width: 1px;
-      background: rgba(200, 167, 102, 0.22);
-    }
-
-    .elevator-cabin {
-      position: absolute;
-      left: 6px;
-      right: 6px;
-      height: 62px;
-      top: 0;
-      border: 1px solid var(--brass);
-      background: linear-gradient(180deg, rgba(200, 167, 102, 0.34) 0%, rgba(200, 167, 102, 0.12) 100%);
-      box-shadow: 0 0 18px rgba(200, 167, 102, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      transition: transform 0.55s var(--ease);
-    }
-
-    .elevator-cabin strong {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--brass-bright);
-    }
-
-    .elevator-cabin span {
-      font-family: var(--font-mono);
-      font-size: 7.5px;
-      letter-spacing: 0.1em;
-      color: rgba(245, 241, 232, 0.72);
-    }
-
-    /* Floors Stack */
-    .tower-floors {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .floor-unit {
-      position: relative;
-      appearance: none;
       width: 100%;
-      border: 0;
-      border-bottom: 1px solid var(--rule);
-      background: linear-gradient(90deg, rgba(22, 38, 31, 0.78) 0%, rgba(16, 28, 23, 0.92) 100%);
-      padding: 13px 16px;
-      display: grid;
-      grid-template-columns: 48px minmax(0, 1fr) auto;
-      gap: 12px;
-      align-items: center;
-      text-align: left;
-      min-height: 86px;
-      transition: background-color 0.25s var(--ease), border-color 0.25s ease;
+      aspect-ratio: 760 / 816;
+      background: #09110E;
+      border: 1px solid rgba(200, 167, 102, 0.24);
       overflow: hidden;
     }
 
-    .floor-unit:last-child {
-      border-bottom: 0;
+    #hq-tower-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: pointer;
+      touch-action: manipulation;
     }
 
-    .floor-unit::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: transparent;
-      transition: background-color 0.25s ease;
+    /* Accessible Floor Selector Strip under Canvas */
+    .floor-nav-strip {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
     }
 
-    .floor-unit:hover {
-      background: linear-gradient(90deg, rgba(31, 52, 43, 0.92) 0%, rgba(21, 37, 30, 0.96) 100%);
-    }
-
-    .floor-unit.is-selected {
-      background: linear-gradient(90deg, rgba(200, 167, 102, 0.16) 0%, rgba(26, 44, 36, 0.96) 65%);
-    }
-
-    .floor-unit.is-selected::before {
-      background: var(--brass);
-    }
-
-    .floor-unit.is-scanning::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, rgba(200, 167, 102, 0.24), transparent);
-      animation: hq-scan-sweep 0.85s linear infinite;
-    }
-
-    @keyframes hq-scan-sweep {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(100%); }
-    }
-
-    .floor-num-col {
+    .floor-chip-btn {
+      appearance: none;
+      border: 1px solid var(--rule);
+      background: rgba(16, 28, 23, 0.85);
+      color: var(--ink-muted);
+      padding: 8px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      border-right: 1px solid var(--rule);
-      padding-right: 10px;
+      gap: 2px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
 
-    .floor-num {
-      font-family: var(--font-display);
-      font-size: 26px;
-      font-weight: 500;
-      line-height: 1;
+    .floor-chip-btn strong {
+      font-family: var(--font-mono);
+      font-size: 12px;
       color: var(--brass);
     }
 
-    .floor-score-mini {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
-
-    .floor-center {
-      min-width: 0;
-    }
-
-    .floor-dept-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 3px;
-    }
-
-    .floor-dept-name {
-      font-family: var(--font-serif);
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink);
-      letter-spacing: -0.015em;
-    }
-
-    .floor-chief-tag {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      color: var(--brass);
-      padding: 1px 6px;
-      border: 1px solid var(--brass-line);
-    }
-
-    .floor-windows {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      margin: 5px 0 4px;
-    }
-
-    .win-pane {
-      height: 7px;
-      flex: 1;
-      max-width: 26px;
-      background: rgba(245, 241, 232, 0.08);
-      border: 1px solid rgba(245, 241, 232, 0.14);
-    }
-
-    .win-pane.is-lit {
-      background: linear-gradient(180deg, rgba(226, 198, 135, 0.72), rgba(200, 167, 102, 0.35));
-      border-color: rgba(226, 198, 135, 0.6);
-      box-shadow: 0 0 8px rgba(200, 167, 102, 0.25);
-    }
-
-    .floor-headline-mini {
-      font-size: 11.5px;
-      color: var(--ink-muted);
+    .floor-chip-btn span {
+      font-size: 10px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
 
-    .floor-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 8px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      border: 1px solid transparent;
-    }
-
-    .status-pill.is-ok {
-      color: var(--ok);
-      background: var(--ok-bg);
-      border-color: rgba(52, 211, 153, 0.32);
-    }
-
-    .status-pill.is-warn {
-      color: var(--warn);
-      background: var(--warn-bg);
-      border-color: rgba(251, 191, 36, 0.35);
-    }
-
-    .status-pill.is-alert {
-      color: var(--alert);
-      background: var(--alert-bg);
-      border-color: rgba(251, 113, 133, 0.38);
-    }
-
-    .floor-kpi-chip {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
+    .floor-chip-btn:hover {
+      border-color: var(--brass-line);
       color: var(--ink);
     }
 
-    /* Ground Plaza Foundation */
-    .tower-plaza {
-      margin-top: 2px;
-      padding: 12px 16px;
-      background: linear-gradient(90deg, #09100D, #13211B, #09100D);
-      border: 1px solid var(--brass-line);
-      border-top: 2px solid var(--brass);
+    .floor-chip-btn.is-active {
+      background: rgba(200, 167, 102, 0.18);
+      border-color: var(--brass);
+      color: var(--ink);
+    }
+
+    .floor-chip-btn.is-active strong {
+      color: var(--brass-bright);
+    }
+
+    .tower-legend {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.08em;
+      flex-wrap: wrap;
+      font-size: 11.5px;
       color: var(--ink-muted);
+      padding: 2px 4px 0;
     }
 
-    /* =========================================================================
-       RIGHT: EXECUTIVE BRIEFING & DEPARTMENT CONSOLE
-       ========================================================================= */
-    .console-col {
+    /* ================================================================
+       RIGHT INTEGRATED EXECUTIVE CONSOLE (CONTAINER-QUERY DRIVEN)
+       ================================================================ */
+    .console-panel {
+      container-type: inline-size;
+      container-name: console;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
       min-width: 0;
     }
 
-    /* CEO Overview Strip */
+    /* Top Scorecard Strip */
     .ceo-scorecard {
-      background: var(--glass);
       border: 1px solid var(--brass-line);
-      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(22, 39, 31, 0.94), rgba(12, 21, 18, 0.96));
+      padding: 18px 20px;
       display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 22px;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 18px;
       align-items: center;
     }
 
     .score-ring-wrap {
       position: relative;
-      width: 78px;
-      height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 74px;
+      height: 74px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 74px;
     }
 
     .score-ring-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 74px;
+      height: 74px;
       transform: rotate(-90deg);
-      width: 78px;
-      height: 78px;
     }
 
-    .score-ring-val {
-      position: absolute;
-      text-align: center;
-    }
+    .score-ring-val { text-align: center; }
 
     .score-ring-val strong {
       display: block;
       font-family: var(--font-display);
-      font-size: 28px;
-      font-weight: 500;
-      line-height: 1;
+      font-size: 27px;
+      font-weight: 600;
       color: var(--brass-bright);
+      line-height: 1;
     }
 
     .score-ring-val span {
       font-family: var(--font-mono);
       font-size: 8.5px;
+      letter-spacing: 0.12em;
       color: var(--ink-muted);
     }
 
-    .ceo-meta-title {
+    .ceo-summary-kicker {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
       color: var(--brass);
-      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .ceo-summary-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(1rem, 0.92rem + 0.35vw, 1.15rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.38;
       margin-bottom: 4px;
     }
 
-    .ceo-meta-headline {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .ceo-meta-sub {
-      font-family: var(--font-mono);
-      font-size: 11px;
+    .ceo-summary-sub {
+      font-size: 11.5px;
       color: var(--ink-muted);
     }
 
     .ceo-mini-stats {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
       text-align: right;
       border-left: 1px solid var(--rule);
-      padding-left: 18px;
+      padding-left: 16px;
     }
 
     .ceo-mini-stats div {
       font-family: var(--font-mono);
       font-size: 11px;
       color: var(--ink-muted);
+      white-space: nowrap;
     }
 
     .ceo-mini-stats strong {
@@ -641,11 +402,29 @@
       margin-left: 6px;
     }
 
-    /* Console Mode Switcher (Department Report vs Report Delivery Channels) */
+    @container console (max-width: 580px) {
+      .ceo-scorecard {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .ceo-mini-stats {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 12px;
+        text-align: left;
+      }
+    }
+
+    /* Tabs */
     .console-tabs {
       display: flex;
-      gap: 24px;
+      gap: 20px;
       border-bottom: 1px solid var(--rule);
+      overflow-x: auto;
     }
 
     .console-tab {
@@ -653,10 +432,11 @@
       appearance: none;
       border: 0;
       background: transparent;
-      padding: 10px 0 12px;
-      font-size: 13.5px;
-      font-weight: 500;
+      padding: 8px 0 11px;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--ink-muted);
+      white-space: nowrap;
       transition: color 0.2s ease;
     }
 
@@ -669,52 +449,47 @@
       border-bottom: 2px solid transparent;
     }
 
-    .console-tab.is-active {
-      color: var(--ink);
-    }
+    .console-tab.is-active { color: var(--ink); }
+    .console-tab.is-active::after { border-bottom-color: var(--brass); }
 
-    .console-tab.is-active::after {
-      border-bottom-color: var(--brass);
-    }
-
-    /* Selected Floor Report Card (Warm Hanji Executive Paper inside Dark HQ) */
+    /* Warm Hanji Executive Paper */
     .dept-paper {
       background: var(--hanji);
       color: var(--hanji-ink);
       border: 1px solid var(--brass-line);
-      padding: 28px 30px;
+      padding: 24px 26px;
     }
 
     .dept-paper-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      padding-bottom: 18px;
+      padding-bottom: 16px;
       border-bottom: 1px solid var(--hanji-ink);
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .dept-paper-kicker {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       letter-spacing: 0.14em;
       color: #234736;
       text-transform: uppercase;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .dept-paper-title {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.4rem);
       font-weight: 500;
       color: var(--hanji-ink);
       letter-spacing: -0.02em;
     }
 
     .dept-paper-chief {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--hanji-muted);
       margin-top: 3px;
     }
@@ -722,168 +497,316 @@
     .dept-paper-badge {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
+      gap: 6px;
+      padding: 5px 11px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
       border: 1px solid var(--hanji-rule);
     }
 
-    .dept-paper-badge.is-ok {
-      color: #166534;
-      background: #ECFDF5;
-      border-color: #A7F3D0;
+    .dept-paper-badge.is-ok { color: #166534; background: #ECFDF5; border-color: #A7F3D0; }
+    .dept-paper-badge.is-warn { color: #92400E; background: #FFFBEB; border-color: #FDE68A; }
+    .dept-paper-badge.is-alert { color: #9F1239; background: #FFF1F2; border-color: #FECDD3; }
+
+    /* Selected Staff Avatar Focus Banner */
+    .avatar-focus-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 13px 16px;
+      background: #14221C;
+      color: var(--ink);
+      border: 1px solid var(--brass-line);
+      margin-bottom: 18px;
     }
 
-    .dept-paper-badge.is-warn {
-      color: #92400E;
-      background: #FFFBEB;
-      border-color: #FCD34D;
+    .avatar-focus-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
     }
 
-    .dept-paper-badge.is-alert {
-      color: #9F1239;
-      background: #FFF1F2;
-      border-color: #FDA4AF;
+    .avatar-badge-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid var(--brass);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--brass-bright);
+      flex: 0 0 40px;
     }
 
+    .avatar-focus-meta strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .avatar-focus-meta span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--brass-bright);
+    }
+
+    .avatar-focus-meta p {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .avatar-focus-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-mini-btn {
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--brass-line);
+      background: rgba(200, 167, 102, 0.14);
+      color: var(--ink);
+      transition: background-color 0.18s ease;
+    }
+
+    .avatar-mini-btn:hover { background: rgba(200, 167, 102, 0.28); }
+
+    /* Service Launch Cards (Department + All-in-One) */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @container console (max-width: 560px) {
+      .service-grid { grid-template-columns: 1fr; }
+    }
+
+    .service-card {
+      border: 1px solid var(--hanji-rule);
+      background: #FAF7F0;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .service-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-floor-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #234736;
+      letter-spacing: 0.08em;
+    }
+
+    .service-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+    }
+
+    .service-state.is-live { background: #ECFDF5; color: #166534; border: 1px solid #A7F3D0; }
+    .service-state.is-off { background: #F4F1EA; color: #5C5F5B; border: 1px solid rgba(22, 24, 22, 0.16); }
+
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--hanji-ink);
+      margin-bottom: 3px;
+    }
+
+    .service-card p {
+      font-size: 12px;
+      color: var(--hanji-muted);
+      line-height: 1.5;
+    }
+
+    .service-card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--hanji-rule);
+    }
+
+    .svc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid rgba(22, 24, 22, 0.24);
+      background: #FFF;
+      color: var(--hanji-ink);
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .svc-btn:hover { background: var(--hanji-ink); color: var(--hanji); }
+
+    .svc-btn.is-launch {
+      background: #1C352A;
+      color: #F5F1E8;
+      border-color: #1C352A;
+    }
+
+    .svc-btn.is-launch:hover { background: #274B3B; }
+    .svc-btn:disabled { opacity: 0.55; cursor: wait; }
+
+    /* Check List */
     .check-list {
       display: flex;
       flex-direction: column;
-      margin-bottom: 22px;
+      gap: 9px;
+      margin-bottom: 18px;
     }
 
     .check-item {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--hanji-rule);
       display: grid;
-      grid-template-columns: 64px 1fr;
-      gap: 14px;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 11px;
       align-items: start;
+      padding: 11px 13px;
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid var(--hanji-rule);
     }
 
     .check-tag {
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 700;
-      padding: 3px 6px;
-      text-align: center;
-      border: 1px solid transparent;
+      padding: 2px 7px;
+      margin-top: 2px;
     }
 
-    .check-tag.is-ok { color: #166534; border-color: #86EFAC; background: #F0FDF4; }
-    .check-tag.is-warn { color: #92400E; border-color: #FCD34D; background: #FFFBEB; }
-    .check-tag.is-alert { color: #9F1239; border-color: #FDA4AF; background: #FFF1F2; }
+    .check-tag.is-ok { background: #DCFCE7; color: #166534; }
+    .check-tag.is-warn { background: #FEF3C7; color: #92400E; }
+    .check-tag.is-alert { background: #FFE4E6; color: #9F1239; }
 
-    .check-body strong {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--hanji-ink);
-      margin-bottom: 2px;
-    }
+    .check-body strong { display: block; font-size: 13px; font-weight: 600; color: var(--hanji-ink); margin-bottom: 2px; }
+    .check-body p { font-size: 12px; color: var(--hanji-muted); word-break: keep-all; }
 
-    .check-body p {
-      font-size: 13px;
-      color: var(--hanji-muted);
-      line-height: 1.6;
-    }
-
-    /* Sub-tables inside Department Paper (Endpoints / Vault / Posts / Actions) */
+    /* Sub-ledgers */
     .sub-block-title {
       font-family: var(--font-mono);
       font-size: 10.5px;
       letter-spacing: 0.12em;
+      color: #234736;
+      margin: 18px 0 8px;
       text-transform: uppercase;
-      color: #9A7839;
-      margin: 20px 0 10px;
     }
 
     .mini-ledger {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
-      border-top: 1px solid var(--hanji-ink);
+      font-size: 12px;
+      margin-bottom: 14px;
     }
 
     .mini-ledger th {
       text-align: left;
-      padding: 8px 8px;
-      background: #EFE9DC;
+      font-family: var(--font-mono);
+      font-size: 10px;
       color: var(--hanji-muted);
-      font-size: 11px;
-      font-weight: 600;
-      border-bottom: 1px solid var(--hanji-rule);
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--hanji-ink);
     }
 
     .mini-ledger td {
-      padding: 8px 8px;
+      padding: 7px 8px;
       border-bottom: 1px solid var(--hanji-rule);
-      color: var(--hanji-ink);
+      vertical-align: middle;
     }
 
-    .mono-cell {
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
+    .mono-cell { font-family: var(--font-mono); font-size: 11px; }
 
+    /* Action Box */
     .action-box {
-      margin-top: 18px;
-      padding: 16px 18px;
-      background: #F2ECE0;
       border-left: 3px solid #234736;
+      background: #EDE7DA;
+      padding: 13px 15px;
+      margin-top: 14px;
     }
 
     .action-box h4 {
-      font-family: var(--font-serif);
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #234736;
+      margin-bottom: 6px;
     }
 
     .action-box ul {
-      padding-left: 18px;
-      font-size: 13px;
-      color: #3A342E;
-      line-height: 1.75;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--hanji-ink);
     }
 
     .quick-links-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 18px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hanji-rule);
     }
 
     .quick-link-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 8px 13px;
-      border: 1px solid var(--hanji-ink);
-      font-size: 12px;
-      font-weight: 500;
+      gap: 5px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid rgba(22, 24, 22, 0.22);
+      background: #FFF;
       color: var(--hanji-ink);
-      transition: all 0.2s ease;
+      transition: background-color 0.18s ease, color 0.18s ease;
     }
 
-    .quick-link-btn:hover {
-      background: var(--hanji-ink);
-      color: var(--hanji);
-    }
+    .quick-link-btn:hover { background: var(--hanji-ink); color: var(--hanji); }
 
-    /* Reporting Channels Tab Panel */
+    /* Channels Grid */
     .channels-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @container console (max-width: 560px) {
+      .channels-grid { grid-template-columns: 1fr; }
     }
 
     .channel-card {
       border: 1px solid var(--hanji-rule);
-      background: #FFFFFF;
-      padding: 18px;
+      background: #FAF7F0;
+      padding: 15px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -895,325 +818,290 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      margin-bottom: 6px;
     }
 
-    .channel-num {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.12em;
-      color: #9A7839;
-    }
+    .channel-num { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: #234736; }
+    .channel-state { font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 2px 7px; }
+    .channel-state.is-live { background: #ECFDF5; color: #166534; }
+    .channel-state.is-ready { background: #FFFBEB; color: #92400E; }
 
-    .channel-state {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 2px 7px;
-      border: 1px solid var(--hanji-rule);
-    }
+    .channel-card h3 { font-family: var(--font-serif); font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+    .channel-card p { font-size: 12px; color: var(--hanji-muted); line-height: 1.55; }
+    .channel-foot { padding-top: 8px; border-top: 1px solid var(--hanji-rule); font-family: var(--font-mono); font-size: 10.5px; color: var(--hanji-ink); }
 
-    .channel-state.is-live { color: #166534; background: #F0FDF4; border-color: #86EFAC; }
-    .channel-state.is-ready { color: #92400E; background: #FFFBEB; border-color: #FCD34D; }
-
-    .channel-card h3 {
-      font-family: var(--font-serif);
-      font-size: 15.5px;
-      font-weight: 600;
-    }
-
-    .channel-card p {
-      font-size: 12.5px;
-      color: var(--hanji-muted);
-      line-height: 1.65;
-    }
-
-    .channel-foot {
-      padding-top: 10px;
-      border-top: 1px solid var(--hanji-rule);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: #234736;
-    }
-
-    /* =========================================================================
-       NATIVE ACCESSIBLE MODAL DIALOG (modern-web-guidance: dialog compliant)
-       ========================================================================= */
-    dialog.ceo-dialog {
+    /* ================================================================
+       NATIVE ACCESSIBLE <dialog> (Modern Web Guidance compliant)
+       ================================================================ */
+    dialog:modal {
+      overscroll-behavior: contain;
       margin: auto;
-      width: min(760px, calc(100vw - 32px));
-      max-height: calc(100dvh - 48px);
+      width: min(760px, calc(100% - 32px));
+      max-height: min(86dvh, 780px);
+      padding: 0;
       border: 1px solid var(--brass);
       background: var(--hanji);
       color: var(--hanji-ink);
-      padding: 0;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
     }
 
-    dialog.ceo-dialog:modal {
-      overscroll-behavior: contain;
-    }
-
-    dialog.ceo-dialog::backdrop {
-      background: rgba(7, 12, 10, 0.78);
-      backdrop-filter: blur(6px);
+    dialog::backdrop {
       overflow: hidden;
       overscroll-behavior: contain;
+      background: rgba(5, 10, 8, 0.78);
+      backdrop-filter: blur(6px);
     }
 
-    .dialog-head {
-      padding: 20px 26px;
-      background: #14231D;
-      color: var(--ink);
+    .brief-dialog-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      padding: 16px 22px;
+      background: #13201A;
+      color: var(--ink);
       border-bottom: 1px solid var(--brass-line);
     }
 
-    .dialog-head h1 {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      font-weight: 500;
-    }
+    .brief-dialog-head h2 { font-family: var(--font-serif); font-size: 17px; font-weight: 500; }
+    .brief-dialog-body { padding: 18px 22px; overflow-y: auto; max-height: 58dvh; }
 
-    .dialog-body {
-      padding: 24px 26px;
-      overflow-y: auto;
-      max-height: calc(100dvh - 200px);
-    }
-
-    .dialog-pre {
+    .brief-pre {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
       white-space: pre-wrap;
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      line-height: 1.8;
-      background: #FFFFFF;
+      background: #FAF7F0;
       border: 1px solid var(--hanji-rule);
-      padding: 18px 20px;
+      padding: 15px;
       color: var(--hanji-ink);
     }
 
-    .dialog-foot {
-      padding: 14px 26px;
-      border-top: 1px solid var(--hanji-rule);
+    .brief-dialog-foot {
       display: flex;
       justify-content: flex-end;
       gap: 10px;
-      background: #EFE9DC;
+      padding: 13px 22px;
+      border-top: 1px solid var(--hanji-rule);
+      background: #EDE7DA;
     }
 
-    /* Responsive Mobile 390x844 */
-    @media (max-width: 1060px) {
-      .hq-grid {
+    .dialog-btn {
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--hanji-ink);
+      background: transparent;
+      color: var(--hanji-ink);
+    }
+
+    .dialog-btn.is-solid { background: var(--hanji-ink); color: var(--hanji); }
+
+    /* Toast status notice */
+    .hq-toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      max-width: 360px;
+      padding: 11px 15px;
+      background: #13231D;
+      color: var(--ink);
+      border: 1px solid var(--brass);
+      font-size: 12.5px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .hq-toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1180px) {
+      .hq-workspace {
         grid-template-columns: 1fr;
-        padding: 18px 16px 40px;
-        gap: 22px;
+        padding: 16px 14px 40px;
       }
-
-      .hq-topbar-inner {
-        padding: 12px 16px;
-      }
-
-      .hq-clock {
-        display: none;
-      }
+      .tower-column { max-width: 780px; margin: 0 auto; width: 100%; }
     }
 
     @media (max-width: 640px) {
-      .tower-stage {
-        padding: 16px 12px 16px;
-      }
-
-      .tower-edifice {
-        grid-template-columns: 32px 1fr;
-      }
-
-      .elevator-cabin {
-        left: 3px;
-        right: 3px;
-      }
-
-      .floor-unit {
-        grid-template-columns: 38px minmax(0, 1fr) auto;
-        padding: 11px 10px;
-        gap: 8px;
-      }
-
-      .floor-num {
-        font-size: 20px;
-      }
-
-      .floor-dept-name {
-        font-size: 13px;
-      }
-
-      .floor-chief-tag {
-        display: none;
-      }
-
-      .ceo-scorecard {
-        grid-template-columns: auto 1fr;
-        padding: 16px;
-      }
-
-      .ceo-mini-stats {
-        grid-column: 1 / -1;
-        border-left: 0;
-        border-top: 1px solid var(--rule);
-        padding-left: 0;
-        padding-top: 12px;
-        flex-direction: row;
-        justify-content: space-between;
-        text-align: left;
-      }
-
-      .dept-paper {
-        padding: 20px 16px;
-      }
-
-      .channels-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .check-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
+      .hq-topbar { padding: 11px 14px; }
+      .hq-clock { display: none; }
+      .floor-nav-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .dept-paper { padding: 18px 15px; }
+      .hq-actions { width: 100%; }
+      .hq-btn { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 11.5px; }
     }
   </style>
 </head>
 <body>
-  <!-- TOP EXECUTIVE COMMAND BAR -->
   <header class="hq-topbar">
-    <div class="hq-topbar-inner">
-      <div class="hq-brand">
-        <span class="hq-crest" aria-hidden="true">B</span>
-        <div class="hq-brand-text">
-          <strong>바른한의원 AI 본사 · BAREUN DIGITAL TOWER</strong>
-          <span>7-FLOOR LIVE HOMEPAGE CEO COMMAND HEADQUARTERS</span>
-        </div>
+    <div class="hq-brand">
+      <div class="hq-emblem" aria-hidden="true">B</div>
+      <div class="hq-title-stack">
+        <h1>바른한의원 AI 본사 · BAREUN DIGITAL TOWER</h1>
+        <p>7-FLOOR LIVING CORPORATE SIMULATION · ALL-IN-ONE STUDIO HQ</p>
       </div>
-
-      <div class="hq-actions">
-        <span class="hq-clock" id="hq-live-clock">DAEJEON KST</span>
-        <button type="button" class="hq-btn" id="btn-open-briefing" command="show-modal" commandfor="ceo-briefing-dialog">CEO 1장 브리핑</button>
-        <button type="button" class="hq-btn hq-btn-primary" id="btn-run-patrol">전 층 실시간 순찰</button>
-      </div>
+    </div>
+    <div class="hq-actions">
+      <div class="hq-clock" id="hq-live-clock">DAEJEON KST</div>
+      <button type="button" class="hq-btn" id="btn-toggle-sim">시뮬레이션 일시정지</button>
+      <button type="button" class="hq-btn" id="btn-open-briefing" command="show-modal" commandfor="ceo-briefing-dialog">CEO 1장 브리핑</button>
+      <button type="button" class="hq-btn is-primary" id="btn-run-patrol">CEO 전 층 순찰</button>
     </div>
   </header>
 
-  <main class="hq-grid">
-    <!-- LEFT: 7-FLOOR VIRTUAL CORPORATE TOWER -->
-    <section class="tower-stage" aria-label="바른한의원 7층 가상 기업 빌딩 부서별 실시간 관제">
-      <div class="tower-sky-meta">
-        <span>ARCHITECTURAL ELEVATION · 7F–1F</span>
-        <span class="tower-sky-badge" id="tower-sky-status"><span class="signal-dot" aria-hidden="true"></span> LIVE TELEMETRY CONNECTED</span>
-      </div>
-
-      <div class="tower-crown" aria-hidden="true">
-        <div class="tower-spire"></div>
-        <div class="tower-roof-cap">
-          <span>BAREUN DIGITAL TOWER</span>
-          <span>DAEJEON HQ · 7 FLOORS</span>
-        </div>
-      </div>
-
-      <div class="tower-edifice">
-        <div class="elevator-shaft" aria-hidden="true">
-          <div class="elevator-rail"></div>
-          <div class="elevator-cabin" id="hq-elevator">
-            <strong id="hq-elev-floor">7F</strong>
-            <span>CEO</span>
-          </div>
+  <main class="hq-workspace">
+    <!-- LEFT: 7-FLOOR LIVING ARCHITECTURAL CUTAWAY TOWER -->
+    <section class="tower-column" aria-label="바른한의원 7층 실시간 기업빌딩 시뮬레이션">
+      <div class="tower-frame">
+        <div class="tower-meta-bar">
+          <span>CUTAWAY SIMULATION · 7F–1F · 14 LIVING STAFF AVATARS</span>
+          <span class="tower-live-pill" id="tower-sky-status">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            LIVE SIMULATION CONNECTING...
+          </span>
         </div>
 
-        <div class="tower-floors" id="hq-tower-floors" role="listbox" aria-label="부서 층 선택">
-          <!-- Dynamically hydrated with 100% live patrol telemetry -->
+        <div class="sim-canvas-wrap">
+          <canvas id="hq-tower-canvas" width="760" height="816" aria-label="7층 바른한의원 가상 기업빌딩 단면도 및 돌아다니는 직원 아바타 시뮬레이션"></canvas>
         </div>
+
+        <nav class="floor-nav-strip" id="hq-floor-strip" aria-label="층별 빠른 이동"></nav>
       </div>
 
-      <div class="tower-plaza">
-        <span>GROUND PLAZA · WWW.BAREUNHANIWON.COM</span>
-        <span>OFFICIAL TEL 010-5631-1275</span>
+      <div class="tower-legend">
+        <span>아바타나 층을 클릭하면 해당 부서장·실측 보고·원클릭 서버 출근 패널이 열립니다.</span>
+        <span id="sim-activity-note">엘리베이터 자동 운행 · 1F 아지트 커피 브레이크 연동</span>
       </div>
     </section>
 
-    <!-- RIGHT: EXECUTIVE BRIEFING & DEPARTMENT REPORT CONSOLE -->
-    <section class="console-col" aria-label="부서장 실시간 보고서 및 보고 수신 경로">
+    <!-- RIGHT: INTEGRATED EXECUTIVE COMMAND CONSOLE -->
+    <section class="console-panel" aria-label="전사 통합 부서 관제 콘솔">
       <div class="ceo-scorecard">
-        <div class="score-ring-wrap">
-          <svg viewBox="0 0 80 80" aria-hidden="true">
-            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(245,241,232,0.12)" stroke-width="5"></circle>
-            <circle id="ceo-score-arc" cx="40" cy="40" r="34" fill="none" stroke="#C8A766" stroke-width="5" stroke-dasharray="213.6" stroke-dashoffset="213.6" stroke-linecap="butt"></circle>
+        <div class="score-ring-wrap" aria-hidden="true">
+          <svg viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(243,239,229,0.12)" stroke-width="5"></circle>
+            <circle id="ceo-score-arc" cx="40" cy="40" r="34" fill="none" stroke="#C8A766" stroke-width="5" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6"></circle>
           </svg>
           <div class="score-ring-val">
             <strong id="ceo-score-num">--</strong>
             <span>SCORE</span>
           </div>
         </div>
-
         <div>
-          <div class="ceo-meta-title">EXECUTIVE HEALTH INDEX</div>
-          <div class="ceo-meta-headline" id="ceo-headline">전 층 실측 데이터를 수집하고 있습니다...</div>
-          <div class="ceo-meta-sub" id="ceo-submeta">최근 순찰: 연결 중 · 동결 10종 보호 가동</div>
+          <div class="ceo-summary-kicker">UNIFIED DIGITAL COMPANY TELEMETRY</div>
+          <div class="ceo-summary-headline" id="ceo-headline">전 층 실측 순찰 및 사내 스튜디오 상태 스캔 중...</div>
+          <div class="ceo-summary-sub" id="ceo-submeta">실서버 11대 URL · 6대 사내 스튜디오 · 동결 10종 SHA-256 실시간 점검</div>
         </div>
-
         <div class="ceo-mini-stats">
-          <div>오늘 방문<strong id="stat-today-pv">--</strong></div>
-          <div>누적 방문<strong id="stat-total-pv">--</strong></div>
-          <div>배포 커밋<strong id="stat-git-hash">--</strong></div>
+          <div>오늘 방문<strong id="stat-today-pv">-</strong></div>
+          <div>누적 방문<strong id="stat-total-pv">-</strong></div>
+          <div>스튜디오<strong id="stat-studios-on">-</strong></div>
+          <div>배포 커밋<strong id="stat-git-hash">-</strong></div>
         </div>
       </div>
 
-      <div class="console-tabs" role="tablist" aria-label="관제 패널 전환">
-        <button type="button" class="console-tab is-active" id="tab-dept-report" data-mode="dept" role="tab" aria-selected="true">선택 층 부서장 보고서</button>
-        <button type="button" class="console-tab" id="tab-channels" data-mode="channels" role="tab" aria-selected="false">보고 수신 경로 · 온라인 운영 안내</button>
+      <div class="console-tabs" role="tablist" aria-label="관제실 보기 모드">
+        <button type="button" class="console-tab is-active" role="tab" aria-selected="true" data-mode="dept">선택 층 · 아바타 관제</button>
+        <button type="button" class="console-tab" role="tab" aria-selected="false" data-mode="launcher">전사 통합 런처 (All-in-One)</button>
+        <button type="button" class="console-tab" role="tab" aria-selected="false" data-mode="channels">보고 수신 경로</button>
       </div>
 
-      <div class="dept-paper" id="hq-console-paper">
-        <p style="font-size:14px;color:#6C6258;">실서버 11개 핵심 URL과 동결 10종 파일 무결성을 실시간 측정 중입니다...</p>
-      </div>
+      <article class="dept-paper" id="hq-console-paper" aria-live="polite">
+        <p style="font-size:13px;color:#5C5F5B;">전 층 부서장 보고서와 사내 스튜디오 상태를 불러오는 중입니다...</p>
+      </article>
     </section>
   </main>
 
-  <!-- NATIVE ACCESSIBLE CEO 1-PAGE BRIEFING DIALOG (modern-web-guidance: dialog compliant) -->
-  <dialog id="ceo-briefing-dialog" class="ceo-dialog" closedby="any" aria-labelledby="briefing-dialog-title">
-    <div class="dialog-head">
-      <h1 id="briefing-dialog-title">바른한의원 AI 본사 — CEO 1장 경영 브리핑</h1>
+  <div class="hq-toast" id="hq-toast" role="status" aria-live="polite"></div>
+
+  <!-- Native Accessible Executive Briefing Dialog (no role="dialog" or aria-modal) -->
+  <dialog id="ceo-briefing-dialog" closedby="any" aria-labelledby="briefing-dialog-title">
+    <div class="brief-dialog-head">
+      <h2 id="briefing-dialog-title">CEO 전사 통합 1장 경영 브리핑 (실측 원문)</h2>
       <form method="dialog">
-        <button type="submit" value="close" class="hq-btn" autofocus aria-label="브리핑 창 닫기">닫기 ✕</button>
+        <button type="submit" value="close" class="hq-btn">닫기</button>
       </form>
     </div>
-    <div class="dialog-body">
-      <pre class="dialog-pre" id="ceo-briefing-text">순찰 데이터를 불러오는 중입니다...</pre>
+    <div class="brief-dialog-body">
+      <pre class="brief-pre" id="ceo-briefing-text">순찰 데이터를 불러오는 중입니다...</pre>
     </div>
-    <div class="dialog-foot">
-      <button type="button" class="quick-link-btn" id="btn-copy-briefing">마크다운 복사</button>
-      <button type="button" class="quick-link-btn" id="btn-download-briefing">보고서 .md 저장</button>
-      <form method="dialog">
-        <button type="submit" value="done" class="quick-link-btn" style="background:#171614;color:#FAF7F1;">확인</button>
-      </form>
+    <div class="brief-dialog-foot">
+      <button type="button" class="dialog-btn" id="btn-copy-briefing" autofocus>마크다운 복사</button>
+      <button type="button" class="dialog-btn is-solid" id="btn-download-briefing">보고서(.md) 저장</button>
     </div>
   </dialog>
 
   <script>
     (function () {
+      /* ======================================================================
+         STATE & CONSTANTS
+         ====================================================================== */
+      var FLOOR_CODES = ['7F', '6F', '5F', '4F', '3F', '2F', '1F'];
+      var CANVAS_W = 760;
+      var CANVAS_H = 816;
+      var TOP_Y = 64;
+      var FH = 102;
+      var SHAFT_X = 16;
+      var SHAFT_W = 60;
+      var ROOM_X = 78;
+      var ROOM_W = 666;
+
       var latestReport = null;
       var selectedFloor = '7F';
+      var selectedAvatarId = null;
+      var hoveredFloor = null;
+      var hoveredAvatarId = null;
       var activeConsoleMode = 'dept';
+      var launchingIds = {};
+
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var simRunning = !prefersReduced;
+      var simTime = 0;
+      var lastFrameTs = 0;
+
+      /* Living Avatars + Elevator Simulation State */
+      var avatars = [];
+      var elevator = {
+        floorIdx: 0,
+        y: TOP_Y + 26,
+        targetFloorIdx: 0,
+        state: 'IDLE', // IDLE | MOVING | BOARDING | RIDING | EXITING
+        doorOpen: 0,
+        riderId: null,
+        timer: 0
+      };
+      var ceoPatrolQueue = [];
+      var nextCoffeeTripAt = 6.5;
+      var activeSpeech = null; // { avatarId, text, until }
+      var nextAutoSpeechAt = 1.2;
 
       function esc(s) {
         return String(s == null ? '' : s)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
       function statusKorean(st) {
         if (st === 'ok') return '정상';
         if (st === 'warn') return '주의';
         return '경보';
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var el = document.getElementById('hq-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 3400);
       }
 
       /* Live Daejeon KST Clock */
@@ -1228,68 +1116,1081 @@
       updateClock();
       setInterval(updateClock, 1000);
 
-      /* Move Elevator Smoothly to Selected Floor */
-      function moveElevatorTo(floorCode) {
-        var units = Array.prototype.slice.call(document.querySelectorAll('.floor-unit'));
-        var idx = units.findIndex(function (u) { return u.getAttribute('data-floor') === floorCode; });
-        var cab = document.getElementById('hq-elevator');
-        var lbl = document.getElementById('hq-elev-floor');
-        if (idx < 0 || !cab || !cab.parentElement) return;
-        var unitEl = units[idx];
-        var shaftRect = cab.parentElement.getBoundingClientRect();
-        var unitRect = unitEl.getBoundingClientRect();
-        var y = Math.round((unitRect.top - shaftRect.top) + (unitRect.height - cab.offsetHeight) / 2);
-        var maxY = Math.max(4, Math.round(shaftRect.height - cab.offsetHeight - 4));
-        cab.style.transform = 'translateY(' + Math.max(4, Math.min(maxY, y)) + 'px)';
-        if (lbl) lbl.textContent = floorCode;
+      /* Sync Pause/Play button text (NO aria-pressed per WCAG 2.2.2 motion guidance) */
+      function syncSimToggleBtn() {
+        var btn = document.getElementById('btn-toggle-sim');
+        if (!btn) return;
+        btn.textContent = simRunning ? '시뮬레이션 일시정지' : '시뮬레이션 재생';
       }
-      window.addEventListener('resize', function () { moveElevatorTo(selectedFloor); });
+      syncSimToggleBtn();
+      document.getElementById('btn-toggle-sim').addEventListener('click', function () {
+        simRunning = !simRunning;
+        syncSimToggleBtn();
+        showToast(simRunning ? '가상 빌딩 아바타 시뮬레이션을 재생합니다.' : '시뮬레이션을 일시정지했습니다.');
+        if (!simRunning) drawTowerScene();
+      });
 
-      function renderTower(report) {
-        var host = document.getElementById('hq-tower-floors');
-        if (!host || !report || !Array.isArray(report.floors)) return;
+      /* ======================================================================
+         AVATAR INITIALIZATION & AUTONOMOUS OFFICE LIFE AI
+         ====================================================================== */
+      function floorIdxOf(code) {
+        var i = FLOOR_CODES.indexOf(code);
+        return i >= 0 ? i : 0;
+      }
 
-        host.innerHTML = report.floors.map(function (f) {
-          var sel = f.floor === selectedFloor;
-          var litCount = f.status === 'ok' ? 5 : (f.status === 'warn' ? 4 : 6);
-          var windowsHtml = [0, 1, 2, 3, 4, 5].map(function (w) {
-            var isLit = w < litCount;
-            return '<span class="win-pane' + (isLit ? ' is-lit' : '') + '"></span>';
-          }).join('');
+      function floorGroundY(fIdx) {
+        return TOP_Y + fIdx * FH + 88;
+      }
+
+      function floorWaypoints(fIdx) {
+        // Distinct interesting positions per room (desk, monitor, whiteboard, lounge, window)
+        var map = [
+          [225, 360, 495, 625], // 7F Penthouse: desk, KPI wall, sofa, panoramic window
+          [215, 355, 490, 625], // 6F Marketing: blog desk, calendar, shortform ringlight, trend monitor
+          [210, 350, 500, 635], // 5F Homepage & Art: UI wall, drafting desk, mobile rig, console
+          [215, 365, 515, 645], // 4F Cinema & Photo: grading bay, camera, cyclorama lights, backdrop
+          [215, 355, 505, 635], // 3F Vault & EMR: SHA vault, legal shelf, EMR terminal 1, EMR 2
+          [215, 365, 510, 635], // 2F PPT & R&D: whiteboard, conference table, slide screen, R&D shelf
+          [195, 295, 420, 600]  // 1F Agit Cafe & B2B: espresso bar, lounge chair 1, lounge 2, B2B showroom
+        ];
+        return map[fIdx] || [220, 380, 540, 640];
+      }
+
+      function syncAvatarsFromReport(report) {
+        if (!report || !Array.isArray(report.floors)) return;
+        var existingById = {};
+        avatars.forEach(function (a) { existingById[a.id] = a; });
+
+        var nextList = [];
+        report.floors.forEach(function (fl) {
+          var fIdx = floorIdxOf(fl.floor);
+          var wps = floorWaypoints(fIdx);
+          (fl.staff || []).forEach(function (st, sIdx) {
+            var prev = existingById[st.id];
+            if (prev) {
+              prev.liveSpeech = st.liveSpeech || prev.liveSpeech;
+              prev.role = st.role;
+              prev.name = st.name;
+              nextList.push(prev);
+            } else {
+              var startX = sIdx === 0 ? wps[0] + 15 : wps[2] - 10;
+              nextList.push({
+                id: st.id,
+                name: st.name,
+                role: st.role,
+                homeFloorIdx: fIdx,
+                floorIdx: fIdx,
+                x: startX,
+                targetX: startX,
+                dir: sIdx === 0 ? 1 : -1,
+                speed: 44 + (sIdx * 6) + (fIdx % 3) * 4,
+                state: 'WORKING', // WORKING | WALKING | WAIT_ELEV | IN_ELEV | COFFEE_BREAK | CEO_PATROL_TALK
+                stateTimer: 1.5 + Math.random() * 4.5,
+                walkPhase: Math.random() * 6.28,
+                workPhase: Math.random() * 6.28,
+                outfit: st.outfit || '#1F352B',
+                accent: st.accent || '#C8A766',
+                hair: st.hair || '#1E1A18',
+                accessory: st.accessory || 'laptop',
+                hasCoffee: st.accessory === 'coffee',
+                liveSpeech: st.liveSpeech || ['정상 근무 중입니다'],
+                speechIdx: 0,
+                tripDestFloorIdx: null,
+                activityText: fl.floor + ' ' + fl.shortLabel + ' 근무 중'
+              });
+            }
+          });
+        });
+        avatars = nextList;
+        if (!selectedAvatarId && avatars.length) {
+          selectedAvatarId = avatars[0].id;
+        }
+      }
+
+      function triggerSpeech(av, customText, duration) {
+        if (!av) return;
+        var txt = customText;
+        if (!txt) {
+          var lines = av.liveSpeech && av.liveSpeech.length ? av.liveSpeech : ['실시간 점검 완료'];
+          txt = lines[av.speechIdx % lines.length];
+          av.speechIdx = (av.speechIdx + 1) % lines.length;
+        }
+        activeSpeech = {
+          avatarId: av.id,
+          text: txt,
+          until: simTime + (duration || 4.2)
+        };
+      }
+
+      function sendAvatarToFloor(av, destFloorIdx, reasonText) {
+        if (!av || av.state === 'IN_ELEV' || av.state === 'WAIT_ELEV') return false;
+        if (av.floorIdx === destFloorIdx) return false;
+        if (elevator.riderId && elevator.riderId !== av.id) return false;
+        av.tripDestFloorIdx = destFloorIdx;
+        av.targetX = ROOM_X + 26;
+        av.state = 'WALKING_TO_ELEV';
+        av.activityText = reasonText || (FLOOR_CODES[destFloorIdx] + ' 이동을 위해 엘리베이터 호출 중');
+        return true;
+      }
+
+      function startCeoElevatorPatrol() {
+        var ceo = avatars.find(function (a) { return a.id === 'staff-7f-ceo'; });
+        if (!ceo) return;
+        ceoPatrolQueue = [1, 2, 3, 4, 5, 6, 0]; // 6F -> 5F -> 4F -> 3F -> 2F -> 1F -> 7F
+        triggerSpeech(ceo, '전 층 실시간 순찰을 시작합니다!', 3.2);
+        if (ceo.state !== 'IN_ELEV' && ceo.state !== 'WAIT_ELEV') {
+          var nextF = ceoPatrolQueue.shift();
+          elevator.riderId = null;
+          sendAvatarToFloor(ceo, nextF, FLOOR_CODES[nextF] + ' 순찰 출동 중');
+        }
+      }
+
+      function updateSimulation(dt) {
+        simTime += dt;
+
+        // 1. Periodic ambient coffee trip to 1F Agit Cafe
+        if (simTime >= nextCoffeeTripAt && !elevator.riderId && ceoPatrolQueue.length === 0) {
+          nextCoffeeTripAt = simTime + 11 + Math.random() * 6;
+          var candidates = avatars.filter(function (a) {
+            return a.homeFloorIdx >= 1 && a.homeFloorIdx <= 5 && a.floorIdx === a.homeFloorIdx && (a.state === 'WORKING' || a.state === 'WALKING');
+          });
+          if (candidates.length) {
+            var chosen = candidates[Math.floor(Math.random() * candidates.length)];
+            if (sendAvatarToFloor(chosen, 6, '1F 아지트 카페로 커피 브레이크 이동 중 ☕')) {
+              triggerSpeech(chosen, '잠시 1F 아지트에서 에스프레소 한 잔!', 3.0);
+            }
+          }
+        }
+
+        // 2. Periodic real-telemetry speech bubble from a random active staff member
+        if (simTime >= nextAutoSpeechAt && (!activeSpeech || simTime > activeSpeech.until)) {
+          nextAutoSpeechAt = simTime + 4.4 + Math.random() * 2.2;
+          var visibleAvs = avatars.filter(function (a) { return a.state !== 'IN_ELEV'; });
+          if (visibleAvs.length) {
+            // Bias slightly toward currently selected floor
+            var selIdx = floorIdxOf(selectedFloor);
+            var onSel = visibleAvs.filter(function (a) { return a.floorIdx === selIdx; });
+            var pool = (onSel.length && Math.random() < 0.55) ? onSel : visibleAvs;
+            var speaker = pool[Math.floor(Math.random() * pool.length)];
+            triggerSpeech(speaker, null, 3.8);
+          }
+        }
+
+        // 3. Update each avatar
+        avatars.forEach(function (av) {
+          av.workPhase += dt * 3.4;
+
+          if (av.state === 'WORKING') {
+            av.stateTimer -= dt;
+            if (av.stateTimer <= 0) {
+              var wps = floorWaypoints(av.floorIdx);
+              var pick = wps[Math.floor(Math.random() * wps.length)] + (Math.random() * 28 - 14);
+              av.targetX = Math.max(ROOM_X + 46, Math.min(ROOM_X + ROOM_W - 44, pick));
+              av.state = 'WALKING';
+              av.activityText = FLOOR_CODES[av.floorIdx] + ' 부서 내 이동·협업 중';
+            }
+          } else if (av.state === 'WALKING') {
+            var dx = av.targetX - av.x;
+            if (Math.abs(dx) < 3) {
+              av.x = av.targetX;
+              av.state = 'WORKING';
+              av.stateTimer = 2.6 + Math.random() * 4.2;
+              av.activityText = FLOOR_CODES[av.floorIdx] + ' 워크스테이션 업무 수행 중';
+            } else {
+              av.dir = dx > 0 ? 1 : -1;
+              av.x += av.dir * av.speed * dt;
+              av.walkPhase += dt * 9.5;
+            }
+          } else if (av.state === 'WALKING_TO_ELEV') {
+            var dxE = av.targetX - av.x;
+            if (Math.abs(dxE) < 3) {
+              av.x = av.targetX;
+              av.dir = -1;
+              av.state = 'WAIT_ELEV';
+              if (!elevator.riderId) {
+                elevator.riderId = av.id;
+                elevator.targetFloorIdx = av.floorIdx;
+                elevator.state = 'MOVING_TO_PICKUP';
+              }
+            } else {
+              av.dir = dxE > 0 ? 1 : -1;
+              av.x += av.dir * (av.speed * 1.18) * dt;
+              av.walkPhase += dt * 11;
+            }
+          } else if (av.state === 'COFFEE_WALK') {
+            var dxC = av.targetX - av.x;
+            if (Math.abs(dxC) < 3) {
+              av.x = av.targetX;
+              av.hasCoffee = true;
+              av.state = 'COFFEE_SIP';
+              av.stateTimer = 5.2;
+              av.activityText = '1F 원장님 아지트에서 에스프레소 휴식 중 ☕';
+              triggerSpeech(av, '1F 아지트 에스프레소 최고네요 ☕', 3.4);
+            } else {
+              av.dir = dxC > 0 ? 1 : -1;
+              av.x += av.dir * av.speed * dt;
+              av.walkPhase += dt * 9.5;
+            }
+          } else if (av.state === 'COFFEE_SIP') {
+            av.stateTimer -= dt;
+            if (av.stateTimer <= 0) {
+              av.tripDestFloorIdx = av.homeFloorIdx;
+              av.targetX = ROOM_X + 26;
+              av.state = 'WALKING_TO_ELEV';
+              av.activityText = FLOOR_CODES[av.homeFloorIdx] + ' 자기 부서로 복귀 중';
+            }
+          } else if (av.state === 'CEO_PATROL_WALK') {
+            var dxP = av.targetX - av.x;
+            if (Math.abs(dxP) < 4) {
+              av.x = av.targetX;
+              av.state = 'CEO_PATROL_TALK';
+              av.stateTimer = 2.0;
+              var flObj = latestReport && latestReport.floors[av.floorIdx];
+              var reportLine = flObj ? (flObj.floor + ' ' + flObj.shortLabel + ' ' + flObj.score + '점 확인!') : (FLOOR_CODES[av.floorIdx] + ' 이상 무!');
+              triggerSpeech(av, reportLine, 2.2);
+              av.activityText = FLOOR_CODES[av.floorIdx] + ' 현장 실측 보고 청취 중';
+            } else {
+              av.dir = dxP > 0 ? 1 : -1;
+              av.x += av.dir * (av.speed * 1.45) * dt;
+              av.walkPhase += dt * 12;
+            }
+          } else if (av.state === 'CEO_PATROL_TALK') {
+            av.stateTimer -= dt;
+            if (av.stateTimer <= 0) {
+              if (ceoPatrolQueue.length > 0) {
+                var nxt = ceoPatrolQueue.shift();
+                av.tripDestFloorIdx = nxt;
+                av.targetX = ROOM_X + 26;
+                av.state = 'WALKING_TO_ELEV';
+                av.activityText = FLOOR_CODES[nxt] + ' 순찰 이동 중';
+              } else {
+                av.state = 'WORKING';
+                av.stateTimer = 4;
+                av.activityText = '7F CEO 펜트하우스 순찰 완료 · 총괄 지휘 중';
+                triggerSpeech(av, '전 층 순찰 완료! 원장님께 보고드립니다.', 4.0);
+              }
+            }
+          }
+        });
+
+        // 4. Update Glass Elevator State Machine
+        var rider = elevator.riderId ? avatars.find(function (a) { return a.id === elevator.riderId; }) : null;
+        if (!rider) {
+          elevator.riderId = null;
+          // Check if anyone is waiting
+          var waiter = avatars.find(function (a) { return a.state === 'WAIT_ELEV'; });
+          if (waiter) {
+            elevator.riderId = waiter.id;
+            elevator.targetFloorIdx = waiter.floorIdx;
+            elevator.state = 'MOVING_TO_PICKUP';
+            rider = waiter;
+          } else {
+            elevator.state = 'IDLE';
+            elevator.doorOpen = Math.max(0, elevator.doorOpen - dt * 2.5);
+          }
+        }
+
+        if (rider) {
+          var targetCabinY = TOP_Y + elevator.targetFloorIdx * FH + 24;
+          if (elevator.state === 'MOVING_TO_PICKUP' || elevator.state === 'RIDING') {
+            elevator.doorOpen = Math.max(0, elevator.doorOpen - dt * 3.5);
+            if (elevator.doorOpen <= 0.02) {
+              var dy = targetCabinY - elevator.y;
+              var elevSpeed = (rider.id === 'staff-7f-ceo' && ceoPatrolQueue.length > 0) ? 230 : 155;
+              if (Math.abs(dy) < 3) {
+                elevator.y = targetCabinY;
+                elevator.floorIdx = elevator.targetFloorIdx;
+                if (elevator.state === 'MOVING_TO_PICKUP') {
+                  elevator.state = 'BOARDING';
+                  elevator.timer = 0.55;
+                } else {
+                  elevator.state = 'EXITING';
+                  elevator.timer = 0.55;
+                }
+              } else {
+                elevator.y += Math.sign(dy) * elevSpeed * dt;
+                elevator.floorIdx = Math.max(0, Math.min(6, Math.round((elevator.y - TOP_Y - 24) / FH)));
+              }
+            }
+          } else if (elevator.state === 'BOARDING') {
+            elevator.doorOpen = Math.min(1, elevator.doorOpen + dt * 3.5);
+            elevator.timer -= dt;
+            if (elevator.timer <= 0) {
+              rider.state = 'IN_ELEV';
+              elevator.targetFloorIdx = rider.tripDestFloorIdx != null ? rider.tripDestFloorIdx : rider.homeFloorIdx;
+              elevator.state = 'RIDING';
+            }
+          } else if (elevator.state === 'EXITING') {
+            elevator.doorOpen = Math.min(1, elevator.doorOpen + dt * 3.5);
+            elevator.timer -= dt;
+            if (elevator.timer <= 0) {
+              rider.floorIdx = elevator.targetFloorIdx;
+              rider.x = ROOM_X + 26;
+              rider.dir = 1;
+              if (rider.id === 'staff-7f-ceo' && (rider.floorIdx !== 0 || ceoPatrolQueue.length > 0)) {
+                rider.targetX = ROOM_X + 220;
+                rider.state = 'CEO_PATROL_WALK';
+              } else if (rider.floorIdx === 6 && rider.homeFloorIdx !== 6) {
+                rider.targetX = ROOM_X + 260 + Math.random() * 110;
+                rider.state = 'COFFEE_WALK';
+              } else {
+                var homeWps = floorWaypoints(rider.floorIdx);
+                rider.targetX = homeWps[Math.floor(Math.random() * homeWps.length)];
+                rider.state = 'WALKING';
+                rider.hasCoffee = rider.accessory === 'coffee';
+              }
+              rider.tripDestFloorIdx = null;
+              elevator.riderId = null;
+              elevator.state = 'IDLE';
+            }
+          }
+        }
+      }
+
+      /* ======================================================================
+         ARCHITECTURAL CUTAWAY & AVATAR VECTOR RENDERER (HiDPI Canvas 2D)
+         ====================================================================== */
+      var canvas = document.getElementById('hq-tower-canvas');
+      var ctx = canvas.getContext('2d');
+
+      function setupHiDpiCanvas() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = CANVAS_W * dpr;
+        canvas.height = CANVAS_H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      setupHiDpiCanvas();
+
+      function roundRectPath(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+
+      function drawRoomInterior(fIdx, y, flData) {
+        var x = ROOM_X;
+        var w = ROOM_W;
+        var h = FH;
+        var isSel = FLOOR_CODES[fIdx] === selectedFloor;
+        var isHov = FLOOR_CODES[fIdx] === hoveredFloor;
+        var roomType = (flData && flData.roomType) || ['penthouse', 'marketing', 'design', 'cinema', 'vault', 'lab', 'agit'][fIdx];
+
+        // Wall backdrop palette per room
+        var wallGrads = {
+          penthouse: ['#15251E', '#0E1914'],
+          marketing: ['#192521', '#111B18'],
+          design: ['#1E2623', '#141B19'],
+          cinema: ['#171920', '#101218'],
+          vault: ['#122224', '#0D1719'],
+          lab: ['#1C221E', '#131815'],
+          agit: ['#251D17', '#18120E']
+        };
+        var pal = wallGrads[roomType] || ['#15231D', '#0E1814'];
+        var wg = ctx.createLinearGradient(x, y, x, y + h);
+        wg.addColorStop(0, pal[0]);
+        wg.addColorStop(1, pal[1]);
+        ctx.fillStyle = wg;
+        ctx.fillRect(x, y, w, h);
+
+        // Floor hardwood / stone strip
+        ctx.fillStyle = roomType === 'agit' ? '#36261B' : (roomType === 'penthouse' ? '#2A2219' : '#1E2A24');
+        ctx.fillRect(x, y + 84, w, 16);
+        ctx.fillStyle = 'rgba(200, 167, 102, 0.22)';
+        ctx.fillRect(x, y + 84, w, 1);
+
+        // Subtle architectural wall vertical mullions
+        ctx.strokeStyle = 'rgba(243, 239, 229, 0.05)';
+        ctx.lineWidth = 1;
+        for (var gx = x + 110; gx < x + w; gx += 110) {
+          ctx.beginPath();
+          ctx.moveTo(gx, y + 22);
+          ctx.lineTo(gx, y + 84);
+          ctx.stroke();
+        }
+
+        // Room-Specific Architectural Furniture & Live Indicators
+        if (roomType === 'penthouse') {
+          // Panoramic twilight skyline window
+          ctx.fillStyle = '#09141C';
+          ctx.fillRect(x + 250, y + 24, 240, 44);
+          ctx.strokeStyle = 'rgba(200, 167, 102, 0.45)';
+          ctx.strokeRect(x + 250, y + 24, 240, 44);
+          // Distant city skyline silhouettes + twinkling lights
+          ctx.fillStyle = '#11222E';
+          var bld = [[262, 18], [284, 28], [312, 16], [336, 32], [372, 22], [404, 30], [442, 20], [468, 25]];
+          bld.forEach(function (b, idx) {
+            ctx.fillRect(x + b[0], y + 68 - b[1], 16, b[1]);
+            if ((Math.floor(simTime * 0.8) + idx) % 3 !== 0) {
+              ctx.fillStyle = 'rgba(231, 206, 147, 0.55)';
+              ctx.fillRect(x + b[0] + 4, y + 68 - b[1] + 5, 3, 3);
+              ctx.fillRect(x + b[0] + 9, y + 68 - b[1] + 11, 3, 3);
+              ctx.fillStyle = '#11222E';
+            }
+          });
+          // Brass Chandelier glow
+          var cg = ctx.createRadialGradient(x + 370, y + 18, 2, x + 370, y + 36, 62);
+          cg.addColorStop(0, 'rgba(231, 206, 147, 0.25)');
+          cg.addColorStop(1, 'rgba(231, 206, 147, 0)');
+          ctx.fillStyle = cg;
+          ctx.fillRect(x + 300, y + 6, 140, 80);
+          // Executive Walnut Desk + KPI Screen
+          ctx.fillStyle = '#4A3423';
+          ctx.fillRect(x + 135, y + 66, 92, 18);
+          ctx.fillStyle = '#0D211A';
+          ctx.fillRect(x + 162, y + 48, 34, 18);
+          ctx.strokeStyle = '#34D399';
+          ctx.strokeRect(x + 162, y + 48, 34, 18);
+          // Leather Lounge Sofa (Right Agit Corner)
+          ctx.fillStyle = '#4B3022';
+          roundRectPath(ctx, x + 520, y + 62, 86, 22, 4);
+          ctx.fill();
+          ctx.fillStyle = '#624130';
+          ctx.fillRect(x + 526, y + 68, 74, 10);
+        } else if (roomType === 'marketing') {
+          // Blog & Threads Dual-Monitor Studio + On-Air Live Sign
+          var isLive4600 = latestReport && latestReport.services && latestReport.services.some(function (s) { return s.id === 'threads-agent' && s.online; });
+          // Wall Trend Monitor
+          ctx.fillStyle = '#0B1613';
+          ctx.fillRect(x + 300, y + 28, 96, 38);
+          ctx.strokeStyle = isLive4600 ? '#34D399' : '#C8A766';
+          ctx.strokeRect(x + 300, y + 28, 96, 38);
+          ctx.strokeStyle = '#34D399';
+          ctx.beginPath();
+          ctx.moveTo(x + 308, y + 58);
+          ctx.lineTo(x + 328, y + 52);
+          ctx.lineTo(x + 348, y + 46);
+          ctx.lineTo(x + 368, y + 49);
+          ctx.lineTo(x + 388, y + 36);
+          ctx.stroke();
+          // Editorial Desk
+          ctx.fillStyle = '#3A3229';
+          ctx.fillRect(x + 130, y + 67, 110, 17);
+          ctx.fillStyle = '#142922';
+          ctx.fillRect(x + 150, y + 50, 26, 16);
+          ctx.fillRect(x + 184, y + 50, 26, 16);
+          // Ring Light Shortform Corner
+          ctx.strokeStyle = '#E7CE93';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x + 558, y + 46, 11, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x + 558, y + 57);
+          ctx.lineTo(x + 558, y + 84);
+          ctx.stroke();
+          // Editorial Calendar Wall
+          ctx.fillStyle = '#24312C';
+          ctx.fillRect(x + 430, y + 30, 82, 36);
+          for (var c = 0; c < 4; c++) {
+            ctx.fillStyle = c % 2 === 0 ? '#C8A766' : '#34D399';
+            ctx.fillRect(x + 438 + c * 18, y + 38, 12, 8);
+            ctx.fillRect(x + 438 + c * 18, y + 50, 12, 8);
+          }
+        } else if (roomType === 'design') {
+          // Homepage Manager & Art Atelier: Large UI Wall + Drafting Table + Mobile Stand
+          ctx.fillStyle = '#F5F1E8';
+          ctx.fillRect(x + 280, y + 26, 130, 44);
+          ctx.fillStyle = '#162820';
+          ctx.fillRect(x + 286, y + 31, 56, 34);
+          ctx.fillStyle = '#C8A766';
+          ctx.fillRect(x + 348, y + 34, 54, 6);
+          ctx.fillStyle = '#9BA9A2';
+          ctx.fillRect(x + 348, y + 44, 42, 4);
+          ctx.fillRect(x + 348, y + 52, 48, 4);
+          // Drafting Table
+          ctx.fillStyle = '#4B3E31';
+          ctx.fillRect(x + 125, y + 66, 116, 18);
+          ctx.fillStyle = '#E7CE93';
+          ctx.fillRect(x + 146, y + 62, 54, 4);
+          // Server Live Monitor on Right
+          ctx.fillStyle = '#0B1612';
+          ctx.fillRect(x + 485, y + 34, 108, 36);
+          ctx.strokeStyle = 'rgba(52,211,153,0.55)';
+          ctx.strokeRect(x + 485, y + 34, 108, 36);
+          for (var k = 0; k < 5; k++) {
+            ctx.fillStyle = '#34D399';
+            ctx.fillRect(x + 494 + k * 19, y + 48, 12, 12);
+          }
+        } else if (roomType === 'cinema') {
+          // Cyclorama Photo Studio + Softboxes + Cinema Grading Desk
+          ctx.fillStyle = '#DDD7C8';
+          roundRectPath(ctx, x + 468, y + 26, 152, 58, 4);
+          ctx.fill();
+          // Softbox Studio Lights
+          ctx.fillStyle = '#FFF7DE';
+          ctx.fillRect(x + 448, y + 38, 12, 22);
+          ctx.fillRect(x + 628, y + 38, 12, 22);
+          ctx.strokeStyle = '#6B7280';
+          ctx.beginPath();
+          ctx.moveTo(x + 454, y + 60); ctx.lineTo(x + 454, y + 84);
+          ctx.moveTo(x + 634, y + 60); ctx.lineTo(x + 634, y + 84);
+          ctx.stroke();
+          // Cinema Editing Bay (Left)
+          ctx.fillStyle = '#2A2D36';
+          ctx.fillRect(x + 128, y + 66, 134, 18);
+          ctx.fillStyle = '#0D1117';
+          ctx.fillRect(x + 142, y + 46, 46, 20);
+          ctx.fillRect(x + 196, y + 46, 46, 20);
+          ctx.fillStyle = '#E07A5F';
+          ctx.fillRect(x + 146, y + 58, 36, 4);
+          ctx.fillStyle = '#E9C46A';
+          ctx.fillRect(x + 200, y + 58, 34, 4);
+        } else if (roomType === 'vault') {
+          // Circular Brushed-Steel SHA-256 Vault Door + Sigma EMR Monitors
+          ctx.fillStyle = '#24363A';
+          ctx.fillRect(x + 148, y + 26, 78, 58);
+          ctx.strokeStyle = '#34D399';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x + 187, y + 55, 21, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(x + 187, y + 55, 11, 0, Math.PI * 2);
+          ctx.stroke();
+          // Security Shield Wall Screen (100% live-measured vault status)
+          var vaultOk = !flData || flData.status === 'ok';
+          ctx.fillStyle = '#0A1A19';
+          ctx.fillRect(x + 278, y + 30, 128, 38);
+          ctx.strokeStyle = vaultOk ? 'rgba(52,211,153,0.6)' : 'rgba(251,113,133,0.75)';
+          ctx.strokeRect(x + 278, y + 30, 128, 38);
+          ctx.fillStyle = vaultOk ? '#34D399' : '#FB7185';
+          ctx.font = '700 10px "JetBrains Mono", monospace';
+          var vaultTxt = flData && flData.kpiPrimary ? ('VAULT ' + flData.kpiPrimary.replace('동결 ', '') + (vaultOk ? ' LOCKED' : ' ALERT')) : 'VAULT 10/10 LOCKED';
+          ctx.fillText(vaultTxt, x + 286, y + 53);
+          // Sigma EMR Dual Terminal
+          ctx.fillStyle = '#28383E';
+          ctx.fillRect(x + 470, y + 66, 132, 18);
+          ctx.fillStyle = '#0D262E';
+          ctx.fillRect(x + 486, y + 48, 38, 18);
+          ctx.fillRect(x + 534, y + 48, 38, 18);
+        } else if (roomType === 'lab') {
+          // Consulting PPT Storyboard Glass Whiteboard + Conference Table
+          ctx.fillStyle = '#EAE6DC';
+          ctx.fillRect(x + 272, y + 26, 168, 42);
+          ctx.strokeStyle = '#C8A766';
+          ctx.strokeRect(x + 272, y + 26, 168, 42);
+          // Miniature PPT Slides on Board
+          for (var s = 0; s < 4; s++) {
+            ctx.fillStyle = s === 0 ? '#182C23' : '#2C3D35';
+            ctx.fillRect(x + 282 + s * 38, y + 34, 30, 22);
+            ctx.fillStyle = '#C8A766';
+            ctx.fillRect(x + 286 + s * 38, y + 39, 18, 3);
+          }
+          // Conference Table
+          ctx.fillStyle = '#4B3A2C';
+          ctx.fillRect(x + 132, y + 68, 108, 16);
+          // Brand R&D Display Shelves
+          ctx.fillStyle = '#29352E';
+          ctx.fillRect(x + 495, y + 30, 118, 54);
+          ctx.strokeStyle = 'rgba(200,167,102,0.35)';
+          ctx.strokeRect(x + 495, y + 30, 118, 54);
+          ctx.fillStyle = '#C8A766';
+          ctx.fillRect(x + 508, y + 44, 24, 8);
+          ctx.fillRect(x + 544, y + 44, 24, 8);
+          ctx.fillRect(x + 580, y + 44, 20, 8);
+        } else if (roomType === 'agit') {
+          // 1F Chairman's Agit Espresso Bar + Pendant Lamps + Velvet Chairs + B2B Glass Showroom
+          // 3 Warm Pendant Lamps
+          [178, 258, 360].forEach(function (px) {
+            ctx.strokeStyle = '#C8A766';
+            ctx.beginPath(); ctx.moveTo(x + px, y + 20); ctx.lineTo(x + px, y + 34); ctx.stroke();
+            ctx.fillStyle = '#E7CE93';
+            ctx.beginPath(); ctx.arc(x + px, y + 36, 5, Math.PI, 0); ctx.fill();
+            var lg = ctx.createRadialGradient(x + px, y + 38, 2, x + px, y + 54, 36);
+            lg.addColorStop(0, 'rgba(231, 206, 147, 0.24)');
+            lg.addColorStop(1, 'rgba(231, 206, 147, 0)');
+            ctx.fillStyle = lg;
+            ctx.fillRect(x + px - 34, y + 36, 68, 48);
+          });
+          // Espresso Bar Counter
+          ctx.fillStyle = '#4E3524';
+          ctx.fillRect(x + 124, y + 60, 118, 24);
+          ctx.fillStyle = '#C8A766';
+          ctx.fillRect(x + 124, y + 60, 118, 3);
+          // Espresso Machine + Rising Steam
+          ctx.fillStyle = '#2B2B2E';
+          ctx.fillRect(x + 148, y + 44, 28, 16);
+          ctx.fillStyle = 'rgba(245, 241, 232, 0.35)';
+          var stOff = (simTime * 14) % 10;
+          ctx.fillRect(x + 160, y + 40 - stOff, 2, 5);
+          ctx.fillRect(x + 166, y + 38 - ((stOff + 4) % 10), 2, 5);
+          // Velvet Lounge Armchairs & Coffee Table
+          ctx.fillStyle = '#264638';
+          roundRectPath(ctx, x + 318, y + 62, 36, 22, 4); ctx.fill();
+          roundRectPath(ctx, x + 412, y + 62, 36, 22, 4); ctx.fill();
+          ctx.fillStyle = '#6A4D35';
+          ctx.fillRect(x + 364, y + 72, 38, 12);
+          // B2B Independent Glass Showroom Partition (Right)
+          ctx.fillStyle = 'rgba(200, 167, 102, 0.08)';
+          ctx.fillRect(x + 506, y + 24, 144, 60);
+          ctx.strokeStyle = 'rgba(200, 167, 102, 0.45)';
+          ctx.strokeRect(x + 506, y + 24, 144, 60);
+          ctx.fillStyle = '#E7CE93';
+          ctx.font = '700 9.5px "JetBrains Mono", monospace';
+          ctx.fillText('B2B INDEPENDENT', x + 528, y + 46);
+          ctx.fillStyle = '#9BA9A2';
+          ctx.fillText('ISOLATED 100%', x + 536, y + 60);
+        }
+
+        // Top Glass Transom Header Bar inside each floor
+        ctx.fillStyle = isSel ? 'rgba(200, 167, 102, 0.22)' : 'rgba(9, 16, 13, 0.72)';
+        ctx.fillRect(x, y, w, 21);
+
+        // Floor Number + Department Title
+        ctx.fillStyle = isSel ? '#E7CE93' : '#C8A766';
+        ctx.font = '700 11px "JetBrains Mono", monospace';
+        ctx.fillText(FLOOR_CODES[fIdx], x + 10, y + 14);
+
+        ctx.fillStyle = '#F3EFE5';
+        ctx.font = '600 11px "Noto Sans KR", sans-serif';
+        ctx.fillText(flData ? flData.name : FLOOR_CODES[fIdx], x + 38, y + 14);
+
+        // Right Status & KPI Pill in Transom (measured alignment)
+        if (flData) {
+          var stColor = flData.status === 'ok' ? '#34D399' : (flData.status === 'warn' ? '#FBBF24' : '#FB7185');
+          var kpiText = flData.kpiPrimary + ' · ' + flData.score + '점';
+          ctx.font = '700 10px "JetBrains Mono", monospace';
+          var kpiW = ctx.measureText(kpiText).width;
+          ctx.fillStyle = stColor;
+          ctx.beginPath();
+          ctx.arc(x + w - 10 - kpiW - 9, y + 10.5, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = stColor;
+          ctx.textAlign = 'right';
+          ctx.fillText(kpiText, x + w - 10, y + 14);
+          ctx.textAlign = 'left';
+        }
+
+        // Floor Beam Divider & Selection Highlight
+        ctx.fillStyle = '#090F0D';
+        ctx.fillRect(x, y + h - 2, w, 2);
+
+        if (isSel) {
+          ctx.strokeStyle = '#E7CE93';
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x + 1, y + 1, w - 2, h - 3);
+          ctx.lineWidth = 1;
+        } else if (isHov) {
+          ctx.strokeStyle = 'rgba(200, 167, 102, 0.55)';
+          ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 2);
+        }
+      }
+
+      function drawAvatar(av, customX, customY, inElevator) {
+        var cx = customX != null ? customX : av.x;
+        var gy = customY != null ? customY : floorGroundY(av.floorIdx);
+        var isMoving = av.state === 'WALKING' || av.state === 'WALKING_TO_ELEV' || av.state === 'COFFEE_WALK' || av.state === 'CEO_PATROL_WALK';
+        var stride = isMoving ? Math.sin(av.walkPhase) * 4.5 : 0;
+        var bob = isMoving ? Math.abs(Math.cos(av.walkPhase)) * 1.8 : Math.sin(av.workPhase * 0.7) * 0.6;
+        var isSel = av.id === selectedAvatarId;
+        var isHov = av.id === hoveredAvatarId;
+
+        ctx.save();
+        ctx.translate(cx, gy);
+
+        // Ground shadow
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+        ctx.beginPath();
+        ctx.ellipse(0, 1, 11, 3.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Selected / Hovered Brass Spotlight Ring
+        if ((isSel || isHov) && !inElevator) {
+          ctx.strokeStyle = isSel ? '#E7CE93' : 'rgba(231, 206, 147, 0.6)';
+          ctx.lineWidth = isSel ? 1.8 : 1.2;
+          ctx.beginPath();
+          ctx.ellipse(0, 1, 16, 5.2, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.lineWidth = 1;
+        }
+
+        // Legs
+        ctx.strokeStyle = '#121516';
+        ctx.lineWidth = 3.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-3, -11 - bob);
+        ctx.lineTo(-3 - stride, -1);
+        ctx.moveTo(3, -11 - bob);
+        ctx.lineTo(3 + stride, -1);
+        ctx.stroke();
+
+        // Torso / Tailored Outfit
+        ctx.fillStyle = av.outfit;
+        roundRectPath(ctx, -7.5, -26 - bob, 15, 16, 4);
+        ctx.fill();
+
+        // Accent Tie / Collar / Apron Stripe
+        ctx.fillStyle = av.accent;
+        ctx.fillRect(-2, -25 - bob, 4, 10);
+
+        // Arms (typing wiggle when working, swinging when walking)
+        var armSwing = isMoving ? -stride * 0.7 : Math.sin(av.workPhase * 2) * 1.6;
+        ctx.strokeStyle = av.outfit;
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.moveTo(-7, -23 - bob);
+        ctx.lineTo(-9 + armSwing * 0.4, -15 - bob);
+        ctx.moveTo(7, -23 - bob);
+        ctx.lineTo(9 - armSwing * 0.4, -15 - bob);
+        ctx.stroke();
+
+        // Held Prop (Coffee Cup / Tablet / Camera / Folder)
+        if (av.hasCoffee) {
+          ctx.fillStyle = '#F5F1E8';
+          ctx.fillRect(av.dir > 0 ? 7 : -12, -19 - bob, 5, 6);
+          ctx.fillStyle = '#C8A766';
+          ctx.fillRect(av.dir > 0 ? 7 : -12, -19 - bob, 5, 1.8);
+        } else if (av.accessory === 'camera') {
+          ctx.fillStyle = '#111827';
+          ctx.fillRect(av.dir > 0 ? 6 : -13, -20 - bob, 7, 5);
+          ctx.fillStyle = '#E9C46A';
+          ctx.fillRect(av.dir > 0 ? 9 : -10, -19 - bob, 2.5, 2.5);
+        } else if (av.accessory === 'folder') {
+          ctx.fillStyle = '#C8A766';
+          ctx.fillRect(av.dir > 0 ? 6 : -12, -19 - bob, 6, 7);
+        }
+
+        // Head
+        ctx.fillStyle = '#F2D0B1';
+        ctx.beginPath();
+        ctx.arc(0, -32.5 - bob, 6.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hair
+        ctx.fillStyle = av.hair;
+        ctx.beginPath();
+        ctx.arc(0, -34.2 - bob, 7, Math.PI * 0.95, Math.PI * 2.05);
+        ctx.fill();
+
+        // Eyes (looking in walking direction)
+        ctx.fillStyle = '#161816';
+        var eyeOff = av.dir * 1.5;
+        ctx.fillRect(-2.5 + eyeOff, -33.2 - bob, 1.5, 1.6);
+        ctx.fillRect(1.5 + eyeOff, -33.2 - bob, 1.5, 1.6);
+
+        // Glasses accessory
+        if (av.accessory === 'glasses') {
+          ctx.strokeStyle = '#C8A766';
+          ctx.lineWidth = 0.9;
+          ctx.strokeRect(-4 + eyeOff, -34.5 - bob, 3.6, 2.8);
+          ctx.strokeRect(0.6 + eyeOff, -34.5 - bob, 3.6, 2.8);
+        }
+
+        // Crisp Name Tag Pill below feet (only outside elevator)
+        if (!inElevator) {
+          ctx.font = '600 9.5px "Noto Sans KR", sans-serif';
+          var tw = ctx.measureText(av.name).width;
+          var pw = tw + 10;
+          ctx.fillStyle = isSel ? '#C8A766' : 'rgba(9, 15, 12, 0.84)';
+          roundRectPath(ctx, -pw / 2, 2, pw, 13, 3);
+          ctx.fill();
+          ctx.fillStyle = isSel ? '#0D1512' : '#F3EFE5';
+          ctx.textAlign = 'center';
+          ctx.fillText(av.name, 0, 11.5);
+          ctx.textAlign = 'left';
+        }
+
+        ctx.restore();
+      }
+
+      function drawSpeechBubble(av, text) {
+        if (!av || !text || av.state === 'IN_ELEV') return;
+        ctx.save();
+        ctx.font = '600 10.5px "Noto Sans KR", sans-serif';
+        var maxChars = 28;
+        var clipped = text.length > maxChars ? text.slice(0, maxChars - 1) + '…' : text;
+        var tw = ctx.measureText(clipped).width;
+        var bw = tw + 18;
+        var bh = 22;
+        var bx = Math.max(ROOM_X + 8, Math.min(ROOM_X + ROOM_W - bw - 8, av.x - bw / 2));
+        var by = floorGroundY(av.floorIdx) - 67;
+
+        ctx.fillStyle = 'rgba(245, 241, 232, 0.96)';
+        ctx.strokeStyle = '#C8A766';
+        ctx.lineWidth = 1.2;
+        roundRectPath(ctx, bx, by, bw, bh, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        // Pointer triangle
+        var tx = Math.max(bx + 10, Math.min(bx + bw - 10, av.x));
+        ctx.fillStyle = 'rgba(245, 241, 232, 0.96)';
+        ctx.beginPath();
+        ctx.moveTo(tx - 4, by + bh);
+        ctx.lineTo(tx + 4, by + bh);
+        ctx.lineTo(tx, by + bh + 5);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#161816';
+        ctx.fillText(clipped, bx + 9, by + 14.5);
+        ctx.restore();
+      }
+
+      function drawElevatorShaft() {
+        var totalH = FH * 7;
+        // Shaft interior
+        var sg = ctx.createLinearGradient(SHAFT_X, TOP_Y, SHAFT_X + SHAFT_W, TOP_Y);
+        sg.addColorStop(0, '#09100D');
+        sg.addColorStop(0.5, '#12201A');
+        sg.addColorStop(1, '#09100D');
+        ctx.fillStyle = sg;
+        ctx.fillRect(SHAFT_X, TOP_Y, SHAFT_W, totalH);
+        ctx.strokeStyle = 'rgba(200, 167, 102, 0.42)';
+        ctx.strokeRect(SHAFT_X, TOP_Y, SHAFT_W, totalH);
+
+        // Twin vertical brass cables
+        ctx.strokeStyle = 'rgba(200, 167, 102, 0.25)';
+        ctx.beginPath();
+        ctx.moveTo(SHAFT_X + 22, TOP_Y);
+        ctx.lineTo(SHAFT_X + 22, TOP_Y + totalH);
+        ctx.moveTo(SHAFT_X + 38, TOP_Y);
+        ctx.lineTo(SHAFT_X + 38, TOP_Y + totalH);
+        ctx.stroke();
+
+        // Floor landing markers
+        for (var i = 0; i < 7; i++) {
+          var ly = TOP_Y + i * FH;
+          ctx.fillStyle = 'rgba(200, 167, 102, 0.25)';
+          ctx.fillRect(SHAFT_X, ly + FH - 2, SHAFT_W, 2);
+          ctx.fillStyle = i === elevator.floorIdx ? '#34D399' : 'rgba(200, 167, 102, 0.4)';
+          ctx.beginPath();
+          ctx.arc(SHAFT_X + 8, ly + 12, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Animated Brass Glass Elevator Cabin
+        var cabX = SHAFT_X + 6;
+        var cabW = SHAFT_W - 12;
+        var cabH = 66;
+        var cabY = elevator.y;
+
+        // Cabin warm interior light
+        var cg = ctx.createLinearGradient(cabX, cabY, cabX, cabY + cabH);
+        cg.addColorStop(0, 'rgba(231, 206, 147, 0.36)');
+        cg.addColorStop(1, 'rgba(200, 167, 102, 0.14)');
+        ctx.fillStyle = cg;
+        ctx.fillRect(cabX, cabY, cabW, cabH);
+
+        // Riding Avatar visibly inside glass elevator!
+        var rider = elevator.riderId ? avatars.find(function (a) { return a.id === elevator.riderId && a.state === 'IN_ELEV'; }) : null;
+        if (rider) {
+          drawAvatar(rider, cabX + cabW / 2, cabY + cabH - 6, true);
+        }
+
+        // Translucent Sliding Glass Doors
+        var doorW = (cabW / 2) * (1 - elevator.doorOpen * 0.85);
+        ctx.fillStyle = 'rgba(13, 24, 20, 0.52)';
+        ctx.fillRect(cabX, cabY + 14, doorW, cabH - 14);
+        ctx.fillRect(cabX + cabW - doorW, cabY + 14, doorW, cabH - 14);
+
+        // Cabin Brass Frame & Digital Floor Header
+        ctx.fillStyle = '#14221C';
+        ctx.fillRect(cabX, cabY, cabW, 14);
+        ctx.strokeStyle = '#E7CE93';
+        ctx.lineWidth = 1.4;
+        ctx.strokeRect(cabX, cabY, cabW, cabH);
+        ctx.lineWidth = 1;
+
+        ctx.fillStyle = '#E7CE93';
+        ctx.font = '700 9px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(FLOOR_CODES[elevator.floorIdx] || '7F', cabX + cabW / 2, cabY + 10);
+        ctx.textAlign = 'left';
+      }
+
+      function drawTowerScene() {
+        // Sky background
+        var sky = ctx.createLinearGradient(0, 0, 0, CANVAS_H);
+        sky.addColorStop(0, '#070E0C');
+        sky.addColorStop(1, '#0C1713');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+
+        // Rooftop Spire & Architectural Crown
+        ctx.fillStyle = '#C8A766';
+        ctx.fillRect(CANVAS_W / 2 - 1, 10, 2, 24);
+        var beaconAlpha = 0.55 + 0.45 * Math.sin(simTime * 2.2);
+        ctx.fillStyle = 'rgba(231, 206, 147, ' + beaconAlpha.toFixed(2) + ')';
+        ctx.beginPath();
+        ctx.arc(CANVAS_W / 2, 9, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crown Roof Box
+        var crownGrad = ctx.createLinearGradient(54, 34, CANVAS_W - 54, 34);
+        crownGrad.addColorStop(0, '#12201A');
+        crownGrad.addColorStop(0.5, '#1D3329');
+        crownGrad.addColorStop(1, '#12201A');
+        ctx.fillStyle = crownGrad;
+        ctx.fillRect(54, 34, CANVAS_W - 108, 30);
+        ctx.strokeStyle = 'rgba(200, 167, 102, 0.55)';
+        ctx.strokeRect(54, 34, CANVAS_W - 108, 30);
+
+        ctx.fillStyle = '#E7CE93';
+        ctx.font = '700 10.5px "JetBrains Mono", monospace';
+        ctx.fillText('BAREUN DIGITAL TOWER', 70, 53);
+        ctx.textAlign = 'right';
+        var onlineText = latestReport ? ('STUDIOS ' + latestReport.onlineServicesCount + '/' + latestReport.services.length + ' LIVE · DAEJEON HQ') : 'DAEJEON HQ · 7 FLOORS';
+        ctx.fillStyle = '#9BA9A2';
+        ctx.fillText(onlineText, CANVAS_W - 70, 53);
+        ctx.textAlign = 'left';
+
+        // 7 Cutaway Rooms
+        for (var i = 0; i < 7; i++) {
+          var flData = latestReport && latestReport.floors ? latestReport.floors[i] : null;
+          drawRoomInterior(i, TOP_Y + i * FH, flData);
+        }
+
+        // Glass Elevator Shaft + Riding Avatar
+        drawElevatorShaft();
+
+        // Render Walking/Working Avatars on Floors
+        avatars.forEach(function (av) {
+          if (av.state !== 'IN_ELEV') drawAvatar(av);
+        });
+
+        // Render Active Real-Telemetry Speech Bubble on Top
+        if (activeSpeech && simTime <= activeSpeech.until) {
+          var spAv = avatars.find(function (a) { return a.id === activeSpeech.avatarId; });
+          if (spAv) drawSpeechBubble(spAv, activeSpeech.text);
+        }
+
+        // Outer Structural Steel Building Frame
+        ctx.strokeStyle = 'rgba(200, 167, 102, 0.45)';
+        ctx.strokeRect(SHAFT_X, TOP_Y, CANVAS_W - SHAFT_X * 2, FH * 7);
+
+        // Ground Sidewalk / Foundation Plaza
+        ctx.fillStyle = '#121D18';
+        ctx.fillRect(16, TOP_Y + FH * 7, CANVAS_W - 32, 34);
+        ctx.fillStyle = '#C8A766';
+        ctx.fillRect(16, TOP_Y + FH * 7, CANVAS_W - 32, 2);
+        ctx.fillStyle = '#9BA9A2';
+        ctx.font = '500 10px "JetBrains Mono", monospace';
+        ctx.fillText('GROUND PLAZA · WWW.BAREUNHANIWON.COM', 28, TOP_Y + FH * 7 + 21);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#E7CE93';
+        ctx.fillText('OFFICIAL TEL 010-5631-1275', CANVAS_W - 28, TOP_Y + FH * 7 + 21);
+        ctx.textAlign = 'left';
+      }
+
+      function tick(ts) {
+        if (!lastFrameTs) lastFrameTs = ts;
+        var dt = Math.min(0.05, (ts - lastFrameTs) / 1000);
+        lastFrameTs = ts;
+        if (simRunning) {
+          updateSimulation(dt);
+        }
+        drawTowerScene();
+        requestAnimationFrame(tick);
+      }
+
+      /* ======================================================================
+         CANVAS HIT-TESTING (CLICK AVATAR OR FLOOR)
+         ====================================================================== */
+      function getCanvasPoint(evt) {
+        var rect = canvas.getBoundingClientRect();
+        return {
+          x: (evt.clientX - rect.left) * (CANVAS_W / rect.width),
+          y: (evt.clientY - rect.top) * (CANVAS_H / rect.height)
+        };
+      }
+
+      function hitTestAvatar(pt) {
+        for (var i = avatars.length - 1; i >= 0; i--) {
+          var av = avatars[i];
+          if (av.state === 'IN_ELEV') continue;
+          var gy = floorGroundY(av.floorIdx);
+          if (Math.abs(pt.x - av.x) <= 22 && pt.y >= gy - 46 && pt.y <= gy + 14) {
+            return av;
+          }
+        }
+        return null;
+      }
+
+      function hitTestFloor(pt) {
+        if (pt.y < TOP_Y || pt.y > TOP_Y + FH * 7) return null;
+        var idx = Math.floor((pt.y - TOP_Y) / FH);
+        return (idx >= 0 && idx < 7) ? FLOOR_CODES[idx] : null;
+      }
+
+      canvas.addEventListener('mousemove', function (e) {
+        var pt = getCanvasPoint(e);
+        var av = hitTestAvatar(pt);
+        hoveredAvatarId = av ? av.id : null;
+        hoveredFloor = hitTestFloor(pt);
+        canvas.style.cursor = (av || hoveredFloor) ? 'pointer' : 'default';
+      });
+
+      canvas.addEventListener('mouseleave', function () {
+        hoveredAvatarId = null;
+        hoveredFloor = null;
+      });
+
+      canvas.addEventListener('click', function (e) {
+        var pt = getCanvasPoint(e);
+        var av = hitTestAvatar(pt);
+        if (av) {
+          selectedAvatarId = av.id;
+          selectedFloor = FLOOR_CODES[av.floorIdx];
+          activeConsoleMode = 'dept';
+          triggerSpeech(av, null, 4.5);
+          syncConsoleTabs();
+          renderFloorStrip();
+          renderConsole();
+          return;
+        }
+        var fl = hitTestFloor(pt);
+        if (fl) {
+          selectedFloor = fl;
+          var firstOnFloor = avatars.find(function (a) { return a.floorIdx === floorIdxOf(fl); });
+          if (firstOnFloor) {
+            selectedAvatarId = firstOnFloor.id;
+            triggerSpeech(firstOnFloor, null, 3.8);
+          }
+          activeConsoleMode = 'dept';
+          syncConsoleTabs();
+          renderFloorStrip();
+          renderConsole();
+        }
+      });
+
+      /* ======================================================================
+         CONSOLE & FLOOR STRIP RENDERERS + SAFE ONE-CLICK STUDIO LAUNCHER
+         ====================================================================== */
+      function renderFloorStrip() {
+        var host = document.getElementById('hq-floor-strip');
+        if (!host || !latestReport) return;
+        host.innerHTML = latestReport.floors.map(function (f) {
+          var on = f.floor === selectedFloor;
           return (
-            '<button type="button" class="floor-unit' + (sel ? ' is-selected' : '') + '" data-floor="' + esc(f.floor) + '" role="option" aria-selected="' + (sel ? 'true' : 'false') + '">' +
-              '<div class="floor-num-col">' +
-                '<span class="floor-num">' + esc(f.floor) + '</span>' +
-                '<span class="floor-score-mini">' + esc(f.score) + '점</span>' +
-              '</div>' +
-              '<div class="floor-center">' +
-                '<div class="floor-dept-top">' +
-                  '<strong class="floor-dept-name">' + esc(f.name) + '</strong>' +
-                  '<span class="floor-chief-tag">' + esc(f.chief) + '</span>' +
-                '</div>' +
-                '<div class="floor-windows" aria-hidden="true">' + windowsHtml + '</div>' +
-                '<div class="floor-headline-mini">' + esc(f.headline) + '</div>' +
-              '</div>' +
-              '<div class="floor-right">' +
-                '<span class="status-pill is-' + esc(f.status) + '"><span class="signal-dot" aria-hidden="true"></span>' + statusKorean(f.status) + '</span>' +
-                '<span class="floor-kpi-chip">' + esc(f.kpiPrimary) + '</span>' +
-              '</div>' +
+            '<button type="button" class="floor-chip-btn' + (on ? ' is-active' : '') + '" data-floor="' + esc(f.floor) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+              '<strong>' + esc(f.floor) + '</strong>' +
+              '<span>' + esc(f.shortLabel || f.name) + '</span>' +
             '</button>'
           );
         }).join('');
-
-        host.querySelectorAll('.floor-unit').forEach(function (btn) {
-          btn.onclick = function () {
-            selectedFloor = btn.getAttribute('data-floor') || '7F';
+        host.querySelectorAll('.floor-chip-btn').forEach(function (b) {
+          b.onclick = function () {
+            selectedFloor = b.getAttribute('data-floor') || '7F';
+            var av = avatars.find(function (a) { return a.floorIdx === floorIdxOf(selectedFloor); });
+            if (av) {
+              selectedAvatarId = av.id;
+              triggerSpeech(av, null, 3.6);
+            }
             activeConsoleMode = 'dept';
             syncConsoleTabs();
-            renderTower(latestReport);
+            renderFloorStrip();
             renderConsole();
-            moveElevatorTo(selectedFloor);
           };
         });
-
-        requestAnimationFrame(function () { moveElevatorTo(selectedFloor); });
       }
 
       function renderScorecard(report) {
@@ -1299,6 +2200,7 @@
         var sub = document.getElementById('ceo-submeta');
         var pvToday = document.getElementById('stat-today-pv');
         var pvTotal = document.getElementById('stat-total-pv');
+        var studiosEl = document.getElementById('stat-studios-on');
         var gitEl = document.getElementById('stat-git-hash');
         var pre = document.getElementById('ceo-briefing-text');
 
@@ -1311,11 +2213,113 @@
         }
         var f7 = (report.floors || []).find(function (f) { return f.floor === '7F'; });
         if (hl && f7) hl.textContent = f7.headline;
-        if (sub) sub.textContent = '최근 순찰: ' + report.checkedAt + ' (' + report.elapsedMs + 'ms) · 동결 10종 보호 가동';
+        if (sub) sub.textContent = '최근 순찰: ' + report.checkedAt + ' (' + report.elapsedMs + 'ms) · 동결 10종 무훼손';
         if (pvToday) pvToday.textContent = report.visits && report.visits.ok ? (report.visits.todayPv + ' PV') : '-';
         if (pvTotal) pvTotal.textContent = report.visits && report.visits.ok ? (Number(report.visits.totalPv || 0).toLocaleString('ko-KR') + ' PV') : '-';
+        if (studiosEl) studiosEl.textContent = report.onlineServicesCount + '/' + (report.services ? report.services.length : 6) + ' LIVE';
         if (gitEl) gitEl.textContent = report.git ? report.git.hash : '-';
         if (pre) pre.textContent = report.briefingMarkdown || '';
+      }
+
+      function serviceCardHtml(svc) {
+        var isBusy = Boolean(launchingIds[svc.id]);
+        return (
+          '<div class="service-card">' +
+            '<div>' +
+              '<div class="service-card-top">' +
+                '<span class="service-floor-tag">' + esc(svc.floor) + ' · ' + esc(svc.shortcut) + ' · :' + esc(svc.port) + '</span>' +
+                '<span class="service-state ' + (svc.online ? 'is-live' : 'is-off') + '">' + (svc.online ? '● LIVE ON' : '○ 출근 대기') + '</span>' +
+              '</div>' +
+              '<h3>' + esc(svc.name) + '</h3>' +
+              '<p>' + esc(svc.desc) + '</p>' +
+            '</div>' +
+            '<div class="service-card-actions">' +
+              (svc.online
+                ? '<a class="svc-btn is-launch" href="' + esc(svc.url) + '" target="_blank" rel="noopener noreferrer">스튜디오 입장 ↗</a>'
+                : (svc.canLaunch
+                    ? '<button type="button" class="svc-btn is-launch btn-launch-svc" data-svc-id="' + esc(svc.id) + '"' + (isBusy ? ' disabled' : '') + '>' + (isBusy ? '서버 출근 중...' : '부서 출근 (서버 켜기)') + '</button>'
+                    : '<span class="svc-btn" style="opacity:.6">실행 파일 점검</span>')) +
+              (svc.secondaryUrl ? '<a class="svc-btn" href="' + esc(svc.secondaryUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(svc.secondaryLabel || '열기') + ' ↗</a>' : '') +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      async function launchService(svcId) {
+        if (!svcId || launchingIds[svcId]) return;
+        launchingIds[svcId] = true;
+        renderConsole();
+        showToast('사내 부서 서버를 백그라운드로 출근(기동)시키는 중입니다...');
+        try {
+          var res = await fetch('/api/hq-launch', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: svcId })
+          });
+          var data = await res.json();
+          if (data && data.ok && data.online) {
+            showToast((data.name || svcId) + ' 서버 출근 완료! 지금 바로 입장할 수 있습니다.');
+          } else if (data && data.ok) {
+            showToast(data.note || '부팅 중입니다. 잠시 후 자동 갱신됩니다.');
+          } else {
+            showToast('기동 오류: ' + ((data && data.error) || '확인 필요'));
+          }
+        } catch (err) {
+          showToast('서버 연결 오류가 발생했습니다.');
+        } finally {
+          launchingIds[svcId] = false;
+          await runPatrol(false);
+        }
+      }
+
+      function bindConsoleActionButtons() {
+        document.querySelectorAll('.btn-launch-svc').forEach(function (btn) {
+          btn.onclick = function () {
+            launchService(btn.getAttribute('data-svc-id'));
+          };
+        });
+        var coffeeBtn = document.getElementById('btn-avatar-coffee');
+        if (coffeeBtn) {
+          coffeeBtn.onclick = function () {
+            var av = avatars.find(function (a) { return a.id === selectedAvatarId; });
+            if (!av) return;
+            if (av.floorIdx === 6 && av.homeFloorIdx !== 6) {
+              if (sendAvatarToFloor(av, av.homeFloorIdx, FLOOR_CODES[av.homeFloorIdx] + ' 복귀 중')) {
+                showToast(av.name + ' 직원을 ' + FLOOR_CODES[av.homeFloorIdx] + ' 부서로 복귀시켰습니다.');
+              }
+            } else if (av.floorIdx !== 6) {
+              if (sendAvatarToFloor(av, 6, '1F 원장님 아지트로 커피 브레이크 이동 ☕')) {
+                triggerSpeech(av, '원장님 감사합니다! 1F 아지트 다녀올게요 ☕', 3.4);
+                showToast(av.name + ' 직원이 엘리베이터를 타고 1F 아지트 카페로 이동합니다.');
+              } else {
+                showToast('엘리베이터가 현재 운행 중입니다. 잠시 후 다시 호출해 주세요.');
+              }
+            }
+          };
+        }
+      }
+
+      function renderLauncherHtml() {
+        var svcs = (latestReport && latestReport.services) || [];
+        return (
+          '<div class="dept-paper-head">' +
+            '<div>' +
+              '<div class="dept-paper-kicker">ALL-IN-ONE ENTERPRISE WORKSPACE DOCK</div>' +
+              '<h2 class="dept-paper-title">전사 통합 런처 · 7층 사내 스튜디오 원클릭 관리</h2>' +
+              '<div class="dept-paper-chief">빌딩 각 층의 실제 로컬 서버를 한곳에서 출근(기동)·입장하고 실서버까지 통합 제어합니다.</div>' +
+            '</div>' +
+            '<span class="dept-paper-badge is-ok">' + (latestReport ? latestReport.onlineServicesCount : 0) + ' / ' + svcs.length + ' LIVE</span>' +
+          '</div>' +
+          '<div class="service-grid">' + svcs.map(serviceCardHtml).join('') + '</div>' +
+          '<div class="sub-block-title">PRODUCTION & INDEPENDENT SHOWROOM QUICK LINKS</div>' +
+          '<div class="quick-links-bar" style="margin-top:0;border-top:0;padding-top:0;">' +
+            '<a class="quick-link-btn" href="https://www.bareunhaniwon.com/" target="_blank" rel="noopener noreferrer">카페24 실서버 홈 ↗</a>' +
+            '<a class="quick-link-btn" href="https://www.bareunhaniwon.com/location/" target="_blank" rel="noopener noreferrer">실서버 오시는길(시안B) ↗</a>' +
+            '<a class="quick-link-btn" href="clinic-menu-editor.html" target="_blank">3D 메뉴 편집 스튜디오 ↗</a>' +
+            '<a class="quick-link-btn" href="story-3d.html" target="_blank">3D 시네마 홈 로컬 ↗</a>' +
+            '<a class="quick-link-btn" href="sales-pitch.html" target="_blank">1F B2B 독립 쇼룸 ↗</a>' +
+          '</div>'
+        );
       }
 
       function renderChannelsHtml() {
@@ -1323,44 +2327,16 @@
           '<div class="dept-paper-head">' +
             '<div>' +
               '<div class="dept-paper-kicker">EXECUTIVE REPORT DELIVERY ARCHITECTURE</div>' +
-              '<h2 class="dept-paper-title">원장님 보고 수신 경로 · 온라인 가상 빌딩 운영 가이드</h2>' +
-              '<div class="dept-paper-chief">원장님이 직접 들어오지 않아도 자동 보고받고, 원할 때만 빌딩에 들어와 결재하는 3중 수신 체계</div>' +
+              '<h2 class="dept-paper-title">원장님 보고 수신 경로 · 온라인 가상 빌딩 확장</h2>' +
+              '<div class="dept-paper-chief">원장님이 PC 앞에 없어도 자동 보고받고, 결재할 때만 가상 빌딩에 입장하는 4중 수신 체계</div>' +
             '</div>' +
-            '<span class="dept-paper-badge is-ok">3중 보고 설계</span>' +
+            '<span class="dept-paper-badge is-ok">4중 보고 체계</span>' +
           '</div>' +
           '<div class="channels-grid">' +
-            '<article class="channel-card">' +
-              '<div>' +
-                '<div class="channel-card-top"><span class="channel-num">CHANNEL 01 · MAIN HQ</span><span class="channel-state is-live">지금 가동 중</span></div>' +
-                '<h3>온라인 가상 기업 빌딩 관제실</h3>' +
-                '<p>지금 보시는 7층 타워 UI입니다. 로컬(<code>localhost:3002/hq-tower.html</code>)에서 즉시 전 층 실측 순찰이 가능하며, 원하시면 외부 휴대폰·다른 PC에서도 접속 가능한 <strong>비공개 PIN 보호 온라인 URL</strong>(본점 SEO 완전 격리)로 올려드릴 수 있습니다.</p>' +
-              '</div>' +
-              '<div class="channel-foot">추천 용도: 한눈에 전 층 건강상태 확인 · 부서별 상세 결재</div>' +
-            '</article>' +
-            '<article class="channel-card">' +
-              '<div>' +
-                '<div class="channel-card-top"><span class="channel-num">CHANNEL 02 · WEEKLY PUSH</span><span class="channel-state is-ready">1분 연결 가능</span></div>' +
-                '<h3>Gmail 주간 CEO 경영 브리핑 + 비상 경보</h3>' +
-                '<p>Antigravity 내 <strong>Gmail 플러그인</strong>을 로그인 연결하시면, 매주 월요일 오전 08:30 진료 시작 전 CEO 1장 브리핑을 메일로 자동 발송합니다. 실서버 다운·자동포스팅 누락·동결 침범 시에는 즉시 적색 경보 메일을 보냅니다.</p>' +
-              '</div>' +
-              '<div class="channel-foot">연결 방법: Plugins Manager → Gmail 로그인 → /automation 등록</div>' +
-            '</article>' +
-            '<article class="channel-card">' +
-              '<div>' +
-                '<div class="channel-card-top"><span class="channel-num">CHANNEL 03 · MOBILE INSTANT</span><span class="channel-state is-ready">무료 0원 확장</span></div>' +
-                '<h3>텔레그램(Telegram) 모바일 실시간 푸시</h3>' +
-                '<p>카카오톡 개인 발송 API는 토큰이 주기적으로 만료되어 누락 위험이 큽니다. 대신 <strong>텔레그램 봇(무료 · 토큰 영구)</strong>을 연결하면 진료 중에도 휴대폰 잠금화면으로 3줄 요약 보고와 비상 알람을 100% 무누락 수신할 수 있습니다.</p>' +
-              '</div>' +
-              '<div class="channel-foot">연결 방법: BotFather 토큰 1개만 주시면 2분 만에 자동 연결</div>' +
-            '</article>' +
-            '<article class="channel-card">' +
-              '<div>' +
-                '<div class="channel-card-top"><span class="channel-num">CHANNEL 04 · IDE AUTOPILOT</span><span class="channel-state is-live">스킬 등록 완료</span></div>' +
-                '<h3>Antigravity 정기 자동화 (/automation)</h3>' +
-                '<p>전용 <code>bareun_homepage_ceo</code> 스킬이 이미 영구 등록되었습니다. 채팅창에 <strong>"CEO 순찰해줘"</strong>라고 치시거나 <code>/automation</code>으로 매주 자동 순찰을 걸어두시면 AI CEO가 스스로 7개 층을 돌고 보고합니다.</p>' +
-              '</div>' +
-              '<div class="channel-foot">단축 호출어: "CEO 순찰해줘" · "본사 보고해줘"</div>' +
-            '</article>' +
+            '<article class="channel-card"><div><div class="channel-card-top"><span class="channel-num">CHANNEL 01 · MAIN HQ</span><span class="channel-state is-live">지금 가동 중</span></div><h3>7층 가상 기업빌딩 관제실</h3><p>지금 보시는 아바타 시뮬레이션 본사입니다. 사내 6대 스튜디오 원클릭 출근·입장 및 실서버 감시가 가능하며, 외부 스마트폰 열람용 <strong>비공개 PIN 온라인 URL</strong>(본점 SEO 100% 격리) 확장도 가능합니다.</p></div><div class="channel-foot">로컬 즉시 입장: http://localhost:3002/hq-tower.html</div></article>' +
+            '<article class="channel-card"><div><div class="channel-card-top"><span class="channel-num">CHANNEL 02 · WEEKLY PUSH</span><span class="channel-state is-ready">1분 연결</span></div><h3>Gmail 주간 CEO 브리핑 + 비상 경보</h3><p>Plugins Manager에서 Gmail 계정을 로그인하시면 매주 월요일 08:30 진료 전 CEO 1장 브리핑과 장애 시 즉시 적색 경보 메일을 자동 발송합니다.</p></div><div class="channel-foot">연결: Plugins Manager → Gmail 로그인 → /automation</div></article>' +
+            '<article class="channel-card"><div><div class="channel-card-top"><span class="channel-num">CHANNEL 03 · MOBILE INSTANT</span><span class="channel-state is-ready">무료 0원</span></div><h3>텔레그램(Telegram) 모바일 실시간 푸시</h3><p>토큰이 만료되는 카카오톡 개인 API 대신 무료·영구 토큰인 텔레그램 봇으로 잠금화면 3줄 요약 및 비상 알림을 누락 없이 수신합니다.</p></div><div class="channel-foot">BotFather 봇 토큰 1개 입력 시 2분 만에 자동 연동</div></article>' +
+            '<article class="channel-card"><div><div class="channel-card-top"><span class="channel-num">CHANNEL 04 · IDE AUTOPILOT</span><span class="channel-state is-live">등록 완료</span></div><h3>Antigravity 정기 자동화 (/automation)</h3><p>전용 <code>bareun_homepage_ceo</code> 스킬이 영구 등록되어 있습니다. 채팅창에 <strong>"CEO 순찰해줘"</strong> 입력 또는 <code>/automation</code> 등록으로 무인 순찰을 수행합니다.</p></div><div class="channel-foot">단축 호출어: "CEO 순찰해줘" · "본사 보고해줘"</div></article>' +
           '</div>'
         );
       }
@@ -1368,6 +2344,11 @@
       function renderConsole() {
         var paper = document.getElementById('hq-console-paper');
         if (!paper) return;
+        if (activeConsoleMode === 'launcher') {
+          paper.innerHTML = renderLauncherHtml();
+          bindConsoleActionButtons();
+          return;
+        }
         if (activeConsoleMode === 'channels') {
           paper.innerHTML = renderChannelsHtml();
           return;
@@ -1377,30 +2358,53 @@
         var f = (latestReport.floors || []).find(function (x) { return x.floor === selectedFloor; }) || latestReport.floors[0];
         if (!f) return;
 
+        // Selected Avatar Card
+        var selAv = avatars.find(function (a) { return a.id === selectedAvatarId; }) || avatars.find(function (a) { return a.floorIdx === floorIdxOf(f.floor); });
+        var avatarBannerHtml = '';
+        if (selAv) {
+          var canCoffee = selAv.floorIdx !== 6;
+          var canReturn = selAv.floorIdx === 6 && selAv.homeFloorIdx !== 6;
+          avatarBannerHtml = (
+            '<div class="avatar-focus-card">' +
+              '<div class="avatar-focus-left">' +
+                '<div class="avatar-badge-circle" style="background:#0F1C17;border-color:' + esc(selAv.accent || '#C8A766') + ';">' + esc(selAv.name.slice(0, 1)) + '</div>' +
+                '<div class="avatar-focus-meta">' +
+                  '<strong>' + esc(selAv.name) + ' · ' + esc(selAv.role) + '</strong>' +
+                  '<span>현재 위치: ' + esc(FLOOR_CODES[selAv.floorIdx]) + ' · ' + esc(selAv.activityText) + '</span>' +
+                  '<p>최근 실측 보고: "' + esc((selAv.liveSpeech && selAv.liveSpeech[0]) || '정상 가동 중') + '"</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="avatar-focus-btns">' +
+                (canCoffee ? '<button type="button" class="avatar-mini-btn" id="btn-avatar-coffee">1F 아지트로 커피 보내기 ☕</button>' : '') +
+                (canReturn ? '<button type="button" class="avatar-mini-btn" id="btn-avatar-coffee">' + esc(FLOOR_CODES[selAv.homeFloorIdx]) + ' 자리로 복귀 ↗</button>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        // Floor-Specific Integrated Studio Services
+        var floorServices = (latestReport.services || []).filter(function (s) { return s.floor === f.floor; });
+        var svcHtml = floorServices.length
+          ? '<div class="sub-block-title">CONNECTED STUDIO SERVERS ON ' + esc(f.floor) + '</div><div class="service-grid">' + floorServices.map(serviceCardHtml).join('') + '</div>'
+          : '';
+
         var checksHtml = (f.checks || []).map(function (c) {
           return (
             '<div class="check-item">' +
               '<span class="check-tag is-' + esc(c.status) + '">' + statusKorean(c.status) + '</span>' +
-              '<div class="check-body">' +
-                '<strong>' + esc(c.label) + '</strong>' +
-                '<p>' + esc(c.detail) + '</p>' +
-              '</div>' +
+              '<div class="check-body"><strong>' + esc(c.label) + '</strong><p>' + esc(c.detail) + '</p></div>' +
             '</div>'
           );
         }).join('');
 
         var extraHtml = '';
-
-        // 2F Live Endpoints Table
-        if (f.floor === '2F' && Array.isArray(f.endpoints)) {
+        if (f.floor === '5F' && Array.isArray(f.endpoints)) {
           extraHtml += '<div class="sub-block-title">LIVE PRODUCTION ENDPOINTS (WWW.BAREUNHANIWON.COM)</div>' +
             '<table class="mini-ledger"><thead><tr><th>페이지</th><th>HTTP</th><th>응답속도</th><th>바로가기</th></tr></thead><tbody>' +
             f.endpoints.map(function (e) {
               return '<tr><td><strong>' + esc(e.label) + '</strong></td><td class="mono-cell">' + esc(e.status) + '</td><td class="mono-cell">' + esc(e.ms) + 'ms</td><td><a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">열기 ↗</a></td></tr>';
             }).join('') + '</tbody></table>';
         }
-
-        // 3F Freeze Vault Table
         if (f.floor === '3F' && Array.isArray(f.vault)) {
           extraHtml += '<div class="sub-block-title">FROZEN 10-FILE SHA-256 INTEGRITY VAULT</div>' +
             '<table class="mini-ledger"><thead><tr><th>동결 파일</th><th>SHA-256 지문</th><th>상태</th></tr></thead><tbody>' +
@@ -1408,39 +2412,25 @@
               return '<tr><td class="mono-cell">' + esc(v.file) + '</td><td class="mono-cell">' + esc(v.sha256Short) + '</td><td>' + (v.intact ? '무훼손 보호' : '변경 감지') + '</td></tr>';
             }).join('') + '</tbody></table>';
         }
-
-        // 4F Latest Auto-Posted Articles
-        if (f.floor === '4F' && Array.isArray(f.latestPosts) && f.latestPosts.length) {
+        if (f.floor === '6F' && Array.isArray(f.latestPosts) && f.latestPosts.length) {
           extraHtml += '<div class="sub-block-title">LATEST 2-DAY AUTO-PUBLISHED POSTS (LIVE WP)</div>' +
             '<table class="mini-ledger"><thead><tr><th>발행일</th><th>포스팅 제목</th><th>링크</th></tr></thead><tbody>' +
             f.latestPosts.map(function (p) {
               return '<tr><td class="mono-cell">' + esc(p.date) + '</td><td>' + esc(p.title) + '</td><td><a href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">보기 ↗</a></td></tr>';
             }).join('') + '</tbody></table>';
         }
-
-        // 7F Recent Patrol History
         if (f.floor === '7F' && Array.isArray(latestReport.history) && latestReport.history.length) {
           extraHtml += '<div class="sub-block-title">RECENT CEO PATROL LOG</div>' +
             '<table class="mini-ledger"><thead><tr><th>점검 시각</th><th>종합점수</th><th>오늘 PV</th><th>동결 보호</th></tr></thead><tbody>' +
-            latestReport.history.slice(0, 6).map(function (h) {
+            latestReport.history.slice(0, 5).map(function (h) {
               return '<tr><td class="mono-cell">' + esc(h.checkedAt) + '</td><td class="mono-cell"><strong>' + esc(h.overallScore) + '점</strong></td><td class="mono-cell">' + (h.todayPv != null ? esc(h.todayPv) + ' PV' : '-') + '</td><td class="mono-cell">' + esc(h.intactFrozenCount) + '/10</td></tr>';
             }).join('') + '</tbody></table>';
         }
 
         var actionsHtml = (f.actions && f.actions.length)
           ? '<div class="action-box"><h4>부서장 권고 및 원장님 결재 항목</h4><ul>' +
-            f.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') +
-            '</ul></div>'
+            f.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>'
           : '';
-
-        var quickLinks = (
-          '<div class="quick-links-bar">' +
-            '<a class="quick-link-btn" href="https://www.bareunhaniwon.com/" target="_blank" rel="noopener noreferrer">실서버 홈 ↗</a>' +
-            '<a class="quick-link-btn" href="https://www.bareunhaniwon.com/location/" target="_blank" rel="noopener noreferrer">실서버 오시는길 ↗</a>' +
-            '<a class="quick-link-btn" href="detail-pages-editor.html" target="_blank">커스텀 스튜디오 ↗</a>' +
-            '<a class="quick-link-btn" href="location.html" target="_blank">로컬 오시는길 ↗</a>' +
-          '</div>'
-        );
 
         paper.innerHTML = (
           '<div class="dept-paper-head">' +
@@ -1451,11 +2441,19 @@
             '</div>' +
             '<span class="dept-paper-badge is-' + esc(f.status) + '">' + statusKorean(f.status) + ' · ' + esc(f.score) + '점</span>' +
           '</div>' +
+          avatarBannerHtml +
+          svcHtml +
           '<div class="check-list">' + checksHtml + '</div>' +
           extraHtml +
           actionsHtml +
-          quickLinks
+          '<div class="quick-links-bar">' +
+            '<a class="quick-link-btn" href="https://www.bareunhaniwon.com/" target="_blank" rel="noopener noreferrer">실서버 홈 ↗</a>' +
+            '<a class="quick-link-btn" href="https://www.bareunhaniwon.com/location/" target="_blank" rel="noopener noreferrer">실서버 오시는길 ↗</a>' +
+            '<a class="quick-link-btn" href="detail-pages-editor.html" target="_blank">5F 커스텀 스튜디오 ↗</a>' +
+            '<a class="quick-link-btn" href="sales-pitch.html" target="_blank">1F B2B 쇼룸 ↗</a>' +
+          '</div>'
         );
+        bindConsoleActionButtons();
       }
 
       function syncConsoleTabs() {
@@ -1475,34 +2473,34 @@
       });
 
       /* Run Real-Time Patrol */
-      async function runPatrol() {
+      async function runPatrol(withElevatorTour) {
         var btn = document.getElementById('btn-run-patrol');
         var sky = document.getElementById('tower-sky-status');
-        if (btn) { btn.disabled = true; btn.textContent = '전 층 실시간 측정 중...'; }
-        if (sky) sky.innerHTML = '<span class="signal-dot" aria-hidden="true"></span> PATROL SCANNING 7F → 1F...';
-        document.querySelectorAll('.floor-unit').forEach(function (el) { el.classList.add('is-scanning'); });
+        if (btn) { btn.disabled = true; btn.textContent = '전 층 순찰 중...'; }
+        if (sky) sky.innerHTML = '<span class="pulse-dot" aria-hidden="true"></span> LIVE PATROL SCANNING 7F → 1F...';
+        if (withElevatorTour && simRunning) startCeoElevatorPatrol();
 
         try {
           var r = await fetch('/api/hq-patrol?_t=' + Date.now(), { cache: 'no-store' });
           var data = await r.json();
           if (data && data.ok) {
             latestReport = data;
+            syncAvatarsFromReport(data);
             renderScorecard(data);
-            renderTower(data);
+            renderFloorStrip();
             renderConsole();
-            if (sky) sky.innerHTML = '<span class="signal-dot" aria-hidden="true"></span> LIVE PATROL COMPLETE · ' + esc(data.elapsedMs) + 'ms';
+            if (sky) sky.innerHTML = '<span class="pulse-dot" aria-hidden="true"></span> LIVE SYNC · ' + esc(data.elapsedMs) + 'ms · ' + esc(data.onlineServicesCount) + '/' + esc(data.services.length) + ' STUDIOS ON';
           }
         } catch (err) {
           if (sky) sky.textContent = 'PATROL CONNECTION ERROR';
         } finally {
-          document.querySelectorAll('.floor-unit').forEach(function (el) { el.classList.remove('is-scanning'); });
-          if (btn) { btn.disabled = false; btn.textContent = '전 층 실시간 순찰'; }
+          if (btn) { btn.disabled = false; btn.textContent = 'CEO 전 층 순찰'; }
         }
       }
 
-      document.getElementById('btn-run-patrol').onclick = runPatrol;
+      document.getElementById('btn-run-patrol').onclick = function () { runPatrol(true); };
 
-      /* Native <dialog> fallback for browsers without Invoker Commands / closedby */
+      /* Native <dialog> fallback for Invoker Commands & closedby */
       var dialog = document.getElementById('ceo-briefing-dialog');
       var openBtn = document.getElementById('btn-open-briefing');
       if (openBtn && dialog && !('commandForElement' in HTMLButtonElement.prototype)) {
@@ -1511,9 +2509,7 @@
         });
       }
       if (dialog) {
-        dialog.addEventListener('close', function () {
-          dialog.returnValue = '';
-        });
+        dialog.addEventListener('close', function () { dialog.returnValue = ''; });
         if (!('closedBy' in HTMLDialogElement.prototype)) {
           var pressedOutside = false;
           var isOutside = function (e) {
@@ -1546,7 +2542,9 @@
         setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
       };
 
-      runPatrol();
+      /* Boot Simulation Loop + First Live Patrol */
+      requestAnimationFrame(tick);
+      runPatrol(false);
     })();
   </script>
 </body>
