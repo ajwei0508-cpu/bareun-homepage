@@ -2512,6 +2512,7 @@
         setAuthToken(data.token);
         isMasterAuthenticated = true;
         activeMasterTab = 'overview';
+        if (typeof window.reloadBareunQnaMaster === 'function') window.reloadBareunQnaMaster();
         const fresh = await fetchLatestVisitStats(false);
         renderVisitModalContent(fresh);
         showBareunToast('👑 마스터 1·2단계 통합 & GEO AI 통계 대시보드가 열렸습니다.');
@@ -2526,6 +2527,7 @@
   window.logoutBareunVisitMaster = async function () {
     setAuthToken('');
     isMasterAuthenticated = false;
+    if (typeof window.reloadBareunQnaMaster === 'function') window.reloadBareunQnaMaster();
     latestStats = {
       ok: true,
       isMaster: false,

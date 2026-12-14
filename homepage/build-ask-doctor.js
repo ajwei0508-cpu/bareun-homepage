@@ -1110,6 +1110,12 @@ function buildStandaloneHealthNotesHtml() {
     let qnaSearchQuery = '';
     let isQnaComposerOpen = params.get('write') === '1';
     let qnaWriteFeedback = '';
+    let qnaIsMaster = false;
+    let isQnaMasterLoginOpen = false;
+    let qnaStatusFilter = 'all';
+    let qnaReplyOpenId = null;
+    let qnaReplyDrafts = {};
+    let qnaMasterPwdVisible = false;
 
     function getMenuMeta(id) {
       return CLINIC_MENUS.find(m => m.id === id) || CLINIC_MENUS[0];
@@ -1249,17 +1255,45 @@ function buildStandaloneHealthNotesHtml() {
       );
     }
 
+    function getBareunQnaToken() {
+      try { return localStorage.getItem('bareun_member_token_v5') || ''; } catch (e) { return ''; }
+    }
+
+    function setBareunQnaToken(tok) {
+      try {
+        if (tok) localStorage.setItem('bareun_member_token_v5', tok);
+        else localStorage.removeItem('bareun_member_token_v5');
+      } catch (e) {}
+    }
+
     async function loadQnaAll() {
       try {
-        const res = await fetch('/wp-json/bareun/v1/qna?part=all', { cache: 'no-store' });
+        const headers = { 'Accept': 'application/json' };
+        const tok = getBareunQnaToken();
+        if (tok) headers['X-Bareun-Token'] = tok;
+        const res = await fetch('/wp-json/bareun/v1/qna?part=all&_t=' + Date.now(), {
+          cache: 'no-store',
+          credentials: 'same-origin',
+          headers
+        });
         if (!res.ok) return;
         const data = await res.json();
         if (data && Array.isArray(data.items)) {
+          qnaIsMaster = Boolean(data.isMaster);
+          if (qnaIsMaster) isQnaComposerOpen = false;
           qnaItems = data.items;
+          if (qnaIsMaster && qnaReplyOpenId === null) {
+            const firstWaiting = data.items.find(x => x.status !== 'answered');
+            if (firstWaiting) qnaReplyOpenId = firstWaiting.id;
+          }
           if (currentMenuTab === 1) renderStandalone();
         }
       } catch (e) {}
     }
+
+    window.reloadBareunQnaMaster = function() {
+      loadQnaAll();
+    };
 
     function renderStandalone() {
       // Sync 9 part chips
@@ -1346,12 +1380,19 @@ function buildStandaloneHealthNotesHtml() {
         });
         const qnaPartKey = menuMeta.qnaPartId || currentPartId;
 
-        const filteredQna = (qnaItems || []).filter(q => {
+        const allQnaArr = qnaItems || [];
+        const waitingCount = allQnaArr.filter(x => x.status !== 'answered').length;
+        const answeredCount = allQnaArr.filter(x => x.status === 'answered').length;
+
+        const filteredQna = allQnaArr.filter(q => {
+          if (qnaIsMaster && qnaStatusFilter === 'waiting' && q.status === 'answered') return false;
+          if (qnaIsMaster && qnaStatusFilter === 'answered' && q.status !== 'answered') return false;
           if (!qnaSearchQuery) return true;
           const kw = qnaSearchQuery.toLowerCase();
           const pName = (partLabelLookup[q.partId] || '').toLowerCase();
           return String(q.title || '').toLowerCase().includes(kw) ||
-                 String(q.maskedAuthor || '').toLowerCase().includes(kw) ||
+                 String(q.content || '').toLowerCase().includes(kw) ||
+                 String((q.memberDetail && q.memberDetail.name) || q.maskedAuthor || '').toLowerCase().includes(kw) ||
                  pName.includes(kw);
         });
 
@@ -1392,19 +1433,89 @@ function buildStandaloneHealthNotesHtml() {
           ? '<div style="padding:11px 14px;border-radius:10px;background:#ECFDF5;border:1px solid #6EE7B7;color:#065F46;font-size:0.84rem;font-weight:800;">' + escHtml(qnaWriteFeedback) + '</div>'
           : '';
 
+        const masterLoginDrawerHtml = (!qnaIsMaster && isQnaMasterLoginOpen)
+          ? '<form onsubmit="window.submitStandaloneMasterLogin(event)" style="padding:14px 16px;border-radius:12px;background:#111815;border:1px solid #C5A059;color:#F8F5EE;display:flex;flex-direction:column;gap:9px;">' +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
+                '<strong style="font-size:0.88rem;color:#E5C67E;">👑 대표원장 마스터 인증 (비밀글 원문 열람 · 1:1 답변 작성)</strong>' +
+                '<button type="button" onclick="window.toggleStandaloneMasterLogin(false)" style="border:none;background:transparent;color:#A8B5AF;font-size:0.78rem;font-weight:700;cursor:pointer;">닫기 ✕</button>' +
+              '</div>' +
+              '<div class="qic-row-2">' +
+                '<div style="display:flex;flex-direction:column;gap:3px;">' +
+                  '<label for="sqna-master-user" style="font-size:0.74rem;color:#C8D3CE;font-weight:700;">관리자 아이디</label>' +
+                  '<input type="text" id="sqna-master-user" name="username" autocomplete="username" spellcheck="false" autocorrect="off" autocapitalize="none" enterkeyhint="next" class="qic-input" placeholder="워드프레스 관리자 아이디" required />' +
+                '</div>' +
+                '<div style="display:flex;flex-direction:column;gap:3px;">' +
+                  '<label for="sqna-master-pass" style="font-size:0.74rem;color:#C8D3CE;font-weight:700;">비밀번호</label>' +
+                  '<div style="display:flex;gap:5px;">' +
+                    '<input type="' + (qnaMasterPwdVisible ? 'text' : 'password') + '" id="sqna-master-pass" name="password" autocomplete="current-password" enterkeyhint="done" class="qic-input" style="flex:1;min-width:0;" placeholder="비밀번호 입력" required />' +
+                    '<button type="button" onclick="window.toggleStandaloneMasterPwd()" style="border:1px solid rgba(200,167,102,0.5);background:rgba(200,167,102,0.14);color:#E5C67E;border-radius:7px;padding:0 10px;font-size:0.74rem;font-weight:700;cursor:pointer;white-space:nowrap;">' + (qnaMasterPwdVisible ? '숨기기' : '보기') + '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;justify-content:flex-end;">' +
+                '<button type="submit" id="sqna-master-login-btn" style="border:none;border-radius:8px;background:#C5A059;color:#0E1512;padding:8px 16px;font-size:0.8rem;font-weight:800;cursor:pointer;">마스터 로그인</button>' +
+              '</div>' +
+            '</form>'
+          : '';
+
+        const masterToolbarHtml = qnaIsMaster
+          ? '<div style="padding:11px 14px;border-radius:10px;background:#12201A;border:1px solid #C5A059;color:#F5F1E8;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+              '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:0.78rem;">' +
+                '<span style="padding:3px 9px;border-radius:999px;background:#C5A059;color:#0E1512;font-weight:900;">👑 원장실 마스터 모드</span>' +
+                '<button type="button" onclick="window.setStandaloneQnaFilter(\\'all\\')" style="border:1px solid ' + (qnaStatusFilter === 'all' ? '#E5C67E' : 'rgba(255,255,255,0.22)') + ';background:' + (qnaStatusFilter === 'all' ? 'rgba(229,198,126,0.2)' : 'transparent') + ';color:#F5F1E8;border-radius:999px;padding:3px 10px;font-size:0.74rem;font-weight:700;cursor:pointer;">전체 (' + allQnaArr.length + ')</button>' +
+                '<button type="button" onclick="window.setStandaloneQnaFilter(\\'waiting\\')" style="border:1px solid ' + (qnaStatusFilter === 'waiting' ? '#FCA5A5' : 'rgba(252,165,165,0.4)') + ';background:' + (qnaStatusFilter === 'waiting' ? 'rgba(225,29,72,0.35)' : 'rgba(225,29,72,0.14)') + ';color:#FFE4E6;border-radius:999px;padding:3px 10px;font-size:0.74rem;font-weight:800;cursor:pointer;">🔴 답변 대기 (' + waitingCount + ')</button>' +
+                '<button type="button" onclick="window.setStandaloneQnaFilter(\\'answered\\')" style="border:1px solid ' + (qnaStatusFilter === 'answered' ? '#6EE7B7' : 'rgba(255,255,255,0.22)') + ';background:' + (qnaStatusFilter === 'answered' ? 'rgba(16,185,129,0.25)' : 'transparent') + ';color:#D1FAE5;border-radius:999px;padding:3px 10px;font-size:0.74rem;font-weight:700;cursor:pointer;">✅ 답변 완료 (' + answeredCount + ')</button>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<button type="button" onclick="window.reloadBareunQnaMaster()" style="border:1px solid rgba(255,255,255,0.25);background:transparent;color:#F5F1E8;border-radius:7px;padding:4px 9px;font-size:0.74rem;font-weight:700;cursor:pointer;">🔄 새로고침</button>' +
+                '<button type="button" onclick="window.logoutStandaloneMaster()" style="border:1px solid rgba(255,255,255,0.25);background:transparent;color:#CBD5E1;border-radius:7px;padding:4px 9px;font-size:0.74rem;font-weight:700;cursor:pointer;">로그아웃</button>' +
+              '</div>' +
+            '</div>'
+          : '';
+
         const listHtml = filteredQna.length > 0
           ? filteredQna.map(q => {
               const pName = partLabelLookup[q.partId] || '통합 건강';
-              return '<div class="qna-item-row">' +
+              const md = q.memberDetail || null;
+              const authorLabel = (qnaIsMaster && md && md.name) ? md.name : (q.maskedAuthor || '회원');
+              const draftVal = (qnaReplyDrafts[q.id] !== undefined) ? qnaReplyDrafts[q.id] : (q.masterReply || '');
+              const isReplyOpen = qnaIsMaster && qnaReplyOpenId === q.id;
+              return '<div class="qna-item-row" style="' + (qnaIsMaster && q.status !== 'answered' ? 'border-color:#E11D48;background:#FFFDFC;' : '') + '">' +
                 '<div class="qna-item-meta">' +
-                  '<span><strong style="color:#967128;">[' + escHtml(pName) + ']</strong> · 작성자 ' + escHtml(q.maskedAuthor || '회원') + ' · ' + escHtml(q.createdAt || '') + '</span>' +
+                  '<span><strong style="color:#967128;">[' + escHtml(pName) + ']</strong> · #' + Number(q.id) + ' · 작성자 ' + escHtml(authorLabel) + ' · ' + escHtml(q.createdAt || '') + '</span>' +
                   '<span class="qna-status-badge ' + (q.status === 'answered' ? 'answered' : 'waiting') + '">' +
                     (q.status === 'answered' ? '답변 완료' : '답변 대기') +
                   '</span>' +
                 '</div>' +
-                '<div class="qna-item-title">' + escHtml(q.title) + '</div>' +
+                '<div class="qna-item-title">' + (q.isSecret && qnaIsMaster ? '🔓 ' : '') + escHtml(q.title) + '</div>' +
+                (qnaIsMaster && md
+                  ? '<div style="margin-top:6px;padding:7px 10px;border-radius:8px;background:#F4F1EA;border:1px solid #E5DEC9;font-size:0.76rem;color:#3F3B34;display:flex;flex-wrap:wrap;gap:6px 14px;">' +
+                      '<span><strong>작성자:</strong> ' + escHtml(md.name || '-') + '</span>' +
+                      (md.email ? '<span><strong>이메일:</strong> ' + escHtml(md.email) + '</span>' : '') +
+                      (md.phone ? '<span><strong>연락처:</strong> ' + escHtml(md.phone) + '</span>' : '') +
+                      (md.ageGroup ? '<span><strong>연령:</strong> ' + escHtml(md.ageGroup) + '</span>' : '') +
+                    '</div>'
+                  : '') +
+                (q.canRead && q.content
+                  ? '<div style="margin-top:6px;padding:10px 12px;border-radius:9px;background:#FAF8F4;border:1px solid #EDE7DA;font-size:0.84rem;color:#2E2B26;line-height:1.6;white-space:pre-wrap;word-break:keep-all;">' + escHtml(q.content) + '</div>'
+                  : '') +
                 (q.canRead && q.masterReply
-                  ? '<div style="margin-top:6px;padding:10px 12px;border-radius:9px;background:#FFFFFF;border-left:3px solid #C5A059;font-size:0.84rem;color:#262522;line-height:1.55;"><strong>원장실 답변 ·</strong> ' + escHtml(q.masterReply) + '</div>'
+                  ? '<div style="margin-top:6px;padding:10px 12px;border-radius:9px;background:#FFFFFF;border-left:3px solid #C5A059;font-size:0.84rem;color:#262522;line-height:1.58;white-space:pre-wrap;word-break:keep-all;"><strong>원장실 답변 ·</strong> ' + escHtml(q.masterReply) + '</div>'
+                  : '') +
+                (qnaIsMaster
+                  ? '<div style="margin-top:8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                      '<button type="button" onclick="window.toggleStandaloneMasterReply(' + Number(q.id) + ')" style="border:1px solid #1C352A;background:' + (q.status === 'answered' ? '#FFFFFF' : '#1C352A') + ';color:' + (q.status === 'answered' ? '#1C352A' : '#F5F1E8') + ';border-radius:8px;padding:5px 12px;font-size:0.78rem;font-weight:800;cursor:pointer;">' + (isReplyOpen ? '답변창 접기 ▲' : (q.status === 'answered' ? '✏️ 답변 수정' : '✍️ 1:1 답변 작성하기')) + '</button>' +
+                      '<button type="button" onclick="window.deleteStandaloneMasterQna(' + Number(q.id) + ')" style="border:1px solid #FECDD3;background:#FFF1F2;color:#9F1239;border-radius:8px;padding:5px 10px;font-size:0.76rem;font-weight:700;cursor:pointer;">삭제</button>' +
+                    '</div>'
+                  : '') +
+                (isReplyOpen
+                  ? '<form onsubmit="window.submitStandaloneMasterReply(event, ' + Number(q.id) + ')" style="margin-top:8px;padding:12px 14px;border-radius:10px;background:#FAF6ED;border:1.5px solid #C5A059;display:flex;flex-direction:column;gap:8px;">' +
+                      '<label for="sqna-master-reply-' + Number(q.id) + '" style="font-size:0.78rem;font-weight:800;color:#161816;">대표원장 1:1 전문 답변 (저장 시 이메일·카톡 알림 자동 발송)</label>' +
+                      '<textarea id="sqna-master-reply-' + Number(q.id) + '" rows="5" class="qic-textarea" style="background:#FFFFFF;" oninput="window.cacheStandaloneReplyDraft(' + Number(q.id) + ', this.value)" placeholder="환자분께 전달할 1:1 의학 답변을 입력해 주세요..." required>' + escHtml(draftVal) + '</textarea>' +
+                      '<div style="display:flex;justify-content:flex-end;gap:8px;">' +
+                        '<button type="submit" id="sqna-reply-submit-' + Number(q.id) + '" class="qic-submit-btn">답변 저장 및 알림 발송 &rarr;</button>' +
+                      '</div>' +
+                    '</form>'
                   : '') +
               '</div>';
             }).join('')
@@ -1414,12 +1525,17 @@ function buildStandaloneHealthNotesHtml() {
           '<section class="qna-menu-panel">' +
             '<div class="qna-panel-top">' +
               '<div>' +
-                '<div style="font-size:0.76rem;font-weight:800;color:#967128;margin-bottom:4px;">전 질환 통합 게시판 · 비밀글 · 이메일/카톡 답변 알림 (' + (qnaItems ? qnaItems.length : 0) + '건)</div>' +
+                '<div style="font-size:0.76rem;font-weight:800;color:#967128;margin-bottom:4px;">전 질환 통합 게시판 · 비밀글 · 이메일/카톡 답변 알림 (' + allQnaArr.length + '건' + (waitingCount > 0 ? ' · 대기 ' + waitingCount + '건' : '') + ')</div>' +
                 '<h2 style="font-size:1.25rem;font-weight:800;color:#0D0D0F;">무엇이든 물어보세요</h2>' +
-                '<p style="font-size:0.84rem;color:#57534E;margin-top:3px;">모든 질환 질문이 하나로 통합되어 있으며, 링크 이동 없이 현재 페이지에서 바로 질문을 작성하실 수 있습니다.</p>' +
+                '<p style="font-size:0.84rem;color:#57534E;margin-top:3px;">모든 질환 질문이 하나로 통합되어 있으며, 링크 이동 없이 현재 페이지에서 바로 질문·답변하실 수 있습니다.</p>' +
               '</div>' +
-              '<button type="button" onclick="window.toggleStandaloneQnaComposer()" class="qna-write-btn">' + (isQnaComposerOpen ? '✕ 작성창 닫기' : '✍️ 1:1 질문 남기기 &rarr;') + '</button>' +
+              '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+                (!qnaIsMaster ? '<button type="button" onclick="window.toggleStandaloneMasterLogin()" style="border:1px solid #C5A059;background:#12201A;color:#E5C67E;border-radius:9px;padding:8px 13px;font-size:0.78rem;font-weight:800;cursor:pointer;">👑 원장님 관리</button>' : '') +
+                '<button type="button" onclick="window.toggleStandaloneQnaComposer()" class="qna-write-btn">' + (isQnaComposerOpen ? '✕ 작성창 닫기' : '✍️ 1:1 질문 남기기 &rarr;') + '</button>' +
+              '</div>' +
             '</div>' +
+            masterLoginDrawerHtml +
+            masterToolbarHtml +
             '<div style="display:flex;gap:8px;">' +
               '<input type="search" id="sqna-search-input" class="qic-input" placeholder="🔍 질환명·증상·키워드로 통합 질문 검색..." value="' + escHtml(qnaSearchQuery) + '" oninput="window.filterStandaloneQna(this.value)" />' +
             '</div>' +
@@ -1595,6 +1711,151 @@ function buildStandaloneHealthNotesHtml() {
           btnEl.disabled = false;
           btnEl.textContent = '1:1 질문 즉시 등록하기 →';
         }
+      }
+    };
+
+    window.toggleStandaloneMasterLogin = function(force) {
+      isQnaMasterLoginOpen = typeof force === 'boolean' ? force : !isQnaMasterLoginOpen;
+      renderStandalone();
+      if (isQnaMasterLoginOpen) {
+        const u = document.getElementById('sqna-master-user');
+        if (u) u.focus();
+      }
+    };
+
+    window.toggleStandaloneMasterPwd = function() {
+      qnaMasterPwdVisible = !qnaMasterPwdVisible;
+      const u1 = document.getElementById('sqna-master-user');
+      const p1 = document.getElementById('sqna-master-pass');
+      const uv = u1 ? u1.value : '';
+      const pv = p1 ? p1.value : '';
+      renderStandalone();
+      const u2 = document.getElementById('sqna-master-user');
+      const p2 = document.getElementById('sqna-master-pass');
+      if (u2) u2.value = uv;
+      if (p2) { p2.value = pv; p2.focus(); }
+    };
+
+    window.submitStandaloneMasterLogin = async function(ev) {
+      ev.preventDefault();
+      const u = document.getElementById('sqna-master-user');
+      const p = document.getElementById('sqna-master-pass');
+      const btn = document.getElementById('sqna-master-login-btn');
+      const username = (u && u.value || '').trim();
+      const password = (p && p.value || '');
+      if (!username || !password) return;
+      if (btn) { btn.disabled = true; btn.textContent = '인증 중...'; }
+      try {
+        const res = await fetch('/wp-json/bareun/v1/auth/master-login?_t=' + Date.now(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ username, password })
+        });
+        const data = await res.json();
+        if (data && data.ok && data.token) {
+          setBareunQnaToken(data.token);
+          qnaIsMaster = true;
+          isQnaMasterLoginOpen = false;
+          isQnaComposerOpen = false;
+          qnaWriteFeedback = '👑 원장실 마스터 로그인 완료! 모든 비밀글 원문이 열렸습니다.';
+          await loadQnaAll();
+          renderStandalone();
+        } else {
+          alert((data && data.message) || '마스터 계정 정보를 다시 확인해 주세요.');
+          if (btn) { btn.disabled = false; btn.textContent = '마스터 로그인'; }
+        }
+      } catch (e) {
+        alert('마스터 인증 통신 중 오류가 발생했습니다.');
+        if (btn) { btn.disabled = false; btn.textContent = '마스터 로그인'; }
+      }
+    };
+
+    window.logoutStandaloneMaster = async function() {
+      setBareunQnaToken('');
+      qnaIsMaster = false;
+      qnaReplyOpenId = null;
+      qnaStatusFilter = 'all';
+      qnaWriteFeedback = '마스터 모드에서 안전하게 로그아웃되었습니다.';
+      await loadQnaAll();
+      renderStandalone();
+    };
+
+    window.setStandaloneQnaFilter = function(st) {
+      qnaStatusFilter = st || 'all';
+      renderStandalone();
+    };
+
+    window.toggleStandaloneMasterReply = function(qId) {
+      qnaReplyOpenId = (qnaReplyOpenId === qId) ? null : qId;
+      renderStandalone();
+      if (qnaReplyOpenId === qId) {
+        const ta = document.getElementById('sqna-master-reply-' + qId);
+        if (ta) ta.focus();
+      }
+    };
+
+    window.cacheStandaloneReplyDraft = function(qId, val) {
+      qnaReplyDrafts[qId] = String(val || '');
+    };
+
+    window.submitStandaloneMasterReply = async function(ev, qId) {
+      ev.preventDefault();
+      const ta = document.getElementById('sqna-master-reply-' + qId);
+      const btn = document.getElementById('sqna-reply-submit-' + qId);
+      const reply = (ta && ta.value || '').trim();
+      if (!reply) return;
+      if (btn) { btn.disabled = true; btn.textContent = '답변 저장 · 알림 발송 중...'; }
+      try {
+        const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+        const tok = getBareunQnaToken();
+        if (tok) headers['X-Bareun-Token'] = tok;
+        const res = await fetch('/wp-json/bareun/v1/qna/reply?_t=' + Date.now(), {
+          method: 'POST',
+          headers,
+          credentials: 'same-origin',
+          body: JSON.stringify({ id: qId, reply })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          delete qnaReplyDrafts[qId];
+          qnaReplyOpenId = null;
+          qnaWriteFeedback = '✅ ' + (data.message || '1:1 답변이 저장되었으며 이메일·카카오톡 알림이 발송되었습니다.');
+          await loadQnaAll();
+          renderStandalone();
+        } else {
+          alert((data && data.message) || '답변 저장 중 오류가 발생했습니다.');
+          if (btn) { btn.disabled = false; btn.textContent = '답변 저장 및 알림 발송 →'; }
+        }
+      } catch (e) {
+        alert('네트워크 통신 중 오류가 발생했습니다.');
+        if (btn) { btn.disabled = false; btn.textContent = '답변 저장 및 알림 발송 →'; }
+      }
+    };
+
+    window.deleteStandaloneMasterQna = async function(qId) {
+      if (!confirm('질문 #' + qId + '을(를) 영구 삭제하시겠습니까?')) return;
+      try {
+        const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+        const tok = getBareunQnaToken();
+        if (tok) headers['X-Bareun-Token'] = tok;
+        const res = await fetch('/wp-json/bareun/v1/qna/delete?_t=' + Date.now(), {
+          method: 'POST',
+          headers,
+          credentials: 'same-origin',
+          body: JSON.stringify({ id: qId })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          qnaWriteFeedback = '🗑️ 질문 #' + qId + '이(가) 삭제되었습니다.';
+          if (qnaReplyOpenId === qId) qnaReplyOpenId = null;
+          await loadQnaAll();
+          renderStandalone();
+        } else {
+          alert((data && data.message) || '삭제 권한을 확인해 주세요.');
+        }
+      } catch (e) {
+        alert('삭제 요청 중 오류가 발생했습니다.');
       }
     };
 
