@@ -1561,57 +1561,6 @@ ${record.parentMemo ? `• 메모: ${record.parentMemo}\n` : ''}• 접수시간
     return;
   }
 
-  // BAREUN DIGITAL TOWER — 7-Floor Live Homepage CEO Patrol API (Internal Local Only)
-  if (reqPath === '/api/hq-patrol' && req.method === 'GET') {
-    (async () => {
-      try {
-        delete require.cache[require.resolve('./hq-ceo-engine.js')];
-        const { runFullHqPatrol } = require('./hq-ceo-engine.js');
-        const report = await runFullHqPatrol();
-        res.writeHead(200, {
-          'Content-Type': 'application/json; charset=UTF-8',
-          'Cache-Control': 'no-store, no-cache, must-revalidate'
-        });
-        res.end(JSON.stringify(report));
-      } catch (err) {
-        res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
-        res.end(JSON.stringify({ ok: false, error: err.message }));
-      }
-    })();
-    return;
-  }
-
-  // BAREUN DIGITAL TOWER — Safe Whitelisted Local Studio Launcher API (Localhost Only)
-  if (reqPath === '/api/hq-launch' && req.method === 'POST') {
-    const remote = String(req.socket && req.socket.remoteAddress || '');
-    const isLocal = remote === '127.0.0.1' || remote === '::1' || remote === '::ffff:127.0.0.1';
-    if (!isLocal) {
-      res.writeHead(403, { 'Content-Type': 'application/json; charset=UTF-8' });
-      res.end(JSON.stringify({ ok: false, error: '로컬 호스트에서만 사내 서버 기동이 허용됩니다.' }));
-      return;
-    }
-    let body = '';
-    req.on('data', (c) => { body += c.toString(); });
-    req.on('end', async () => {
-      try {
-        const payload = JSON.parse(body || '{}');
-        const serviceId = String(payload.id || '').trim();
-        delete require.cache[require.resolve('./hq-ceo-engine.js')];
-        const { launchWorkspaceService } = require('./hq-ceo-engine.js');
-        const result = await launchWorkspaceService(serviceId);
-        res.writeHead(result.ok ? 200 : 400, {
-          'Content-Type': 'application/json; charset=UTF-8',
-          'Cache-Control': 'no-store'
-        });
-        res.end(JSON.stringify(result));
-      } catch (err) {
-        res.writeHead(400, { 'Content-Type': 'application/json; charset=UTF-8' });
-        res.end(JSON.stringify({ ok: false, error: err.message }));
-      }
-    });
-    return;
-  }
-
   // Studio Unlimited Custom Disease Page Deletion API
   if (reqPath === '/api/delete-custom-page' && req.method === 'POST') {
     let body = '';
