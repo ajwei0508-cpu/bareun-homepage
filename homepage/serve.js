@@ -1561,6 +1561,26 @@ ${record.parentMemo ? `• 메모: ${record.parentMemo}\n` : ''}• 접수시간
     return;
   }
 
+  // BAREUN DIGITAL TOWER — 7-Floor Live Homepage CEO Patrol API (Internal Local Only)
+  if (reqPath === '/api/hq-patrol' && req.method === 'GET') {
+    (async () => {
+      try {
+        delete require.cache[require.resolve('./hq-ceo-engine.js')];
+        const { runFullHqPatrol } = require('./hq-ceo-engine.js');
+        const report = await runFullHqPatrol();
+        res.writeHead(200, {
+          'Content-Type': 'application/json; charset=UTF-8',
+          'Cache-Control': 'no-store, no-cache, must-revalidate'
+        });
+        res.end(JSON.stringify(report));
+      } catch (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=UTF-8' });
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+    })();
+    return;
+  }
+
   // Studio Unlimited Custom Disease Page Deletion API
   if (reqPath === '/api/delete-custom-page' && req.method === 'POST') {
     let body = '';

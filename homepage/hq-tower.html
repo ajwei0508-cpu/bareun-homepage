@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>BAREUN DIGITAL TOWER — 바른한의원 AI 홈페이지 본사 관제실</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --sky-top: #070C0A;
+      --sky-mid: #0E1915;
+      --sky-low: #14231D;
+      --steel: #182821;
+      --steel-elev: #1E3229;
+      --glass: rgba(24, 40, 33, 0.78);
+      --brass: #C8A766;
+      --brass-bright: #E2C687;
+      --brass-line: rgba(200, 167, 102, 0.28);
+      --brass-soft: rgba(200, 167, 102, 0.12);
+      --ink: #F5F1E8;
+      --ink-muted: rgba(245, 241, 232, 0.64);
+      --rule: rgba(245, 241, 232, 0.12);
+
+      --ok: #34D399;
+      --ok-bg: rgba(52, 211, 153, 0.12);
+      --warn: #FBBF24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --alert: #FB7185;
+      --alert-bg: rgba(251, 113, 133, 0.15);
+
+      --hanji: #FAF7F1;
+      --hanji-ink: #171614;
+      --hanji-muted: #6C6258;
+      --hanji-rule: rgba(23, 22, 20, 0.12);
+
+      --font-serif: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
+      --font-display: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-mono: 'Space Mono', 'Pretendard', -apple-system, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-low) 100%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; color: inherit; cursor: pointer; }
+
+    /* =========================================================================
+       TOP EXECUTIVE COMMAND BAR
+       ========================================================================= */
+    .hq-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: rgba(7, 12, 10, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--brass-line);
+    }
+
+    .hq-topbar-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 13px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .hq-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hq-crest {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--brass);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--brass);
+      background: rgba(200, 167, 102, 0.08);
+    }
+
+    .hq-brand-text strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+
+    .hq-brand-text span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--brass);
+      text-transform: uppercase;
+    }
+
+    .hq-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hq-clock {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      padding-right: 10px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .hq-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--brass-line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink);
+      transition: all 0.25s var(--ease);
+    }
+
+    .hq-btn:hover {
+      border-color: var(--brass);
+      background: var(--brass-soft);
+    }
+
+    .hq-btn-primary {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #111311;
+      font-weight: 600;
+    }
+
+    .hq-btn-primary:hover {
+      background: var(--brass-bright);
+      border-color: var(--brass-bright);
+    }
+
+    .hq-btn:disabled {
+      opacity: 0.55;
+      cursor: wait;
+    }
+
+    /* =========================================================================
+       MAIN 2-COLUMN WORKSPACE: LEFT VIRTUAL TOWER / RIGHT EXECUTIVE CONSOLE
+       ========================================================================= */
+    .hq-grid {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 26px 28px 48px;
+      display: grid;
+      grid-template-columns: minmax(430px, 47%) minmax(0, 53%);
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* =========================================================================
+       LEFT: INTERACTIVE 7-FLOOR ARCHITECTURAL CORPORATE BUILDING
+       ========================================================================= */
+    .tower-stage {
+      position: relative;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(200, 167, 102, 0.13) 0%, transparent 58%),
+        linear-gradient(180deg, rgba(14, 25, 21, 0.92) 0%, rgba(10, 17, 14, 0.98) 100%);
+      border: 1px solid var(--brass-line);
+      padding: 26px 24px 22px;
+      overflow: hidden;
+    }
+
+    .tower-sky-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .tower-sky-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ok);
+    }
+
+    .signal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .signal-dot {
+        animation: hq-pulse 2.2s ease-in-out infinite;
+      }
+      @keyframes hq-pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.45; transform: scale(0.85); }
+      }
+    }
+
+    /* Rooftop Spire & Crown */
+    .tower-crown {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+
+    .tower-spire {
+      width: 2px;
+      height: 22px;
+      background: linear-gradient(180deg, var(--brass-bright) 0%, rgba(200, 167, 102, 0.2) 100%);
+      position: relative;
+    }
+
+    .tower-spire::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: -3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brass-bright);
+      box-shadow: 0 0 12px var(--brass);
+    }
+
+    .tower-roof-cap {
+      width: 88%;
+      padding: 8px 16px;
+      background: linear-gradient(90deg, #13211B, #1D3128, #13211B);
+      border: 1px solid var(--brass-line);
+      border-bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--brass);
+    }
+
+    /* Tower Core with Elevator Shaft + 7 Cutaway Floors */
+    .tower-edifice {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      border: 1px solid var(--brass-line);
+      background: #0D1613;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Glass Elevator Shaft */
+    .elevator-shaft {
+      position: relative;
+      background: linear-gradient(180deg, rgba(200, 167, 102, 0.08), rgba(7, 12, 10, 0.92));
+      border-right: 1px solid var(--brass-line);
+      overflow: hidden;
+    }
+
+    .elevator-rail {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(200, 167, 102, 0.22);
+    }
+
+    .elevator-cabin {
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      height: 62px;
+      top: 0;
+      border: 1px solid var(--brass);
+      background: linear-gradient(180deg, rgba(200, 167, 102, 0.34) 0%, rgba(200, 167, 102, 0.12) 100%);
+      box-shadow: 0 0 18px rgba(200, 167, 102, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.55s var(--ease);
+    }
+
+    .elevator-cabin strong {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--brass-bright);
+    }
+
+    .elevator-cabin span {
+      font-family: var(--font-mono);
+      font-size: 7.5px;
+      letter-spacing: 0.1em;
+      color: rgba(245, 241, 232, 0.72);
+    }
+
+    /* Floors Stack */
+    .tower-floors {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .floor-unit {
+      position: relative;
+      appearance: none;
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--rule);
+      background: linear-gradient(90deg, rgba(22, 38, 31, 0.78) 0%, rgba(16, 28, 23, 0.92) 100%);
+      padding: 13px 16px;
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: center;
+      text-align: left;
+      min-height: 86px;
+      transition: background-color 0.25s var(--ease), border-color 0.25s ease;
+      overflow: hidden;
+    }
+
+    .floor-unit:last-child {
+      border-bottom: 0;
+    }
+
+    .floor-unit::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: transparent;
+      transition: background-color 0.25s ease;
+    }
+
+    .floor-unit:hover {
+      background: linear-gradient(90deg, rgba(31, 52, 43, 0.92) 0%, rgba(21, 37, 30, 0.96) 100%);
+    }
+
+    .floor-unit.is-selected {
+      background: linear-gradient(90deg, rgba(200, 167, 102, 0.16) 0%, rgba(26, 44, 36, 0.96) 65%);
+    }
+
+    .floor-unit.is-selected::before {
+      background: var(--brass);
+    }
+
+    .floor-unit.is-scanning::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(200, 167, 102, 0.24), transparent);
+      animation: hq-scan-sweep 0.85s linear infinite;
+    }
+
+    @keyframes hq-scan-sweep {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
+    }
+
+    .floor-num-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--rule);
+      padding-right: 10px;
+    }
+
+    .floor-num {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--brass);
+    }
+
+    .floor-score-mini {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .floor-center {
+      min-width: 0;
+    }
+
+    .floor-dept-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .floor-dept-name {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .floor-chief-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--brass);
+      padding: 1px 6px;
+      border: 1px solid var(--brass-line);
+    }
+
+    .floor-windows {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin: 5px 0 4px;
+    }
+
+    .win-pane {
+      height: 7px;
+      flex: 1;
+      max-width: 26px;
+      background: rgba(245, 241, 232, 0.08);
+      border: 1px solid rgba(245, 241, 232, 0.14);
+    }
+
+    .win-pane.is-lit {
+      background: linear-gradient(180deg, rgba(226, 198, 135, 0.72), rgba(200, 167, 102, 0.35));
+      border-color: rgba(226, 198, 135, 0.6);
+      box-shadow: 0 0 8px rgba(200, 167, 102, 0.25);
+    }
+
+    .floor-headline-mini {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .floor-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+    }
+
+    .status-pill.is-ok {
+      color: var(--ok);
+      background: var(--ok-bg);
+      border-color: rgba(52, 211, 153, 0.32);
+    }
+
+    .status-pill.is-warn {
+      color: var(--warn);
+      background: var(--warn-bg);
+      border-color: rgba(251, 191, 36, 0.35);
+    }
+
+    .status-pill.is-alert {
+      color: var(--alert);
+      background: var(--alert-bg);
+      border-color: rgba(251, 113, 133, 0.38);
+    }
+
+    .floor-kpi-chip {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink);
+    }
+
+    /* Ground Plaza Foundation */
+    .tower-plaza {
+      margin-top: 2px;
+      padding: 12px 16px;
+      background: linear-gradient(90deg, #09100D, #13211B, #09100D);
+      border: 1px solid var(--brass-line);
+      border-top: 2px solid var(--brass);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    /* =========================================================================
+       RIGHT: EXECUTIVE BRIEFING & DEPARTMENT CONSOLE
+       ========================================================================= */
+    .console-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+    }
+
+    /* CEO Overview Strip */
+    .ceo-scorecard {
+      background: var(--glass);
+      border: 1px solid var(--brass-line);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .score-ring-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 78px;
+      height: 78px;
+    }
+
+    .score-ring-val {
+      position: absolute;
+      text-align: center;
+    }
+
+    .score-ring-val strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--brass-bright);
+    }
+
+    .score-ring-val span {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      color: var(--ink-muted);
+    }
+
+    .ceo-meta-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--brass);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .ceo-meta-headline {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .ceo-meta-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .ceo-mini-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: right;
+      border-left: 1px solid var(--rule);
+      padding-left: 18px;
+    }
+
+    .ceo-mini-stats div {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .ceo-mini-stats strong {
+      color: var(--ink);
+      margin-left: 6px;
+    }
+
+    /* Console Mode Switcher (Department Report vs Report Delivery Channels) */
+    .console-tabs {
+      display: flex;
+      gap: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .console-tab {
+      position: relative;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 10px 0 12px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .console-tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      border-bottom: 2px solid transparent;
+    }
+
+    .console-tab.is-active {
+      color: var(--ink);
+    }
+
+    .console-tab.is-active::after {
+      border-bottom-color: var(--brass);
+    }
+
+    /* Selected Floor Report Card (Warm Hanji Executive Paper inside Dark HQ) */
+    .dept-paper {
+      background: var(--hanji);
+      color: var(--hanji-ink);
+      border: 1px solid var(--brass-line);
+      padding: 28px 30px;
+    }
+
+    .dept-paper-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hanji-ink);
+      margin-bottom: 22px;
+    }
+
+    .dept-paper-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: #234736;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .dept-paper-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--hanji-ink);
+      letter-spacing: -0.02em;
+    }
+
+    .dept-paper-chief {
+      font-size: 13px;
+      color: var(--hanji-muted);
+      margin-top: 3px;
+    }
+
+    .dept-paper-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--hanji-rule);
+    }
+
+    .dept-paper-badge.is-ok {
+      color: #166534;
+      background: #ECFDF5;
+      border-color: #A7F3D0;
+    }
+
+    .dept-paper-badge.is-warn {
+      color: #92400E;
+      background: #FFFBEB;
+      border-color: #FCD34D;
+    }
+
+    .dept-paper-badge.is-alert {
+      color: #9F1239;
+      background: #FFF1F2;
+      border-color: #FDA4AF;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 22px;
+    }
+
+    .check-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hanji-rule);
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .check-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 6px;
+      text-align: center;
+      border: 1px solid transparent;
+    }
+
+    .check-tag.is-ok { color: #166534; border-color: #86EFAC; background: #F0FDF4; }
+    .check-tag.is-warn { color: #92400E; border-color: #FCD34D; background: #FFFBEB; }
+    .check-tag.is-alert { color: #9F1239; border-color: #FDA4AF; background: #FFF1F2; }
+
+    .check-body strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--hanji-ink);
+      margin-bottom: 2px;
+    }
+
+    .check-body p {
+      font-size: 13px;
+      color: var(--hanji-muted);
+      line-height: 1.6;
+    }
+
+    /* Sub-tables inside Department Paper (Endpoints / Vault / Posts / Actions) */
+    .sub-block-title {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9A7839;
+      margin: 20px 0 10px;
+    }
+
+    .mini-ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      border-top: 1px solid var(--hanji-ink);
+    }
+
+    .mini-ledger th {
+      text-align: left;
+      padding: 8px 8px;
+      background: #EFE9DC;
+      color: var(--hanji-muted);
+      font-size: 11px;
+      font-weight: 600;
+      border-bottom: 1px solid var(--hanji-rule);
+    }
+
+    .mini-ledger td {
+      padding: 8px 8px;
+      border-bottom: 1px solid var(--hanji-rule);
+      color: var(--hanji-ink);
+    }
+
+    .mono-cell {
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .action-box {
+      margin-top: 18px;
+      padding: 16px 18px;
+      background: #F2ECE0;
+      border-left: 3px solid #234736;
+    }
+
+    .action-box h4 {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .action-box ul {
+      padding-left: 18px;
+      font-size: 13px;
+      color: #3A342E;
+      line-height: 1.75;
+    }
+
+    .quick-links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .quick-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border: 1px solid var(--hanji-ink);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--hanji-ink);
+      transition: all 0.2s ease;
+    }
+
+    .quick-link-btn:hover {
+      background: var(--hanji-ink);
+      color: var(--hanji);
+    }
+
+    /* Reporting Channels Tab Panel */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .channel-card {
+      border: 1px solid var(--hanji-rule);
+      background: #FFFFFF;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .channel-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .channel-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: #9A7839;
+    }
+
+    .channel-state {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border: 1px solid var(--hanji-rule);
+    }
+
+    .channel-state.is-live { color: #166534; background: #F0FDF4; border-color: #86EFAC; }
+    .channel-state.is-ready { color: #92400E; background: #FFFBEB; border-color: #FCD34D; }
+
+    .channel-card h3 {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .channel-card p {
+      font-size: 12.5px;
+      color: var(--hanji-muted);
+      line-height: 1.65;
+    }
+
+    .channel-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--hanji-rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #234736;
+    }
+
+    /* =========================================================================
+       NATIVE ACCESSIBLE MODAL DIALOG (modern-web-guidance: dialog compliant)
+       ========================================================================= */
+    dialog.ceo-dialog {
+      margin: auto;
+      width: min(760px, calc(100vw - 32px));
+      max-height: calc(100dvh - 48px);
+      border: 1px solid var(--brass);
+      background: var(--hanji);
+      color: var(--hanji-ink);
+      padding: 0;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+    }
+
+    dialog.ceo-dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog.ceo-dialog::backdrop {
+      background: rgba(7, 12, 10, 0.78);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      padding: 20px 26px;
+      background: #14231D;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--brass-line);
+    }
+
+    .dialog-head h1 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .dialog-body {
+      padding: 24px 26px;
+      overflow-y: auto;
+      max-height: calc(100dvh - 200px);
+    }
+
+    .dialog-pre {
+      white-space: pre-wrap;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.8;
+      background: #FFFFFF;
+      border: 1px solid var(--hanji-rule);
+      padding: 18px 20px;
+      color: var(--hanji-ink);
+    }
+
+    .dialog-foot {
+      padding: 14px 26px;
+      border-top: 1px solid var(--hanji-rule);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #EFE9DC;
+    }
+
+    /* Responsive Mobile 390x844 */
+    @media (max-width: 1060px) {
+      .hq-grid {
+        grid-template-columns: 1fr;
+        padding: 18px 16px 40px;
+        gap: 22px;
+      }
+
+      .hq-topbar-inner {
+        padding: 12px 16px;
+      }
+
+      .hq-clock {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .tower-stage {
+        padding: 16px 12px 16px;
+      }
+
+      .tower-edifice {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .elevator-cabin {
+        left: 3px;
+        right: 3px;
+      }
+
+      .floor-unit {
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        padding: 11px 10px;
+        gap: 8px;
+      }
+
+      .floor-num {
+        font-size: 20px;
+      }
+
+      .floor-dept-name {
+        font-size: 13px;
+      }
+
+      .floor-chief-tag {
+        display: none;
+      }
+
+      .ceo-scorecard {
+        grid-template-columns: auto 1fr;
+        padding: 16px;
+      }
+
+      .ceo-mini-stats {
+        grid-column: 1 / -1;
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 12px;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .dept-paper {
+        padding: 20px 16px;
+      }
+
+      .channels-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .check-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOP EXECUTIVE COMMAND BAR -->
+  <header class="hq-topbar">
+    <div class="hq-topbar-inner">
+      <div class="hq-brand">
+        <span class="hq-crest" aria-hidden="true">B</span>
+        <div class="hq-brand-text">
+          <strong>바른한의원 AI 본사 · BAREUN DIGITAL TOWER</strong>
+          <span>7-FLOOR LIVE HOMEPAGE CEO COMMAND HEADQUARTERS</span>
+        </div>
+      </div>
+
+      <div class="hq-actions">
+        <span class="hq-clock" id="hq-live-clock">DAEJEON KST</span>
+        <button type="button" class="hq-btn" id="btn-open-briefing" command="show-modal" commandfor="ceo-briefing-dialog">CEO 1장 브리핑</button>
+        <button type="button" class="hq-btn hq-btn-primary" id="btn-run-patrol">전 층 실시간 순찰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hq-grid">
+    <!-- LEFT: 7-FLOOR VIRTUAL CORPORATE TOWER -->
+    <section class="tower-stage" aria-label="바른한의원 7층 가상 기업 빌딩 부서별 실시간 관제">
+      <div class="tower-sky-meta">
+        <span>ARCHITECTURAL ELEVATION · 7F–1F</span>
+        <span class="tower-sky-badge" id="tower-sky-status"><span class="signal-dot" aria-hidden="true"></span> LIVE TELEMETRY CONNECTED</span>
+      </div>
+
+      <div class="tower-crown" aria-hidden="true">
+        <div class="tower-spire"></div>
+        <div class="tower-roof-cap">
+          <span>BAREUN DIGITAL TOWER</span>
+          <span>DAEJEON HQ · 7 FLOORS</span>
+        </div>
+      </div>
+
+      <div class="tower-edifice">
+        <div class="elevator-shaft" aria-hidden="true">
+          <div class="elevator-rail"></div>
+          <div class="elevator-cabin" id="hq-elevator">
+            <strong id="hq-elev-floor">7F</strong>
+            <span>CEO</span>
+          </div>
+        </div>
+
+        <div class="tower-floors" id="hq-tower-floors" role="listbox" aria-label="부서 층 선택">
+          <!-- Dynamically hydrated with 100% live patrol telemetry -->
+        </div>
+      </div>
+
+      <div class="tower-plaza">
+        <span>GROUND PLAZA · WWW.BAREUNHANIWON.COM</span>
+        <span>OFFICIAL TEL 010-5631-1275</span>
+      </div>
+    </section>
+
+    <!-- RIGHT: EXECUTIVE BRIEFING & DEPARTMENT REPORT CONSOLE -->
+    <section class="console-col" aria-label="부서장 실시간 보고서 및 보고 수신 경로">
+      <div class="ceo-scorecard">
+        <div class="score-ring-wrap">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(245,241,232,0.12)" stroke-width="5"></circle>
+            <circle id="ceo-score-arc" cx="40" cy="40" r="34" fill="none" stroke="#C8A766" stroke-width="5" stroke-dasharray="213.6" stroke-dashoffset="213.6" stroke-linecap="butt"></circle>
+          </svg>
+          <div class="score-ring-val">
+            <strong id="ceo-score-num">--</strong>
+            <span>SCORE</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="ceo-meta-title">EXECUTIVE HEALTH INDEX</div>
+          <div class="ceo-meta-headline" id="ceo-headline">전 층 실측 데이터를 수집하고 있습니다...</div>
+          <div class="ceo-meta-sub" id="ceo-submeta">최근 순찰: 연결 중 · 동결 10종 보호 가동</div>
+        </div>
+
+        <div class="ceo-mini-stats">
+          <div>오늘 방문<strong id="stat-today-pv">--</strong></div>
+          <div>누적 방문<strong id="stat-total-pv">--</strong></div>
+          <div>배포 커밋<strong id="stat-git-hash">--</strong></div>
+        </div>
+      </div>
+
+      <div class="console-tabs" role="tablist" aria-label="관제 패널 전환">
+        <button type="button" class="console-tab is-active" id="tab-dept-report" data-mode="dept" role="tab" aria-selected="true">선택 층 부서장 보고서</button>
+        <button type="button" class="console-tab" id="tab-channels" data-mode="channels" role="tab" aria-selected="false">보고 수신 경로 · 온라인 운영 안내</button>
+      </div>
+
+      <div class="dept-paper" id="hq-console-paper">
+        <p style="font-size:14px;color:#6C6258;">실서버 11개 핵심 URL과 동결 10종 파일 무결성을 실시간 측정 중입니다...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- NATIVE ACCESSIBLE CEO 1-PAGE BRIEFING DIALOG (modern-web-guidance: dialog compliant) -->
+  <dialog id="ceo-briefing-dialog" class="ceo-dialog" closedby="any" aria-labelledby="briefing-dialog-title">
+    <div class="dialog-head">
+      <h1 id="briefing-dialog-title">바른한의원 AI 본사 — CEO 1장 경영 브리핑</h1>
+      <form method="dialog">
+        <button type="submit" value="close" class="hq-btn" autofocus aria-label="브리핑 창 닫기">닫기 ✕</button>
+      </form>
+    </div>
+    <div class="dialog-body">
+      <pre class="dialog-pre" id="ceo-briefing-text">순찰 데이터를 불러오는 중입니다...</pre>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="quick-link-btn" id="btn-copy-briefing">마크다운 복사</button>
+      <button type="button" class="quick-link-btn" id="btn-download-briefing">보고서 .md 저장</button>
+      <form method="dialog">
+        <button type="submit" value="done" class="quick-link-btn" style="background:#171614;color:#FAF7F1;">확인</button>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var latestReport = null;
+      var selectedFloor = '7F';
+      var activeConsoleMode = 'dept';
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function statusKorean(st) {
+        if (st === 'ok') return '정상';
+        if (st === 'warn') return '주의';
+        return '경보';
+      }
+
+      /* Live Daejeon KST Clock */
+      function updateClock() {
+        var el = document.getElementById('hq-live-clock');
+        if (!el) return;
+        var now = new Date();
+        var kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        el.textContent = 'DAEJEON ' + kst.getFullYear() + '.' + pad(kst.getMonth() + 1) + '.' + pad(kst.getDate()) + ' ' + pad(kst.getHours()) + ':' + pad(kst.getMinutes()) + ':' + pad(kst.getSeconds()) + ' KST';
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* Move Elevator Smoothly to Selected Floor */
+      function moveElevatorTo(floorCode) {
+        var units = Array.prototype.slice.call(document.querySelectorAll('.floor-unit'));
+        var idx = units.findIndex(function (u) { return u.getAttribute('data-floor') === floorCode; });
+        var cab = document.getElementById('hq-elevator');
+        var lbl = document.getElementById('hq-elev-floor');
+        if (idx < 0 || !cab || !cab.parentElement) return;
+        var unitEl = units[idx];
+        var shaftRect = cab.parentElement.getBoundingClientRect();
+        var unitRect = unitEl.getBoundingClientRect();
+        var y = Math.round((unitRect.top - shaftRect.top) + (unitRect.height - cab.offsetHeight) / 2);
+        var maxY = Math.max(4, Math.round(shaftRect.height - cab.offsetHeight - 4));
+        cab.style.transform = 'translateY(' + Math.max(4, Math.min(maxY, y)) + 'px)';
+        if (lbl) lbl.textContent = floorCode;
+      }
+      window.addEventListener('resize', function () { moveElevatorTo(selectedFloor); });
+
+      function renderTower(report) {
+        var host = document.getElementById('hq-tower-floors');
+        if (!host || !report || !Array.isArray(report.floors)) return;
+
+        host.innerHTML = report.floors.map(function (f) {
+          var sel = f.floor === selectedFloor;
+          var litCount = f.status === 'ok' ? 5 : (f.status === 'warn' ? 4 : 6);
+          var windowsHtml = [0, 1, 2, 3, 4, 5].map(function (w) {
+            var isLit = w < litCount;
+            return '<span class="win-pane' + (isLit ? ' is-lit' : '') + '"></span>';
+          }).join('');
+          return (
+            '<button type="button" class="floor-unit' + (sel ? ' is-selected' : '') + '" data-floor="' + esc(f.floor) + '" role="option" aria-selected="' + (sel ? 'true' : 'false') + '">' +
+              '<div class="floor-num-col">' +
+                '<span class="floor-num">' + esc(f.floor) + '</span>' +
+                '<span class="floor-score-mini">' + esc(f.score) + '점</span>' +
+              '</div>' +
+              '<div class="floor-center">' +
+                '<div class="floor-dept-top">' +
+                  '<strong class="floor-dept-name">' + esc(f.name) + '</strong>' +
+                  '<span class="floor-chief-tag">' + esc(f.chief) + '</span>' +
+                '</div>' +
+                '<div class="floor-windows" aria-hidden="true">' + windowsHtml + '</div>' +
+                '<div class="floor-headline-mini">' + esc(f.headline) + '</div>' +
+              '</div>' +
+              '<div class="floor-right">' +
+                '<span class="status-pill is-' + esc(f.status) + '"><span class="signal-dot" aria-hidden="true"></span>' + statusKorean(f.status) + '</span>' +
+                '<span class="floor-kpi-chip">' + esc(f.kpiPrimary) + '</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        host.querySelectorAll('.floor-unit').forEach(function (btn) {
+          btn.onclick = function () {
+            selectedFloor = btn.getAttribute('data-floor') || '7F';
+            activeConsoleMode = 'dept';
+            syncConsoleTabs();
+            renderTower(latestReport);
+            renderConsole();
+            moveElevatorTo(selectedFloor);
+          };
+        });
+
+        requestAnimationFrame(function () { moveElevatorTo(selectedFloor); });
+      }
+
+      function renderScorecard(report) {
+        var arc = document.getElementById('ceo-score-arc');
+        var num = document.getElementById('ceo-score-num');
+        var hl = document.getElementById('ceo-headline');
+        var sub = document.getElementById('ceo-submeta');
+        var pvToday = document.getElementById('stat-today-pv');
+        var pvTotal = document.getElementById('stat-total-pv');
+        var gitEl = document.getElementById('stat-git-hash');
+        var pre = document.getElementById('ceo-briefing-text');
+
+        var score = Number(report.overallScore || 0);
+        if (num) num.textContent = String(score);
+        if (arc) {
+          var circum = 213.6;
+          arc.style.strokeDashoffset = String(circum - (circum * Math.max(0, Math.min(100, score)) / 100));
+          arc.style.stroke = report.overallStatus === 'ok' ? '#34D399' : (report.overallStatus === 'warn' ? '#C8A766' : '#FB7185');
+        }
+        var f7 = (report.floors || []).find(function (f) { return f.floor === '7F'; });
+        if (hl && f7) hl.textContent = f7.headline;
+        if (sub) sub.textContent = '최근 순찰: ' + report.checkedAt + ' (' + report.elapsedMs + 'ms) · 동결 10종 보호 가동';
+        if (pvToday) pvToday.textContent = report.visits && report.visits.ok ? (report.visits.todayPv + ' PV') : '-';
+        if (pvTotal) pvTotal.textContent = report.visits && report.visits.ok ? (Number(report.visits.totalPv || 0).toLocaleString('ko-KR') + ' PV') : '-';
+        if (gitEl) gitEl.textContent = report.git ? report.git.hash : '-';
+        if (pre) pre.textContent = report.briefingMarkdown || '';
+      }
+
+      function renderChannelsHtml() {
+        return (
+          '<div class="dept-paper-head">' +
+            '<div>' +
+              '<div class="dept-paper-kicker">EXECUTIVE REPORT DELIVERY ARCHITECTURE</div>' +
+              '<h2 class="dept-paper-title">원장님 보고 수신 경로 · 온라인 가상 빌딩 운영 가이드</h2>' +
+              '<div class="dept-paper-chief">원장님이 직접 들어오지 않아도 자동 보고받고, 원할 때만 빌딩에 들어와 결재하는 3중 수신 체계</div>' +
+            '</div>' +
+            '<span class="dept-paper-badge is-ok">3중 보고 설계</span>' +
+          '</div>' +
+          '<div class="channels-grid">' +
+            '<article class="channel-card">' +
+              '<div>' +
+                '<div class="channel-card-top"><span class="channel-num">CHANNEL 01 · MAIN HQ</span><span class="channel-state is-live">지금 가동 중</span></div>' +
+                '<h3>온라인 가상 기업 빌딩 관제실</h3>' +
+                '<p>지금 보시는 7층 타워 UI입니다. 로컬(<code>localhost:3002/hq-tower.html</code>)에서 즉시 전 층 실측 순찰이 가능하며, 원하시면 외부 휴대폰·다른 PC에서도 접속 가능한 <strong>비공개 PIN 보호 온라인 URL</strong>(본점 SEO 완전 격리)로 올려드릴 수 있습니다.</p>' +
+              '</div>' +
+              '<div class="channel-foot">추천 용도: 한눈에 전 층 건강상태 확인 · 부서별 상세 결재</div>' +
+            '</article>' +
+            '<article class="channel-card">' +
+              '<div>' +
+                '<div class="channel-card-top"><span class="channel-num">CHANNEL 02 · WEEKLY PUSH</span><span class="channel-state is-ready">1분 연결 가능</span></div>' +
+                '<h3>Gmail 주간 CEO 경영 브리핑 + 비상 경보</h3>' +
+                '<p>Antigravity 내 <strong>Gmail 플러그인</strong>을 로그인 연결하시면, 매주 월요일 오전 08:30 진료 시작 전 CEO 1장 브리핑을 메일로 자동 발송합니다. 실서버 다운·자동포스팅 누락·동결 침범 시에는 즉시 적색 경보 메일을 보냅니다.</p>' +
+              '</div>' +
+              '<div class="channel-foot">연결 방법: Plugins Manager → Gmail 로그인 → /automation 등록</div>' +
+            '</article>' +
+            '<article class="channel-card">' +
+              '<div>' +
+                '<div class="channel-card-top"><span class="channel-num">CHANNEL 03 · MOBILE INSTANT</span><span class="channel-state is-ready">무료 0원 확장</span></div>' +
+                '<h3>텔레그램(Telegram) 모바일 실시간 푸시</h3>' +
+                '<p>카카오톡 개인 발송 API는 토큰이 주기적으로 만료되어 누락 위험이 큽니다. 대신 <strong>텔레그램 봇(무료 · 토큰 영구)</strong>을 연결하면 진료 중에도 휴대폰 잠금화면으로 3줄 요약 보고와 비상 알람을 100% 무누락 수신할 수 있습니다.</p>' +
+              '</div>' +
+              '<div class="channel-foot">연결 방법: BotFather 토큰 1개만 주시면 2분 만에 자동 연결</div>' +
+            '</article>' +
+            '<article class="channel-card">' +
+              '<div>' +
+                '<div class="channel-card-top"><span class="channel-num">CHANNEL 04 · IDE AUTOPILOT</span><span class="channel-state is-live">스킬 등록 완료</span></div>' +
+                '<h3>Antigravity 정기 자동화 (/automation)</h3>' +
+                '<p>전용 <code>bareun_homepage_ceo</code> 스킬이 이미 영구 등록되었습니다. 채팅창에 <strong>"CEO 순찰해줘"</strong>라고 치시거나 <code>/automation</code>으로 매주 자동 순찰을 걸어두시면 AI CEO가 스스로 7개 층을 돌고 보고합니다.</p>' +
+              '</div>' +
+              '<div class="channel-foot">단축 호출어: "CEO 순찰해줘" · "본사 보고해줘"</div>' +
+            '</article>' +
+          '</div>'
+        );
+      }
+
+      function renderConsole() {
+        var paper = document.getElementById('hq-console-paper');
+        if (!paper) return;
+        if (activeConsoleMode === 'channels') {
+          paper.innerHTML = renderChannelsHtml();
+          return;
+        }
+        if (!latestReport) return;
+
+        var f = (latestReport.floors || []).find(function (x) { return x.floor === selectedFloor; }) || latestReport.floors[0];
+        if (!f) return;
+
+        var checksHtml = (f.checks || []).map(function (c) {
+          return (
+            '<div class="check-item">' +
+              '<span class="check-tag is-' + esc(c.status) + '">' + statusKorean(c.status) + '</span>' +
+              '<div class="check-body">' +
+                '<strong>' + esc(c.label) + '</strong>' +
+                '<p>' + esc(c.detail) + '</p>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        var extraHtml = '';
+
+        // 2F Live Endpoints Table
+        if (f.floor === '2F' && Array.isArray(f.endpoints)) {
+          extraHtml += '<div class="sub-block-title">LIVE PRODUCTION ENDPOINTS (WWW.BAREUNHANIWON.COM)</div>' +
+            '<table class="mini-ledger"><thead><tr><th>페이지</th><th>HTTP</th><th>응답속도</th><th>바로가기</th></tr></thead><tbody>' +
+            f.endpoints.map(function (e) {
+              return '<tr><td><strong>' + esc(e.label) + '</strong></td><td class="mono-cell">' + esc(e.status) + '</td><td class="mono-cell">' + esc(e.ms) + 'ms</td><td><a href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">열기 ↗</a></td></tr>';
+            }).join('') + '</tbody></table>';
+        }
+
+        // 3F Freeze Vault Table
+        if (f.floor === '3F' && Array.isArray(f.vault)) {
+          extraHtml += '<div class="sub-block-title">FROZEN 10-FILE SHA-256 INTEGRITY VAULT</div>' +
+            '<table class="mini-ledger"><thead><tr><th>동결 파일</th><th>SHA-256 지문</th><th>상태</th></tr></thead><tbody>' +
+            f.vault.map(function (v) {
+              return '<tr><td class="mono-cell">' + esc(v.file) + '</td><td class="mono-cell">' + esc(v.sha256Short) + '</td><td>' + (v.intact ? '무훼손 보호' : '변경 감지') + '</td></tr>';
+            }).join('') + '</tbody></table>';
+        }
+
+        // 4F Latest Auto-Posted Articles
+        if (f.floor === '4F' && Array.isArray(f.latestPosts) && f.latestPosts.length) {
+          extraHtml += '<div class="sub-block-title">LATEST 2-DAY AUTO-PUBLISHED POSTS (LIVE WP)</div>' +
+            '<table class="mini-ledger"><thead><tr><th>발행일</th><th>포스팅 제목</th><th>링크</th></tr></thead><tbody>' +
+            f.latestPosts.map(function (p) {
+              return '<tr><td class="mono-cell">' + esc(p.date) + '</td><td>' + esc(p.title) + '</td><td><a href="' + esc(p.link) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">보기 ↗</a></td></tr>';
+            }).join('') + '</tbody></table>';
+        }
+
+        // 7F Recent Patrol History
+        if (f.floor === '7F' && Array.isArray(latestReport.history) && latestReport.history.length) {
+          extraHtml += '<div class="sub-block-title">RECENT CEO PATROL LOG</div>' +
+            '<table class="mini-ledger"><thead><tr><th>점검 시각</th><th>종합점수</th><th>오늘 PV</th><th>동결 보호</th></tr></thead><tbody>' +
+            latestReport.history.slice(0, 6).map(function (h) {
+              return '<tr><td class="mono-cell">' + esc(h.checkedAt) + '</td><td class="mono-cell"><strong>' + esc(h.overallScore) + '점</strong></td><td class="mono-cell">' + (h.todayPv != null ? esc(h.todayPv) + ' PV' : '-') + '</td><td class="mono-cell">' + esc(h.intactFrozenCount) + '/10</td></tr>';
+            }).join('') + '</tbody></table>';
+        }
+
+        var actionsHtml = (f.actions && f.actions.length)
+          ? '<div class="action-box"><h4>부서장 권고 및 원장님 결재 항목</h4><ul>' +
+            f.actions.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') +
+            '</ul></div>'
+          : '';
+
+        var quickLinks = (
+          '<div class="quick-links-bar">' +
+            '<a class="quick-link-btn" href="https://www.bareunhaniwon.com/" target="_blank" rel="noopener noreferrer">실서버 홈 ↗</a>' +
+            '<a class="quick-link-btn" href="https://www.bareunhaniwon.com/location/" target="_blank" rel="noopener noreferrer">실서버 오시는길 ↗</a>' +
+            '<a class="quick-link-btn" href="detail-pages-editor.html" target="_blank">커스텀 스튜디오 ↗</a>' +
+            '<a class="quick-link-btn" href="location.html" target="_blank">로컬 오시는길 ↗</a>' +
+          '</div>'
+        );
+
+        paper.innerHTML = (
+          '<div class="dept-paper-head">' +
+            '<div>' +
+              '<div class="dept-paper-kicker">' + esc(f.floor) + ' · ' + esc(f.code) + '</div>' +
+              '<h2 class="dept-paper-title">' + esc(f.name) + '</h2>' +
+              '<div class="dept-paper-chief">담당 부서장: ' + esc(f.chief) + ' · ' + esc(f.headline) + '</div>' +
+            '</div>' +
+            '<span class="dept-paper-badge is-' + esc(f.status) + '">' + statusKorean(f.status) + ' · ' + esc(f.score) + '점</span>' +
+          '</div>' +
+          '<div class="check-list">' + checksHtml + '</div>' +
+          extraHtml +
+          actionsHtml +
+          quickLinks
+        );
+      }
+
+      function syncConsoleTabs() {
+        document.querySelectorAll('.console-tab').forEach(function (t) {
+          var on = t.getAttribute('data-mode') === activeConsoleMode;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+
+      document.querySelectorAll('.console-tab').forEach(function (t) {
+        t.onclick = function () {
+          activeConsoleMode = t.getAttribute('data-mode') || 'dept';
+          syncConsoleTabs();
+          renderConsole();
+        };
+      });
+
+      /* Run Real-Time Patrol */
+      async function runPatrol() {
+        var btn = document.getElementById('btn-run-patrol');
+        var sky = document.getElementById('tower-sky-status');
+        if (btn) { btn.disabled = true; btn.textContent = '전 층 실시간 측정 중...'; }
+        if (sky) sky.innerHTML = '<span class="signal-dot" aria-hidden="true"></span> PATROL SCANNING 7F → 1F...';
+        document.querySelectorAll('.floor-unit').forEach(function (el) { el.classList.add('is-scanning'); });
+
+        try {
+          var r = await fetch('/api/hq-patrol?_t=' + Date.now(), { cache: 'no-store' });
+          var data = await r.json();
+          if (data && data.ok) {
+            latestReport = data;
+            renderScorecard(data);
+            renderTower(data);
+            renderConsole();
+            if (sky) sky.innerHTML = '<span class="signal-dot" aria-hidden="true"></span> LIVE PATROL COMPLETE · ' + esc(data.elapsedMs) + 'ms';
+          }
+        } catch (err) {
+          if (sky) sky.textContent = 'PATROL CONNECTION ERROR';
+        } finally {
+          document.querySelectorAll('.floor-unit').forEach(function (el) { el.classList.remove('is-scanning'); });
+          if (btn) { btn.disabled = false; btn.textContent = '전 층 실시간 순찰'; }
+        }
+      }
+
+      document.getElementById('btn-run-patrol').onclick = runPatrol;
+
+      /* Native <dialog> fallback for browsers without Invoker Commands / closedby */
+      var dialog = document.getElementById('ceo-briefing-dialog');
+      var openBtn = document.getElementById('btn-open-briefing');
+      if (openBtn && dialog && !('commandForElement' in HTMLButtonElement.prototype)) {
+        openBtn.addEventListener('click', function () {
+          if (!dialog.open) dialog.showModal();
+        });
+      }
+      if (dialog) {
+        dialog.addEventListener('close', function () {
+          dialog.returnValue = '';
+        });
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          var pressedOutside = false;
+          var isOutside = function (e) {
+            var rect = dialog.getBoundingClientRect();
+            return e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+          };
+          dialog.addEventListener('pointerdown', function (e) { pressedOutside = isOutside(e); });
+          dialog.addEventListener('pointerup', function (e) { if (pressedOutside && isOutside(e)) dialog.close(); });
+        }
+      }
+
+      document.getElementById('btn-copy-briefing').onclick = function () {
+        var btn = this;
+        var txt = (latestReport && latestReport.briefingMarkdown) || '';
+        if (!txt) return;
+        navigator.clipboard.writeText(txt).then(function () {
+          btn.textContent = '복사 완료 ✓';
+          setTimeout(function () { btn.textContent = '마크다운 복사'; }, 1800);
+        }).catch(function () {});
+      };
+
+      document.getElementById('btn-download-briefing').onclick = function () {
+        var txt = (latestReport && latestReport.briefingMarkdown) || '';
+        if (!txt) return;
+        var blob = new Blob([txt], { type: 'text/markdown;charset=utf-8' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'bareun-hq-ceo-briefing.md';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      };
+
+      runPatrol();
+    })();
+  </script>
+</body>
+</html>
