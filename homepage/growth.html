@@ -3028,6 +3028,41 @@
     .chuna-real-video-card figcaption strong {
       color: #6EE7B7;
     }
+    .prostate-privacy-proof-card {
+      margin: 10px 0 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(20, 24, 28, 0.94);
+      border: 1px solid rgba(110, 231, 183, 0.34);
+      color: #F8FAFC;
+    }
+    .prostate-privacy-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 10px;
+    }
+    @media (max-width: 520px) {
+      .prostate-privacy-actions { grid-template-columns: 1fr; }
+    }
+    .pp-act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 9px 8px;
+      border-radius: 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      white-space: nowrap;
+      transition: transform 0.16s ease;
+    }
+    .pp-act-btn:hover { transform: translateY(-1px); }
+    .pp-act-btn.is-kakao { background: #FEE500; color: #191919; }
+    .pp-act-btn.is-qna { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: #FEF08A; }
+    .pp-act-btn.is-naver { background: #03C75A; color: #FFFFFF; }
     .bareun-yt-source-line {
       font-size: 0.71rem;
       color: #CBD5E1;
@@ -4425,6 +4460,16 @@
     }
     body.theme-hanji .bareun-yt-source-line a {
       color: #2D5A43;
+    }
+    body.theme-hanji .prostate-privacy-proof-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(45, 90, 67, 0.28);
+      color: #171614;
+    }
+    body.theme-hanji .pp-act-btn.is-qna {
+      background: #FAF5EA;
+      border-color: rgba(94, 71, 54, 0.28);
+      color: #171614;
     }
     body.theme-hanji .detail-direct-channel-link.is-naver {
       background: #E8F5EE;

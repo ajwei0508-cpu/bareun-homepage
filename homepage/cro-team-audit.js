@@ -176,6 +176,8 @@ async function runAudit() {
   const mobileBarSuppressedOnHome = /#bareun-mobile-quick-bar\s*\{[^}]*display:\s*none/i.test(homeDecoded) || /if\s*\(\s*!isMainStoryboard\s*&&\s*!document\.getElementById\(['"]bareun-mobile-quick-bar['"]\)/.test(homeDecoded);
   const kakaoHijackedToModal = /handleBareunMobileKakaoReserve\s*=\s*function[\s\S]{0,220}openConsultModal/.test(hairDecoded);
   const hasUtmBridge = /bareun_attr_7d_v2/.test(homeDecoded);
+  const hasConvBotFilter = /trackBareunConversionEvent[\s\S]{0,220}isAutomatedOrAdminVisitor/.test(homeDecoded);
+  const hasNightConcierge = /getBareunClinicOpenState/.test(homeDecoded);
 
   const convByPageMap = {};
   const convByPlatMap = {};
@@ -220,6 +222,7 @@ async function runAudit() {
   const zeroFeeCount = fees.filter((f) => String(f.price || '').trim() === '0원' || !String(f.price || '').trim()).length;
   const qnaItems = (qnaRes.json && Array.isArray(qnaRes.json.items)) ? qnaRes.json.items : [];
   const waitingQnas = qnaItems.filter((q) => q.status !== 'answered');
+  const dbReserveSubmits = qnaItems.filter((q) => /\[빠른예약|상담|예약\]/.test(String(q.title || ''))).length;
   const hasLegacy042 = /042-\d{3,4}-\d{4}/.test(homeDecoded + hairDecoded + prostateDecoded);
 
   // Scoring (100pt scale per department)
@@ -228,7 +231,8 @@ async function runAudit() {
   if (!naverGoesDirectlyToBooking) techScore -= 20;
   if (!kakaoGoesDirectlyToChat) techScore -= 15;
   if (kakaoHijackedToModal) techScore -= 15;
-  if (modalOpens > 0 && modalSubmits === 0) techScore -= 10;
+  if (!homePostsToApi) techScore -= 15;
+  if (!hasConvBotFilter) techScore -= 10;
 
   let mobileScore = 100;
   if (mobileBarSuppressedOnHome) mobileScore -= 40;
@@ -270,7 +274,7 @@ async function runAudit() {
     checkedAt: kstNowString(),
     origin: ORIGIN,
     scores: { total: totalScore, tech: techScore, mobile: mobileScore, ux: uxScore, traffic: trafficScore },
-    funnel: { modalOpens, modalSubmits, kakaoClicks, naverClicks, telClicks, homeUsesAlertCopy, homePostsToApi, naverGoesDirectlyToBooking, naverRedirect: naverHead.location, kakaoGoesDirectlyToChat, kakaoHijackedToModal, hasUtmBridge, topConvPages, topConvPlatforms },
+    funnel: { modalOpens, modalSubmits, dbReserveSubmits, kakaoClicks, naverClicks, telClicks, homeUsesAlertCopy, homePostsToApi, naverGoesDirectlyToBooking, naverRedirect: naverHead.location, kakaoGoesDirectlyToChat, kakaoHijackedToModal, hasUtmBridge, hasConvBotFilter, hasNightConcierge, topConvPages, topConvPlatforms },
     traffic: { sampleSize: recentLogs.length, ...trafficCounts, humanRatioPct, topHumanPages, topHumanPlatforms },
     mobile: { mobileBarSuppressedOnHome, hairAutoPopupRisk, pagesPerf },
     ux: { totalFees: fees.length, zeroFeeCount, waitingQnaCount: waitingQnas.length, hasLegacy042 },
@@ -286,12 +290,13 @@ async function runAudit() {
     ...(issues.length ? issues.map((x) => `- ${x}`) : ['- ✅ 치명적 전환 결함 없음']),
     ``,
     `## 1. [Funnel Tech Lead] 퍼널 · CTA 실측`,
-    `- 모달 열기 **${modalOpens}건** → 실제 DB 저장 **${modalSubmits}건** · 카톡 클릭 **${kakaoClicks}건** · 네이버예약 클릭 **${naverClicks}건** · 전화 클릭 **${telClicks}건**`,
+    `- 모달 열기 **${modalOpens}건** · 빠른예약 DB접수 **${dbReserveSubmits}건** · 카톡 클릭 **${kakaoClicks}건** · 네이버예약 클릭 **${naverClicks}건** · 전화 클릭 **${telClicks}건**`,
     `- 예약 모달 alert() 복붙 함정: **${homeUsesAlertCopy ? '🚨 존재' : '✅ 제거됨'}**`,
     `- 모바일 카톡버튼 → 모달 납치: **${kakaoHijackedToModal ? '🚨 납치 중' : '✅ 직결됨'}**`,
     `- 네이버 예약 직결(\`/booking\`): **${naverGoesDirectlyToBooking ? '✅ 직결' : '🚨 플레이스 홈 우회'}**`,
     `- 카톡 1:1 채팅 직결(\`/chat\`): **${kakaoGoesDirectlyToChat ? '✅ 직결' : '🚨 채널 홈 우회'}**`,
     `- 7일 UTM 채널 귀속 브릿지(\`bareun_attr_7d_v2\`): **${hasUtmBridge ? '✅ 가동 중' : '🚨 미탑재'}**`,
+    `- 전환 클릭 봇/관리자 오염 차단: **${hasConvBotFilter ? '✅ 가동 중' : '🚨 미탑재'}** · 야간·휴진 자동 컨시어지: **${hasNightConcierge ? '✅ 가동 중' : '🚨 미탑재'}**`,
     `- 전환 클릭 기여 페이지/채널: ${topConvPages} | ${topConvPlatforms}`,
     ``,
     `## 2. [Traffic & Local Demand Lead] 진짜 한국 환자 vs 봇 분리`,

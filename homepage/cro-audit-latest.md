@@ -1,5 +1,5 @@
 # 🎯 바른한의원 홈페이지 CRO 전담 에이전트 팀 — 실측 자동 감사 리포트
-- **점검 시각**: 2026-12-15 15:53 KST
+- **점검 시각**: 2026-12-15 17:30 KST
 - **종합 전환 건강도**: **80점 / 100점** (기술퍼널 90 · 모바일UX 85 · 심리/신뢰 100 · 트래픽질 45)
 
 ## 🚨 적발된 핵심 전환 병목 (1건)
@@ -22,9 +22,9 @@
 ## 3. [Mobile & Speed Lead] 모바일 UX · HTML 크기 · 응답시간
 - 모바일 홈 하단 3채널 바: **✅ 노출 중**
 - /hairloss/ 강제 팝업: **✅ 해제됨**
-- `/`: HTTP 200 · TTFB 930ms · HTML **692KB**
-- `/hairloss/`: HTTP 200 · TTFB 990ms · HTML **958KB**
-- `/prostate/`: HTTP 200 · TTFB 1044ms · HTML **952KB**
+- `/`: HTTP 200 · TTFB 347ms · HTML **692KB**
+- `/hairloss/`: HTTP 200 · TTFB 515ms · HTML **958KB**
+- `/prostate/`: HTTP 200 · TTFB 533ms · HTML **952KB**
 
 ## 4. [Medical UX & Copy Lead] 신뢰 · 비급여 · SLA · 청정
 - 비급여 0원(미공개) 항목: **0 / 8개**

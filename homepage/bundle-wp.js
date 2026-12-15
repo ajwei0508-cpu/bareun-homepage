@@ -49,7 +49,22 @@ const wpReset = [
 ].join('\n');
 
 const ghBase = 'https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/';
-const ASSET_VER = 'art2612p2';
+const ASSET_VER = 'art2612p3';
+
+function minifyJsSafe(code) {
+  try {
+    const compacted = String(code || '')
+      .replace(/\r/g, '')
+      .replace(/^[ \t]*\/\/[^\n]*$/gm, '')
+      .replace(/^[ \t]+/gm, '')
+      .replace(/\n{2,}/g, '\n')
+      .trim();
+    new vm.Script(compacted);
+    return compacted;
+  } catch (e) {
+    return String(code || '').trim();
+  }
+}
 
 function toGhWebpOrRaw(relPath) {
   const clean = String(relPath || '').replace(/^\/+/, '');
@@ -262,7 +277,7 @@ function rewriteAssetsForWP(html, label) {
     // Inline local JS configs first so zero external raw.githubusercontent.com JS requests happen
     .replace(/<script\s+src="clinic-template-config\.js"><\/script>/gi, () => clinicConfigCode ? `<script>\n${clinicConfigCode}\n</script>` : '')
     .replace(/<script\s+src="visit-tracker\.js"><\/script>/gi, () => visitTrackerCode ? `<script>\n${visitTrackerCode}\n</script>` : '')
-    .replace(/<script\s+src="bareun-luxury-motion\.js"><\/script>/gi, () => luxuryMotionCode ? `<script>\n${luxuryMotionCode}\n</script>` : '')
+    .replace(/<script\s+src="bareun-luxury-motion\.js"><\/script>/gi, () => `<script defer src="https://cdn.jsdelivr.net/gh/ajwei0508-cpu/bareun-homepage@main/homepage/bareun-luxury-motion.js?v=${ASSET_VER}"></script>`)
     .replace(/<script\s+src="soften-ko\.js"><\/script>/gi, () => softenKoCode ? `<script>\n${softenKoCode}\n</script>` : '')
     // Rewrite image & asset paths to compressed <92KB WebP on GitHub Raw CDN (supports optional JSON whitespace)
     .replace(new RegExp("(src|img|imgSrc|before|after|beforeImg|afterImg)\\s*:\\s*'(" + assetPrefix + "[^']+)'", 'g'), (_, k, p) => `${k}: '${toGhWebpOrRaw(p)}'`)
@@ -308,8 +323,9 @@ function rewriteAssetsForWP(html, label) {
 
   // Protect inline executable <script> blocks against WordPress wptexturize / wpautop
   out = out.replace(/<script(?![^>]*\bsrc=)(?![^>]*type=["'](?:importmap|application\/ld\+json)["'])([^>]*)>([\s\S]*?)<\/script>/gi, (full, attrs, jsCode) => {
-    const trimmed = jsCode.trim();
-    if (!trimmed) return full;
+    const rawTrimmed = jsCode.trim();
+    if (!rawTrimmed) return full;
+    const trimmed = minifyJsSafe(rawTrimmed);
     try {
       new vm.Script(trimmed);
     } catch (err) {
