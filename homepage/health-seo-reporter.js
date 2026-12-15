@@ -19,12 +19,148 @@ const SOLAPI_PATH = path.join(DIR, 'solapi-keys.json');
 const CREDS_PATH = path.join(DIR, 'wp-reporter-creds.json');
 const STATE_PATH = path.join(DIR, 'health-seo-report-state.json');
 const LATEST_MD_PATH = path.join(DIR, 'health-seo-report-latest.md');
+const KOREAN_LEDGER_PATH = path.join(DIR, 'korean-patient-history.json');
+const { runAudit, classifyVisitor } = require('./cro-team-audit.js');
 
 function loadJsonSafe(p) {
   try {
     if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, 'utf8'));
   } catch (e) {}
   return {};
+}
+
+function kstDateOffsetString(offsetDays = 0) {
+  const now = new Date();
+  const kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000 + offsetDays * 86400000);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${kst.getFullYear()}-${pad(kst.getMonth() + 1)}-${pad(kst.getDate())}`;
+}
+
+function mapSlugToKoreanLabel(slug) {
+  const s = String(slug || 'home').toLowerCase();
+  if (s === 'prostate') return '전립선';
+  if (s === 'body-explorer') return '3D인체';
+  if (s === 'home') return '메인';
+  if (s === 'gongjindan') return '공진단';
+  if (s === 'growth') return '키성장';
+  if (s === 'chuna' || s === 'chuna-yakchim') return '추나';
+  if (s.startsWith('hairloss')) return '탈모';
+  if (s.startsWith('diet')) return '다이어트';
+  if (s === 'location') return '오시는길';
+  if (s === 'director') return '원장소개';
+  if (s.startsWith('health-note')) return '건강글';
+  return s;
+}
+
+function mapPlatformToShortLabel(plat) {
+  const p = String(plat || '');
+  if (p.includes('네이버 통합검색')) return '네이버검색';
+  if (p.includes('네이버 플레이스')) return '플레이스';
+  if (p.includes('구글 검색')) return '구글';
+  if (p.includes('네이버 앱')) return '네이버앱';
+  if (p.includes('카카오톡')) return '카톡';
+  if (p.includes('네이버 블로그')) return '블로그';
+  if (p.includes('유튜브')) return '유튜브';
+  if (p.includes('스레드')) return '스레드';
+  if (p.includes('당근')) return '당근';
+  if (p.includes('GEO AI')) return 'AI검색';
+  if (p.includes('원내 페이지')) return '원내탐색';
+  if (p.includes('직접')) return '직접';
+  return p.slice(0, 10) || '기타';
+}
+
+function updateKoreanPatientLedger(recentLogs, kstTodayStr) {
+  const store = loadJsonSafe(KOREAN_LEDGER_PATH);
+  const prevEntries = Array.isArray(store.entries) ? store.entries : [];
+  const byId = new Map();
+  for (const e of prevEntries) {
+    if (e && e.id != null) byId.set(String(e.id), e);
+  }
+
+  const logsArr = Array.isArray(recentLogs) ? recentLogs : [];
+  let humanNowCount = 0;
+  for (const log of logsArr) {
+    if (classifyVisitor(log) !== 'real_human') continue;
+    humanNowCount += 1;
+    const idKey = String(log.id || `${log.createdAt || ''}_${log.pageSlug || ''}_${humanNowCount}`);
+    const visitDate = String(log.createdAt || '').slice(0, 10) || kstTodayStr;
+    const ipHash = crypto.createHash('sha256').update(String(log.clientIp || 'unknown')).digest('hex').slice(0, 12);
+    byId.set(idKey, {
+      id: Number(log.id) || 0,
+      idKey,
+      date: visitDate,
+      createdAt: String(log.createdAt || ''),
+      ipHash,
+      deviceType: String(log.deviceType || 'mobile'),
+      pageSlug: String(log.pageSlug || 'home'),
+      platform: String(log.platform || ''),
+      searchKeyword: String(log.searchKeyword || '')
+    });
+  }
+
+  const cutoff30d = kstDateOffsetString(-29);
+  const cutoff7d = kstDateOffsetString(-6);
+  const merged = Array.from(byId.values())
+    .filter((e) => !e.date || e.date >= cutoff30d)
+    .sort((a, b) => (b.id || 0) - (a.id || 0));
+
+  try {
+    fs.writeFileSync(KOREAN_LEDGER_PATH, JSON.stringify({
+      updatedAt: kstNowString(),
+      entries: merged
+    }, null, 2), 'utf8');
+  } catch (e) {}
+
+  const todayRows = merged.filter((e) => e.date === kstTodayStr);
+  const todayUsers = new Set(todayRows.map((e) => e.ipHash)).size;
+
+  const win7Rows = merged.filter((e) => e.date >= cutoff7d);
+  const win7Users = new Set(win7Rows.map((e) => e.ipHash)).size;
+  const win7Dates = win7Rows.map((e) => e.date).filter(Boolean).sort();
+  let coveredDays = 1;
+  if (win7Dates.length > 0) {
+    const oldestMs = Date.parse(win7Dates[0] + 'T00:00:00Z');
+    const todayMs = Date.parse(kstTodayStr + 'T00:00:00Z');
+    if (!Number.isNaN(oldestMs) && !Number.isNaN(todayMs)) {
+      coveredDays = Math.min(7, Math.max(1, Math.round((todayMs - oldestMs) / 86400000) + 1));
+    }
+  }
+
+  const mobCnt = win7Rows.filter((e) => e.deviceType !== 'desktop').length;
+  const pcCnt = win7Rows.length - mobCnt;
+  const mobilePct = win7Rows.length > 0 ? Math.round((mobCnt / win7Rows.length) * 100) : 0;
+  const desktopPct = win7Rows.length > 0 ? (100 - mobilePct) : 0;
+
+  const chMap = {};
+  const pgMap = {};
+  for (const r of win7Rows) {
+    const ch = mapPlatformToShortLabel(r.platform);
+    const pg = mapSlugToKoreanLabel(r.pageSlug);
+    chMap[ch] = (chMap[ch] || 0) + 1;
+    pgMap[pg] = (pgMap[pg] || 0) + 1;
+  }
+  const topChannels = Object.entries(chMap).sort((a, b) => b[1] - a[1]).slice(0, 4)
+    .map(([k, v]) => `${k} ${v}`).join(' · ') || '집계 중';
+  const topPages = Object.entries(pgMap).sort((a, b) => b[1] - a[1]).slice(0, 4)
+    .map(([k, v]) => `${k} ${v}`).join(' · ') || '집계 중';
+
+  return {
+    todayViews: todayRows.length,
+    todayUsers,
+    window7dViews: win7Rows.length,
+    window7dUsers: win7Users,
+    coveredDays,
+    total30dViews: merged.length,
+    mobilePct,
+    desktopPct,
+    topChannels,
+    topPages,
+    excludedNow: {
+      totalRaw: logsArr.length,
+      humanNow: humanNowCount,
+      excluded: Math.max(0, logsArr.length - humanNowCount)
+    }
+  };
 }
 
 function kstNowString() {
@@ -232,10 +368,11 @@ async function collectLiveReport() {
   }
 
   const checkedAt = kstNowString();
+  const kstTodayStr = kstDateOffsetString(0);
+  const koreanStats = updateKoreanPatientLedger(mv.recentLogs, kstTodayStr);
 
   let cro = null;
   try {
-    const { runAudit } = require('./cro-team-audit.js');
     const croRes = await runAudit();
     if (croRes && croRes.report) cro = croRes.report;
   } catch (e) {}
@@ -255,28 +392,29 @@ async function collectLiveReport() {
 
   const smsSubject = alerts.length > 0
     ? '[바른한의원 긴급 점검 알림]'
-    : '[바른한의원 건강글·전환 보고]';
+    : '[바른한의원 진짜환자·전환 보고]';
 
-  const croSmsLines = cro ? [
-    `■ 전환(CRO): 건강도 ${cro.scores.total}/100점 · 진짜한국인 ${cro.traffic.real_human}/${cro.traffic.sampleSize}건(${cro.traffic.humanRatioPct}%)`,
+  const croScoreStr = cro ? `${cro.scores.total}/100점` : '-';
+  const convBlockLines = cro ? [
+    `■ 예약·문의 클릭 (전환 ${croScoreStr})`,
     `  └ 카톡 ${cro.funnel.kakaoClicks} · 네이버예약 ${cro.funnel.naverClicks} · 전화 ${cro.funnel.telClicks} · 비급여미공개 ${cro.ux.zeroFeeCount}건`,
-    ...(cro.funnel.topConvPages && cro.funnel.topConvPages !== '집계 중' ? [`  └ 기여TOP: ${cro.funnel.topConvPages} (${cro.funnel.topConvPlatforms || ''})`] : [])
+    ...(cro.funnel.topConvPages && cro.funnel.topConvPages !== '집계 중' ? [`  └ 기여TOP: ${cro.funnel.topConvPages}`] : [])
   ] : [];
 
   const smsLines = [
     alerts.length > 0
       ? `[바른한의원 긴급 알림] ${alerts.length}건 확인 필요`
-      : `[바른한의원 건강글·전환 주간보고]`,
-    `기준: ${checkedAt.replace(' KST', '')}`,
-    `■ 발행: 총 ${totalPosts || posts.length}편 (최근 ${latestDateShort} · ${daysSinceLastPost ?? '-'}일전)`,
+      : `[바른한의원 진짜환자·전환 보고]`,
+    `기준: ${checkedAt.replace(' KST', '')} (내부집계·봇/원내제외)`,
+    `■ 진짜 한국 환자`,
+    `  └ 오늘: ${koreanStats.todayUsers}명 (${koreanStats.todayViews}회) · 최근 ${koreanStats.coveredDays}일 누적: ${koreanStats.window7dUsers}명 (${koreanStats.window7dViews}회)`,
+    `  └ 기기: 모바일 ${koreanStats.mobilePct}% · PC ${koreanStats.desktopPct}%`,
+    `  └ 유입: ${koreanStats.topChannels}`,
+    `  └ 관심진료: ${koreanStats.topPages}`,
+    ...convBlockLines,
+    `■ 건강글·검색: 총 ${totalPosts || posts.length}편 (최근 ${latestDateShort} · ${daysSinceLastPost ?? '-'}일전)`,
     `  └ ${latestTitleShort}`,
-    `■ 크롤링: 봇 누적 ${Number(botStats.totalHits || 0).toLocaleString()}회 (오늘 +${Number(botStats.todayHits || 0)})`,
-    `  └ 네이버Yeti ${yeti.total} · Bing ${bing.total} · ChatGPT ${oai.total}`,
-    `■ 실유입: 오늘 ${Number(mv.todayPv || 0)}PV / 7일 ${Number(mv.weekPv || 0)}PV`,
-    `  └ 네이버 ${naverSearch} · 구글 ${googleSearch} · AI유입 ${aiHuman}`,
-    ...croSmsLines,
-    `■ 구글GSC: ${topGscLine}`,
-    `■ 검수: 의료법·042 위반 ${lawRiskCount + legacy042Count}건 · 미답변Q&A ${waitingQnas.length}건`,
+    `  └ 네이버Yeti ${yeti.total} · ChatGPT ${oai.total} · 미답변Q&A ${waitingQnas.length}건`,
     ...(alerts.length > 0 ? [`⚠️ 확인: ${alerts.join(' / ')}`] : []),
     `▶ 확인: https://www.bareunhaniwon.com/body-explorer/?tab=qna`
   ];
@@ -284,7 +422,8 @@ async function collectLiveReport() {
 
   const croMdLines = cro ? [
     `- **CRO 전환 건강도**: **${cro.scores.total}/100점** (기술 ${cro.scores.tech} · 모바일 ${cro.scores.mobile} · UX ${cro.scores.ux} · 트래픽질 ${cro.scores.traffic})`,
-    `- **진짜 한국인 유입 분리**: 최근 ${cro.traffic.sampleSize}건 중 **${cro.traffic.real_human}건 (${cro.traffic.humanRatioPct}%)** / 카톡 ${cro.funnel.kakaoClicks} · 네이버예약 ${cro.funnel.naverClicks} · 전화 ${cro.funnel.telClicks} · 비급여 0원 ${cro.ux.zeroFeeCount}건`,
+    `- **진짜 한국인 유입 분리(원시 80건 중)**: 실제 한국인 **${koreanStats.excludedNow.humanNow}건** / 제외(봇·원내IP) **${koreanStats.excludedNow.excluded}건**`,
+    `- **순수 한국 환자 누적장부**: 오늘 **${koreanStats.todayUsers}명(${koreanStats.todayViews}회)** · 최근 ${koreanStats.coveredDays}일 **${koreanStats.window7dUsers}명(${koreanStats.window7dViews}회)** · 유입(${koreanStats.topChannels}) · 관심(${koreanStats.topPages})`,
     `- **7일 UTM 전환 귀속**: ${cro.funnel.hasUtmBridge ? '✅ 가동 중' : '점검 필요'} · 기여 페이지: ${cro.funnel.topConvPages || '-'} · 기여 채널: ${cro.funnel.topConvPlatforms || '-'}`
   ] : [];
 
@@ -349,6 +488,7 @@ async function collectLiveReport() {
       topKeywords: gscKeywords.slice(0, 5)
     },
     alerts,
+    koreanStats,
     smsSubject,
     smsText,
     markdown

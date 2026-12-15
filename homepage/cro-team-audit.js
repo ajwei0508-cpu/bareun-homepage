@@ -327,4 +327,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { runAudit };
+module.exports = { runAudit, classifyVisitor };
