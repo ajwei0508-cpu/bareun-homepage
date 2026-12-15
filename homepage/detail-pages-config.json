@@ -742,19 +742,19 @@
           "title": "병명 뒤에 가려진 '당신의 일상'부터 먼저 묻습니다",
           "sub": "자율신경·수면·소화·스트레스까지 깊이 경청하며 영상 검사에 보이지 않는 병의 뿌리를 찾습니다.",
           "caption": "[원장 임상 노트] 초진 시 자율신경·수면·소화·한열 반응을 입체 검사해 기능성 질환의 근본 원인을 파악합니다.",
-          "imgSrc": "director_hero_consult_clean.jpg",
+          "imgSrc": "director_editorial_sanctuary.jpg",
           "thumbs": [
+            {
+              "img": "director_editorial_sanctuary.jpg",
+              "label": "원내 진료 공간"
+            },
+            {
+              "img": "bareun_editorial_herbs.jpg",
+              "label": "청정 한약재관"
+            },
             {
               "img": "director_hero_consult_clean.jpg",
               "label": "안정위 대표원장"
-            },
-            {
-              "img": "bareun_real_herbs_plaques.jpg",
-              "label": "따뜻한 맞이"
-            },
-            {
-              "img": "director_hero_consult_clean.jpg",
-              "label": "1:1 심층 문진"
             }
           ],
           "id": "card01",
@@ -762,8 +762,8 @@
           "pillars": [],
           "tags": [],
           "imagePrompt": "따뜻한 채광이 우드 블라인드 사이로 은은하게 비치는 한의원 원목 진료실에서, 흰 의사 가운과 세로 스트라이프 셔츠, 얇은 금테 안경을 착용한 대표원장이 원목 책상에 두 손을 단정히 모으고 앉아 정면을 향해 인자하고  부드럽게 미소 짓는 상반신 실사 포트레이트 (배경없이 부드럽게 아웃포커싱됨)",
-          "imagePromptAsset": "director_hero_consult_clean.jpg",
-          "imagePromptDirectorFace": true
+          "imagePromptAsset": "director_editorial_sanctuary.jpg",
+          "imagePromptDirectorFace": false
         },
         {
           "type": "clean-image",

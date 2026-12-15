@@ -3497,5 +3497,21 @@
     "h": 720,
     "webp": "webp/bareun_real_chuna_yt_poster.webp",
     "kb": 21.2
+  },
+  "director_editorial_sanctuary.jpg": {
+    "origW": 1376,
+    "origH": 768,
+    "w": 1280,
+    "h": 714,
+    "webp": "webp/director_editorial_sanctuary.webp",
+    "kb": 81.4
+  },
+  "bareun_editorial_herbs.jpg": {
+    "origW": 1280,
+    "origH": 960,
+    "w": 1280,
+    "h": 960,
+    "webp": "webp/bareun_editorial_herbs.webp",
+    "kb": 80.9
   }
 }

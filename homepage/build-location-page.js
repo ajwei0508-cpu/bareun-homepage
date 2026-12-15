@@ -275,6 +275,8 @@ function buildLocationHtml(info) {
     html {
       scroll-behavior: smooth;
       background-color: var(--cream);
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     body.theme-hanji,
@@ -286,6 +288,8 @@ function buildLocationHtml(info) {
       word-break: keep-all;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
+      max-width: 100%;
+      overflow-x: clip;
       margin: 0 !important;
       padding: 0 !important;
     }
@@ -302,8 +306,18 @@ function buildLocationHtml(info) {
       display: grid;
       grid-template-columns: var(--rail-width) minmax(0, 1fr);
       min-height: 100vh;
+      min-width: 0;
+      max-width: 100%;
       background: var(--cream);
       color: var(--ink);
+    }
+
+    .bareun-loc-shell,
+    .concierge-rail,
+    .editorial-pane,
+    .ed-container {
+      min-width: 0;
+      max-width: 100%;
     }
 
     .bareun-loc-shell a {
@@ -418,7 +432,8 @@ function buildLocationHtml(info) {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       padding: 10px 0 0;
       font-size: 12px;
       color: var(--rail-muted);
@@ -430,9 +445,10 @@ function buildLocationHtml(info) {
     }
 
     .map-frame-wrap {
+      position: relative;
       margin-top: 12px;
       border: 1px solid var(--rail-rule-strong);
-      height: clamp(174px, 22.5vh, 236px);
+      height: clamp(192px, 23vh, 236px);
       background: var(--rail-surface);
       overflow: hidden;
     }
@@ -449,6 +465,121 @@ function buildLocationHtml(info) {
     .map-frame-wrap:hover iframe,
     .map-frame-wrap:focus-within iframe {
       filter: none;
+    }
+
+    .map-frame-wrap.is-fallback iframe {
+      display: none;
+    }
+
+    .loc-map-fallback {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #FAF7F1;
+      color: #1B2B23;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      overflow: hidden;
+    }
+
+    .map-frame-wrap.is-fallback .loc-map-fallback {
+      display: flex;
+      opacity: 1;
+    }
+
+    .loc-map-svg {
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
+      display: block;
+    }
+
+    .loc-map-fallback-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      background: #EFE9DC;
+      border-top: 1px solid rgba(27, 43, 35, 0.16);
+      font-size: 10.5px;
+      line-height: 1.3;
+      color: #1B2B23;
+    }
+
+    .loc-map-fallback-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .loc-map-fallback-coords {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: #5E4736;
+      letter-spacing: 0.03em;
+    }
+
+    .loc-map-fallback-addr {
+      font-weight: 600;
+      color: #1B2B23;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bareun-loc-shell .loc-map-naver-link,
+    .loc-map-naver-link {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #1B2B23;
+      color: #FAF7F1 !important;
+      border: 1px solid rgba(182, 148, 87, 0.58);
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bareun-loc-shell .loc-map-naver-link:hover,
+    .loc-map-naver-link:hover {
+      background: #234736;
+      color: #FFFFFF !important;
+      border-color: #C8A766;
+    }
+
+    .bareun-loc-shell .loc-map-mode-btn,
+    .loc-map-mode-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 4;
+      appearance: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(27, 43, 35, 0.9);
+      color: #FAF7F1 !important;
+      border: 1px solid rgba(200, 167, 102, 0.65);
+      font-size: 10.5px;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bareun-loc-shell .loc-map-mode-btn:hover,
+    .loc-map-mode-btn:hover {
+      background: #234736;
+      border-color: #C8A766;
     }
 
     .addr-copy-bar {
@@ -865,7 +996,7 @@ function buildLocationHtml(info) {
 
     /* 01. Welcome Editorial & Dual Archival Diptych */
     .greeting-hero {
-      padding: 44px 0 40px;
+      padding: 32px 0 32px;
       border-bottom: 1px solid var(--rule);
     }
 
@@ -875,7 +1006,7 @@ function buildLocationHtml(info) {
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--forest);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .greeting-title {
@@ -885,14 +1016,14 @@ function buildLocationHtml(info) {
       line-height: 1.44;
       letter-spacing: -0.025em;
       color: var(--ink);
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .ed-photo-diptych {
       display: grid;
       grid-template-columns: 1.24fr 0.76fr;
       gap: 14px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
     }
 
     .archival-mat {
@@ -905,7 +1036,7 @@ function buildLocationHtml(info) {
 
     .archival-photo-wrap {
       width: 100%;
-      height: 236px;
+      height: 214px;
       overflow: hidden;
       background: var(--cream-deep);
     }
@@ -1417,16 +1548,15 @@ function buildLocationHtml(info) {
       margin-bottom: 2px;
     }
     .naver-review-trust-card {
-      margin-top: 20px;
+      margin-top: 18px;
       padding: 16px 18px;
       border-radius: 14px;
       background: linear-gradient(135deg, rgba(45, 90, 67, 0.07) 0%, rgba(200, 167, 102, 0.09) 100%);
       border: 1px solid rgba(45, 90, 67, 0.25);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
     }
     .naver-review-trust-copy strong {
       display: block;
@@ -1439,6 +1569,7 @@ function buildLocationHtml(info) {
       font-size: 12.2px;
       color: var(--ink-muted);
     }
+    .bareun-loc-shell .naver-review-trust-btn,
     .naver-review-trust-btn {
       display: inline-flex;
       align-items: center;
@@ -1446,11 +1577,20 @@ function buildLocationHtml(info) {
       padding: 10px 16px;
       border-radius: 999px;
       background: #1B2B23;
-      color: #F6F1E6;
+      color: #FAF7F1 !important;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
-      border: 1px solid rgba(200, 167, 102, 0.45);
+      border: 1px solid rgba(200, 167, 102, 0.55);
+      transition: background-color 0.25s var(--ease-atelier), color 0.25s ease, border-color 0.25s ease;
+    }
+    .bareun-loc-shell .naver-review-trust-btn:hover,
+    .naver-review-trust-btn:hover,
+    .bareun-loc-shell .naver-review-trust-btn:focus-visible,
+    .naver-review-trust-btn:focus-visible {
+      background: #234736;
+      color: #FFFFFF !important;
+      border-color: #C8A766;
     }
     .insurance-benefit-banner {
       display: flex;
@@ -1781,7 +1921,7 @@ function buildLocationHtml(info) {
        ========================================================================= */
     @media (max-width: 1079px) {
       .bareun-loc-shell {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .concierge-rail {
@@ -1795,11 +1935,12 @@ function buildLocationHtml(info) {
       }
 
       .map-frame-wrap {
-        height: 215px;
+        height: 224px;
       }
 
       .ed-header-inner {
         padding: 13px 20px;
+        max-width: 100%;
       }
 
       .ed-header-stamp {
@@ -1816,11 +1957,59 @@ function buildLocationHtml(info) {
     }
 
     @media (max-width: 720px) {
+      .ed-header .header-nav {
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        max-width: 100%;
+        overflow-x: visible;
+      }
+
+      .reg-jump-bar {
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        max-width: 100%;
+        overflow-x: visible;
+      }
+
+      .reg-jump-link {
+        padding: 8px 0;
+        min-width: 0;
+      }
+
+      .fee-filter-bar {
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        max-width: 100%;
+        overflow-x: visible;
+      }
+
+      .fee-filter-btn {
+        padding: 7px 0 9px;
+        min-width: 0;
+      }
+
+      .addr-copy-bar {
+        flex-wrap: wrap;
+      }
+
+      .addr-copy-bar > div {
+        min-width: 0;
+        flex: 1 1 200px;
+      }
+
       .ed-photo-diptych,
       .guide-grid,
       .reg-route-grid,
       .arrival-ritual {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .real-clinic-photo-card,
+      .reg-route-card,
+      .archival-mat,
+      .guide-box {
+        min-width: 0;
+        max-width: 100%;
       }
 
       .archival-photo-wrap {
@@ -1828,7 +2017,7 @@ function buildLocationHtml(info) {
       }
 
       .hub-highlight-strip {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .hub-highlight-item {
@@ -1838,7 +2027,10 @@ function buildLocationHtml(info) {
         flex-direction: row;
         align-items: baseline;
         justify-content: space-between;
-        gap: 14px;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        min-width: 0;
+        max-width: 100%;
       }
 
       .hub-highlight-item:last-child {
@@ -1847,26 +2039,33 @@ function buildLocationHtml(info) {
 
       .hub-highlight-copy {
         text-align: right;
+        min-width: 0;
       }
 
       .nav-app-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 8px;
         padding: 12px 0;
         border-bottom: 1px solid var(--rail-rule);
       }
 
       .nav-app-btn {
+        min-width: 0;
+        max-width: 100%;
         flex-direction: row;
         justify-content: flex-start;
         text-align: left;
-        gap: 11px;
+        gap: 10px;
         min-height: 58px;
-        padding: 10px 12px;
+        padding: 10px 10px;
         border: 1px solid var(--rail-rule);
         border-right: 1px solid var(--rail-rule) !important;
         border-bottom: 1px solid var(--rail-rule) !important;
         background: rgba(255, 255, 255, 0.04);
+      }
+
+      .nav-app-meta {
+        min-width: 0;
       }
 
       .nav-app-btn:active {
@@ -1881,7 +2080,7 @@ function buildLocationHtml(info) {
       }
 
       .nav-app-meta strong {
-        font-size: 13.5px;
+        font-size: 13px;
         font-weight: 600;
       }
 
@@ -1890,7 +2089,7 @@ function buildLocationHtml(info) {
       }
 
       .reserve-3btn-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       .footer-right-meta {
@@ -1909,11 +2108,15 @@ function buildLocationHtml(info) {
       }
 
       .ed-header-inner {
-        padding: 11px 18px;
+        padding: 11px 16px;
       }
 
-      .header-nav {
-        gap: 15px;
+      .ed-header .header-nav {
+        gap: 6px 12px;
+      }
+
+      .nav-pill {
+        font-size: 12.5px;
       }
 
       .greeting-hero {
@@ -1925,7 +2128,7 @@ function buildLocationHtml(info) {
       }
 
       .reg-route-row {
-        grid-template-columns: 60px 1fr;
+        grid-template-columns: 60px minmax(0, 1fr);
       }
     }
   </style>
@@ -1953,13 +2156,92 @@ function buildLocationHtml(info) {
           <a href="${esc(telHref)}" style="font-family:var(--font-mono);font-size:11px;color:var(--gold);">${esc(phone)}</a>
         </div>
 
-        <div class="map-frame-wrap">
+        <div class="map-frame-wrap" id="loc-map-frame-wrap">
+          <button type="button" id="loc-map-mode-btn" class="loc-map-mode-btn" aria-pressed="false">약도 보기</button>
           <iframe
             id="loc-google-map-iframe"
             title="바른한의원 대전본점 위치 지도"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"
             src="https://maps.google.com/maps?q=${lat},${lng}&z=17&hl=ko&output=embed"></iframe>
+          <div id="loc-map-fallback" class="loc-map-fallback" aria-label="바른한의원 대전본점 찾아오시는 길 약도">
+            <svg class="loc-map-svg" viewBox="0 0 460 164" preserveAspectRatio="xMidYMid slice" role="img" aria-label="경부고속도로 대전IC 3분, 대전복합터미널 7분, 비래동로 및 비래동로7번길 해뜰약국 2층 바른한의원 대전본점 위치 약도">
+              <defs>
+                <pattern id="hanjiMapGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(27,43,35,0.065)" stroke-width="0.7"/>
+                </pattern>
+              </defs>
+              <rect width="460" height="164" fill="#FAF7F1"/>
+              <rect width="460" height="164" fill="url(#hanjiMapGrid)"/>
+
+              <!-- Subtle block geometry -->
+              <rect x="26" y="48" width="112" height="58" rx="6" fill="#EFE9DC" stroke="rgba(27,43,35,0.12)" stroke-width="1"/>
+              <rect x="242" y="42" width="176" height="92" rx="8" fill="#F3EFE4" stroke="rgba(27,43,35,0.14)" stroke-width="1"/>
+
+              <!-- Arterial Roads: 경부고속도로 / 비래동로 / 비래동로7번길 -->
+              <path d="M 16 26 L 236 26" fill="none" stroke="#1B2B23" stroke-width="8" stroke-linecap="round" opacity="0.18"/>
+              <path d="M 16 26 L 236 26" fill="none" stroke="#B69457" stroke-width="2" stroke-dasharray="6 4"/>
+              <path d="M 176 12 L 176 154" fill="none" stroke="#DFD6C3" stroke-width="16" stroke-linecap="round"/>
+              <path d="M 176 12 L 176 154" fill="none" stroke="#B69457" stroke-width="1.6"/>
+              <path d="M 18 134 L 176 134" fill="none" stroke="#DFD6C3" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 176 86 L 348 86" fill="none" stroke="#E8E0CE" stroke-width="11" stroke-linecap="round"/>
+              <path d="M 176 86 L 348 86" fill="none" stroke="#1B2B23" stroke-width="1.2" opacity="0.4"/>
+
+              <!-- Highway & Terminal Direction Badges -->
+              <g transform="translate(22, 13)">
+                <rect width="128" height="22" rx="11" fill="#1B2B23"/>
+                <circle cx="12" cy="11" r="3.5" fill="#B69457"/>
+                <text x="21" y="14.5" fill="#FAF7F1" font-family="Pretendard, sans-serif" font-size="9.5" font-weight="600">경부고속도로 대전IC 3분</text>
+              </g>
+
+              <g transform="translate(22, 123)">
+                <rect width="118" height="21" rx="10.5" fill="#EFE9DC" stroke="#B69457" stroke-width="1"/>
+                <text x="10" y="14" fill="#1B2B23" font-family="Pretendard, sans-serif" font-size="9.5" font-weight="600">← 대전복합터미널 7분</text>
+              </g>
+
+              <!-- Road Labels -->
+              <g transform="translate(148, 52)">
+                <rect width="56" height="17" rx="4" fill="#FAF7F1" stroke="rgba(27,43,35,0.28)" stroke-width="0.9"/>
+                <text x="28" y="11.5" text-anchor="middle" fill="#1B2B23" font-family="Pretendard, sans-serif" font-size="9" font-weight="700">비래동로</text>
+              </g>
+              <g transform="translate(206, 77)">
+                <rect width="74" height="17" rx="4" fill="#FAF7F1" stroke="rgba(27,43,35,0.28)" stroke-width="0.9"/>
+                <text x="37" y="11.5" text-anchor="middle" fill="#1B2B23" font-family="Pretendard, sans-serif" font-size="9" font-weight="600">비래동로7번길</text>
+              </g>
+
+              <!-- Landmark: 비래동 행정복지센터 -->
+              <g transform="translate(46, 62)">
+                <circle cx="8" cy="12" r="4" fill="#234736"/>
+                <text x="16" y="15" fill="#1B2B23" font-family="Pretendard, sans-serif" font-size="9.5" font-weight="600">비래동 행정복지센터</text>
+              </g>
+
+              <!-- Landmark: 건물 뒤 무료 주차장 -->
+              <g transform="translate(296, 108)">
+                <rect width="112" height="20" rx="10" fill="#FAF7F1" stroke="#B69457" stroke-width="1.1"/>
+                <circle cx="11" cy="10" r="6" fill="#B69457"/>
+                <text x="11" y="13.2" text-anchor="middle" fill="#1B2B23" font-family="Space Mono, monospace" font-size="8.5" font-weight="700">P</text>
+                <text x="22" y="13.5" fill="#1B2B23" font-family="Pretendard, sans-serif" font-size="9.5" font-weight="600">건물 뒤 무료 주차장</text>
+              </g>
+
+              <!-- Focal Clinic Pin: 해뜰약국 2층 · 바른한의원 대전본점 -->
+              <g transform="translate(314, 72)">
+                <circle cx="0" cy="0" r="15" fill="rgba(182,148,87,0.22)"/>
+                <circle cx="0" cy="0" r="9" fill="#1B2B23" stroke="#B69457" stroke-width="2"/>
+                <circle cx="0" cy="0" r="3" fill="#FAF7F1"/>
+              </g>
+              <g transform="translate(248, 34)">
+                <rect width="164" height="26" rx="6" fill="#1B2B23" stroke="#B69457" stroke-width="1.2"/>
+                <text x="82" y="16.5" text-anchor="middle" fill="#FAF7F1" font-family="Pretendard, sans-serif" font-size="9.8" font-weight="700">해뜰약국 2층 · 바른한의원 대전본점</text>
+              </g>
+            </svg>
+            <div class="loc-map-fallback-bar">
+              <div class="loc-map-fallback-meta">
+                <span class="loc-map-fallback-coords">${esc(coordText)}</span>
+                <span class="loc-map-fallback-addr">${esc(info.shortAddress || '대전 대덕구 비래동로7번길 1, 2층')}</span>
+              </div>
+              <a class="loc-map-naver-link" href="https://map.naver.com/p/entry/place/70885113" target="_blank" rel="noopener noreferrer">네이버 지도 ↗</a>
+            </div>
+          </div>
         </div>
 
         <div class="addr-copy-bar">
@@ -2096,11 +2378,11 @@ function buildLocationHtml(info) {
 
             <figure class="archival-mat">
               <div class="archival-photo-wrap">
-                <img src="bareun_real_herbs_plaques.jpg" alt="바른한약이야기 원내 약재 전시 및 5대 대학병원 협력현판 실사">
+                <img src="bareun_editorial_herbs.jpg" alt="바른한의원 대전본점 한지·딥 포레스트 무드 청정 한약재 및 탕전 정물 화보" width="1280" height="960">
               </div>
               <figcaption class="archival-caption">
-                <span>PARTNER HOSPITALS · 5</span>
-                <span>DAEJEON 2F REAL</span>
+                <span>GMP-CERTIFIED APOTHECARY</span>
+                <span>DAEJEON MAIN DISPENSARY</span>
               </figcaption>
             </figure>
           </div>
@@ -2642,6 +2924,86 @@ function buildLocationHtml(info) {
         }
       }
 
+      /* 5. Resilient Map Fallback Detection + Corner Toggle */
+      function initMapFallbackController() {
+        var wrap = document.getElementById('loc-map-frame-wrap') || document.querySelector('.map-frame-wrap');
+        var iframe = document.getElementById('loc-google-map-iframe');
+        var toggleBtn = document.getElementById('loc-map-mode-btn');
+        if (!wrap) return;
+
+        var probeOk = false;
+        var userForcedMode = null;
+        var fallbackTimer = null;
+
+        function setFallbackState(on) {
+          wrap.classList.toggle('is-fallback', Boolean(on));
+          if (toggleBtn) {
+            toggleBtn.textContent = on ? '실시간 지도' : '약도 보기';
+            toggleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          }
+        }
+
+        function activateFallback() {
+          if (userForcedMode === 'live') return;
+          setFallbackState(true);
+        }
+
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            if (wrap.classList.contains('is-fallback')) {
+              userForcedMode = 'live';
+              setFallbackState(false);
+            } else {
+              userForcedMode = 'fallback';
+              setFallbackState(true);
+            }
+          });
+        }
+
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          probeOk = false;
+          activateFallback();
+          return;
+        }
+
+        if (iframe) {
+          iframe.addEventListener('error', function () {
+            probeOk = false;
+            if (fallbackTimer) clearTimeout(fallbackTimer);
+            activateFallback();
+          });
+          iframe.addEventListener('load', function () {
+            // Do NOT clear fallback unless reachability probe succeeded;
+            // Chromium fires onload even on blocked chrome-error://chromewebdata/ frames.
+            if (probeOk === true && userForcedMode !== 'fallback') {
+              setFallbackState(false);
+            }
+          });
+        }
+
+        fallbackTimer = setTimeout(function () {
+          if (!probeOk) {
+            activateFallback();
+          }
+        }, 2500);
+
+        if (typeof fetch === 'function') {
+          fetch('https://maps.google.com/generate_204', { mode: 'no-cors', cache: 'no-store' })
+            .then(function () {
+              probeOk = true;
+              if (fallbackTimer) clearTimeout(fallbackTimer);
+              if (userForcedMode !== 'fallback') {
+                setFallbackState(false);
+              }
+            })
+            .catch(function () {
+              probeOk = false;
+              if (fallbackTimer) clearTimeout(fallbackTimer);
+              activateFallback();
+            });
+        }
+      }
+
       updateLiveClinicPulse(window.CLINIC_TEMPLATE_CONFIG && window.CLINIC_TEMPLATE_CONFIG.holidayNotice);
       setInterval(function () {
         updateLiveClinicPulse(window.CLINIC_TEMPLATE_CONFIG && window.CLINIC_TEMPLATE_CONFIG.holidayNotice);
@@ -2650,6 +3012,7 @@ function buildLocationHtml(info) {
       initFeeFilters();
       normalizeFeeRowsDom();
       installExternalSyncGuards();
+      initMapFallbackController();
 
       var isLocal = (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
       var apiUrl = isLocal ? '/api/clinic-global-info' : '/wp-json/bareun/v1/clinic-info';

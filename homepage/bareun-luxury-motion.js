@@ -77,6 +77,9 @@
       }
       return 'detail';
     }
+    if (b.classList.contains('bareun-location-page') || lowerPath.indexOf('location') !== -1) {
+      return 'location';
+    }
     return 'vertical';
   }
 
@@ -521,7 +524,7 @@
 
       /* PHASE 1: Breathe-Synced 8s Healing Atmosphere + Ultra-Light Tactile Hanji Grain */
       '#bareun-breathe-atmosphere {',
-      '  position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden;',
+      '  position: fixed; inset: 0; width: 100%; max-width: 100vw; pointer-events: none; z-index: 3; overflow: hidden;',
       '  contain: strict; transform: translateZ(0);',
       '}',
       '#bareun-breathe-atmosphere .blm-aura-orb {',
@@ -616,6 +619,7 @@
       '#bareun-concierge-fab.is-mode-detail, #bareun-concierge-fab.is-mode-director { right: 68px; bottom: 12px; }',
       '#bareun-concierge-fab.is-mode-home3d { right: 20px; bottom: 96px; }',
       '#bareun-concierge-fab.is-mode-body-explorer { right: 214px; bottom: 18px; }',
+      '#bareun-concierge-fab.is-mode-location { right: 20px; bottom: 18px; }',
 
       /* Body-explorer popup-open-mode hide */
       'body.popup-open-mode #bareun-concierge-fab { opacity: 0 !important; pointer-events: none !important; transform: translateY(10px) !important; }',
@@ -629,7 +633,7 @@
       '  #bareun-concierge-fab .blm-fab-kicker { display: none; }',
       '  #bareun-concierge-fab .blm-fab-label { font-size: 12.2px; }',
       '  #bareun-concierge-fab.is-mode-detail, #bareun-concierge-fab.is-mode-director,',
-      '  #bareun-concierge-fab.is-mode-vertical {',
+      '  #bareun-concierge-fab.is-mode-location, #bareun-concierge-fab.is-mode-vertical {',
       '    right: 12px; left: auto; bottom: calc(68px + env(safe-area-inset-bottom, 0px));',
       '  }',
       '  #bareun-concierge-fab.is-mode-home3d {',
@@ -951,6 +955,8 @@
       '  #bareun-bio-hud-bento { display: block; }',
       '}',
       '@media (max-width: 900px) {',
+      '  #bareun-breathe-atmosphere { width: 100%; max-width: 100vw; overflow: hidden; }',
+      '  #bareun-breathe-atmosphere .blm-aura-orb { right: 0 !important; left: 0 !important; margin-inline: auto !important; width: 82vw !important; max-width: 320px !important; height: 82vw !important; max-height: 320px !important; }',
       '  #bareun-concierge-modal { align-items: flex-end; padding: 0; }',
       '  .blm-modal-sheet {',
       '    width: 100%; max-width: 100vw; max-height: 87dvh;',
@@ -1068,7 +1074,7 @@
     // Strictly only observe elements below the initial viewport fold so Hero LCP is 100% immediate
     var vh = window.innerHeight || 800;
     var candidates = [];
-    if (mode === 'vertical') {
+    if (mode === 'vertical' || mode === 'location') {
       candidates = Array.from(document.querySelectorAll('section, article, .clinic-faq-item, .loc-card, .compare-card'));
     } else if (window.innerWidth <= 1024) {
       candidates = Array.from(document.querySelectorAll('#bareun-bio-hud-bento, #clinic-faq-card, .clinic-faq-item'));
@@ -1592,7 +1598,7 @@
   // =========================================================================
   function setupDesktopGentleWheel(mode) {
     // Strictly skip touch/mobile devices, reduced-motion, 3D cinema, 3D explorer, and horizontal detail runways
-    if (!isFinePointer || prefersReducedMotion || mode !== 'vertical') return;
+    if (!isFinePointer || prefersReducedMotion || (mode !== 'vertical' && mode !== 'location')) return;
     if ('ontouchstart' in window && navigator.maxTouchPoints > 0) return;
 
     var targetY = window.scrollY || 0;

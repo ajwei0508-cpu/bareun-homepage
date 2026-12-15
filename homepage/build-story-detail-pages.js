@@ -52,11 +52,11 @@ const PAGES = [
         title: "병명 뒤에 가려진 '당신의 일상'부터 먼저 묻습니다",
         sub: '자율신경·수면·소화·스트레스까지 깊이 경청하며 영상 검사에 보이지 않는 병의 뿌리를 찾습니다.',
         caption: '[원장 임상 노트] 초진 시 자율신경·수면·소화·한열 반응을 입체 검사해 기능성 질환의 근본 원인을 파악합니다.',
-        imgSrc: 'director_hero_consult_clean.jpg?v=dir1only',
+        imgSrc: 'director_editorial_sanctuary.jpg',
         thumbs: [
-          { img: 'director_hero_consult_clean.jpg?v=dir1only', label: '안정위 대표원장' },
-          { img: 'detail_director_story1_enter.jpg?v=dir1only', label: '따뜻한 맞이' },
-          { img: 'detail_director_consult.jpg?v=dir1only', label: '1:1 심층 문진' }
+          { img: 'director_editorial_sanctuary.jpg', label: '원내 진료 공간' },
+          { img: 'bareun_editorial_herbs.jpg', label: '청정 한약재관' },
+          { img: 'director_hero_consult_clean.jpg', label: '안정위 대표원장' }
         ]
       },
       {
@@ -1926,7 +1926,7 @@ function buildPageHtml(page) {
               <div class="motion-progress-track"><div class="motion-progress-fill"></div></div>
             </div>
             <div class="growth-son-hero-grid" style="position:relative; z-index:2;">
-              <div class="son-growth-visual-col" onclick="event.stopPropagation(); window.openCleanLightbox('${sonImg}')" title="클릭하여 원본 이미지 전체화면 확대">
+              <div class="son-growth-visual-col">
                 <div class="son-original-frame">
                   <img
                     class="son-original-full-img"
@@ -1934,9 +1934,17 @@ function buildPageHtml(page) {
                     onerror="this.onerror=null; this.src='growth-director-son-comparison.png';"
                     alt="바른한의원 안정위 대표원장 친아들 성장한약 복용 비교 원본 이미지"
                     draggable="false">
-                  <button type="button" class="son-original-zoom-pill" onclick="event.stopPropagation(); window.openCleanLightbox('${sonImg}')">
-                    <span>🔍 원본 크게 확대보기</span>
-                  </button>
+                </div>
+                <div class="son-archival-caption-strip" aria-label="대표원장 친아들 3년 성장 기록 요약">
+                  <div class="son-archival-steps">
+                    <span class="son-archival-step">초등 5학년</span>
+                    <span class="son-archival-arrow" aria-hidden="true">→</span>
+                    <span class="son-archival-step">초등 6학년</span>
+                    <span class="son-archival-arrow" aria-hidden="true">→</span>
+                    <span class="son-archival-step is-final">중학 1학년</span>
+                  </div>
+                  <strong class="son-archival-title">초등 5학년 → 초등 6학년 → 중학 1학년 · 3년 성장 실사 기록</strong>
+                  <span class="son-archival-sub">원내 직탕 동일 처방 · 무방사선 성장판 점검</span>
                 </div>
               </div>
 
@@ -7834,58 +7842,86 @@ function buildPageHtml(page) {
     .son-growth-visual-col {
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px;
       height: 100%;
       min-height: 0;
+      min-width: 0;
       border-radius: 18px;
       overflow: hidden;
-      border: 2.5px solid #FDE68A;
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 28px rgba(245, 130, 13, 0.35);
-      cursor: zoom-in;
-      background: linear-gradient(180deg, #F37800 0%, #FD8B00 50%, #F17400 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.48);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      cursor: default;
+      background: rgba(250, 247, 241, 0.05);
       position: relative;
     }
     .son-original-frame {
       position: relative;
       width: 100%;
-      height: 100%;
+      aspect-ratio: 16 / 9;
+      height: auto;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      background: linear-gradient(180deg, #F37800 0%, #FD8B00 50%, #F17400 100%);
+      background: #1C1712;
     }
     .son-original-full-img {
       height: 100%;
       width: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center center;
       display: block;
-      transform: scaleX(1.08) scaleY(1.02);
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .son-growth-visual-col:hover .son-original-full-img {
-      transform: scaleX(1.11) scaleY(1.045);
+    .son-archival-caption-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(250, 247, 241, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.34);
     }
-    .son-original-zoom-pill {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      z-index: 4;
-      padding: 6px 13px;
+    .son-archival-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .son-archival-step {
+      padding: 2px 8px;
       border-radius: 999px;
-      background: rgba(15, 12, 10, 0.86);
-      backdrop-filter: blur(8px);
-      border: 1.5px solid #FEF08A;
-      color: #FEF08A;
+      background: rgba(250, 247, 241, 0.1);
+      border: 1px solid rgba(250, 247, 241, 0.2);
+      color: #FAF7F1;
+      font-size: 0.67rem;
+      font-weight: 700;
+    }
+    .son-archival-step.is-final {
+      background: rgba(45, 90, 67, 0.85);
+      border-color: rgba(110, 231, 183, 0.5);
+      color: #ECFDF5;
+    }
+    .son-archival-arrow {
+      color: #D4AF37;
       font-size: 0.72rem;
       font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
-      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .son-original-zoom-pill:hover {
-      transform: translateY(-2px);
-      background: #14100C;
+    .son-archival-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #FDE68A;
+      line-height: 1.38;
+      word-break: keep-all;
+    }
+    .son-archival-sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: rgba(250, 247, 241, 0.78);
+      line-height: 1.38;
+      word-break: keep-all;
     }
     .son-live-badge {
       display: inline-flex;
@@ -8875,8 +8911,8 @@ function buildPageHtml(page) {
         gap: 14px !important;
       }
       .son-growth-visual-col {
-        height: 400px !important;
-        max-height: 420px !important;
+        height: auto !important;
+        max-height: none !important;
       }
       .father-letter-box {
         height: auto !important;
@@ -10533,7 +10569,7 @@ function buildPageHtml(page) {
 
     <div class="header-right" style="display:flex;align-items:center;gap:8px;">
       <a id="btn-open-detail-studio" class="header-studio-btn" href="detail-pages-editor.html?page=${page.file}" title="현재 상세페이지 카드·문구·디자인 커스텀 스튜디오 열기">🎨 커스텀</a>
-      <button class="header-talk-btn" onclick="window.openConsultModal()">
+      <button class="header-talk-btn" onclick="window.openConsultModal()" title="맞춤 진료예약 신청">
         <span>맞춤 진료예약</span>
         <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
           <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M2.5 8h11m0 0-4.5 4.5M13.5 8 9 3.5"/>

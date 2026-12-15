@@ -796,10 +796,14 @@
           right: 0;
           bottom: 0;
           z-index: 14000;
+          width: 100%;
+          max-width: 100vw;
+          box-sizing: border-box;
+          overflow: hidden;
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 6px;
-          padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 5px;
+          padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px));
           background: rgba(23, 22, 20, 0.96);
           backdrop-filter: blur(14px);
           -webkit-backdrop-filter: blur(14px);
@@ -811,16 +815,22 @@
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 5px;
+          gap: 4px;
+          min-width: 0;
+          max-width: 100%;
+          box-sizing: border-box;
+          padding: 0 4px;
           height: 42px;
           border-radius: 11px;
-          font-size: 12.5px;
+          font-size: clamp(11px, 3vw, 12.5px);
           font-weight: 900;
           letter-spacing: -0.02em;
           text-decoration: none !important;
           border: none;
           cursor: pointer;
           white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
         .bmqb-tel {
           background: #FFFFFF;
@@ -855,6 +865,9 @@
         }
         .bmqb-night-strip {
           grid-area: strip;
+          min-width: 0;
+          max-width: 100%;
+          box-sizing: border-box;
           font-size: 10.5px;
           font-weight: 800;
           color: #FDE68A;
@@ -873,7 +886,7 @@
           color: #F8FAFC !important;
           border: 1px solid rgba(245, 211, 108, 0.42);
           font-weight: 800;
-          font-size: 11.5px;
+          font-size: clamp(10.5px, 2.8vw, 11.5px);
         }
         #bareun-mobile-quick-bar.is-night-mode a.bmqb-tel:link,
         #bareun-mobile-quick-bar.is-night-mode a.bmqb-tel:visited,
@@ -1731,23 +1744,8 @@
 
     // 6대 카드 진료 섹션(.skt-finale-controls) 상단에는 불필요한 컨트롤을 추가하지 않고 본질인 카드 모션만 유지
 
-    // 3) Compact floating bottom-right counter badge
-    if (currentSlug === 'home' && !document.getElementById('bareun-floating-visit-dock')) {
-      const dock = document.createElement('div');
-      dock.id = 'bareun-floating-visit-dock';
-      if (document.getElementById('floating-hanji-mode-btn')) {
-        dock.style.right = '74px';
-        dock.style.bottom = window.innerWidth <= 1024 ? '72px' : '26px';
-      }
-      const fbtn = document.createElement('button');
-      fbtn.type = 'button';
-      fbtn.className = 'bareun-visit-pill-btn';
-      fbtn.title = '홈페이지 방문 조회수 확인';
-      fbtn.innerHTML = createCounterButtonHtml(latestStats);
-      fbtn.onclick = function () { window.openBareunVisitModal(); };
-      dock.appendChild(fbtn);
-      document.body.appendChild(dock);
-    }
+    // 3) Public floating bottom-right view counter dock intentionally omitted on consumer pages
+    //    (prevents pageview counts from being misread as clinical/reservation counts while keeping background telemetry & admin modal intact)
 
     // 4) Mobile Sticky 3-Button Quick Reservation Bar (전화 / 카톡 / 네이버예약 ONLY — ZERO TalkTalk)
     if (!document.getElementById('bareun-mobile-quick-bar')) {
