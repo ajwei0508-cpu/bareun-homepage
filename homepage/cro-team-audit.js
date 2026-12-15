@@ -175,6 +175,20 @@ async function runAudit() {
   const kakaoGoesDirectlyToChat = /\/chat(\?|$)/.test(kakaoUrl);
   const mobileBarSuppressedOnHome = /#bareun-mobile-quick-bar\s*\{[^}]*display:\s*none/i.test(homeDecoded) || /if\s*\(\s*!isMainStoryboard\s*&&\s*!document\.getElementById\(['"]bareun-mobile-quick-bar['"]\)/.test(homeDecoded);
   const kakaoHijackedToModal = /handleBareunMobileKakaoReserve\s*=\s*function[\s\S]{0,220}openConsultModal/.test(hairDecoded);
+  const hasUtmBridge = /bareun_attr_7d_v2/.test(homeDecoded);
+
+  const convByPageMap = {};
+  const convByPlatMap = {};
+  recentEvents.forEach((ev) => {
+    const sl = ev.pageSlug || 'unknown';
+    const pl = ev.platform || '직접';
+    convByPageMap[sl] = (convByPageMap[sl] || 0) + 1;
+    convByPlatMap[pl] = (convByPlatMap[pl] || 0) + 1;
+  });
+  const topConvPages = Object.entries(convByPageMap).sort((a, b) => b[1] - a[1]).slice(0, 4)
+    .map(([k, v]) => `${k}(${v})`).join(', ') || '집계 중';
+  const topConvPlatforms = Object.entries(convByPlatMap).sort((a, b) => b[1] - a[1]).slice(0, 4)
+    .map(([k, v]) => `${k}(${v})`).join(', ') || '집계 중';
 
   // 2. Traffic Quality Audit
   const recentLogs = Array.isArray(mv.recentLogs) ? mv.recentLogs : [];
@@ -256,7 +270,7 @@ async function runAudit() {
     checkedAt: kstNowString(),
     origin: ORIGIN,
     scores: { total: totalScore, tech: techScore, mobile: mobileScore, ux: uxScore, traffic: trafficScore },
-    funnel: { modalOpens, modalSubmits, kakaoClicks, naverClicks, telClicks, homeUsesAlertCopy, homePostsToApi, naverGoesDirectlyToBooking, naverRedirect: naverHead.location, kakaoGoesDirectlyToChat, kakaoHijackedToModal },
+    funnel: { modalOpens, modalSubmits, kakaoClicks, naverClicks, telClicks, homeUsesAlertCopy, homePostsToApi, naverGoesDirectlyToBooking, naverRedirect: naverHead.location, kakaoGoesDirectlyToChat, kakaoHijackedToModal, hasUtmBridge, topConvPages, topConvPlatforms },
     traffic: { sampleSize: recentLogs.length, ...trafficCounts, humanRatioPct, topHumanPages, topHumanPlatforms },
     mobile: { mobileBarSuppressedOnHome, hairAutoPopupRisk, pagesPerf },
     ux: { totalFees: fees.length, zeroFeeCount, waitingQnaCount: waitingQnas.length, hasLegacy042 },
@@ -277,6 +291,8 @@ async function runAudit() {
     `- 모바일 카톡버튼 → 모달 납치: **${kakaoHijackedToModal ? '🚨 납치 중' : '✅ 직결됨'}**`,
     `- 네이버 예약 직결(\`/booking\`): **${naverGoesDirectlyToBooking ? '✅ 직결' : '🚨 플레이스 홈 우회'}**`,
     `- 카톡 1:1 채팅 직결(\`/chat\`): **${kakaoGoesDirectlyToChat ? '✅ 직결' : '🚨 채널 홈 우회'}**`,
+    `- 7일 UTM 채널 귀속 브릿지(\`bareun_attr_7d_v2\`): **${hasUtmBridge ? '✅ 가동 중' : '🚨 미탑재'}**`,
+    `- 전환 클릭 기여 페이지/채널: ${topConvPages} | ${topConvPlatforms}`,
     ``,
     `## 2. [Traffic & Local Demand Lead] 진짜 한국 환자 vs 봇 분리`,
     `- 최근 로그 ${recentLogs.length}건 기준: **실제 한국인 ${trafficCounts.real_human}건 (${humanRatioPct}%)** / 해외 스텔스봇 ${trafficCounts.stealth_cloud_bot}건 / 일반 봇 ${trafficCounts.known_bot}건 / 원내 IP ${trafficCounts.internal}건`,

@@ -3007,6 +3007,116 @@
     .growth-real-proof-card figcaption strong {
       color: #6EE7B7;
     }
+    .chuna-real-video-card {
+      margin: 10px 0 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(24, 26, 28, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      color: #F8FAFC;
+    }
+    .chuna-real-video-card figcaption {
+      padding: 10px 12px;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: #E2E8F0;
+      word-break: keep-all;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .chuna-real-video-card figcaption strong {
+      color: #6EE7B7;
+    }
+    .bareun-yt-source-line {
+      font-size: 0.71rem;
+      color: #CBD5E1;
+    }
+    .bareun-yt-source-line a,
+    .bareun-yt-source-bar a {
+      color: #F5D36C;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+    .pure-visual-zone.is-yt-facade-zone::after {
+      display: none !important;
+    }
+    .bareun-yt-facade {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0E0C0A;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pure-visual-zone.is-yt-facade-zone .bareun-yt-facade.is-plate-yt {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 200px;
+      z-index: 5;
+    }
+    .bareun-yt-facade img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .bareun-yt-facade:hover img {
+      transform: scale(1.02);
+      filter: brightness(0.92);
+    }
+    .bareun-yt-play-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(18, 16, 14, 0.88);
+      border: 1.5px solid #F5D36C;
+      color: #FEF08A;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .bareun-yt-facade:hover .bareun-yt-play-btn {
+      transform: scale(1.05);
+      background: #2D5A43;
+      color: #FFFFFF;
+    }
+    .bareun-yt-source-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      background: linear-gradient(180deg, rgba(14, 12, 10, 0) 0%, rgba(14, 12, 10, 0.88) 48%, rgba(14, 12, 10, 0.96) 100%);
+      font-size: 0.72rem;
+      color: #E2E8F0;
+    }
+    .bareun-yt-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      z-index: 6;
+    }
 
     .detail-direct-channel-link {
       display: inline-flex;
@@ -4297,6 +4407,23 @@
       color: #4A3525;
     }
     body.theme-hanji .growth-real-proof-card figcaption strong {
+      color: #2D5A43;
+    }
+    body.theme-hanji .chuna-real-video-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(94, 71, 54, 0.24);
+      color: #171614;
+    }
+    body.theme-hanji .chuna-real-video-card figcaption {
+      color: #4A3525;
+    }
+    body.theme-hanji .chuna-real-video-card figcaption strong {
+      color: #2D5A43;
+    }
+    body.theme-hanji .bareun-yt-source-line {
+      color: #5E4736;
+    }
+    body.theme-hanji .bareun-yt-source-line a {
       color: #2D5A43;
     }
     body.theme-hanji .detail-direct-channel-link.is-naver {
@@ -8878,6 +9005,19 @@
             <li>✓ 안정위 대표원장 처음부터 끝까지 1:1 프라이빗 단독 진료</li>
           </ul>
         </div>
+        <figure class="chuna-real-video-card" aria-label="대표원장 1:1 직접 수기 추나 실제 시술 영상">
+          <div class="bareun-yt-facade is-sidebar-yt" data-yt-id="ckjSyapIUog" data-yt-title="저희 가족에게 해주는 아이들 성장 추나 입니다." onclick="event.stopPropagation(); window.playBareunYoutubeFacade(event, this);" role="button" tabindex="0" aria-label="바른한의원 대표원장 수기 추나 실제 영상 재생 (3분 5초)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.playBareunYoutubeFacade(event,this);}">
+            <img src="bareun_real_chuna_yt_poster.jpg" alt="바른한의원 안정위 대표원장 실제 수기 추나 시술 영상 썸네일" draggable="false" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async">
+            <span class="bareun-yt-play-btn" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span>실제 추나 시술 영상 재생 (3:05)</span>
+            </span>
+          </div>
+          <figcaption>
+            <div><strong>대표원장 1:1 직접 수기 추나 실제 영상</strong> · 저희 가족에게 해주는 아이들 성장 추나 입니다.</div>
+            <div class="bareun-yt-source-line">출처: <a href="https://youtu.be/ckjSyapIUog" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">바른한의원 대전본점 공식 유튜브 (@bareunhaniwon) ↗</a></div>
+          </figcaption>
+        </figure>
 
         <div id="project-details-desc">
           <p>진통제로 통증만 가리지 않고, 대표원장 수기 추나로 틀어진 척추·골반 중심축을 바로잡습니다. 미국의학협회지(JAMA) 등 실제 학술 논문을 검수하여 유효성이 입증된 비수술 치료법을 시행합니다.</p>
@@ -8997,7 +9137,7 @@
         <article data-dev-item-id="plate-1" data-plate-orig-idx="1" class="project-details-item is-image is-clean-plate has-separated-editorial" data-fullscreen itemscope itemtype="https://schema.org/MedicalWebPage">
           <span class="tiny-card-num-badge">02</span>
           <figure class="plate-media-inner pure-visual-zone">
-            <img class="lusion-clean-media" src="chuna_minimal_card2_painkiller_limit.jpg" alt="진통제와 파스는 경보음만 끌 뿐, '기울어진 척추·골반'은 그대로입니다" draggable="false" itemprop="image" width="1376" height="768" loading="eager" fetchpriority="high" decoding="async">
+            <img class="lusion-clean-media" src="chuna_minimal_card2_painkiller_limit.jpg" alt="진통제와 파스는 경보음만 끌 뿐, '기울어진 척추·골반'은 그대로입니다" draggable="false" itemprop="image" width="1376" height="768" loading="eager" decoding="async">
           </figure>
           <div class="editorial-text-zone" onclick="event.stopPropagation();">
             <h2 class="editorial-headline" itemprop="headline">진통제와 파스는 경보음만 끌 뿐, <span class="title-key-em hl-gold">'기울어진 척추·골반'</span>은 그대로입니다</h2>
@@ -9013,7 +9153,7 @@
             <div class="efficacy-visual-frame detox-frame is-full-stage-frame is-edema-wring-motion">
               <div class="edema-wring-seq-stage">
                 <img class="edema-seq-img seq-1" src="chuna_minimal_card3_pelvis_tilted_a.jpg" alt="물이 꽉 찬 부종 전신" draggable="false" width="1280" height="714" loading="eager" decoding="async">
-                <img class="edema-seq-img seq-2" src="chuna_minimal_card3_pelvis_correcting_b.jpg" alt="쥐어 짜서 물이 배출되는 전신" draggable="false" width="1280" height="714" loading="eager" decoding="async">
+                <img class="edema-seq-img seq-2" src="chuna_minimal_card3_pelvis_correcting_b.jpg" alt="쥐어 짜서 물이 배출되는 전신" draggable="false" width="1280" height="714" loading="lazy" decoding="async">
                 <img class="edema-seq-img seq-3" src="chuna_minimal_card3_pelvis_aligned_c.jpg" alt="물이 빠져 늘씬해진 전신" draggable="false" width="1280" height="714" loading="lazy" decoding="async">
               </div>
               <div class="detox-slim-layer" aria-hidden="true">
@@ -9088,15 +9228,25 @@
           </div>
         </article>
 
-        <!-- PLATE 06: Sample A Separated Pure Image + Editorial Card -->
-        <article data-dev-item-id="plate-5" data-plate-orig-idx="5" class="project-details-item is-image is-clean-plate has-separated-editorial" data-fullscreen itemscope itemtype="https://schema.org/MedicalWebPage">
+        <!-- PLATE 06: Official YouTube Click-to-Play Facade + Editorial Card -->
+        <article data-dev-item-id="plate-5" data-plate-orig-idx="5" class="project-details-item is-image is-clean-plate is-yt-video-plate has-separated-editorial" data-fullscreen itemscope itemtype="https://schema.org/MedicalWebPage">
           <span class="tiny-card-num-badge">06</span>
-          <figure class="plate-media-inner pure-visual-zone">
-            <img class="lusion-clean-media" src="bareun_real_safety_plaques.jpg?v=chuna6v4" alt="근육·인대·관절 통증을 섬세하게 다루는 15년 임상 대표원장 1:1 직접 수기 추나 · 물리치료 병행" draggable="false" itemprop="image" width="960" height="1280" loading="lazy" decoding="async">
+          <figure class="plate-media-inner pure-visual-zone is-yt-facade-zone" onclick="event.stopPropagation();">
+            <div class="bareun-yt-facade is-plate-yt" data-yt-id="ckjSyapIUog" data-yt-title="저희 가족에게 해주는 아이들 성장 추나 입니다." onclick="window.playBareunYoutubeFacade(event, this);" role="button" tabindex="0" aria-label="저희 가족에게 해주는 아이들 성장 추나 입니다. 영상 재생" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.playBareunYoutubeFacade(event,this);}">
+              <img class="bareun-yt-poster-img" src="bareun_real_chuna_yt_poster.jpg" alt="저희 가족에게 해주는 아이들 성장 추나 입니다." draggable="false" itemprop="image" width="1280" height="720" loading="lazy" decoding="async">
+              <span class="bareun-yt-play-btn" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>공식 유튜브 시술 영상 재생 (3:05)</span>
+              </span>
+              <div class="bareun-yt-source-bar" onclick="event.stopPropagation();">
+                <span>출처: 바른한의원 대전본점 공식 유튜브 (@bareunhaniwon)</span>
+                <a href="https://youtu.be/ckjSyapIUog" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">유튜브 원문 보기 ↗</a>
+              </div>
+            </div>
           </figure>
           <div class="editorial-text-zone" onclick="event.stopPropagation();">
-            <h2 class="editorial-headline" itemprop="headline">근육·인대·관절 통증을 섬세하게 다루는 15년 임상 대표원장 1:1 직접 수기 추나 · 물리치료 병행</h2>
-            <p class="editorial-body-copy" itemprop="description">통증이 발생하는 원인을 해결해 최상의 효과를 나타내기 위한 물리치료 시스템</p>
+            <h2 class="editorial-headline" itemprop="headline">근육·인대·관절 통증을 섬세하게 다루는 15년 임상 대표원장 1:1 직접 수기 추나 시술 영상</h2>
+            <p class="editorial-body-copy" itemprop="description">실제 원내 추나 치료실에서 대표원장이 직접 시연·집도하는 수기 추나 임상 영상입니다. · 출처: 바른한의원 대전본점 공식 유튜브 (@bareunhaniwon)</p>
           </div>
         </article>
 
@@ -10953,6 +11103,29 @@
           plateEl.style.setProperty('--exam-my', '0px');
         });
       });
+
+      window.playBareunYoutubeFacade = function(e, el) {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        if (!el || el.dataset.ytLoaded === '1') return;
+        const ytId = el.dataset.ytId || '';
+        if (!ytId) return;
+        const ytTitle = el.dataset.ytTitle || '바른한의원 공식 유튜브 영상';
+        el.dataset.ytLoaded = '1';
+        el.removeAttribute('role');
+        el.removeAttribute('tabindex');
+        const iframe = document.createElement('iframe');
+        iframe.className = 'bareun-yt-iframe';
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0&modestbranding=1';
+        iframe.title = ytTitle;
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        el.innerHTML = '';
+        el.appendChild(iframe);
+        if (typeof window.trackBareunConversionEvent === 'function') {
+          try { window.gtag && window.gtag('event', 'chuna_youtube_play', { video_id: ytId }); } catch (_) {}
+        }
+      };
 
       window.stepPlateFrame = function(btn) {
         const stageEl = btn.closest('.plate-media-inner')?.querySelector('.motion-video-stage');

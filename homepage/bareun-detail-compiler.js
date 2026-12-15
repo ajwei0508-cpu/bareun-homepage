@@ -960,6 +960,21 @@ function buildPageHtml(page) {
           <figcaption><strong>대표원장 친아들 초5~중1 3년 실사 기록</strong> · 내 아이에게 직접 달여 먹인 동일 기준의 성장 관리 · 방사선 0 초음파 참고 검진</figcaption>
         </figure>` : '';
 
+  const chunaRealVideoHtml = (resolvedPageSlug === 'chuna') ? `
+        <figure class="chuna-real-video-card" aria-label="대표원장 1:1 직접 수기 추나 실제 시술 영상">
+          <div class="bareun-yt-facade is-sidebar-yt" data-yt-id="ckjSyapIUog" data-yt-title="저희 가족에게 해주는 아이들 성장 추나 입니다." onclick="event.stopPropagation(); window.playBareunYoutubeFacade(event, this);" role="button" tabindex="0" aria-label="바른한의원 대표원장 수기 추나 실제 영상 재생 (3분 5초)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.playBareunYoutubeFacade(event,this);}">
+            <img src="bareun_real_chuna_yt_poster.jpg" alt="바른한의원 안정위 대표원장 실제 수기 추나 시술 영상 썸네일" loading="eager" draggable="false">
+            <span class="bareun-yt-play-btn" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+              <span>실제 추나 시술 영상 재생 (3:05)</span>
+            </span>
+          </div>
+          <figcaption>
+            <div><strong>대표원장 1:1 직접 수기 추나 실제 영상</strong> · 저희 가족에게 해주는 아이들 성장 추나 입니다.</div>
+            <div class="bareun-yt-source-line">출처: <a href="https://youtu.be/ckjSyapIUog" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">바른한의원 대전본점 공식 유튜브 (@bareunhaniwon) ↗</a></div>
+          </figcaption>
+        </figure>` : '';
+
   const descHtml = page.meta.desc.map(p => `<p>${p}</p>`).join('\n          ');
 
   const checklistHtml = page.meta.checklistItems.map((item, idx) => `
@@ -2132,6 +2147,38 @@ function buildPageHtml(page) {
 
     const isContain = p.fit === 'contain';
     const mainImgSrc = p.imgSrc || (p.frames && p.frames[0]) || '';
+    const ytIdMatch = p.youtubeId
+      ? [null, String(p.youtubeId)]
+      : (p.youtubeUrl ? String(p.youtubeUrl).match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{6,})/) : null);
+    const cleanYtId = ytIdMatch && ytIdMatch[1] ? ytIdMatch[1] : '';
+    const editorialHtml = renderEditorialTextZone(p);
+    const sepClass = editorialHtml ? ' has-separated-editorial' : '';
+
+    if (cleanYtId) {
+      const ytUrl = p.youtubeUrl || ('https://youtu.be/' + cleanYtId);
+      const ytTitle = (p.youtubeTitle || p.title || '바른한의원 공식 유튜브 영상').replace(/"/g, '&quot;');
+      const ytSource = p.youtubeSource || '바른한의원 대전본점 공식 유튜브 (@bareunhaniwon)';
+      const ytDur = p.youtubeDuration ? ' (' + p.youtubeDuration + ')' : '';
+      return `
+        <!-- PLATE ${numStr}: Official YouTube Click-to-Play Facade + Editorial Card -->
+        <article class="project-details-item is-image is-clean-plate is-yt-video-plate${sepClass}${idx === 0 ? ' is-active-plate' : ''}"${p.fullscreen !== false ? ' data-fullscreen' : ''} itemscope itemtype="https://schema.org/MedicalWebPage">
+          <span class="tiny-card-num-badge">${numStr}</span>
+          <figure class="plate-media-inner pure-visual-zone is-yt-facade-zone" onclick="event.stopPropagation();">
+            <div class="bareun-yt-facade is-plate-yt" data-yt-id="${cleanYtId}" data-yt-title="${ytTitle}" onclick="window.playBareunYoutubeFacade(event, this);" role="button" tabindex="0" aria-label="${ytTitle} 영상 재생" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.playBareunYoutubeFacade(event,this);}">
+              <img class="bareun-yt-poster-img" src="${mainImgSrc || 'bareun_real_chuna_yt_poster.jpg'}" alt="${ytTitle}" draggable="false" itemprop="image">
+              <span class="bareun-yt-play-btn" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                <span>공식 유튜브 시술 영상 재생${ytDur}</span>
+              </span>
+              <div class="bareun-yt-source-bar" onclick="event.stopPropagation();">
+                <span>출처: ${ytSource}</span>
+                <a href="${ytUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">유튜브 원문 보기 ↗</a>
+              </div>
+            </div>
+          </figure>${editorialHtml}
+        </article>`;
+    }
+
     const cleanThumbsHtml = (p.thumbs && p.thumbs.length > 1) ? `
             <div class="plate-thumb-dock is-visual-floating-dock">
               ${p.thumbs.map((th, tIdx) => `
@@ -2153,8 +2200,6 @@ function buildPageHtml(page) {
             <div class="motion-video-stage is-clean-fx-overlay" data-frames="${mainImgSrc}" data-duration="${p.durationSec || 6.0}" style="position:absolute;inset:0;pointer-events:none;z-index:3;background:transparent;">
               <canvas class="plate-fx-canvas" data-fx="${p.fx}" style="width:100%;height:100%;display:block;pointer-events:none;"></canvas>
             </div>`) : '';
-    const editorialHtml = renderEditorialTextZone(p);
-    const sepClass = editorialHtml ? ' has-separated-editorial' : '';
     const cleanMediaElHtml = (isInteractiveMech && !mainImgSrc)
       ? `<div class="mech-obsidian-canvas-bg" aria-hidden="true"></div>`
       : `<img class="lusion-clean-media${isContain ? ' is-contain-fit' : ''}${isInteractiveMech ? ' is-mech-backdrop' : ''}" src="${mainImgSrc}" alt="${(p.title || '').replace(/"/g, '&quot;')}" draggable="false" itemprop="image">`;
@@ -5355,6 +5400,116 @@ function buildPageHtml(page) {
     .growth-real-proof-card figcaption strong {
       color: #6EE7B7;
     }
+    .chuna-real-video-card {
+      margin: 10px 0 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(24, 26, 28, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      color: #F8FAFC;
+    }
+    .chuna-real-video-card figcaption {
+      padding: 10px 12px;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: #E2E8F0;
+      word-break: keep-all;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .chuna-real-video-card figcaption strong {
+      color: #6EE7B7;
+    }
+    .bareun-yt-source-line {
+      font-size: 0.71rem;
+      color: #CBD5E1;
+    }
+    .bareun-yt-source-line a,
+    .bareun-yt-source-bar a {
+      color: #F5D36C;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+    .pure-visual-zone.is-yt-facade-zone::after {
+      display: none !important;
+    }
+    .bareun-yt-facade {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0E0C0A;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pure-visual-zone.is-yt-facade-zone .bareun-yt-facade.is-plate-yt {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 200px;
+      z-index: 5;
+    }
+    .bareun-yt-facade img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .bareun-yt-facade:hover img {
+      transform: scale(1.02);
+      filter: brightness(0.92);
+    }
+    .bareun-yt-play-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(18, 16, 14, 0.88);
+      border: 1.5px solid #F5D36C;
+      color: #FEF08A;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .bareun-yt-facade:hover .bareun-yt-play-btn {
+      transform: scale(1.05);
+      background: #2D5A43;
+      color: #FFFFFF;
+    }
+    .bareun-yt-source-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      background: linear-gradient(180deg, rgba(14, 12, 10, 0) 0%, rgba(14, 12, 10, 0.88) 48%, rgba(14, 12, 10, 0.96) 100%);
+      font-size: 0.72rem;
+      color: #E2E8F0;
+    }
+    .bareun-yt-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      z-index: 6;
+    }
 
     .detail-direct-channel-link {
       display: inline-flex;
@@ -6645,6 +6800,23 @@ function buildPageHtml(page) {
       color: #4A3525;
     }
     body.theme-hanji .growth-real-proof-card figcaption strong {
+      color: #2D5A43;
+    }
+    body.theme-hanji .chuna-real-video-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(94, 71, 54, 0.24);
+      color: #171614;
+    }
+    body.theme-hanji .chuna-real-video-card figcaption {
+      color: #4A3525;
+    }
+    body.theme-hanji .chuna-real-video-card figcaption strong {
+      color: #2D5A43;
+    }
+    body.theme-hanji .bareun-yt-source-line {
+      color: #5E4736;
+    }
+    body.theme-hanji .bareun-yt-source-line a {
       color: #2D5A43;
     }
     body.theme-hanji .detail-direct-channel-link.is-naver {
@@ -11208,7 +11380,7 @@ ${collectedDevCss.join('\n')}
       <div>
         <div class="meta-eyebrow">${page.meta.eyebrow}</div>
         <h1 id="project-details-title">${page.meta.title}<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"> — ${page.slug === 'growth' || page.file === 'growth.html' ? '대전 소아·청소년 성장 상담 및 성장관리 · ' : ''}대전 대덕구 비래동 바른한의원 대전본점 (안정위 대표원장 · 010-5631-1275)</span></h1>
-        <div class="meta-subtitle-en">${page.meta.subtitleEn}</div>${hairlossSubSwitcherHtml}${specialty11SwitcherHtml}${coreTrustBlockHtml}${directorCredentialsHtml}${growthRealProofHtml}
+        <div class="meta-subtitle-en">${page.meta.subtitleEn}</div>${hairlossSubSwitcherHtml}${specialty11SwitcherHtml}${coreTrustBlockHtml}${directorCredentialsHtml}${growthRealProofHtml}${chunaRealVideoHtml}
 
         <div id="project-details-desc">
           ${descHtml}
@@ -12871,6 +13043,29 @@ ${collectedDevCss.join('\n')}
           plateEl.style.setProperty('--exam-my', '0px');
         });
       });
+
+      window.playBareunYoutubeFacade = function(e, el) {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        if (!el || el.dataset.ytLoaded === '1') return;
+        const ytId = el.dataset.ytId || '';
+        if (!ytId) return;
+        const ytTitle = el.dataset.ytTitle || '바른한의원 공식 유튜브 영상';
+        el.dataset.ytLoaded = '1';
+        el.removeAttribute('role');
+        el.removeAttribute('tabindex');
+        const iframe = document.createElement('iframe');
+        iframe.className = 'bareun-yt-iframe';
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0&modestbranding=1';
+        iframe.title = ytTitle;
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        el.innerHTML = '';
+        el.appendChild(iframe);
+        if (typeof window.trackBareunConversionEvent === 'function') {
+          try { window.gtag && window.gtag('event', 'chuna_youtube_play', { video_id: ytId }); } catch (_) {}
+        }
+      };
 
       window.stepPlateFrame = function(btn) {
         const stageEl = btn.closest('.plate-media-inner')?.querySelector('.motion-video-stage');

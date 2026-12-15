@@ -3007,6 +3007,116 @@
     .growth-real-proof-card figcaption strong {
       color: #6EE7B7;
     }
+    .chuna-real-video-card {
+      margin: 10px 0 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(24, 26, 28, 0.94);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      color: #F8FAFC;
+    }
+    .chuna-real-video-card figcaption {
+      padding: 10px 12px;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      color: #E2E8F0;
+      word-break: keep-all;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .chuna-real-video-card figcaption strong {
+      color: #6EE7B7;
+    }
+    .bareun-yt-source-line {
+      font-size: 0.71rem;
+      color: #CBD5E1;
+    }
+    .bareun-yt-source-line a,
+    .bareun-yt-source-bar a {
+      color: #F5D36C;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+    .pure-visual-zone.is-yt-facade-zone::after {
+      display: none !important;
+    }
+    .bareun-yt-facade {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0E0C0A;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pure-visual-zone.is-yt-facade-zone .bareun-yt-facade.is-plate-yt {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 200px;
+      z-index: 5;
+    }
+    .bareun-yt-facade img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .bareun-yt-facade:hover img {
+      transform: scale(1.02);
+      filter: brightness(0.92);
+    }
+    .bareun-yt-play-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(18, 16, 14, 0.88);
+      border: 1.5px solid #F5D36C;
+      color: #FEF08A;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .bareun-yt-facade:hover .bareun-yt-play-btn {
+      transform: scale(1.05);
+      background: #2D5A43;
+      color: #FFFFFF;
+    }
+    .bareun-yt-source-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 14px;
+      background: linear-gradient(180deg, rgba(14, 12, 10, 0) 0%, rgba(14, 12, 10, 0.88) 48%, rgba(14, 12, 10, 0.96) 100%);
+      font-size: 0.72rem;
+      color: #E2E8F0;
+    }
+    .bareun-yt-iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      z-index: 6;
+    }
 
     .detail-direct-channel-link {
       display: inline-flex;
@@ -4297,6 +4407,23 @@
       color: #4A3525;
     }
     body.theme-hanji .growth-real-proof-card figcaption strong {
+      color: #2D5A43;
+    }
+    body.theme-hanji .chuna-real-video-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(94, 71, 54, 0.24);
+      color: #171614;
+    }
+    body.theme-hanji .chuna-real-video-card figcaption {
+      color: #4A3525;
+    }
+    body.theme-hanji .chuna-real-video-card figcaption strong {
+      color: #2D5A43;
+    }
+    body.theme-hanji .bareun-yt-source-line {
+      color: #5E4736;
+    }
+    body.theme-hanji .bareun-yt-source-line a {
       color: #2D5A43;
     }
     body.theme-hanji .detail-direct-channel-link.is-naver {
@@ -11039,6 +11166,29 @@
           plateEl.style.setProperty('--exam-my', '0px');
         });
       });
+
+      window.playBareunYoutubeFacade = function(e, el) {
+        if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+        if (!el || el.dataset.ytLoaded === '1') return;
+        const ytId = el.dataset.ytId || '';
+        if (!ytId) return;
+        const ytTitle = el.dataset.ytTitle || '바른한의원 공식 유튜브 영상';
+        el.dataset.ytLoaded = '1';
+        el.removeAttribute('role');
+        el.removeAttribute('tabindex');
+        const iframe = document.createElement('iframe');
+        iframe.className = 'bareun-yt-iframe';
+        iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(ytId) + '?autoplay=1&rel=0&modestbranding=1';
+        iframe.title = ytTitle;
+        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+        iframe.setAttribute('allowfullscreen', '');
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        el.innerHTML = '';
+        el.appendChild(iframe);
+        if (typeof window.trackBareunConversionEvent === 'function') {
+          try { window.gtag && window.gtag('event', 'chuna_youtube_play', { video_id: ytId }); } catch (_) {}
+        }
+      };
 
       window.stepPlateFrame = function(btn) {
         const stageEl = btn.closest('.plate-media-inner')?.querySelector('.motion-video-stage');

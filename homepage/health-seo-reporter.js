@@ -259,7 +259,8 @@ async function collectLiveReport() {
 
   const croSmsLines = cro ? [
     `■ 전환(CRO): 건강도 ${cro.scores.total}/100점 · 진짜한국인 ${cro.traffic.real_human}/${cro.traffic.sampleSize}건(${cro.traffic.humanRatioPct}%)`,
-    `  └ 카톡 ${cro.funnel.kakaoClicks} · 네이버예약 ${cro.funnel.naverClicks} · 전화 ${cro.funnel.telClicks} · 비급여미공개 ${cro.ux.zeroFeeCount}건`
+    `  └ 카톡 ${cro.funnel.kakaoClicks} · 네이버예약 ${cro.funnel.naverClicks} · 전화 ${cro.funnel.telClicks} · 비급여미공개 ${cro.ux.zeroFeeCount}건`,
+    ...(cro.funnel.topConvPages && cro.funnel.topConvPages !== '집계 중' ? [`  └ 기여TOP: ${cro.funnel.topConvPages} (${cro.funnel.topConvPlatforms || ''})`] : [])
   ] : [];
 
   const smsLines = [
@@ -283,7 +284,8 @@ async function collectLiveReport() {
 
   const croMdLines = cro ? [
     `- **CRO 전환 건강도**: **${cro.scores.total}/100점** (기술 ${cro.scores.tech} · 모바일 ${cro.scores.mobile} · UX ${cro.scores.ux} · 트래픽질 ${cro.scores.traffic})`,
-    `- **진짜 한국인 유입 분리**: 최근 ${cro.traffic.sampleSize}건 중 **${cro.traffic.real_human}건 (${cro.traffic.humanRatioPct}%)** / 카톡 ${cro.funnel.kakaoClicks} · 네이버예약 ${cro.funnel.naverClicks} · 전화 ${cro.funnel.telClicks} · 비급여 0원 ${cro.ux.zeroFeeCount}건`
+    `- **진짜 한국인 유입 분리**: 최근 ${cro.traffic.sampleSize}건 중 **${cro.traffic.real_human}건 (${cro.traffic.humanRatioPct}%)** / 카톡 ${cro.funnel.kakaoClicks} · 네이버예약 ${cro.funnel.naverClicks} · 전화 ${cro.funnel.telClicks} · 비급여 0원 ${cro.ux.zeroFeeCount}건`,
+    `- **7일 UTM 전환 귀속**: ${cro.funnel.hasUtmBridge ? '✅ 가동 중' : '점검 필요'} · 기여 페이지: ${cro.funnel.topConvPages || '-'} · 기여 채널: ${cro.funnel.topConvPlatforms || '-'}`
   ] : [];
 
   const markdown = [

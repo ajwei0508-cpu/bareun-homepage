@@ -3489,5 +3489,13 @@
     "h": 476,
     "webp": "webp/bareun_real_kyungokgo.webp",
     "kb": 31.7
+  },
+  "bareun_real_chuna_yt_poster.jpg": {
+    "origW": 1280,
+    "origH": 720,
+    "w": 1280,
+    "h": 720,
+    "webp": "webp/bareun_real_chuna_yt_poster.webp",
+    "kb": 21.2
   }
 }

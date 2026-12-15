@@ -25,52 +25,198 @@
   let activeMasterTab = 'overview';
   let healthReportCache = null;
   let healthReportLoading = false;
-  let sessionAttribution = { referrer: '', landingSearch: '', aiHint: '', platform: '', aiEngine: '' };
+  const ATTR_SESSION_KEY = 'bareun_session_attr_v2';
+  const ATTR_7D_KEY = 'bareun_attr_7d_v2';
+  const ATTR_7D_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
-  function initSessionAttribution() {
+  let sessionAttribution = {
+    referrer: '',
+    landingSearch: '',
+    landingSlug: '',
+    aiHint: '',
+    platform: '',
+    aiEngine: '',
+    utmSource: '',
+    utmMedium: '',
+    utmCampaign: '',
+    utmContent: '',
+    utmTerm: '',
+    capturedAt: 0
+  };
+
+  function isSelfHostRef(ref) {
+    if (!ref) return false;
+    const low = String(ref).toLowerCase();
+    return (
+      low.includes('bareunhaniwon.com') ||
+      low.includes('localhost') ||
+      low.includes('127.0.0.1')
+    );
+  }
+
+  function detectAttrPlatformAndAi(ref, lsearch, landingSlug) {
+    const lowRef = String(ref || '').toLowerCase();
+    const lowSearch = String(lsearch || '').toLowerCase();
+    const ua = String(navigator.userAgent || '').toLowerCase();
+    let params = null;
     try {
-      const saved = sessionStorage.getItem('bareun_session_attr_v1');
-      if (saved) {
-        sessionAttribution = Object.assign(sessionAttribution, JSON.parse(saved));
-        return;
+      params = new URLSearchParams(lsearch || '');
+    } catch (e) {
+      params = null;
+    }
+    const getP = (k) => (params ? String(params.get(k) || '').trim() : '');
+    const utmSource = getP('utm_source').toLowerCase();
+    const utmMedium = getP('utm_medium').toLowerCase();
+    const utmCampaign = getP('utm_campaign');
+    const utmContent = getP('utm_content');
+    const utmTerm = getP('utm_term') || getP('bk_query') || getP('query') || getP('q');
+
+    const aiHay = lowRef + ' ' + utmSource + ' ' + utmMedium + ' ' + lowSearch;
+    let aiHint = '';
+    let aiEngine = '';
+    if (aiHay.includes('chatgpt.com') || aiHay.includes('chat.openai.com') || aiHay.includes('searchgpt') || utmSource === 'chatgpt') {
+      aiHint = 'chatgpt.com'; aiEngine = 'ChatGPT (OpenAI)';
+    } else if (aiHay.includes('perplexity.ai') || utmSource === 'perplexity') {
+      aiHint = 'perplexity.ai'; aiEngine = 'Perplexity AI';
+    } else if (aiHay.includes('gemini.google.com') || aiHay.includes('bard.google.com') || utmSource === 'gemini') {
+      aiHint = 'gemini.google.com'; aiEngine = 'Google Gemini';
+    } else if (aiHay.includes('claude.ai') || utmSource === 'claude') {
+      aiHint = 'claude.ai'; aiEngine = 'Claude AI';
+    } else if (aiHay.includes('copilot.microsoft.com') || aiHay.includes('edgeservices.bing.com') || utmSource === 'copilot') {
+      aiHint = 'copilot.microsoft.com'; aiEngine = 'Microsoft Copilot';
+    } else if (aiHay.includes('cue.search.naver.com') || aiHay.includes('clova-x.naver.com')) {
+      aiHint = 'cue.search.naver.com'; aiEngine = '네이버 Cue: · CLOVA X';
+    } else if (aiHay.includes('wrtn.ai') || utmSource === 'wrtn') {
+      aiHint = 'wrtn.ai'; aiEngine = '뤼튼 (Wrtn AI)';
+    } else if (aiHay.includes('getliner.com') || aiHay.includes('liner.ai') || utmSource === 'liner') {
+      aiHint = 'getliner.com'; aiEngine = '라이너 (Liner AI)';
+    } else if (aiHay.includes('grok.com') || aiHay.includes('x.ai') || utmSource === 'grok') {
+      aiHint = 'grok.com'; aiEngine = 'Grok (xAI)';
+    }
+
+    let basePlat = '';
+    if (aiEngine) {
+      basePlat = '🤖 GEO AI 검색';
+    } else if (utmSource === 'naver_blog' || utmSource === 'naver_cafe' || lowRef.includes('blog.naver.') || lowRef.includes('cafe.naver.') || lowRef.includes('in.naver.') || lowRef.includes('post.naver.')) {
+      basePlat = '📝 네이버 블로그 · 카페';
+    } else if (utmSource === 'naver_place' || utmSource === 'naver_map' || lowRef.includes('place.naver.') || lowRef.includes('map.naver.') || lowRef.includes('naver.me') || lowRef.includes('booking.naver.')) {
+      basePlat = '📍 네이버 플레이스 · 지도';
+    } else if (utmSource === 'naver' || lowRef.includes('naver.')) {
+      basePlat = '🟢 네이버 통합검색';
+    } else if (ua.includes('naver(inapp')) {
+      basePlat = '📱 네이버 앱 (인앱·피드)';
+    } else if (utmSource === 'youtube' || lowRef.includes('youtube.') || lowRef.includes('youtu.be')) {
+      basePlat = '▶️ 유튜브';
+    } else if (utmSource === 'threads' || lowRef.includes('threads.')) {
+      basePlat = '🧵 스레드 (Threads)';
+    } else if (utmSource === 'instagram' || lowRef.includes('instagram.')) {
+      basePlat = '📸 인스타그램';
+    } else if (utmSource === 'daangn' || utmSource === 'karrot' || lowRef.includes('daangn.') || lowRef.includes('karrot')) {
+      basePlat = '🥕 당근 · 지역커뮤니티';
+    } else if (utmSource === 'kakao' || utmSource === 'kakaotalk' || ua.includes('kakaotalk') || lowRef.includes('kakao.')) {
+      basePlat = '💬 카카오톡 채팅 · 채널';
+    } else if (utmSource === 'google' || lowRef.includes('google.')) {
+      basePlat = '🔍 구글 검색';
+    } else if (utmSource) {
+      basePlat = '🌐 캠페인(' + utmSource + ')';
+    } else if (lowRef && !isSelfHostRef(lowRef)) {
+      basePlat = '🌐 외부 웹사이트 링크';
+    }
+
+    let fullPlatform = basePlat;
+    const tagParts = [utmCampaign, utmContent].filter(Boolean);
+    if (basePlat && tagParts.length > 0) {
+      fullPlatform = basePlat + ' [' + tagParts.join(' / ') + ']';
+    } else if (basePlat && landingSlug && landingSlug !== 'home') {
+      fullPlatform = basePlat + ' (착지:/' + landingSlug + '/)';
+    } else if (!basePlat && landingSlug && landingSlug !== 'home') {
+      fullPlatform = '🔗 직접 접속 (착지:/' + landingSlug + '/)';
+    }
+    if (fullPlatform.length > 110) fullPlatform = fullPlatform.slice(0, 107) + '...';
+
+    return {
+      aiHint,
+      aiEngine,
+      platform: fullPlatform,
+      utmSource,
+      utmMedium,
+      utmCampaign,
+      utmContent,
+      utmTerm
+    };
+  }
+
+  function loadStoredAttribution() {
+    const now = Date.now();
+    try {
+      const sRaw = sessionStorage.getItem(ATTR_SESSION_KEY);
+      if (sRaw) {
+        const sObj = JSON.parse(sRaw);
+        if (sObj && (sObj.utmSource || sObj.referrer || sObj.platform)) return sObj;
       }
     } catch (e) {}
-    const ref = document.referrer || '';
-    const lsearch = window.location.search || '';
-    const low = (ref + ' ' + lsearch).toLowerCase();
-    let aiHint = '';
-    if (low.includes('chatgpt.com') || low.includes('chat.openai.com') || low.includes('searchgpt') || low.includes('utm_source=chatgpt')) aiHint = 'chatgpt.com';
-    else if (low.includes('perplexity.ai') || low.includes('utm_source=perplexity')) aiHint = 'perplexity.ai';
-    else if (low.includes('gemini.google.com') || low.includes('bard.google.com') || low.includes('utm_source=gemini')) aiHint = 'gemini.google.com';
-    else if (low.includes('claude.ai') || low.includes('utm_source=claude')) aiHint = 'claude.ai';
-    else if (low.includes('copilot.microsoft.com') || low.includes('edgeservices.bing.com')) aiHint = 'copilot.microsoft.com';
-    else if (low.includes('cue.search.naver.com') || low.includes('clova-x.naver.com')) aiHint = 'cue.search.naver.com';
-    else if (low.includes('wrtn.ai')) aiHint = 'wrtn.ai';
-    else if (low.includes('getliner.com') || low.includes('liner.ai')) aiHint = 'getliner.com';
-    else if (low.includes('grok.com') || low.includes('x.ai')) aiHint = 'grok.com';
-
-    sessionAttribution = {
-      referrer: ref,
-      landingSearch: lsearch,
-      aiHint: aiHint,
-      platform: '',
-      aiEngine: ''
-    };
     try {
-      sessionStorage.setItem('bareun_session_attr_v1', JSON.stringify(sessionAttribution));
+      const lRaw = localStorage.getItem(ATTR_7D_KEY);
+      if (lRaw) {
+        const lObj = JSON.parse(lRaw);
+        if (lObj && (!lObj.capturedAt || (now - Number(lObj.capturedAt)) <= ATTR_7D_TTL_MS)) {
+          return lObj;
+        }
+      }
     } catch (e) {}
+    return null;
+  }
+
+  function saveStoredAttribution(obj) {
+    try { sessionStorage.setItem(ATTR_SESSION_KEY, JSON.stringify(obj)); } catch (e) {}
+    try { localStorage.setItem(ATTR_7D_KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  function initSessionAttribution() {
+    const rawRef = document.referrer || '';
+    const extRef = isSelfHostRef(rawRef) ? '' : rawRef;
+    const lsearch = window.location.search || '';
+    const slug = detectPageSlug();
+    const parsed = detectAttrPlatformAndAi(extRef, lsearch, slug);
+    const hasFreshTouch = Boolean(parsed.utmSource || parsed.utmCampaign || parsed.utmContent || parsed.aiHint || extRef);
+    const stored = loadStoredAttribution();
+
+    if (hasFreshTouch || !stored) {
+      sessionAttribution = {
+        referrer: extRef,
+        landingSearch: lsearch,
+        landingSlug: slug,
+        aiHint: parsed.aiHint,
+        platform: parsed.platform,
+        aiEngine: parsed.aiEngine,
+        utmSource: parsed.utmSource,
+        utmMedium: parsed.utmMedium,
+        utmCampaign: parsed.utmCampaign,
+        utmContent: parsed.utmContent,
+        utmTerm: parsed.utmTerm,
+        capturedAt: Date.now()
+      };
+      saveStoredAttribution(sessionAttribution);
+    } else {
+      sessionAttribution = Object.assign({}, sessionAttribution, stored);
+      saveStoredAttribution(sessionAttribution);
+    }
   }
   initSessionAttribution();
+  window.getBareunSessionAttribution = function () {
+    return Object.assign({}, sessionAttribution);
+  };
 
   function trackBareunConversionEvent(action) {
     if (isStudioEditor || !action) return;
     const slug = detectPageSlug();
+    const curRef = isSelfHostRef(document.referrer) ? '' : (document.referrer || '');
     const payload = JSON.stringify({
       action: action,
       pageSlug: slug,
       deviceType: detectDeviceType(),
-      referrer: document.referrer || sessionAttribution.referrer || '',
-      landingSearch: window.location.search || sessionAttribution.landingSearch || '',
+      referrer: sessionAttribution.referrer || curRef || '',
+      landingSearch: sessionAttribution.landingSearch || window.location.search || '',
       aiHint: sessionAttribution.aiHint || '',
       sessionPlatform: sessionAttribution.platform || '',
       sessionAiEngine: sessionAttribution.aiEngine || ''
@@ -96,6 +242,12 @@
         window.gtag('event', 'clinic_conversion_click', {
           conversion_action: action,
           page_slug: slug,
+          landing_slug: sessionAttribution.landingSlug || slug,
+          utm_source: sessionAttribution.utmSource || 'direct',
+          utm_medium: sessionAttribution.utmMedium || 'none',
+          utm_campaign: sessionAttribution.utmCampaign || 'none',
+          utm_content: sessionAttribution.utmContent || 'none',
+          attribution_label: sessionAttribution.platform || 'direct',
           ai_engine: sessionAttribution.aiHint || 'none'
         });
       }
@@ -133,16 +285,16 @@
     },
     parkingGuide: '건물 전용 주차 공간 및 비래동로7번길 인근 노상·공영 주차 무료 이용 가능 (초진·거동 불편 환자분은 내원 전 전화 주시면 가장 편한 주차 위치를 바로 안내해 드립니다.)',
     transitGuide: '대전 복합터미널 차량 7분 거리 · 비래동 행정복지센터 및 비래삼호아파트 인근 도보 3분 (비래동로7번길 1, 2층)',
-    nonCoveredUpdatedDate: '2026-11-15',
+    nonCoveredUpdatedDate: '2026-12-15',
     nonCoveredFees: [
-      { category: '추나요법', name: '비급여 체형·턱관절 교정 추나요법', spec: '1회 기준 (건보 연 20회 초과/비급여 대상)', price: '0원', note: '연간 20회 이내 단순·복잡추나는 건강보험 급여 적용' },
-      { category: '약침 시술', name: '정제 약침 (근골격·신경감압·면역)', spec: '1회 / 부위·용량별', price: '0원', note: '시술 부위 및 정제 약침 성분에 따라 차등' },
-      { category: '특수 약침·매선', name: '모낭재생 · 산삼비만 · 한방 리프팅 약침/매선', spec: '1회 / 집중 시술', price: '0원', note: '두피·체형·윤곽 시술 범위 및 매선 수량별' },
-      { category: '맞춤 탕약', name: '체질 맞춤 치료·보양 한약 (통증·소화·면역·전립선)', spec: '15일분 ~ 1개월분 (원내 직탕)', price: '0원', note: '식약처 인증 GMP 한약재 · 녹용 등급 추가 시 변동' },
-      { category: '특화 한약', name: '바른 소아 키성장 · 성조숙증 맞춤 한약', spec: '1개월분', price: '0원', note: '초음파 성장판·체성분 분석 및 녹용 배합별' },
-      { category: '특화 한약', name: '식욕ZERO 체지방 분해 다이어트 한약', spec: '1개월 프로그램', price: '0원', note: '대사 단계 및 체성분 맞춤 1:1 단독 처방' },
-      { category: '명품 환제', name: '식약처 CITES 인증 정품 사향 황제공진단', spec: '10환 / 30환', price: '0원', note: '천연 사향·원용 분골 함량 및 환수별 차등' },
-      { category: '제증명 수수료', name: '일반진단서 / 진료확인서·소견서 / 진료기록사본', spec: '1통 기준', price: '0원', note: '보건복지부 의료기관 제증명수수료 기준 준수' }
+      { category: '추나요법', name: '비급여 체형·턱관절 교정 추나요법', spec: '1회 기준 (건보 연 20회 초과/비급여 대상)', price: '30,000원 ~ 50,000원', note: '연간 20회 이내 단순·복잡추나는 건강보험 급여 적용' },
+      { category: '약침 시술', name: '정제 약침 (근골격·신경감압·면역)', spec: '1회 / 부위·용량별', price: '10,000원 ~ 30,000원', note: '시술 부위 및 정제 약침 성분에 따라 차등' },
+      { category: '특수 약침·매선', name: '모낭재생 · 산삼비만 · 한방 리프팅 약침/매선', spec: '1회 / 집중 시술', price: '30,000원 ~ 150,000원', note: '두피·체형·윤곽 시술 범위 및 매선 수량별' },
+      { category: '맞춤 탕약', name: '체질 맞춤 치료·보양 한약 (통증·소화·면역·전립선)', spec: '15일분 ~ 1개월분 (원내 직탕)', price: '220,000원 ~ 450,000원', note: '식약처 인증 GMP 한약재 · 녹용 등급 추가 시 변동' },
+      { category: '특화 한약', name: '바른 소아 키성장 · 성조숙증 맞춤 한약', spec: '1개월분', price: '350,000원 ~ 550,000원', note: '초음파 성장판·체성분 분석 및 녹용 배합별' },
+      { category: '특화 한약', name: '식욕ZERO 체지방 분해 다이어트 한약', spec: '1개월 프로그램', price: '250,000원 ~ 450,000원', note: '대사 단계 및 체성분 맞춤 1:1 단독 처방' },
+      { category: '명품 환제', name: '식약처 CITES 인증 정품 사향 황제공진단', spec: '10환 / 30환', price: '500,000원 ~ 1,500,000원', note: '천연 사향·원용 분골 함량 및 환수별 차등' },
+      { category: '제증명 수수료', name: '일반진단서 / 진료확인서·소견서 / 진료기록사본', spec: '1통 기준', price: '1,000원 ~ 20,000원', note: '보건복지부 의료기관 제증명수수료 기준 준수' }
     ]
   };
 
@@ -1835,6 +1987,8 @@
         trackBareunConversionEvent('kakao_click');
       } else if (href.includes('m.place.naver.com/hospital/70885113/booking') || href.includes('naver.me') || href.includes('booking.naver.com')) {
         trackBareunConversionEvent('naver_booking_click');
+      } else if (href.includes('m.place.naver.com/hospital/70885113') || href.includes('map.naver.com/p/entry/place/70885113')) {
+        trackBareunConversionEvent('nav_naver');
       } else if (id === 'btn-open-reserve' || onclickAttr.includes('openConsultModal')) {
         trackBareunConversionEvent('consult_modal_open');
       }
@@ -1874,7 +2028,7 @@
               pageSlug: slug,
               pageTitle: document.title || slug,
               deviceType: detectDeviceType(),
-              referrer: document.referrer || sessionAttribution.referrer || '',
+              referrer: (!isSelfHostRef(document.referrer) ? document.referrer : '') || sessionAttribution.referrer || '',
               landingSearch: window.location.search || sessionAttribution.landingSearch || '',
               aiHint: sessionAttribution.aiHint || '',
               visitorId: getVisitorId()
@@ -2613,6 +2767,23 @@
         );
       }).join('');
 
+      const recentConvList = Array.isArray(conv.recentEvents) ? conv.recentEvents.slice(0, 20) : [];
+      const convLogRowsHtml = recentConvList.length
+        ? recentConvList.map(function (ev) {
+            return (
+              '<tr>' +
+                '<td style="color:#64748B;white-space:nowrap;">' + escHtml(String(ev.createdAt || '').slice(5, 16)) + '</td>' +
+                '<td><strong>' + escHtml(ev.actionLabel || ev.action) + '</strong></td>' +
+                '<td><code>/' + escHtml(ev.pageSlug || 'home') + '/</code></td>' +
+                '<td style="color:#1D4ED8;font-weight:800;">' + escHtml(ev.platform || '직접') + '</td>' +
+                '<td>' + escHtml(ev.deviceType || '-') + '</td>' +
+              '</tr>'
+            );
+          }).join('')
+        : '<tr><td colspan="5" style="text-align:center;color:#64748B;padding:14px;">전화·카톡·네이버 예약 클릭 시 유입 채널·글(UTM) 귀속 이력이 실시간으로 기록됩니다.</td></tr>';
+
+      const defaultUtmUrl = 'https://www.bareunhaniwon.com/growth/?utm_source=naver_blog&utm_medium=post&utm_campaign=growth_guide&utm_content=post01';
+
       tabPaneHtml =
         '<div class="bv-mid-grid">' +
           '<div class="bv-panel">' +
@@ -2620,8 +2791,67 @@
             '<div class="bv-chip-list">' + actChipsHtml + '</div>' +
           '</div>' +
           '<div class="bv-panel">' +
-            '<div class="bv-panel-head"><span class="bv-panel-title">🏆 예약 클릭을 가장 많이 일으킨 유입 플랫폼</span><span class="bv-panel-badge">전환 기여도</span></div>' +
+            '<div class="bv-panel-head"><span class="bv-panel-title">🏆 예약 클릭을 가장 많이 일으킨 유입 플랫폼</span><span class="bv-panel-badge">7일 UTM·채널 귀속</span></div>' +
             '<div class="bv-chip-list">' + convPlatHtml + '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="bv-panel">' +
+          '<div class="bv-panel-head">' +
+            '<span class="bv-panel-title">🔗 네이버 블로그 · 유튜브 → 플레이스(70885113) 1:1 UTM 생성기 &amp; 안전 공식</span>' +
+            '<span class="bv-panel-badge" style="background:#DCFCE7;color:#166534;">D.I.A.+ 페널티 차단</span>' +
+          '</div>' +
+          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-bottom:10px;">' +
+            '<div><label style="display:block;font-size:11px;font-weight:800;color:#475569;margin-bottom:4px;">유입 채널</label>' +
+              '<select id="bv-utm-source" onchange="window.updateBareunUtmBuilderPreview()" style="width:100%;padding:8px;border-radius:9px;border:1px solid #CBD5E1;font-size:12px;">' +
+                '<option value="naver_blog|post">네이버 블로그 (naver_blog)</option>' +
+                '<option value="youtube|video">유튜브 영상 (youtube)</option>' +
+                '<option value="naver_cafe|post">네이버 카페 (naver_cafe)</option>' +
+                '<option value="threads|social">스레드 (threads)</option>' +
+                '<option value="daangn|local">당근 소식 (daangn)</option>' +
+                '<option value="kakao|chat">카카오톡 채널 (kakao)</option>' +
+                '<option value="naver_place|profile">네이버 플레이스 (naver_place)</option>' +
+              '</select></div>' +
+            '<div><label style="display:block;font-size:11px;font-weight:800;color:#475569;margin-bottom:4px;">홈페이지 착지 페이지</label>' +
+              '<select id="bv-utm-landing" onchange="window.updateBareunUtmBuilderPreview()" style="width:100%;padding:8px;border-radius:9px;border:1px solid #CBD5E1;font-size:12px;">' +
+                '<option value="/growth/">/growth/ (소아 키성장)</option>' +
+                '<option value="/chuna/">/chuna/ (추나·척추교정)</option>' +
+                '<option value="/prostate/">/prostate/ (전립선)</option>' +
+                '<option value="/hairloss/">/hairloss/ (탈모)</option>' +
+                '<option value="/diet/">/diet/ (다이어트)</option>' +
+                '<option value="/gongjindan/">/gongjindan/ (황제공진단)</option>' +
+                '<option value="/body-explorer/">/body-explorer/ (3D 인체탐험)</option>' +
+                '<option value="/location/">/location/ (오시는길·비급여)</option>' +
+                '<option value="/director/">/director/ (대표원장 소개)</option>' +
+                '<option value="/">/ (공식 메인)</option>' +
+              '</select></div>' +
+            '<div><label style="display:block;font-size:11px;font-weight:800;color:#475569;margin-bottom:4px;">주제 캠페인 (utm_campaign)</label>' +
+              '<input type="text" id="bv-utm-campaign" value="growth_guide" oninput="window.updateBareunUtmBuilderPreview()" style="width:100%;padding:8px;border-radius:9px;border:1px solid #CBD5E1;font-size:12px;box-sizing:border-box;" /></div>' +
+            '<div><label style="display:block;font-size:11px;font-weight:800;color:#475569;margin-bottom:4px;">글·영상 식별자 (utm_content)</label>' +
+              '<input type="text" id="bv-utm-content" value="post01" oninput="window.updateBareunUtmBuilderPreview()" style="width:100%;padding:8px;border-radius:9px;border:1px solid #CBD5E1;font-size:12px;box-sizing:border-box;" /></div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">' +
+            '<button type="button" onclick="window.applyBareunUtmPreset(\'youtube|video\',\'/chuna/\',\'chuna_family\',\'ckjSyapIUog\')" style="padding:5px 10px;border-radius:999px;border:1px solid #CBD5E1;background:#F8FAFC;font-size:11px;font-weight:800;cursor:pointer;">▶ 추나 유튜브 공식 프리셋</button>' +
+            '<button type="button" onclick="window.applyBareunUtmPreset(\'naver_blog|post\',\'/growth/\',\'growth_guide\',\'blog_place_70885113\')" style="padding:5px 10px;border-radius:999px;border:1px solid #CBD5E1;background:#F8FAFC;font-size:11px;font-weight:800;cursor:pointer;">📝 블로그 키성장 프리셋</button>' +
+            '<button type="button" onclick="window.applyBareunUtmPreset(\'naver_blog|post\',\'/prostate/\',\'prostate_guide\',\'blog_place_70885113\')" style="padding:5px 10px;border-radius:999px;border:1px solid #CBD5E1;background:#F8FAFC;font-size:11px;font-weight:800;cursor:pointer;">💪 블로그 전립선 프리셋</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">' +
+            '<input type="text" id="bv-utm-result" readonly value="' + defaultUtmUrl + '" style="flex:1;min-width:240px;padding:9px 11px;border-radius:10px;border:1px solid #94A3B8;background:#F8FAFC;color:#0F172A;font-family:monospace;font-size:11.5px;" />' +
+            '<button type="button" onclick="window.copyBareunUtmBuilderUrl()" style="padding:9px 14px;border-radius:999px;border:none;background:#171614;color:#FEF08A;font-size:12px;font-weight:800;cursor:pointer;">📋 UTM 링크 복사</button>' +
+            '<a id="bv-utm-preview-link" href="' + defaultUtmUrl + '" target="_blank" rel="noopener noreferrer" style="padding:9px 12px;border-radius:999px;border:1px solid #2D5A43;background:#E8F2EC;color:#2D5A43;font-size:12px;font-weight:800;text-decoration:none;">🧪 열기</a>' +
+          '</div>' +
+          '<div style="padding:10px 12px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;font-size:11.5px;color:#78350F;line-height:1.6;">' +
+            '<strong>🛡️ 네이버 D.I.A.+ 안전 공식:</strong> ① 블로그 본문에 주소·전화번호 텍스트를 반복 기재하지 말고 스마트에디터 공식 <strong>[장소] 위젯(바른한의원 대전본점 · ID 70885113)</strong>만 본문 하단에 1회 첨부하세요. ② 홈페이지 링크는 글 본문 하단 또는 블로그·유튜브 설명란에 위 UTM 링크 1개만 연결하면, 환자가 다른 페이지를 둘러보고 예약해도 7일간 원 출처 글/영상이 정확히 추적됩니다.' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="bv-panel">' +
+          '<div class="bv-panel-head"><span class="bv-panel-title">📋 채널 · 글(UTM) 1:1 전환 귀속 실측 로그 (최근 20건)</span><span class="bv-panel-badge">실제 클릭 추적</span></div>' +
+          '<div style="overflow-x:auto;max-height:220px;">' +
+            '<table class="bv-data-table">' +
+              '<thead><tr><th>시각</th><th>전환 액션</th><th>클릭 페이지</th><th>유입 채널 · UTM 귀속</th><th>기기</th></tr></thead>' +
+              '<tbody>' + convLogRowsHtml + '</tbody>' +
+            '</table>' +
           '</div>' +
         '</div>' +
 
@@ -2880,6 +3110,53 @@
       }
     } catch (e) {}
     alert('보정치 저장 권한을 확인해 주세요.');
+  };
+
+  window.updateBareunUtmBuilderPreview = function () {
+    const srcRaw = (document.getElementById('bv-utm-source') || {}).value || 'naver_blog|post';
+    const parts = srcRaw.split('|');
+    const src = parts[0] || 'naver_blog';
+    const med = parts[1] || 'post';
+    const landing = (document.getElementById('bv-utm-landing') || {}).value || '/growth/';
+    const camp = ((document.getElementById('bv-utm-campaign') || {}).value || '').trim();
+    const cont = ((document.getElementById('bv-utm-content') || {}).value || '').trim();
+    const q = new URLSearchParams();
+    q.set('utm_source', src);
+    q.set('utm_medium', med);
+    if (camp) q.set('utm_campaign', camp);
+    if (cont) q.set('utm_content', cont);
+    const fullUrl = 'https://www.bareunhaniwon.com' + landing + '?' + q.toString();
+    const resEl = document.getElementById('bv-utm-result');
+    const linkEl = document.getElementById('bv-utm-preview-link');
+    if (resEl) resEl.value = fullUrl;
+    if (linkEl) linkEl.setAttribute('href', fullUrl);
+    return fullUrl;
+  };
+
+  window.applyBareunUtmPreset = function (sourceVal, landingVal, campVal, contentVal) {
+    const srcEl = document.getElementById('bv-utm-source');
+    const landEl = document.getElementById('bv-utm-landing');
+    const campEl = document.getElementById('bv-utm-campaign');
+    const contEl = document.getElementById('bv-utm-content');
+    if (srcEl) srcEl.value = sourceVal;
+    if (landEl) landEl.value = landingVal;
+    if (campEl) campEl.value = campVal;
+    if (contEl) contEl.value = contentVal;
+    window.updateBareunUtmBuilderPreview();
+    showBareunToast('✨ UTM 프리셋이 반영되었습니다.');
+  };
+
+  window.copyBareunUtmBuilderUrl = function () {
+    const url = window.updateBareunUtmBuilderPreview();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        showBareunToast('📋 UTM 추적 링크가 클립보드에 복사되었습니다!');
+      }).catch(function () {
+        window.prompt('아래 UTM 링크를 복사해 주세요:', url);
+      });
+    } else {
+      window.prompt('아래 UTM 링크를 복사해 주세요:', url);
+    }
   };
 
   let geoDossierOrigParent = null;

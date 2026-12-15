@@ -314,10 +314,15 @@ const PAGES = [
       {
         type: 'clean-image',
         fullscreen: true,
-        title: "근육·인대·관절 통증을 섬세하게 다루는 15년 임상 대표원장 1:1 직접 수기 추나 · 물리치료 병행",
-        sub: '통증이 발생하는 원인을 해결해 최상의 효과를 나타내기 위한 물리치료 시스템',
-        caption: '[최신 물리치료 시스템] 통증이 발생하는 원인을 해결해 최상의 효과를 나타내기 위한 물리치료 시스템입니다.',
-        imgSrc: 'bareun_real_safety_plaques.jpg?v=chuna6v4'
+        title: "근육·인대·관절 통증을 섬세하게 다루는 15년 임상 대표원장 1:1 직접 수기 추나 시술 영상",
+        sub: '실제 원내 추나 치료실에서 대표원장이 직접 시연·집도하는 수기 추나 임상 영상입니다. · 출처: 바른한의원 대전본점 공식 유튜브 (@bareunhaniwon)',
+        caption: '[대표원장 1:1 직접 수기 추나 실제 영상] 저희 가족에게 해주는 아이들 성장 추나 입니다. · 출처: 바른한의원 대전본점 공식 유튜브 (https://youtu.be/ckjSyapIUog)',
+        imgSrc: 'bareun_real_chuna_yt_poster.jpg',
+        youtubeId: 'ckjSyapIUog',
+        youtubeUrl: 'https://youtu.be/ckjSyapIUog',
+        youtubeTitle: '저희 가족에게 해주는 아이들 성장 추나 입니다.',
+        youtubeSource: '바른한의원 대전본점 공식 유튜브 (@bareunhaniwon)',
+        youtubeDuration: '3:05'
       },
       {
         type: 'clean-image',
