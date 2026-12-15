@@ -31,6 +31,9 @@
   
 
   
+  
+
+  
 
   
   
@@ -2773,31 +2776,28 @@
     }
 
     /* ==========================================================================
-       CINEMATIC OPENING SLOGAN STAGE: “아빠 한의사를 찾는 환자 스토리 공개”
-       Automatically plays before the Main Storyboard and transitions smoothly!
+       CINEMATIC OPENING SLOGAN STAGE (OPTION A · HANJI ATELIER CURTAIN)
+       Seochon Hanji × Deep Botanical Forest × Matte Antique Gold Split Reveal
+       Zero frozen frames: continuous kinetic flow (0.0s → 2.6s) + split doors
        ========================================================================== */
     .daddy-doc-intro-stage {
       position: fixed;
       inset: 0;
-      z-index: 120;
+      z-index: 10050;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(45, 90, 67, 0.34) 0%, rgba(23, 22, 20, 0.88) 54%, rgba(15, 13, 11, 0.96) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      padding: 28px;
+      background: transparent;
       opacity: 1;
       visibility: visible;
-      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
       overflow: hidden;
       cursor: pointer;
+      isolation: isolate;
+      transition: visibility 0.95s ease;
     }
 
     .daddy-doc-intro-stage.closing {
-      opacity: 0;
-      transform: scale(1.06);
       pointer-events: none;
     }
 
@@ -2806,115 +2806,259 @@
       pointer-events: none;
     }
 
-    /* Volumetric Sunlight Rays & Floating Bokeh inside Opening Stage */
+    /* Two Architectural Hanok Hanji Sliding Doors (Left & Right Split Wipe) */
+    .daddy-curtain-pane {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.05%;
+      z-index: 1;
+      background:
+        radial-gradient(ellipse 120% 90% at 50% 42%, rgba(37, 63, 49, 0.88) 0%, rgba(22, 34, 28, 0.95) 56%, rgba(14, 22, 18, 0.98) 100%);
+      backdrop-filter: blur(18px) saturate(1.06);
+      -webkit-backdrop-filter: blur(18px) saturate(1.06);
+      will-change: transform;
+      transition: transform 0.88s cubic-bezier(0.76, 0, 0.24, 1), border-color 0.28s ease;
+      overflow: hidden;
+    }
+
+    /* Subtle Hanji Fiber Grain + Architectural Lattice Sheen on Sliding Doors */
+    .daddy-curtain-pane::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(250, 247, 241, 0.018) 0px,
+          rgba(250, 247, 241, 0.018) 1px,
+          transparent 1px,
+          transparent 120px
+        ),
+        radial-gradient(circle at 50% 35%, rgba(200, 167, 102, 0.09) 0%, transparent 64%);
+      pointer-events: none;
+    }
+
+    .daddy-curtain-pane.pane-left {
+      left: 0;
+      border-right: 1px solid rgba(200, 167, 102, 0.06);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .daddy-curtain-pane.pane-right {
+      right: 0;
+      border-left: 1px solid rgba(200, 167, 102, 0.06);
+      transform: translate3d(0, 0, 0);
+    }
+
+    .daddy-doc-intro-stage.closing .daddy-curtain-pane.pane-left {
+      border-right-color: rgba(200, 167, 102, 0.52);
+      transform: translate3d(-103%, 0, 0);
+      transition-delay: 0.08s;
+    }
+
+    .daddy-doc-intro-stage.closing .daddy-curtain-pane.pane-right {
+      border-left-color: rgba(200, 167, 102, 0.52);
+      transform: translate3d(103%, 0, 0);
+      transition-delay: 0.08s;
+    }
+
+    /* Warm Morning Sunlight Sweep gliding continuously across Hanji Doors */
     .daddy-intro-sunbeam {
       position: absolute;
-      width: 140vw;
-      height: 140vh;
-      top: -20vh;
-      left: -20vw;
+      inset: -25%;
+      z-index: 2;
       background:
-        conic-gradient(from 135deg at 30% 10%, transparent 0deg, rgba(253, 230, 138, 0.14) 18deg, transparent 38deg, rgba(110, 231, 183, 0.10) 56deg, transparent 80deg);
-      filter: blur(28px);
-      animation: introSunSweep 5.5s ease-in-out infinite alternate;
+        linear-gradient(
+          118deg,
+          transparent 26%,
+          rgba(200, 167, 102, 0.06) 42%,
+          rgba(250, 247, 241, 0.11) 50%,
+          rgba(200, 167, 102, 0.05) 58%,
+          transparent 74%
+        );
+      filter: blur(22px);
+      transform: translate3d(-26%, -4%, 0) rotate(-3deg);
+      animation: introHanjiLightGlide 3.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
       pointer-events: none;
+      transition: opacity 0.42s ease;
     }
 
-    @keyframes introSunSweep {
-      0% { transform: rotate(-4deg) scale(1); opacity: 0.75; }
-      100% { transform: rotate(5deg) scale(1.06); opacity: 1; }
+    .daddy-doc-intro-stage.closing .daddy-intro-sunbeam {
+      opacity: 0;
     }
 
+    @keyframes introHanjiLightGlide {
+      0% { transform: translate3d(-28%, -4%, 0) scale(1.04); opacity: 0.35; }
+      45% { opacity: 0.95; }
+      100% { transform: translate3d(24%, 3%, 0) scale(1); opacity: 0.7; }
+    }
+
+    /* Architectural 1px Antique Gold Gallery Frame (Echoes location.html) */
     .daddy-intro-aura-ring {
       position: absolute;
-      width: min(680px, 90vw);
-      height: min(680px, 90vw);
-      border-radius: 50%;
-      border: 1px solid rgba(245, 241, 232, 0.16);
-      box-shadow: 0 0 90px rgba(212, 175, 55, 0.16), inset 0 0 60px rgba(45, 90, 67, 0.22);
-      animation: introRingPulse 3.2s ease-out infinite;
+      inset: clamp(16px, 2.6vw, 32px);
+      z-index: 3;
+      border-radius: 0;
+      border: 1px solid rgba(200, 167, 102, 0.20);
+      box-shadow: none;
+      pointer-events: none;
+      transform: scale(0.985);
+      opacity: 0;
+      animation: introFrameDraw 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transition: opacity 0.36s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .daddy-intro-aura-ring::before,
+    .daddy-intro-aura-ring::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: rgba(200, 167, 102, 0.65);
+      border-style: solid;
       pointer-events: none;
     }
 
-    @keyframes introRingPulse {
-      0% { transform: scale(0.86); opacity: 0.75; }
-      70% { transform: scale(1.08); opacity: 0.25; }
-      100% { transform: scale(1.14); opacity: 0; }
+    .daddy-intro-aura-ring::before {
+      top: -1px;
+      left: -1px;
+      border-width: 1.5px 0 0 1.5px;
+    }
+
+    .daddy-intro-aura-ring::after {
+      bottom: -1px;
+      right: -1px;
+      border-width: 0 1.5px 1.5px 0;
+    }
+
+    .daddy-doc-intro-stage.closing .daddy-intro-aura-ring {
+      opacity: 0;
+      transform: scale(1.025);
+    }
+
+    @keyframes introFrameDraw {
+      0% { opacity: 0; transform: scale(0.975); }
+      100% { opacity: 1; transform: scale(1); }
     }
 
     .daddy-intro-card {
       position: relative;
       z-index: 5;
-      width: min(860px, 94vw);
-      padding: 46px 44px 38px;
-      border-radius: 28px;
-      background: linear-gradient(145deg, rgba(32, 26, 21, 0.88) 0%, rgba(20, 18, 16, 0.94) 100%);
-      border: 1.5px solid rgba(245, 241, 232, 0.28);
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(212, 175, 55, 0.22);
+      width: min(860px, 92vw);
+      padding: clamp(28px, 4vw, 52px) clamp(20px, 4vw, 48px);
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
-      animation: introCardRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      gap: 20px;
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes introCardRise {
-      0% { opacity: 0; transform: translateY(28px) scale(0.96); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+    .daddy-doc-intro-stage.closing .daddy-intro-card {
+      opacity: 0;
+      transform: translate3d(0, -16px, 0) scale(0.985);
     }
 
-    .daddy-intro-seal {
+    /* Top Editorial Archive Eyebrow + Live Breathing Dot */
+    .daddy-intro-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 7px 18px;
-      border-radius: 999px;
-      background: rgba(45, 90, 67, 0.88);
-      border: 1px solid rgba(167, 243, 208, 0.55);
-      color: #FFFFFF;
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      box-shadow: 0 6px 20px rgba(45, 90, 67, 0.45);
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 1vw, 11.5px);
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #C8A766;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      animation: introMetaRise 0.65s 0.04s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .daddy-intro-seal-dot {
-      width: 8px;
-      height: 8px;
+    .daddy-intro-live-dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #FDE68A;
-      box-shadow: 0 0 10px #FDE68A;
+      background: #D8BC82;
+      box-shadow: 0 0 0 0 rgba(216, 188, 130, 0.65);
+      animation: introLiveBreath 1.5s ease-out infinite;
+    }
+
+    @keyframes introLiveBreath {
+      0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(216, 188, 130, 0.65); }
+      70% { transform: scale(1.12); box-shadow: 0 0 0 9px rgba(216, 188, 130, 0); }
+      100% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(216, 188, 130, 0); }
+    }
+
+    /* 1px Center-Out Antique Gold Hairline Rule */
+    .daddy-intro-rule {
+      width: 72px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 167, 102, 0.85), transparent);
+      transform: scaleX(0);
+      transform-origin: center;
+      animation: introRuleExpand 0.72s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes introRuleExpand {
+      0% { transform: scaleX(0); opacity: 0; }
+      100% { transform: scaleX(1); opacity: 1; }
+    }
+
+    @keyframes introMetaRise {
+      0% { opacity: 0; transform: translate3d(0, 10px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     .daddy-intro-quote-marks {
       font-family: var(--font-serif);
-      font-size: clamp(26px, 4vw, 48px);
-      font-weight: 900;
-      color: #FDE68A;
-      opacity: 0.9;
-      margin: 0 4px;
+      font-size: clamp(24px, 3.6vw, 44px);
+      font-weight: 600;
+      color: rgba(200, 167, 102, 0.72);
+      margin: 0 6px;
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      animation: introMetaRise 0.7s 0.16s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .daddy-intro-slogan {
       font-family: var(--font-serif);
-      font-size: clamp(28px, 4.4vw, 56px);
-      font-weight: 900;
-      line-height: 1.28;
-      letter-spacing: -0.03em;
-      color: #FFFFFF;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.85), 0 0 32px rgba(253, 230, 138, 0.32);
+      font-size: clamp(28px, 4.2vw, 54px);
+      font-weight: 700;
+      line-height: 1.34;
+      letter-spacing: -0.025em;
+      color: #FAF7F1;
+      text-shadow: 0 10px 32px rgba(0, 0, 0, 0.42);
       margin: 2px 0;
       word-break: keep-all;
+      animation: introTrackingSettle 1.55s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes introTrackingSettle {
+      0% { letter-spacing: 0.035em; }
+      100% { letter-spacing: -0.025em; }
+    }
+
+    .daddy-intro-char-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding: 0.06em 0.015em 0.12em;
+      margin-bottom: -0.1em;
     }
 
     .daddy-intro-char {
       display: inline-block;
       opacity: 0;
-      transform: translate3d(0, 22px, 0) rotateX(-35deg) scale(0.92);
-      filter: blur(6px);
-      animation: daddyCharPop 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform: translate3d(0, 118%, 0);
+      will-change: transform, opacity;
+      animation: daddyInkMaskRise 0.76s cubic-bezier(0.19, 1, 0.22, 1) both;
     }
 
     .daddy-intro-space {
@@ -2924,112 +3068,170 @@
 
     .daddy-intro-char.highlight,
     .daddy-intro-char.highlight-gold {
-      color: #FDE68A;
-      text-shadow: 0 0 24px rgba(253, 230, 138, 0.72), 0 4px 18px rgba(0, 0, 0, 0.9);
+      color: #DFC388;
+      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.48);
     }
 
-    @keyframes daddyCharPop {
+    @keyframes daddyInkMaskRise {
       0% {
         opacity: 0;
-        transform: translate3d(0, 22px, 0) rotateX(-35deg) scale(0.92);
-        filter: blur(6px);
+        transform: translate3d(0, 118%, 0);
       }
       100% {
         opacity: 1;
-        transform: translate3d(0, 0, 0) rotateX(0deg) scale(1);
-        filter: blur(0px);
+        transform: translate3d(0, 0, 0);
       }
     }
 
-    .daddy-intro-manifesto {
-      width: 100%;
-      max-width: 660px;
-      padding: 16px 22px;
-      border-radius: 18px;
-      background: rgba(245, 241, 232, 0.10);
-      border: 1px solid rgba(245, 241, 232, 0.22);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      opacity: 0;
-      transform: translateY(12px);
-      animation: introSubFade 0.75s 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes introSubFade {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .daddy-intro-sub {
+    /* Refined Sub-caption below Main Slogan */
+    .daddy-intro-subline {
       font-family: var(--font-sans);
-      font-size: clamp(14px, 1.55vw, 18px);
-      font-weight: 700;
-      line-height: 1.58;
-      color: var(--brand-beige);
+      font-size: clamp(12.5px, 1.2vw, 14.5px);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: rgba(250, 247, 241, 0.72);
       word-break: keep-all;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      animation: introMetaRise 0.72s 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    .daddy-intro-sub strong {
-      color: #FDE68A;
-      font-weight: 900;
-    }
-
+    /* 1px Ultra-Slim Antique Gold Progress Timeline & Live Percentage */
     .daddy-intro-progress-wrap {
-      width: min(420px, 82vw);
+      width: min(360px, 78vw);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin-top: 4px;
+      gap: 12px;
+      margin-top: 8px;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      animation: introMetaRise 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .daddy-intro-progress-meta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: rgba(250, 247, 241, 0.62);
+    }
+
+    .daddy-intro-percent {
+      color: #DFC388;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .daddy-intro-progress-track {
+      position: relative;
       width: 100%;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(245, 241, 232, 0.18);
-      overflow: hidden;
+      height: 1px;
+      border-radius: 0;
+      background: rgba(250, 247, 241, 0.18);
+      overflow: visible;
     }
 
     .daddy-intro-progress-fill {
+      position: relative;
       width: 0%;
       height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #10B981, #FDE68A);
-      box-shadow: 0 0 14px rgba(253, 230, 138, 0.75);
-      transition: width 0.08s linear;
+      border-radius: 0;
+      background: linear-gradient(90deg, rgba(200, 167, 102, 0.45) 0%, #E5CA90 100%);
+      transition: width 0.06s linear;
+    }
+
+    .daddy-intro-progress-fill::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      top: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #FAF7F1;
+      box-shadow: 0 0 10px rgba(229, 202, 144, 0.9);
+      transform: translateY(-50%);
     }
 
     .daddy-intro-cta-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      margin-top: 4px;
     }
 
     .daddy-intro-enter-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 22px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--brand-green), var(--brand-green-mid));
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      color: #FFFFFF;
+      gap: 10px;
+      padding: 9px 20px;
+      border-radius: 0;
+      background: transparent;
+      border: 1px solid rgba(200, 167, 102, 0.36);
+      color: rgba(250, 247, 241, 0.86);
       font-family: var(--font-sans);
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
       cursor: pointer;
-      box-shadow: 0 8px 24px rgba(45, 90, 67, 0.45);
-      transition: all 0.25s ease;
+      box-shadow: none;
+      transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+    }
+
+    .daddy-intro-enter-btn .intro-btn-arrow {
+      display: inline-block;
+      color: #DFC388;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
+      animation: introArrowNudge 1.6s ease-in-out infinite;
+    }
+
+    @keyframes introArrowNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
     }
 
     .daddy-intro-enter-btn:hover {
-      background: #FDE68A;
-      color: #171614;
-      border-color: #FDE68A;
-      transform: translateY(-2px);
+      background: #FAF7F1;
+      color: #1B2B23;
+      border-color: #FAF7F1;
+      transform: translateY(-1px);
+    }
+
+    .daddy-intro-enter-btn:hover .intro-btn-arrow {
+      color: #1B2B23;
+      animation: none;
+      transform: translateX(3px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .daddy-intro-sunbeam,
+      .daddy-intro-live-dot,
+      .daddy-intro-enter-btn .intro-btn-arrow {
+        animation: none !important;
+      }
+      .daddy-intro-char,
+      .daddy-intro-eyebrow,
+      .daddy-intro-rule,
+      .daddy-intro-quote-marks,
+      .daddy-intro-subline,
+      .daddy-intro-progress-wrap,
+      .daddy-intro-aura-ring {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .daddy-curtain-pane {
+        transition: opacity 0.25s ease !important;
+      }
+      .daddy-doc-intro-stage.closing .daddy-curtain-pane {
+        transform: none !important;
+        opacity: 0 !important;
+      }
     }
 
     /* Persistent Father-Doctor Seal on Main Story Dialogue Stage */
@@ -3250,17 +3452,43 @@
   <img id="lcp-hero-preload-img" src="life_1a0_infertility_before.jpg?v=pov11" alt="바른한의원 대전본점 환자 스토리 1장면" width="1376" height="768" fetchpriority="high" decoding="sync" data-eager="1" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;" loading="eager">
 
   <!-- ========================================================================
-       CINEMATIC OPENING SLOGAN STAGE (Plays before Main Storyboard)
-       “아빠 한의사를 찾는 환자 스토리 공개” (MAIN SLOGAN ONLY)
+       CINEMATIC OPENING SLOGAN STAGE (OPTION A · HANJI ATELIER CURTAIN)
+       “아빠 한의사를 찾는 환자 스토리 공개” — Split Hanji Doors + 1px Gold Timeline
        ======================================================================== -->
   <section class="daddy-doc-intro-stage" id="daddy-doc-intro-stage" aria-label="아빠 한의사를 찾는 환자 스토리 공개 오프닝">
-    <div class="daddy-intro-sunbeam"></div>
-    <div class="daddy-intro-aura-ring"></div>
+    <div class="daddy-curtain-pane pane-left" aria-hidden="true"></div>
+    <div class="daddy-curtain-pane pane-right" aria-hidden="true"></div>
+    <div class="daddy-intro-sunbeam" aria-hidden="true"></div>
+    <div class="daddy-intro-aura-ring" aria-hidden="true"></div>
 
-    <div class="daddy-intro-card" id="daddy-intro-card" style="padding: 54px 48px; background: transparent; border: none; box-shadow: none;">
+    <div class="daddy-intro-card" id="daddy-intro-card">
+      <div class="daddy-intro-eyebrow">
+        <span class="daddy-intro-live-dot" aria-hidden="true"></span>
+        <span>CHAPTER 00 · CLINICAL STORY ARCHIVE</span>
+      </div>
+      <div class="daddy-intro-rule" aria-hidden="true"></div>
+
       <h2 class="daddy-intro-slogan" id="daddy-intro-slogan" aria-label="아빠 한의사를 찾는 환자 스토리 공개">
         <span class="daddy-intro-quote-marks">“</span><span id="daddy-intro-chars">아빠 한의사를 찾는 환자 스토리 공개</span><span class="daddy-intro-quote-marks">”</span>
       </h2>
+
+      <p class="daddy-intro-subline">바른한의원 대전본점 · 내 가족에게 직접 처방·시술한 치료의 기록</p>
+
+      <div class="daddy-intro-progress-wrap">
+        <div class="daddy-intro-progress-meta">
+          <span>OPENING STORYBOOK</span>
+          <span class="daddy-intro-percent" id="daddy-intro-percent">00%</span>
+        </div>
+        <div class="daddy-intro-progress-track" aria-hidden="true">
+          <div class="daddy-intro-progress-fill" id="daddy-intro-progress-fill"></div>
+        </div>
+        <div class="daddy-intro-cta-row">
+          <button type="button" class="daddy-intro-enter-btn" id="btn-enter-main-story">
+            <span>클릭하거나 스크롤하여 바로 보기</span>
+            <span class="intro-btn-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -5527,17 +5755,30 @@
       let isAutoScrollRunning = false;
       let lastProgrammaticScrollMs = 0;
 
-      // Initialize "아빠 한의사를 찾는 환자 스토리 공개" Cinematic Opening Slogan Stage
+      // Initialize "아빠 한의사를 찾는 환자 스토리 공개" Hanji Atelier Curtain Opening Stage (Option A)
       const daddyIntroStageEl = document.getElementById('daddy-doc-intro-stage');
       const daddyIntroCharsEl = document.getElementById('daddy-intro-chars');
       const daddyIntroProgressFillEl = document.getElementById('daddy-intro-progress-fill');
+      const daddyIntroPercentEl = document.getElementById('daddy-intro-percent');
       const btnEnterMainStoryEl = document.getElementById('btn-enter-main-story');
-      const INTRO_DURATION_MS = 3200;
-      const introStartTimeMs = performance.now();
+      const INTRO_DURATION_MS = 2600;
+      let introStartTimeMs = null;
 
       if (daddyIntroCharsEl) {
-        const line1 = '아빠 한의사를 찾는';
-        const line2 = '환자 스토리 공개';
+        const rawSlogan = (daddyIntroCharsEl.textContent || '아빠 한의사를 찾는 환자 스토리 공개').trim().replace(/\s+/g, ' ');
+        let line1 = '아빠 한의사를 찾는';
+        let line2 = '환자 스토리 공개';
+        if (rawSlogan !== '아빠 한의사를 찾는 환자 스토리 공개') {
+          const words = rawSlogan.split(' ');
+          if (words.length >= 2) {
+            const splitIdx = Math.ceil(words.length / 2);
+            line1 = words.slice(0, splitIdx).join(' ');
+            line2 = words.slice(splitIdx).join(' ');
+          } else {
+            line1 = rawSlogan;
+            line2 = '';
+          }
+        }
         let html = '';
         let charGlobalIdx = 0;
         const renderLineChars = (str, highlightStart, highlightEnd) => {
@@ -5547,22 +5788,18 @@
               html += '<span class="daddy-intro-space"></span>';
             } else {
               const isGold = i >= highlightStart && i < highlightEnd;
-              const delayMs = 120 + charGlobalIdx * 55;
-              html += `<span class="daddy-intro-char${isGold ? ' highlight-gold' : ''}" style="transition-delay:${delayMs}ms">${ch}</span>`;
+              const delayMs = 110 + charGlobalIdx * 42;
+              html += `<span class="daddy-intro-char-mask"><span class="daddy-intro-char${isGold ? ' highlight-gold' : ''}" style="animation-delay:${delayMs}ms">${ch}</span></span>`;
               charGlobalIdx++;
             }
           }
         };
         renderLineChars(line1, 0, Math.min(6, line1.length));
-        html += '<br>';
-        renderLineChars(line2, 0, line2.length); // Highlight "환자 스토리 공개"
+        if (line2) {
+          html += '<br>';
+          renderLineChars(line2, 0, line2.length);
+        }
         daddyIntroCharsEl.innerHTML = html;
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            const spans = daddyIntroCharsEl.querySelectorAll('.daddy-intro-char');
-            spans.forEach((sp) => sp.classList.add('revealed'));
-          });
-        });
       }
 
       function isMobileFastTrackMode() {
@@ -5573,6 +5810,8 @@
         if (isDaddyIntroFinished) return;
         isDaddyIntroFinished = true;
         introClosedAtMs = performance.now();
+        if (daddyIntroProgressFillEl) daddyIntroProgressFillEl.style.width = '100%';
+        if (daddyIntroPercentEl) daddyIntroPercentEl.textContent = '100%';
         if (!daddyIntroStageEl) return;
         if (immediate) {
           daddyIntroStageEl.classList.add('closing', 'hidden');
@@ -5896,6 +6135,11 @@
 
       window.addEventListener('keydown', (e) => {
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+        if (!isDaddyIntroFinished && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown')) {
+          if (e.key === ' ') e.preventDefault();
+          finishDaddyIntro(false);
+          return;
+        }
         if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'ArrowRight') {
           hasUserScrolled = true;
           lastUserInteract = performance.now();
@@ -6478,24 +6722,29 @@
         }
         const timeSec = now * 0.001;
 
-        // 1) Cinematic "아빠 한의사를 찾는 환자 스토리 공개" Opening Slogan Progress & Auto-Transition
+        // 1) Cinematic "아빠 한의사를 찾는 환자 스토리 공개" Hanji Curtain Progress & Auto-Transition
         if (!isDaddyIntroFinished) {
+          if (introStartTimeMs === null) introStartTimeMs = now;
           const introElapsed = Math.max(0, now - introStartTimeMs);
           const introRatio = Math.min(1, introElapsed / INTRO_DURATION_MS);
+          const pct = Math.min(100, Math.round(introRatio * 100));
           if (daddyIntroProgressFillEl) {
             daddyIntroProgressFillEl.style.width = `${(introRatio * 100).toFixed(1)}%`;
+          }
+          if (daddyIntroPercentEl) {
+            daddyIntroPercentEl.textContent = `${String(pct).padStart(2, '0')}%`;
           }
           if (introRatio >= 1) {
             finishDaddyIntro(false);
           }
         }
 
-        // 2) Hands-Free Automatic Storyboard Scroll (when intro has finished and user has not clicked/scrolled recently)
+        // 2) Hands-Free Automatic Storyboard Scroll (starts right as Hanji doors part!)
         const isDrawerOpen = Boolean(drawerOverlay && drawerOverlay.classList.contains('open'));
         const isIdleForAutoScroll = (lastUserInteract === 0) || ((now - lastUserInteract) > 3800);
         if (
           isDaddyIntroFinished &&
-          (now - introClosedAtMs) > 650 &&
+          (now - introClosedAtMs) > 160 &&
           !sktCardFlipController.isActive() &&
           !isTouchDragging &&
           !isDrawerOpen &&
