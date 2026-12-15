@@ -40,6 +40,6 @@ This version has breaking changes — APIs, conventions, and file structure may 
    - **절대 사용자의 개인 유료 API 키(`GEMINI_API_KEY`, `googleApiKey`, `falKey`, `OPENAI_API_KEY`, `imagemaker/data/settings.json`, `.env.local` 등)를 스크립트(Node/Python/curl)로 직접 호출하지 말 것**.
    - 특히 `gemini-3-pro-image`, `gemini-nano-banana-2.1`, `gemini-2.5-flash-image`, `imagen-*`, `fal-ai/*` 등 유료 이미지 생성 API를 배치 스크립트로 돌리는 행위를 **전면 금지**함.
    - 유료 API 호출이 불가피하거나 사용자가 직접 요청한 경우에도 **호출 전 예상 횟수·사용 모델·예상 비용을 먼저 안내하고 명시적 승인**을 받아야 하며, `HTTP 429`/`402` 발생 시 폴백 모델 연쇄 재시도 없이 **즉시 중단**할 것.
-4. **GitHub 항상 자동 푸시 (2026-12-16 · 영구 적용)**:
-   - 코드 수정, 재빌드 및 검증이 완료되면 사용자에게 따로 요청받기 전에 **반드시 자동으로 `git add`(단, `.env`, `cloud-config.json`, `auto-blog-run-log.json` 등 민감 정보나 의도치 않은 런타임 로그는 제외) → `git commit` → `git push origin main`**을 즉시 실행할 것.
-   - 단, 카페24 실서버 배포(`deploy-cafe24.js`)는 사용자가 명시적으로 요청하기 전까지 절대 임의로 실행하지 말 것.
+4. **GitHub 항상 자동 푸시 & 바른한의원 홈페이지 항상 실서버 자동 배포 (2026-12-16 · 영구 적용)**:
+   - 바른한의원 홈페이지 코드 수정·재빌드·로컬 검증이 완료되면 사용자의 추가 지시를 기다리지 말고 **반드시 자동으로 ① `git add`(`.env`, `cloud-config.json`, `auto-blog-run-log.json` 등 민감 파일·런타임 로그 제외) → `git commit` → `git push origin main` ② 카페24 실서버 배포(`node deploy-cafe24.js`) 및 실서버 라이브 검증(`node p0-verify.js --mode=live`)**까지 일괄 완료할 것.
+   - 단, AEO·SEO·GEO·자동포스팅 절대 동결 파일 9종 임의 수정 금지 규칙(1번) 및 유료 API 금지 규칙(3번)은 변함없이 엄격히 준수할 것.
