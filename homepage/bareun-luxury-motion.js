@@ -21,8 +21,8 @@
 
   window.__BAREUN_LUXURY_MOTION_V1__ = true;
 
-  var NAVER_BOOKING_URL = 'https://naver.me/5U1ELn8L';
-  var KAKAO_CHAT_URL = 'https://pf.kakao.com/_ykxcLK';
+  var NAVER_BOOKING_URL = 'https://m.place.naver.com/hospital/70885113/booking';
+  var KAKAO_CHAT_URL = 'https://pf.kakao.com/_ykxcLK/chat';
   var CLINIC_PHONE = '010-5631-1275';
   var CLINIC_TEL_HREF = 'tel:01056311275';
 
@@ -92,6 +92,16 @@
 
   function trackEvent(eventName, label) {
     try {
+      if (String(eventName || '').indexOf('concierge_') === 0) {
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', eventName, {
+            event_category: 'bareun_concierge',
+            event_label: String(label || ''),
+            page_path: window.location.pathname || '/'
+          });
+        }
+        return;
+      }
       if (typeof window.trackBareunConversionEvent === 'function') {
         window.trackBareunConversionEvent(eventName, label);
       }
@@ -629,6 +639,7 @@
       '    right: 10px; left: auto; bottom: calc(156px + env(safe-area-inset-bottom, 0px));',
       '  }',
       '}',
+      '@media (max-width: 900px) { #bareun-concierge-fab { display: none !important; } }',
 
       /* PHASE 2: Liquid Glass Modal (Desktop Dialog) & Native Bottom Sheet (Mobile) */
       '#bareun-concierge-modal {',

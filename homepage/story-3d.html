@@ -42,6 +42,14 @@
   
 
   
+
+  
+
+  
+
+  
+
+  
   
 
   
@@ -326,7 +334,8 @@
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/card_1_director.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
@@ -928,7 +937,7 @@
     .reserve-drawer-overlay {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 26000;
       background: rgba(23, 22, 20, 0.62);
       backdrop-filter: blur(10px);
       opacity: 0;
@@ -949,14 +958,190 @@
       background: var(--brand-beige);
       border-left: 1px solid rgba(94, 71, 54, 0.25);
       box-shadow: -20px 0 60px rgba(23, 22, 20, 0.28);
-      padding: 36px 32px;
+      padding: 26px 22px 36px;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       transform: translateX(100%);
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 14px;
       color: var(--brand-black);
+    }
+
+    .drawer-concierge-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--brand-green-tint);
+      border: 1px solid rgba(45, 90, 67, 0.28);
+      color: var(--brand-green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .drawer-concierge-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .drawer-cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 16px;
+      border-radius: 13px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .drawer-cta-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+    .drawer-cta-primary.is-naver {
+      background: #03C75A;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(3, 199, 90, 0.24);
+    }
+    .drawer-cta-primary.is-kakao {
+      background: #FEE500;
+      color: #191919;
+      border: 1px solid rgba(25, 25, 25, 0.14);
+      box-shadow: 0 8px 20px rgba(254, 229, 0, 0.28);
+    }
+    .drawer-cta-sublabel {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+
+    .drawer-direct-tel-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 8px;
+    }
+    .drawer-cta-tel,
+    .drawer-cta-sms {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .drawer-cta-tel {
+      background: #171614;
+      color: #FFFFFF;
+    }
+    .drawer-cta-sms {
+      background: #FFFFFF;
+      color: var(--brand-brown);
+      border: 1px solid rgba(94, 71, 54, 0.28);
+    }
+
+    .drawer-callback-details {
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(94, 71, 54, 0.22);
+      padding: 12px 14px;
+    }
+    .drawer-callback-details > summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand-brown);
+      user-select: none;
+    }
+    .drawer-callback-details > summary::-webkit-details-marker {
+      display: none;
+    }
+    .drawer-callback-details[open] > summary {
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(94, 71, 54, 0.14);
+    }
+    .drawer-callback-chevron {
+      font-size: 11px;
+      color: var(--brand-green);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .drawer-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    #quick-reserve-status {
+      display: none;
+      margin-top: 10px;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+    #quick-reserve-status.is-success {
+      display: block;
+      background: #E8F2EC;
+      border: 1px solid rgba(45, 90, 67, 0.38);
+      color: #171614;
+    }
+    #quick-reserve-status.is-error {
+      display: block;
+      background: #FEF2F2;
+      border: 1px solid rgba(200, 75, 49, 0.42);
+      color: #991B1B;
+    }
+    .drawer-status-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+    .drawer-status-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid rgba(94, 71, 54, 0.24);
+      background: #FFFFFF;
+      color: #171614;
+      cursor: pointer;
+    }
+    .drawer-status-btn.is-kakao {
+      background: #FEE500;
+      border-color: rgba(25, 25, 25, 0.14);
+    }
+    .drawer-status-btn.is-naver {
+      background: #03C75A;
+      border-color: #03C75A;
+      color: #FFFFFF;
     }
 
     .reserve-drawer-overlay.open .reserve-drawer-panel {
@@ -1795,7 +1980,12 @@
       color: var(--brand-white);
     }
 
-    @media (max-width: 1024px) {
+    #mobile-fasttrack-home,
+    #btn-exit-mobile-story {
+      display: none;
+    }
+
+    @media (min-width: 901px) and (max-width: 1024px) {
       html, body {
         overflow: hidden !important;
         width: 100% !important;
@@ -1805,6 +1995,9 @@
         overscroll-behavior: none !important;
         touch-action: none !important;
       }
+    }
+
+    @media (max-width: 1024px) {
       .fullscroll-virtual-track {
         display: none !important;
       }
@@ -1839,28 +2032,28 @@
       }
       html body header.spatial-top-nav .nav-right-actions {
         display: flex !important;
-        flex-wrap: nowrap !important;
-        gap: 6px !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        overflow: visible !important;
         flex: 0 0 auto;
         width: 100% !important;
         min-width: 0;
         max-width: 100% !important;
-        justify-content: flex-start !important;
+        justify-content: center !important;
         align-items: center !important;
-        padding: 0 18px 2px 2px !important;
-        scrollbar-width: none;
-        -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
-        mask-image: linear-gradient(90deg, #000 90%, transparent 100%);
+        padding: 0 !important;
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
       }
-      html body header.spatial-top-nav .nav-right-actions::-webkit-scrollbar { display: none; }
-      .btn-reserve-minimal {
-        height: 29px;
-        padding: 0 10px;
-        font-size: 10.5px;
+      .btn-reserve-minimal,
+      html body header.spatial-top-nav .nav-right-actions .bareun-loc-pill-btn {
+        height: 28px !important;
+        padding: 0 8px !important;
+        font-size: 10px !important;
         white-space: nowrap;
         flex-shrink: 0;
+        display: inline-flex !important;
+        align-items: center !important;
       }
       .story-dialogue-stage {
         left: 14px;
@@ -1892,17 +2085,18 @@
         display: none !important;
       }
       body #bareun-geo-ssr-top-dossier {
-        bottom: auto !important;
-        top: 84px !important;
+        top: auto !important;
+        bottom: 70px !important;
         left: 10px !important;
         z-index: 44 !important;
       }
-      body.skt-cards-open #bareun-geo-ssr-top-dossier {
+      body.skt-cards-open #bareun-geo-ssr-top-dossier,
+      body.mobile-story-mode #bareun-geo-ssr-top-dossier {
         opacity: 0 !important;
         pointer-events: none !important;
       }
       .skt-finale-stage {
-        padding: 86px 10px 104px !important;
+        padding: 108px 10px 112px !important;
         width: 100% !important;
         max-width: 100% !important;
         box-sizing: border-box !important;
@@ -2098,6 +2292,357 @@
       }
       .daddy-intro-sub {
         font-size: 13px !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      html:not(.is-mobile-story-mode),
+      body:not(.mobile-story-mode) {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 100dvh !important;
+        touch-action: pan-y !important;
+        overscroll-behavior-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+        user-select: auto !important;
+      }
+      html.is-mobile-story-mode,
+      body.mobile-story-mode {
+        overflow: hidden !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        overscroll-behavior: none !important;
+        touch-action: none !important;
+      }
+      body.skt-cards-open {
+        overflow: hidden !important;
+        height: 100dvh !important;
+      }
+      body:not(.mobile-story-mode) .daddy-doc-intro-stage,
+      body:not(.mobile-story-mode) .spatial-fixed-viewport,
+      body:not(.mobile-story-mode) .story-dialogue-stage,
+      body:not(.mobile-story-mode) .minimal-bottom-timeline,
+      body:not(.mobile-story-mode) .fullscroll-virtual-track,
+      body:not(.mobile-story-mode) #bareun-floating-visit-dock {
+        display: none !important;
+      }
+      body:not(.mobile-story-mode) .spatial-top-nav {
+        position: sticky !important;
+        top: 0 !important;
+      }
+      body.mobile-story-mode .spatial-top-nav {
+        position: fixed !important;
+        top: 0 !important;
+      }
+      body:not(.mobile-story-mode) #mobile-fasttrack-home {
+        display: block !important;
+      }
+      body.mobile-story-mode #mobile-fasttrack-home {
+        display: none !important;
+      }
+      body.mobile-story-mode #btn-exit-mobile-story {
+        display: inline-flex !important;
+        position: fixed;
+        top: 104px;
+        left: 12px;
+        z-index: 46;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: rgba(23, 22, 20, 0.88);
+        border: 1px solid rgba(253, 230, 138, 0.55);
+        color: #FDFBF7;
+        font-family: var(--font-sans);
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      }
+      body.mobile-story-mode .minimal-bottom-timeline {
+        bottom: 72px !important;
+      }
+      body.mobile-story-mode .story-dialogue-stage {
+        bottom: 122px !important;
+      }
+
+      /* Mobile Fast-Track Front View */
+      #mobile-fasttrack-home {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 100vw;
+        padding: 14px 14px calc(92px + env(safe-area-inset-bottom, 0px));
+        background: linear-gradient(180deg, #F5F1E8 0%, #EFE8DA 100%);
+        color: #171614;
+      }
+      .mft-hero-card {
+        border-radius: 22px;
+        padding: 20px 16px 18px;
+        background: linear-gradient(155deg, #191815 0%, #24382C 100%);
+        color: #FDFBF7;
+        border: 1px solid rgba(197, 160, 89, 0.44);
+        box-shadow: 0 18px 40px rgba(23, 22, 20, 0.18);
+      }
+      .mft-identity-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.10);
+        border: 1px solid rgba(253, 230, 138, 0.42);
+        color: #FDE68A;
+        font-size: 11px;
+        font-weight: 800;
+        line-height: 1.35;
+        word-break: keep-all;
+      }
+      .mft-hero-title {
+        margin: 12px 0 8px;
+        font-family: var(--font-serif);
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.34;
+        letter-spacing: -0.02em;
+        color: #FFFFFF;
+        word-break: keep-all;
+      }
+      .mft-hero-sub {
+        margin: 0 0 14px;
+        font-size: 13px;
+        line-height: 1.56;
+        color: rgba(245, 241, 232, 0.88);
+        word-break: keep-all;
+      }
+      .mft-cta-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .mft-cta-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 50px;
+        padding: 8px 6px;
+        border-radius: 12px;
+        font-size: 11.5px;
+        font-weight: 800;
+        line-height: 1.25;
+        text-decoration: none;
+        word-break: keep-all;
+      }
+      .mft-cta-btn.is-naver { background: #03C75A; color: #FFFFFF; }
+      .mft-cta-btn.is-kakao { background: #FEE500; color: #191919; }
+      .mft-cta-btn.is-tel { background: #FFFFFF; color: #171614; }
+      .mft-secondary-row {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 7px;
+        margin-top: 9px;
+      }
+      .mft-story-btn,
+      .mft-reserve-btn {
+        appearance: none;
+        min-height: 40px;
+        padding: 8px 10px;
+        border-radius: 11px;
+        font-family: var(--font-sans);
+        font-size: 11.8px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        word-break: keep-all;
+      }
+      .mft-story-btn {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(253, 230, 138, 0.45);
+        color: #FDE68A;
+      }
+      .mft-reserve-btn {
+        background: rgba(45, 90, 67, 0.92);
+        border: 1px solid rgba(167, 243, 208, 0.45);
+        color: #FFFFFF;
+      }
+      .mft-section-head {
+        margin: 20px 2px 10px;
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .mft-section-eyebrow {
+        font-size: 10.5px;
+        font-weight: 800;
+        color: #2D5A43;
+        letter-spacing: 0.06em;
+      }
+      .mft-section-title {
+        margin: 2px 0 0;
+        font-family: var(--font-serif);
+        font-size: 17.5px;
+        font-weight: 800;
+        color: #171614;
+      }
+      .mft-core-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .mft-clinic-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #FFFFFF;
+        border: 1px solid rgba(94, 71, 54, 0.20);
+        box-shadow: 0 8px 20px rgba(42, 30, 21, 0.06);
+        text-decoration: none;
+        color: #171614;
+      }
+      .mft-clinic-card.is-featured {
+        grid-column: 1 / -1;
+      }
+      .mft-clinic-thumb {
+        position: relative;
+        width: 100%;
+        height: 112px;
+        overflow: hidden;
+        background: #221D19;
+      }
+      .mft-clinic-card.is-featured .mft-clinic-thumb {
+        height: 146px;
+      }
+      .mft-clinic-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 22%;
+        display: block;
+      }
+      .mft-clinic-tag {
+        position: absolute;
+        left: 8px;
+        bottom: 8px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(23, 22, 20, 0.84);
+        color: #FDE68A;
+        font-size: 10px;
+        font-weight: 800;
+      }
+      .mft-clinic-body {
+        padding: 10px 11px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        flex: 1;
+      }
+      .mft-clinic-name {
+        font-family: var(--font-serif);
+        font-size: 14.5px;
+        font-weight: 800;
+        color: #171614;
+        line-height: 1.28;
+      }
+      .mft-clinic-desc {
+        font-size: 11.2px;
+        line-height: 1.42;
+        color: #5E4736;
+        word-break: keep-all;
+      }
+      .mft-hair-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-top: 4px;
+      }
+      .mft-hair-chip {
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: #E8F2EC;
+        color: #2D5A43;
+        font-size: 10px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .mft-spec11-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .mft-spec11-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 11px 12px;
+        border-radius: 13px;
+        background: #FFFFFF;
+        border: 1px solid rgba(94, 71, 54, 0.20);
+        text-decoration: none;
+        color: #171614;
+      }
+      .mft-spec11-link strong {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #171614;
+      }
+      .mft-spec11-link span {
+        display: block;
+        font-size: 10.5px;
+        color: #5E4736;
+        margin-top: 1px;
+      }
+      .mft-trust-footer {
+        margin-top: 18px;
+        padding: 16px 14px;
+        border-radius: 18px;
+        background: #FFFFFF;
+        border: 1px solid rgba(94, 71, 54, 0.22);
+        font-size: 12px;
+        line-height: 1.58;
+        color: #4A3525;
+        word-break: keep-all;
+      }
+      .mft-trust-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+        margin: 10px 0;
+      }
+      .mft-trust-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 10px;
+        border-radius: 10px;
+        background: #FAF7F2;
+        border: 1px solid rgba(94, 71, 54, 0.22);
+        color: #2D5A43;
+        font-size: 11.5px;
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .mft-legal-mini {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed rgba(94, 71, 54, 0.2);
+        font-size: 10.5px;
+        color: #5E4736;
       }
     }
 
@@ -2569,13 +3114,7 @@
       }
     }
   
-    /* 모바일 메인 스토리보드 이미지 전환 시 하단 퀵바 완전 숨김 가드 */
-    #bareun-mobile-quick-bar {
-      display: none !important;
-      visibility: hidden !important;
-      pointer-events: none !important;
-      opacity: 0 !important;
-    }
+
 
   </style>
 </head>
@@ -2613,9 +3152,151 @@
       <a href="body-explorer.html?tab=qna" class="btn-reserve-minimal" style="background: #0F172A; border-color: #0F172A; color: #FFFFFF;" title="회원 전용 질환별 1:1 비공개 Q&A 상담">💬 무엇이든 물어보세요</a>
       <button type="button" class="btn-reserve-minimal" id="btn-show-skt-cards" title="6대 핵심 진료 카드 펼침 보기">✦ 6대 진료카드</button>
       <button type="button" class="btn-reserve-minimal" id="btn-show-spec11-cards" style="background: #1B1714; border-color: rgba(212, 175, 55, 0.72); color: #FDE68A;" title="11대 특화 클리닉 카드 메뉴 바로가기">✦ 11대 특화클리닉</button>
+      <a href="tel:01056311275" class="btn-reserve-minimal nav-tel-pill" title="바른한의원 대전본점 대표전화 연결">📞 010-5631-1275</a>
       <button type="button" class="btn-reserve-minimal" id="btn-open-reserve">예약·상담 ↗</button>
     </div>
   </header>
+
+  <!-- ========================================================================
+       MOBILE FAST-TRACK FRONT VIEW (<=900px Default — Zero 4s Curtain / Zero 41-Swipe Trap)
+       ======================================================================== -->
+  <section id="mobile-fasttrack-home" aria-label="바른한의원 대전본점 모바일 빠른 진료 안내">
+    <div class="mft-hero-card">
+      <div class="mft-identity-badge">대전 대덕구 비래동 · 안정위 대표원장 1:1 진료 · 토·공휴일 14시</div>
+      <h2 class="mft-hero-title">아빠 한의사가 내 가족에게 처방·시술한 치료만 합니다</h2>
+      <p class="mft-hero-sub">9대 과학 정밀검진과 식약처 GMP 원내 직탕으로 안정위 대표원장이 처음부터 끝까지 직접 1:1 진료합니다.</p>
+      <div class="mft-cta-row">
+        <a class="mft-cta-btn is-naver" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer">📅 네이버<br>10초 예약</a>
+        <a class="mft-cta-btn is-kakao" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer">💬 카톡<br>1줄 문의</a>
+        <a class="mft-cta-btn is-tel" href="tel:01056311275">📞 원장실<br>010-5631-1275</a>
+      </div>
+      <div class="mft-secondary-row">
+        <button type="button" id="btn-enter-mobile-story" class="mft-story-btn">🎬 3D 환자 스토리 감상하기</button>
+        <button type="button" id="btn-mft-open-reserve" class="mft-reserve-btn">📝 증상별 간편 콜백</button>
+      </div>
+    </div>
+
+    <div class="mft-section-head">
+      <div>
+        <span class="mft-section-eyebrow">CORE CLINICS · 6대 핵심 + 전립선 진료</span>
+        <h3 class="mft-section-title">주요 클리닉 바로가기</h3>
+      </div>
+    </div>
+    <div class="mft-core-grid">
+      <a href="director.html" class="mft-clinic-card is-featured">
+        <div class="mft-clinic-thumb">
+          <img src="card_1_director.jpg?v=card1" alt="안정위 대표원장 9대 정밀검진" width="1376" height="768" decoding="async" data-eager="1" loading="eager">
+          <span class="mft-clinic-tag">대표원장 직접 1:1 단독 진료</span>
+        </div>
+        <div class="mft-clinic-body">
+          <div class="mft-clinic-name">안정위 대표원장 · 9대 과학 정밀검진</div>
+          <div class="mft-clinic-desc">무방사선 초음파·체열(DITI)·자율신경(HRV)·인바디로 확인하고 내 가족처럼 처방합니다.</div>
+        </div>
+      </a>
+      <a href="chuna.html" class="mft-clinic-card">
+        <div class="mft-clinic-thumb">
+          <img src="card_2_chuna.jpg?v=card1" alt="바른 추나 척추교정 클리닉" width="1376" height="768" decoding="async" loading="eager">
+          <span class="mft-clinic-tag">건보 추나 연 20회</span>
+        </div>
+        <div class="mft-clinic-body">
+          <div class="mft-clinic-name">추나 · 척추교정</div>
+          <div class="mft-clinic-desc">허리·목 디스크·골반 틀어짐 수기 추나</div>
+        </div>
+      </a>
+      <a href="growth.html" class="mft-clinic-card">
+        <div class="mft-clinic-thumb">
+          <img src="card_3_growth.jpg?v=card1" alt="소아 청소년 키성장 클리닉" width="1376" height="768" decoding="async" loading="lazy">
+          <span class="mft-clinic-tag">방사선 0 mSv</span>
+        </div>
+        <div class="mft-clinic-body">
+          <div class="mft-clinic-name">소아·청소년 키성장</div>
+          <div class="mft-clinic-desc">무방사선 성장판 초음파·성조숙증</div>
+        </div>
+      </a>
+      <a href="diet-zero.html" class="mft-clinic-card">
+        <div class="mft-clinic-thumb">
+          <img src="card_4_diet.jpg?v=card1" alt="식욕ZERO 대사 다이어트 클리닉" width="1376" height="768" decoding="async" loading="lazy">
+          <span class="mft-clinic-tag">간·혈당 안전점검</span>
+        </div>
+        <div class="mft-clinic-body">
+          <div class="mft-clinic-name">식욕ZERO 다이어트</div>
+          <div class="mft-clinic-desc">내장지방·산후부종 대사 리셋</div>
+        </div>
+      </a>
+      <div class="mft-clinic-card">
+        <a href="hairloss.html" style="text-decoration:none;color:inherit;">
+          <div class="mft-clinic-thumb">
+            <img src="card_5_hairloss.jpg?v=pov12" alt="4대 유형 탈모 모근재생 클리닉" width="1376" height="768" decoding="async" loading="lazy">
+            <span class="mft-clinic-tag">200배 두피현미경</span>
+          </div>
+        </a>
+        <div class="mft-clinic-body">
+          <a href="hairloss.html" style="text-decoration:none;color:inherit;"><div class="mft-clinic-name">4대 유형 탈모 · 두피열</div></a>
+          <div class="mft-hair-chips">
+            <a class="mft-hair-chip" href="hairloss-male.html">남성</a>
+            <a class="mft-hair-chip" href="hairloss-alopecia.html">원형</a>
+            <a class="mft-hair-chip" href="hairloss-female.html">여성</a>
+            <a class="mft-hair-chip" href="hairloss-seborrheic.html">지루성</a>
+          </div>
+        </div>
+      </div>
+      <a href="gongjindan.html" class="mft-clinic-card">
+        <div class="mft-clinic-thumb">
+          <img src="card_6_gongjindan.jpg?v=card1" alt="식약처 CITES 정품 사향 황제공진단" width="1376" height="768" decoding="async" loading="lazy">
+          <span class="mft-clinic-tag">CITES 정품 사향</span>
+        </div>
+        <div class="mft-clinic-body">
+          <div class="mft-clinic-name">정품 사향 황제공진단</div>
+          <div class="mft-clinic-desc">원내 직접 제환·만성피로 기력 보강</div>
+        </div>
+      </a>
+      <a href="prostate.html" class="mft-clinic-card">
+        <div class="mft-clinic-thumb">
+          <img src="card_7_prostate.jpg?v=card1" alt="만성 전립선 야간뇨 클리닉" width="1376" height="768" decoding="async" loading="lazy">
+          <span class="mft-clinic-tag">1:1 프라이빗</span>
+        </div>
+        <div class="mft-clinic-body">
+          <div class="mft-clinic-name">전립선 · 야간뇨</div>
+          <div class="mft-clinic-desc">야간뇨·잔뇨감·골반 순환 비수술 케어</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="mft-section-head">
+      <div>
+        <span class="mft-section-eyebrow">SPECIALTY 11 CLINICS</span>
+        <h3 class="mft-section-title">11대 특화 클리닉 · 3D 건강정보</h3>
+      </div>
+    </div>
+    <div class="mft-spec11-grid">
+      <a href="infertility.html" class="mft-spec11-link"><div><strong>난임 · 착상</strong><span>자궁 온기·부부 맞춤</span></div><span>→</span></a>
+      <a href="cold-hands-feet.html" class="mft-spec11-link"><div><strong>수족냉증</strong><span>상열하한·말초혈류</span></div><span>→</span></a>
+      <a href="traffic-accident.html" class="mft-spec11-link"><div><strong>교통사고 후유증</strong><span>자보 본인부담금 0원 기준</span></div><span>→</span></a>
+      <a href="headache-dizziness.html" class="mft-spec11-link"><div><strong>두통 · 어지럼증</strong><span>경추 혈류·자율신경</span></div><span>→</span></a>
+      <a href="chuna-yakchim.html" class="mft-spec11-link"><div><strong>추나 · 약침</strong><span>정렬×심부 염증</span></div><span>→</span></a>
+      <a href="ultrasound-yakchim.html" class="mft-spec11-link"><div><strong>초음파 약침</strong><span>어깨·힘줄 정밀 타겟</span></div><span>→</span></a>
+      <a href="knee-joint.html" class="mft-spec11-link"><div><strong>무릎 관절 · 연골</strong><span>계단 통증·비수술 감압</span></div><span>→</span></a>
+      <a href="gastritis-reflux.html" class="mft-spec11-link"><div><strong>위염 · 역류성식도염</strong><span>속쓰림·담적·목 이물감</span></div><span>→</span></a>
+      <a href="rhinitis.html" class="mft-spec11-link"><div><strong>비염 · 코막힘</strong><span>비강 내시경·점막 면역</span></div><span>→</span></a>
+      <a href="tmj-asymmetry.html" class="mft-spec11-link"><div><strong>턱관절 · 안면비대칭</strong><span>턱 소리·경추 대칭</span></div><span>→</span></a>
+      <a href="hifu-lifting.html" class="mft-spec11-link"><div><strong>하이푸 리프팅</strong><span>비절개 근막 탄력</span></div><span>→</span></a>
+      <a href="body-explorer.html" class="mft-spec11-link"><div><strong>🧬 3D 인체 건강글</strong><span>부위별 Q&amp;A 상담</span></div><span>→</span></a>
+    </div>
+
+    <div class="mft-trust-footer">
+      <strong>📍 대전광역시 대덕구 비래동로7번길 1, 2층</strong> (경부고속도로 대전IC 3분 · 무료주차)<br>
+      <strong>🕒 진료시간:</strong> 평일 09:00~19:00 (점심 13:00~14:00) · 토·공휴일 09:00~14:00 (점심 없이 진료 · 일요일 휴진)
+      <div class="mft-trust-links">
+        <a href="location.html" class="mft-trust-link">🗺️ 오시는길 · 비급여 안내</a>
+        <a href="https://m.place.naver.com/hospital/70885113/review/visitor" target="_blank" rel="noopener noreferrer" class="mft-trust-link">⭐ 네이버 방문자 리뷰 ↗</a>
+      </div>
+      <div class="mft-legal-mini">
+        바른한의원 대전본점 · 대표원장: 안정위 · 사업자등록번호: 211-91-10479 · 대표전화: <a href="tel:01056311275" style="color:#2D5A43;font-weight:800;text-decoration:underline;">010-5631-1275</a>
+      </div>
+    </div>
+  </section>
+
+  <button type="button" id="btn-exit-mobile-story" aria-label="진료 안내 화면으로 돌아가기">← 진료 안내로 돌아가기</button>
 
   <!-- ========================================================================
        SK TELECOM (sktelecom.com) INTRO CARD STACK -> BENTO SPREAD SHOWCASE
@@ -2972,7 +3653,7 @@
     </div>
     <div class="bareun-home-legal-strip" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:4px;font-size:10.5px;color:rgba(245,241,232,0.82);text-shadow:0 1px 4px rgba(0,0,0,0.85);letter-spacing:-0.01em;">
       <span>상호명: <strong>바른한의원 대전본점</strong> · 대표원장: 안정위 · 사업자등록번호: <strong>211-91-10479</strong></span>
-      <span>소재지: 대전광역시 대덕구 비래동로7번길 1, 2층 (비래동) · 대표전화: 010-5631-1275</span>
+      <span>소재지: 대전광역시 대덕구 비래동로7번길 1, 2층 (비래동) · 대표전화: <a href="tel:01056311275" style="color:inherit;text-decoration:underline;">010-5631-1275</a></span>
     </div>
   </footer>
 
@@ -2982,64 +3663,89 @@
   <aside class="reserve-drawer-overlay" id="reserve-drawer-overlay" aria-hidden="true">
     <div class="reserve-drawer-panel" onclick="event.stopPropagation()">
       <div class="drawer-top-row">
-        <span class="drawer-top-title">바른한의원 대전본점 · 아빠 한의사 1:1 진료 예약</span>
+        <span class="drawer-top-title">바른한의원 대전본점 · 3초 빠른 예약·상담</span>
         <button type="button" class="drawer-close-btn" id="btn-close-reserve">닫기 ✕</button>
       </div>
-      <p style="font-size: 13px; color: var(--brand-brown-soft); line-height: 1.6; font-weight: 600;">
-        👨‍👧‍👦 <strong>아빠 한의사의 약속:</strong> 내 가족에게 직접 처방하고 시술한 안전한 치료만 시행하며, 모든 환자를 내 가족처럼 진료합니다.
+      <div class="drawer-concierge-badge">대전 비래동 · 안정위 대표원장 1:1 진료 · 토·공휴일 14시</div>
+      <p style="margin:0; font-size: 13px; color: var(--brand-brown-soft); line-height: 1.55; font-weight: 600; word-break: keep-all;">
+        👨‍👧‍👦 <strong>3초 부담 0 선택형 컨시어지:</strong> 편하신 채널 하나만 바로 눌러보세요. 전화·카톡·네이버 모두 원장실로 즉시 연결됩니다.
       </p>
-      <form id="quick-reserve-form" style="display:flex; flex-direction:column; gap:14px;">
-        <div class="drawer-form-group">
-          <label>진료 분야 선택</label>
-          <select id="reserve-program">
-            <optgroup label="핵심 대표 클리닉">
-              <option value="난임·착상·임신준비 클리닉">01. 난임·불임 착상 한약 클리닉</option>
-              <option value="소아 감기·면역강화 클리닉">02. 소아 감기·면역강화 클리닉</option>
-              <option value="소아·청소년 키성장 클리닉">03. 소아·청소년 키성장 클리닉</option>
-              <option value="성인 비만·다이어트 클리닉">04. 성인 비만·체형 슬리밍 클리닉</option>
-              <option value="30대 탈모·모근재생 클리닉">05. 30대 탈모·두피청열 클리닉</option>
-              <option value="추나 척추·전신통증 클리닉">06. 척추·목·어깨·팔·허리·다리·발 추나 클리닉</option>
-              <option value="황제공진단·기력보강 클리닉">07. 특허 24K 황제공진단·기력보강 클리닉</option>
-              <option value="전립선·배뇨·남성활력 클리닉">08. 전립선·야간뇨·남성활력 클리닉</option>
-            </optgroup>
-            <optgroup label="11대 특화 클리닉">
-              <option value="바른 난임·착상 클리닉">특화 01. 난임 · 착상 클리닉</option>
-              <option value="바른 수족냉증 클리닉">특화 02. 수족냉증 클리닉</option>
-              <option value="바른 교통사고 후유증 클리닉">특화 03. 교통사고 후유증 클리닉</option>
-              <option value="바른 두통·어지럼증 클리닉">특화 04. 두통 · 어지럼증 클리닉</option>
-              <option value="바른 추나·약침 클리닉">특화 05. 추나 · 약침 클리닉</option>
-              <option value="바른 초음파 약침 클리닉">특화 06. 초음파 약침 클리닉</option>
-              <option value="바른 무릎 관절·연골 클리닉">특화 07. 무릎 관절 · 연골 클리닉</option>
-              <option value="바른 위염·역류성식도염 클리닉">특화 08. 위염 · 역류성식도염 클리닉</option>
-              <option value="바른 비염·코막힘 클리닉">특화 09. 비염 · 코막힘 클리닉</option>
-              <option value="바른 턱관절·안면비대칭 클리닉">특화 10. 턱관절 · 안면비대칭 클리닉</option>
-              <option value="바른 얼굴 하이푸 리프팅 클리닉">특화 11. 얼굴 하이푸 리프팅 미용 클리닉</option>
-            </optgroup>
-          </select>
+
+      <div class="drawer-concierge-stack">
+        <a class="drawer-cta-primary is-naver" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer">
+          <span>
+            📅 네이버로 빈 시간 보고 10초 예약
+            <span class="drawer-cta-sublabel">실시간 예약 가능 시간 즉시 확인 · 초진/재진 바로 확정</span>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="drawer-cta-primary is-kakao" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer">
+          <span>
+            💬 이름 없이 카톡 1줄 물어보기
+            <span class="drawer-cta-sublabel">비용·진료시간·증상 가볍게 질문하기 (1:1 비공개 채팅)</span>
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <div class="drawer-direct-tel-row">
+          <a class="drawer-cta-tel" href="tel:01056311275">📞 원장실 직통 (010-5631-1275)</a>
+          <a class="drawer-cta-sms" href="sms:01056311275">✉️ 문자 상담</a>
         </div>
-        <div class="drawer-form-group">
-          <label>성함</label>
-          <input type="text" id="reserve-name" required placeholder="예약자 성함을 입력해 주세요">
-        </div>
-        <div class="drawer-form-group">
-          <label>연락처</label>
-          <input type="tel" id="reserve-phone" required placeholder="010-0000-0000">
-        </div>
-        <div class="drawer-form-group">
-          <label>상담 희망 내용</label>
-          <textarea id="reserve-memo" rows="3" placeholder="증상이나 희망하시는 상담 시간대를 남겨주세요"></textarea>
-        </div>
-        <p style="margin:0;font-size:12px;line-height:1.45;color:var(--brand-green);background:var(--brand-green-tint);border:1px solid rgba(45,90,67,0.3);padding:8px 10px;border-radius:10px;font-weight:700;word-break:keep-all;">
-          💡 신청하기를 누르시면 작성하신 예약 내용이 자동 복사되며 <strong>바른한의원 카카오톡 채널 채팅창으로 즉시 자동 연결</strong>됩니다. (열린 채팅창에 붙여넣기만 해주세요)
-        </p>
-        <button type="submit" class="drawer-submit-btn">💬 예약 신청하기 (카카오 채널 자동 연결)</button>
-      </form>
-      <div class="drawer-quick-links">
-        <a href="https://naver.me/5U1ELn8L" target="_blank" rel="noreferrer" style="grid-column: span 2;">📍 네이버 플레이스 빠른 예약 ↗</a>
       </div>
-      <div class="bareun-drawer-legal-info" style="margin-top:8px;padding-top:12px;border-top:1px solid rgba(94,71,54,0.18);font-size:11px;line-height:1.55;color:var(--brand-brown-soft);word-break:keep-all;">
+
+      <details class="drawer-callback-details" id="drawer-callback-details">
+        <summary>
+          <span>📝 간편 콜백 남기기 (전화·카톡이 어려우실 때)</span>
+          <span class="drawer-callback-chevron">열기 ▾</span>
+        </summary>
+        <form id="quick-reserve-form" data-api="/wp-json/bareun/v1/qna" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="drawer-form-group">
+            <label for="reserve-program">진료 분야 선택</label>
+            <select id="reserve-program">
+              <optgroup label="핵심 대표 클리닉">
+                <option value="난임·착상·임신준비 클리닉">01. 난임·불임 착상 한약 클리닉</option>
+                <option value="소아 감기·면역강화 클리닉">02. 소아 감기·면역강화 클리닉</option>
+                <option value="소아·청소년 키성장 클리닉">03. 소아·청소년 키성장 클리닉</option>
+                <option value="성인 비만·다이어트 클리닉">04. 성인 비만·체형 슬리밍 클리닉</option>
+                <option value="30대 탈모·모근재생 클리닉">05. 30대 탈모·두피청열 클리닉</option>
+                <option value="추나 척추·전신통증 클리닉">06. 척추·목·어깨·팔·허리·다리·발 추나 클리닉</option>
+                <option value="식약처 CITES 정품 사향 황제공진단">07. 식약처 CITES 정품 사향 황제공진단 클리닉</option>
+                <option value="전립선·배뇨·남성활력 클리닉">08. 전립선·야간뇨·남성활력 클리닉</option>
+              </optgroup>
+              <optgroup label="11대 특화 클리닉">
+                <option value="바른 난임·착상 클리닉">특화 01. 난임 · 착상 클리닉</option>
+                <option value="바른 수족냉증 클리닉">특화 02. 수족냉증 클리닉</option>
+                <option value="바른 교통사고 후유증 클리닉">특화 03. 교통사고 후유증 클리닉</option>
+                <option value="바른 두통·어지럼증 클리닉">특화 04. 두통 · 어지럼증 클리닉</option>
+                <option value="바른 추나·약침 클리닉">특화 05. 추나 · 약침 클리닉</option>
+                <option value="바른 초음파 약침 클리닉">특화 06. 초음파 약침 클리닉</option>
+                <option value="바른 무릎 관절·연골 클리닉">특화 07. 무릎 관절 · 연골 클리닉</option>
+                <option value="바른 위염·역류성식도염 클리닉">특화 08. 위염 · 역류성식도염 클리닉</option>
+                <option value="바른 비염·코막힘 클리닉">특화 09. 비염 · 코막힘 클리닉</option>
+                <option value="바른 턱관절·안면비대칭 클리닉">특화 10. 턱관절 · 안면비대칭 클리닉</option>
+                <option value="바른 얼굴 하이푸 리프팅 클리닉">특화 11. 얼굴 하이푸 리프팅 미용 클리닉</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="drawer-form-group">
+            <label for="reserve-name">성함 (또는 닉네임)</label>
+            <input type="text" id="reserve-name" required placeholder="성함을 입력해 주세요">
+          </div>
+          <div class="drawer-form-group">
+            <label for="reserve-phone">연락처 (회신받으실 번호)</label>
+            <input type="tel" id="reserve-phone" required inputmode="tel" placeholder="010-0000-0000">
+          </div>
+          <div class="drawer-form-group">
+            <label for="reserve-memo">간단한 증상 · 희망 시간대 (선택)</label>
+            <textarea id="reserve-memo" rows="2" placeholder="예: 평일 오후 상담 희망 / 야간뇨 문의"></textarea>
+          </div>
+          <button type="submit" class="drawer-submit-btn" id="btn-submit-quick-reserve">✅ 원장실에 비밀 콜백 접수하기</button>
+        </form>
+        <div id="quick-reserve-status" role="status" aria-live="polite"></div>
+      </details>
+
+      <div class="bareun-drawer-legal-info" style="margin-top:auto;padding-top:12px;border-top:1px solid rgba(94,71,54,0.18);font-size:11px;line-height:1.55;color:var(--brand-brown-soft);word-break:keep-all;">
         <strong>바른한의원 대전본점</strong> · 대표원장: 안정위 · 사업자등록번호: <strong>211-91-10479</strong><br>
-        소재지: 대전광역시 대덕구 비래동로7번길 1, 2층 (비래동) · 대표전화: 010-5631-1275
+        소재지: 대전광역시 대덕구 비래동로7번길 1, 2층 (대전IC 3분 · 무료주차) · 대표전화: <a href="tel:01056311275" style="color:var(--brand-green);font-weight:800;text-decoration:underline;">010-5631-1275</a>
       </div>
     </div>
   </aside>
@@ -4732,6 +5438,10 @@
         });
       }
 
+      function isMobileFastTrackMode() {
+        return window.innerWidth <= 900 && !document.body.classList.contains('mobile-story-mode');
+      }
+
       function finishDaddyIntro(immediate) {
         if (isDaddyIntroFinished) return;
         isDaddyIntroFinished = true;
@@ -4745,6 +5455,10 @@
             if (daddyIntroStageEl) daddyIntroStageEl.classList.add('hidden');
           }, 960);
         }
+      }
+
+      if (window.innerWidth <= 900) {
+        finishDaddyIntro(true);
       }
 
       if (btnEnterMainStoryEl) {
@@ -4855,10 +5569,18 @@
             sktCardFlipController.activate();
           }
         } else if (params.has('frame')) {
+          if (window.innerWidth <= 900) {
+            document.documentElement.classList.add('is-mobile-story-mode');
+            document.body.classList.add('mobile-story-mode');
+          }
           finishDaddyIntro(true);
           const f = parseInt(params.get('frame'), 10);
           if (!isNaN(f)) scrollToNormalized(frameFloatToFullNorm(f), true);
         } else if (params.has('chapter')) {
+          if (window.innerWidth <= 900) {
+            document.documentElement.classList.add('is-mobile-story-mode');
+            document.body.classList.add('mobile-story-mode');
+          }
           finishDaddyIntro(true);
           const c = parseInt(params.get('chapter'), 10);
           if (!isNaN(c) && c >= 1 && c <= 8) {
@@ -4894,7 +5616,8 @@
       };
 
       window.addEventListener('wheel', (e) => {
-        if (e.target && e.target.closest && e.target.closest('.reserve-drawer')) return;
+        if (isMobileFastTrackMode()) return;
+        if (e.target && e.target.closest && e.target.closest('.reserve-drawer-overlay, .reserve-drawer-panel')) return;
         const finaleEl = document.getElementById('skt-finale-stage');
         if (finaleEl && finaleEl.classList.contains('active') && finaleEl.classList.contains('phase-ready')) {
           if (e.deltaY > 0 || finaleEl.scrollTop > 2) return;
@@ -4923,6 +5646,7 @@
 
       function isIgnoredStoryTapTarget(target) {
         if (!target || !target.closest) return false;
+        if (target.closest('#mobile-fasttrack-home, #btn-exit-mobile-story, #btn-enter-mobile-story')) return true;
         if (target.closest('#dialogue-tap-next-pill, #story-dialogue-stage')) return false;
         return Boolean(
           target.closest('.daddy-doc-intro-stage, .hairloss-4type-modal-overlay, .spatial-top-nav, .minimal-bottom-timeline, .skt-finale-stage, .reserve-drawer-overlay, .reserve-drawer-panel, a, button, input, select, textarea')
@@ -4959,8 +5683,9 @@
       }
 
       window.addEventListener('touchstart', (e) => {
+        if (isMobileFastTrackMode()) return;
         if (!e.touches || !e.touches.length) return;
-        if (e.target && e.target.closest && (e.target.closest('.reserve-drawer') || e.target.closest('.skt-finale-stage'))) return;
+        if (e.target && e.target.closest && (e.target.closest('.reserve-drawer-overlay, .reserve-drawer-panel') || e.target.closest('.skt-finale-stage'))) return;
         if (typeof sktCardFlipController !== 'undefined' && sktCardFlipController && sktCardFlipController.isActive()) return;
         isTouchDragging = true;
         touchInertiaVel = 0;
@@ -4976,8 +5701,9 @@
       }, { passive: true });
 
       window.addEventListener('touchmove', (e) => {
+        if (isMobileFastTrackMode()) return;
         if (!isTouchDragging || !e.touches || !e.touches.length) return;
-        if (e.target && e.target.closest && (e.target.closest('.reserve-drawer') || e.target.closest('.skt-finale-stage'))) return;
+        if (e.target && e.target.closest && (e.target.closest('.reserve-drawer-overlay, .reserve-drawer-panel') || e.target.closest('.skt-finale-stage'))) return;
         if (typeof sktCardFlipController !== 'undefined' && sktCardFlipController && sktCardFlipController.isActive()) return;
         const now = performance.now();
         const curY = e.touches[0].clientY;
@@ -5011,6 +5737,10 @@
       }, { passive: true });
 
       const endTouchHandler = (e) => {
+        if (isMobileFastTrackMode()) {
+          isTouchDragging = false;
+          return;
+        }
         const wasDragging = isTouchDragging;
         isTouchDragging = false;
         const now = performance.now();
@@ -5031,6 +5761,7 @@
       }, { passive: true });
 
       window.addEventListener('click', (e) => {
+        if (isMobileFastTrackMode()) return;
         if (Math.hypot(e.clientX - mouseDownX, e.clientY - mouseDownY) > 14) return;
         if (isIgnoredStoryTapTarget(e.target)) return;
         advanceMainStoryOnTap();
@@ -5077,57 +5808,202 @@
       const btnOpenReserve = document.getElementById('btn-open-reserve');
       const btnCloseReserve = document.getElementById('btn-close-reserve');
       const quickReserveForm = document.getElementById('quick-reserve-form');
+      const quickReserveStatus = document.getElementById('quick-reserve-status');
+      const quickReserveSubmitBtn = document.getElementById('btn-submit-quick-reserve');
+      const callbackDetails = document.getElementById('drawer-callback-details');
+
+      function openReserveDrawer() {
+        if (!drawerOverlay) return;
+        drawerOverlay.classList.add('open');
+        drawerOverlay.setAttribute('aria-hidden', 'false');
+      }
+      function closeReserveDrawer() {
+        if (!drawerOverlay) return;
+        drawerOverlay.classList.remove('open');
+        drawerOverlay.setAttribute('aria-hidden', 'true');
+      }
 
       if (btnOpenReserve && drawerOverlay) {
-        btnOpenReserve.addEventListener('click', () => drawerOverlay.classList.add('open'));
+        btnOpenReserve.addEventListener('click', openReserveDrawer);
       }
       if (btnCloseReserve && drawerOverlay) {
-        btnCloseReserve.addEventListener('click', () => drawerOverlay.classList.remove('open'));
+        btnCloseReserve.addEventListener('click', closeReserveDrawer);
       }
       if (drawerOverlay) {
-        drawerOverlay.addEventListener('click', () => drawerOverlay.classList.remove('open'));
+        drawerOverlay.addEventListener('click', closeReserveDrawer);
       }
-      if (quickReserveForm) {
-        quickReserveForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const name = (document.getElementById('reserve-name').value || '').trim();
-          const phone = (document.getElementById('reserve-phone').value || '').trim();
-          const prog = (document.getElementById('reserve-program').value || '').trim();
-          const memo = (document.getElementById('reserve-memo').value || '').trim();
+      if (callbackDetails) {
+        const chev = callbackDetails.querySelector('.drawer-callback-chevron');
+        callbackDetails.addEventListener('toggle', () => {
+          if (chev) chev.textContent = callbackDetails.open ? '접기 ▴' : '열기 ▾';
+        });
+      }
 
-          const kakaoMsg = [
-            '[바른한의원 대전본점 맞춤 진료예약 신청]',
-            '• 희망 진료분야: ' + prog,
-            '• 예약자 성함: ' + name,
-            '• 연락처: ' + phone,
-            '• 상담 희망 내용: ' + (memo || '없음')
-          ].join('\n');
+      const btnEnterMobileStory = document.getElementById('btn-enter-mobile-story');
+      const btnExitMobileStory = document.getElementById('btn-exit-mobile-story');
+      const btnMftOpenReserve = document.getElementById('btn-mft-open-reserve');
+
+      if (btnMftOpenReserve) {
+        btnMftOpenReserve.addEventListener('click', () => {
+          if (callbackDetails) callbackDetails.open = true;
+          openReserveDrawer();
+        });
+      }
+      if (btnEnterMobileStory) {
+        btnEnterMobileStory.addEventListener('click', () => {
+          document.documentElement.classList.add('is-mobile-story-mode');
+          document.body.classList.add('mobile-story-mode');
+          finishDaddyIntro(true);
+          if (typeof sktCardFlipController !== 'undefined' && sktCardFlipController && sktCardFlipController.isActive()) {
+            sktCardFlipController.deactivate();
+          }
+          targetProgress = 0;
+          smoothProgress = 0;
+          lastUserInteract = 0;
+          introClosedAtMs = performance.now();
+          window.scrollTo(0, 0);
+          window.dispatchEvent(new Event('resize'));
+        });
+      }
+      if (btnExitMobileStory) {
+        btnExitMobileStory.addEventListener('click', () => {
+          document.documentElement.classList.remove('is-mobile-story-mode');
+          document.body.classList.remove('mobile-story-mode');
+          isAutoScrollRunning = false;
+          if (typeof sktCardFlipController !== 'undefined' && sktCardFlipController && sktCardFlipController.isActive()) {
+            sktCardFlipController.deactivate();
+          }
+          window.scrollTo(0, 0);
+        });
+      }
+
+      function mapReserveProgramToPartId(progText) {
+        const s = String(progText || '');
+        if (/전립선|배뇨|야간뇨/.test(s)) return 'prostate';
+        if (/무릎|관절|연골/.test(s)) return 'knee';
+        if (/추나|척추|허리|교통사고|디스크/.test(s)) return 'lumbar';
+        if (/목|경추|턱관절|두통|어지럼|안면비대칭/.test(s)) return 'cervical';
+        if (/위염|역류|소화|담적/.test(s)) return 'digest';
+        if (/비만|다이어트|감량/.test(s)) return 'gut';
+        if (/공진단|기력|피로|수족냉증/.test(s)) return 'gongjindan';
+        if (/난임|착상|자궁/.test(s)) return 'uterus';
+        if (/성장|소아|비염/.test(s)) return 'growth';
+        if (/탈모|두피/.test(s)) return 'hairloss';
+        if (/하이푸|리프팅/.test(s)) return 'hifu';
+        return 'lumbar';
+      }
+
+      if (quickReserveForm) {
+        quickReserveForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById('reserve-name');
+          const phoneInput = document.getElementById('reserve-phone');
+          const progInput = document.getElementById('reserve-program');
+          const memoInput = document.getElementById('reserve-memo');
+
+          const name = (nameInput ? nameInput.value : '').trim();
+          const phone = (phoneInput ? phoneInput.value : '').trim();
+          const prog = (progInput ? progInput.value : '').trim() || '일반 진료 상담';
+          const memo = (memoInput ? memoInput.value : '').trim();
+
+          if (!name) {
+            if (quickReserveStatus) {
+              quickReserveStatus.style.display = '';
+              quickReserveStatus.className = 'is-error';
+              quickReserveStatus.textContent = '⚠️ 성함(또는 닉네임)을 입력해 주세요.';
+            }
+            if (nameInput) nameInput.focus();
+            return;
+          }
+          if (!phone || phone.replace(/\D/g, '').length < 8) {
+            if (quickReserveStatus) {
+              quickReserveStatus.style.display = '';
+              quickReserveStatus.className = 'is-error';
+              quickReserveStatus.textContent = '⚠️ 회신받으실 연락처를 정확히 입력해 주세요.';
+            }
+            if (phoneInput) phoneInput.focus();
+            return;
+          }
+
+          const digits = phone.replace(/\D/g, '');
+          const secretPassword = digits.length >= 4 ? digits.slice(-4) : '0000';
+          const apiUrl = quickReserveForm.getAttribute('data-api') || '/wp-json/bareun/v1/qna';
+
+          if (quickReserveSubmitBtn) {
+            quickReserveSubmitBtn.disabled = true;
+            quickReserveSubmitBtn.textContent = '원장실에 안전하게 접수 중...';
+          }
+          if (quickReserveStatus) {
+            quickReserveStatus.style.display = '';
+            quickReserveStatus.className = '';
+          }
 
           try {
-            const ta = document.createElement('textarea');
-            ta.value = kakaoMsg;
-            ta.setAttribute('readonly', '');
-            ta.style.position = 'fixed';
-            ta.style.top = '-9999px';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            ta.setSelectionRange(0, kakaoMsg.length);
-            document.execCommand('copy');
-            document.body.removeChild(ta);
-          } catch (_) {}
-          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-            navigator.clipboard.writeText(kakaoMsg).catch(function () {});
-          }
+            const res = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify({
+                partId: mapReserveProgramToPartId(prog),
+                name: name,
+                phone: phone,
+                isSecret: true,
+                secretPassword: secretPassword,
+                title: '[빠른예약/상담] ' + prog + ' — ' + name,
+                content: [
+                  '• 희망 진료분야: ' + prog,
+                  '• 성함: ' + name,
+                  '• 연락처: ' + phone,
+                  '• 상담 메모: ' + (memo || '빠른 콜백 요청'),
+                  '• 접수 경로: 홈페이지 빠른예약 드로어 (' + (window.location.pathname || '/') + ')'
+                ].join('\n')
+              })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data || !data.ok) {
+              throw new Error((data && data.message) || ('서버 응답 오류 (HTTP ' + res.status + ')'));
+            }
 
-          const kakaoChatUrl = 'https://pf.kakao.com/_ykxcLK/chat';
-          const win = window.open(kakaoChatUrl, '_blank', 'noopener,noreferrer');
-          alert(`[작성하신 예약 내용이 자동 복사되었습니다!]\n\n열리는 바른한의원 카카오톡 채널 상담창에 붙여넣기(Ctrl+V 또는 길게 눌러 붙여넣기) 후 전송해 주시면 대표원장실 전담 상담이 즉시 시작됩니다.\n\n--- 복사된 예약 내용 ---\n${kakaoMsg}`);
-          if (!win) {
-            window.location.href = kakaoChatUrl;
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'quick_reserve_submit', {
+                event_category: 'bareun_conversion',
+                event_label: prog
+              });
+            }
+
+            quickReserveForm.style.display = 'none';
+            quickReserveForm.reset();
+            if (quickReserveStatus) {
+              quickReserveStatus.style.display = '';
+              quickReserveStatus.className = 'is-success';
+              quickReserveStatus.innerHTML =
+                '<strong>✅ 비밀 접수 완료! (접수번호 #' + String(data.id || '') + ')</strong><br>' +
+                '원장실에서 확인 후 빠르게 연락드리겠습니다. (열람용 비밀번호: 연락처 뒤 4자리)<br>' +
+                '<div class="drawer-status-actions">' +
+                  '<a class="drawer-status-btn is-kakao" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer">💬 카톡 바로가기</a>' +
+                  '<a class="drawer-status-btn is-naver" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer">📅 네이버 예약</a>' +
+                  '<button type="button" class="drawer-status-btn" id="btn-reset-quick-reserve">다시 작성</button>' +
+                '</div>';
+              const resetBtn = document.getElementById('btn-reset-quick-reserve');
+              if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                  quickReserveForm.style.display = 'flex';
+                  quickReserveStatus.style.display = '';
+                  quickReserveStatus.className = '';
+                });
+              }
+            }
+          } catch (err) {
+            if (quickReserveStatus) {
+              quickReserveStatus.style.display = '';
+              quickReserveStatus.className = 'is-error';
+              quickReserveStatus.textContent = '⚠️ 접수 중 오류가 발생했습니다: ' + (err && err.message ? err.message : '잠시 후 다시 시도하시거나 010-5631-1275로 전화 주세요.');
+            }
+          } finally {
+            if (quickReserveSubmitBtn) {
+              quickReserveSubmitBtn.disabled = false;
+              quickReserveSubmitBtn.textContent = '✅ 원장실에 비밀 콜백 접수하기';
+            }
           }
-          drawerOverlay.classList.remove('open');
-          quickReserveForm.reset();
         });
       }
 
@@ -5469,6 +6345,10 @@
         requestAnimationFrame(animate);
         const dt = Math.min(0.05, (now - lastTime) / 1000);
         lastTime = now;
+        if (isMobileFastTrackMode()) {
+          isAutoScrollRunning = false;
+          return;
+        }
         const timeSec = now * 0.001;
 
         // 1) Cinematic "아빠 한의사를 찾는 환자 스토리 공개" Opening Slogan Progress & Auto-Transition

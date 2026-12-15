@@ -57,8 +57,8 @@ function syncClinicTemplateConfigJs(info) {
     greetingBody: info.greetingBody || '바른한의원 대전본점을 찾아주셔서 진심으로 감사합니다. 통증과 불편함 너머의 일상까지 깊이 경청하며, 제 가족과 아이에게 직접 처방·시술하는 검증된 치료만으로 한 분 한 분 정성껏 진료하겠습니다.',
     greetingSign: info.greetingSign || '바른한의원 대전본점 대표원장 안정위 배상',
     phone: info.phone || '010-5631-1275',
-    kakaoUrl: info.kakaoUrl || 'https://pf.kakao.com/_ykxcLK',
-    naverBookingUrl: info.naverBookingUrl || 'https://naver.me/5U1ELn8L',
+    kakaoUrl: info.kakaoUrl || 'https://pf.kakao.com/_ykxcLK/chat',
+    naverBookingUrl: info.naverBookingUrl || 'https://m.place.naver.com/hospital/70885113/booking',
     address: info.address || '대전광역시 대덕구 비래동로7번길 1, 2층 (비래동, 바른한의원 대전본점)',
     shortAddress: info.shortAddress || '대전 대덕구 비래동로7번길 1, 2층',
     postalCode: info.postalCode || '34417',
@@ -123,8 +123,8 @@ function buildLocationHtml(info) {
   const coordText = `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`;
   const phone = info.phone || '010-5631-1275';
   const telHref = 'tel:' + phone.replace(/[^0-9+]/g, '');
-  const kakaoUrl = info.kakaoUrl || 'https://pf.kakao.com/_ykxcLK';
-  const naverBookingUrl = info.naverBookingUrl || 'https://naver.me/5U1ELn8L';
+  const kakaoUrl = info.kakaoUrl || 'https://pf.kakao.com/_ykxcLK/chat';
+  const naverBookingUrl = info.naverBookingUrl || 'https://m.place.naver.com/hospital/70885113/booking';
   const hours = Array.isArray(info.hours) ? info.hours : [];
   const fees = Array.isArray(info.nonCoveredFees) ? info.nonCoveredFees : [];
   const regionalGroups = Array.isArray(info.regionalDirections) ? info.regionalDirections : [];

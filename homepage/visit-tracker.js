@@ -113,8 +113,8 @@
     greetingBody: '바른한의원 대전본점을 찾아주셔서 진심으로 감사합니다. 통증과 불편함 너머의 일상까지 깊이 경청하며, 제 가족과 아이에게 직접 처방·시술하는 검증된 치료만으로 한 분 한 분 정성껏 진료하겠습니다.',
     greetingSign: '바른한의원 대전본점 대표원장 안정위 배상',
     phone: '010-5631-1275',
-    kakaoUrl: 'https://pf.kakao.com/_ykxcLK',
-    naverBookingUrl: 'https://naver.me/5U1ELn8L',
+    kakaoUrl: 'https://pf.kakao.com/_ykxcLK/chat',
+    naverBookingUrl: 'https://m.place.naver.com/hospital/70885113/booking',
     address: '대전광역시 대덕구 비래동로7번길 1, 2층 (비래동, 바른한의원 대전본점)',
     shortAddress: '대전 대덕구 비래동로7번길 1, 2층',
     postalCode: '34417',
@@ -294,7 +294,7 @@
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
 
     if (provider === 'naver') {
-      const webUrl = 'https://map.naver.com/p/search/' + encName;
+      const webUrl = 'https://map.naver.com/p/entry/place/70885113';
       if (isMobile) {
         const appUrl = 'nmap://route/car?dlat=' + lat + '&dlng=' + lng + '&dname=' + encName + '&appname=com.bareunhaniwon.web';
         const startedAt = Date.now();
@@ -364,20 +364,7 @@
     }
   };
 
-  window.handleBareunMobileKakaoReserve = function (ev) {
-    if (typeof window.openConsultModal === 'function') {
-      if (ev) ev.preventDefault();
-      window.openConsultModal();
-      return false;
-    }
-    const reserveTrigger = document.getElementById('btn-open-reserve');
-    if (reserveTrigger) {
-      if (ev) ev.preventDefault();
-      reserveTrigger.click();
-      return false;
-    }
-    return true;
-  };
+  window.handleBareunMobileKakaoReserve = function () { return true; };
 
   function injectAnalyticsStyles() {
     if (document.getElementById('bareun-visit-analytics-styles')) return;
@@ -617,7 +604,7 @@
           bottom: 72px;
         }
         body.is-home-3d #bareun-floating-visit-dock {
-          bottom: 58px;
+          bottom: 68px;
         }
       }
       @media (max-width: 520px) {
@@ -645,8 +632,10 @@
       }
 
       /* MOBILE STICKY 3-BUTTON QUICK BAR (전화 / 카톡 / 네이버예약 ONLY — ZERO TALKTALK) */
-      #bareun-mobile-quick-bar {
-        display: none;
+      @media (min-width: 901px) {
+        #bareun-mobile-quick-bar[aria-label] {
+          display: none;
+        }
       }
       @media (max-width: 900px) {
         #bareun-mobile-quick-bar {
@@ -1390,8 +1379,8 @@
       const naverA = mobBar.querySelector('.bmqb-naver');
       const cleanTel = 'tel:' + String(clinicInfo.phone || '010-5631-1275').replace(/[^0-9+]/g, '');
       if (telA) telA.setAttribute('href', cleanTel);
-      if (kakaoA) kakaoA.setAttribute('href', clinicInfo.kakaoUrl || 'https://pf.kakao.com/_ykxcLK');
-      if (naverA) naverA.setAttribute('href', clinicInfo.naverBookingUrl || 'https://naver.me/5U1ELn8L');
+      if (kakaoA) kakaoA.setAttribute('href', clinicInfo.kakaoUrl || 'https://pf.kakao.com/_ykxcLK/chat');
+      if (naverA) naverA.setAttribute('href', clinicInfo.naverBookingUrl || 'https://m.place.naver.com/hospital/70885113/booking');
     }
 
     // Global Holiday Notice Strip (when temporary holiday notice is enabled by Master in Studio)
@@ -1498,25 +1487,15 @@
     }
 
     // 4) Mobile Sticky 3-Button Quick Reservation Bar (전화 / 카톡 / 네이버예약 ONLY — ZERO TalkTalk)
-    // NOTE: 메인 스토리보드 화면(.spatial-viewport, .story-dialogue-stage, #skt-bento-grid 등)에서는 이미지 전환 화면을 가리지 않도록 완전 제외!
-    const isMainStoryboard = !!(
-      document.querySelector('.spatial-viewport') ||
-      document.querySelector('.story-dialogue-stage') ||
-      document.querySelector('#skt-bento-grid') ||
-      document.body.classList.contains('spatial-story-page') ||
-      window.location.pathname.endsWith('story-3d.html') ||
-      window.location.pathname.endsWith('index.html') ||
-      (window.location.pathname === '/' && !document.querySelector('.bareun-detail-content-wrap'))
-    );
-    if (!isMainStoryboard && !document.getElementById('bareun-mobile-quick-bar')) {
+    if (!document.getElementById('bareun-mobile-quick-bar')) {
       const cleanTel = 'tel:' + String(clinicInfo.phone || '010-5631-1275').replace(/[^0-9+]/g, '');
       const bar = document.createElement('nav');
       bar.id = 'bareun-mobile-quick-bar';
       bar.setAttribute('aria-label', '모바일 빠른 상담 및 예약 바');
       bar.innerHTML =
         '<a class="bmqb-btn bmqb-tel" href="' + escHtml(cleanTel) + '">📞 전화상담</a>' +
-        '<a class="bmqb-btn bmqb-kakao" href="' + escHtml(clinicInfo.kakaoUrl || 'https://pf.kakao.com/_ykxcLK') + '" target="_blank" rel="noopener noreferrer" onclick="return window.handleBareunMobileKakaoReserve(event)">💬 카톡예약</a>' +
-        '<a class="bmqb-btn bmqb-naver" href="' + escHtml(clinicInfo.naverBookingUrl || 'https://naver.me/5U1ELn8L') + '" target="_blank" rel="noopener noreferrer">📍 네이버예약</a>';
+        '<a class="bmqb-btn bmqb-kakao" href="' + escHtml(clinicInfo.kakaoUrl || 'https://pf.kakao.com/_ykxcLK/chat') + '" target="_blank" rel="noopener noreferrer">💬 카톡예약</a>' +
+        '<a class="bmqb-btn bmqb-naver" href="' + escHtml(clinicInfo.naverBookingUrl || 'https://m.place.naver.com/hospital/70885113/booking') + '" target="_blank" rel="noopener noreferrer">📍 네이버예약</a>';
       document.body.appendChild(bar);
     }
 
@@ -1684,8 +1663,8 @@
           /* Strictly 3 Approved Reservation Buttons ONLY (Zero Naver TalkTalk) */
           '<div class="bloc-3ch-row">' +
             '<a href="' + escHtml(cleanTel) + '" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;border-radius:14px;background:#171614;color:#FFFFFF;font-weight:900;font-size:13.5px;text-decoration:none;">📞 전화상담 (' + escHtml(phone) + ')</a>' +
-            '<a href="' + escHtml(clinicInfo.kakaoUrl || 'https://pf.kakao.com/_ykxcLK') + '" target="_blank" rel="noopener noreferrer" onclick="return window.handleBareunMobileKakaoReserve(event)" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;border-radius:14px;background:#FEE500;color:#191919;font-weight:900;font-size:13.5px;text-decoration:none;">💬 카카오톡 상담·예약</a>' +
-            '<a href="' + escHtml(clinicInfo.naverBookingUrl || 'https://naver.me/5U1ELn8L') + '" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;border-radius:14px;background:#03C75A;color:#FFFFFF;font-weight:900;font-size:13.5px;text-decoration:none;">📍 네이버 예약 바로가기</a>' +
+            '<a href="' + escHtml(clinicInfo.kakaoUrl || 'https://pf.kakao.com/_ykxcLK/chat') + '" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;border-radius:14px;background:#FEE500;color:#191919;font-weight:900;font-size:13.5px;text-decoration:none;">💬 카카오톡 상담·예약</a>' +
+            '<a href="' + escHtml(clinicInfo.naverBookingUrl || 'https://m.place.naver.com/hospital/70885113/booking') + '" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:13px;border-radius:14px;background:#03C75A;color:#FFFFFF;font-weight:900;font-size:13.5px;text-decoration:none;">📍 네이버 예약 바로가기</a>' +
           '</div>' +
         '</div>'
       );
@@ -1796,7 +1775,7 @@
         trackBareunConversionEvent('tel_click');
       } else if (href.includes('pf.kakao.com') || onclickAttr.includes('handleBareunMobileKakaoReserve')) {
         trackBareunConversionEvent('kakao_click');
-      } else if (href.includes('naver.me') || href.includes('booking.naver.com')) {
+      } else if (href.includes('m.place.naver.com/hospital/70885113/booking') || href.includes('naver.me') || href.includes('booking.naver.com')) {
         trackBareunConversionEvent('naver_booking_click');
       } else if (id === 'btn-open-reserve' || onclickAttr.includes('openConsultModal')) {
         trackBareunConversionEvent('consult_modal_open');
@@ -1804,11 +1783,23 @@
     }, true);
   }
 
+  function isAutomatedOrAdminVisitor() {
+    try {
+      if (navigator.webdriver === true) return true;
+      const ua = navigator.userAgent || '';
+      if (/Applebot|Bytespider|meta-webindexer|bot|crawl|spider|headless/i.test(ua)) return true;
+      if (getAuthToken()) return true;
+    } catch (e) {}
+    return false;
+  }
+
   async function recordPageVisit() {
     if (isStudioEditor) return latestStats;
     const slug = detectPageSlug();
     const sessionKey = 'bareun_visited_' + slug + '_' + new Date().toISOString().slice(0, 13);
-    const alreadyCountedThisHour = sessionStorage.getItem(sessionKey) === '1';
+    const isBotOrAdmin = isAutomatedOrAdminVisitor();
+    const alreadyCountedThisHour = !isBotOrAdmin && sessionStorage.getItem(sessionKey) === '1';
+    const useReadOnlyGet = isBotOrAdmin || alreadyCountedThisHour;
 
     const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
     const tok = getAuthToken();
@@ -1816,10 +1807,10 @@
 
     try {
       const res = await fetch('/wp-json/bareun/v1/visits?_t=' + Date.now(), {
-        method: alreadyCountedThisHour ? 'GET' : 'POST',
+        method: useReadOnlyGet ? 'GET' : 'POST',
         headers: headers,
         credentials: 'same-origin',
-        body: alreadyCountedThisHour
+        body: useReadOnlyGet
           ? undefined
           : JSON.stringify({
               pageSlug: slug,
@@ -1833,7 +1824,7 @@
       });
       const data = await res.json();
       if (data && data.ok) {
-        if (!alreadyCountedThisHour) {
+        if (!useReadOnlyGet) {
           try { sessionStorage.setItem(sessionKey, '1'); } catch (e) {}
         }
         isMasterAuthenticated = Boolean(data.isMaster || Array.isArray(data.recentLogs));
@@ -1842,7 +1833,7 @@
       }
     } catch (err) {}
 
-    if (!alreadyCountedThisHour && latestStats) {
+    if (!useReadOnlyGet && latestStats) {
       latestStats.todayPv = (Number(latestStats.todayPv) || 0) + 1;
       latestStats.totalPv = (Number(latestStats.totalPv) || 0) + 1;
       try { sessionStorage.setItem(sessionKey, '1'); } catch (e) {}

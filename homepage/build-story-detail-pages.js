@@ -754,38 +754,38 @@ const PAGES = [
       desc: [
         '머리는 뜨겁고 손발은 찬 상열하한 두피 사막화를 수승화강 청열 한약과 경추 추나·정제 약침으로 다스립니다. 남성탈모·원형탈모·여성탈모·지루성두피염 4대 유형별 맞춤 모근재생 치료를 시행합니다.'
       ],
-      ctaNudge: '👨‍👧‍👦 체크한 증상을 바탕으로 아빠 한의사 원장님이 직접 남성탈모 진행 단계와 치료 계획을 브리핑해 드립니다.',
-      ctaText: '내 M자·정수리 모낭 상태 원장님께 진단받기',
+      ctaNudge: '👨‍👧‍👦 체크한 증상을 바탕으로 안정위 대표원장이 4대 탈모 유형별 진행 단계와 맞춤 치료 계획을 브리핑해 드립니다.',
+      ctaText: '내 탈모 유형 · 모낭 상태 원장님께 진단받기',
       reserveProgram: '바른 탈모 4대 유형 (남성·원형·여성·지루성두피염) 통합 모근재생 클리닉',
-      checklistTitle: '남성탈모 (M자 · 정수리 · 두피열) 체크리스트',
+      checklistTitle: '4대 탈모 유형 (남성·원형·여성·지루성두피염) 체크리스트',
       checklistItems: [
-        '[M자 헤어라인 후퇴] 이마 양옆 M자 라인이 점점 깊어지고 앞머리에 힘이 없다.',
-        '[정수리 O자 빈모] 밝은 조명 아래나 사진에서 정수리 두피가 훤히 비쳐 보인다.',
-        '[과열된 두피·피지] 머리로 열이 자주 오르고 오후만 되면 두피에 기름기가 돈다.',
-        '[약물 부작용 우려] 먹는 탈모약의 부작용이나 중단 시 쉐딩·재탈모가 걱정된다.',
-        '[거북목·만성 피로] 과로와 스트레스로 뒷목·어깨가 굳고 두피까지 당기는 느낌이 든다.'
+        '[M자·정수리·가르마 빈모] 이마 M자 라인이 깊어지거나 정수리·가르마가 훤히 비쳐 보인다.',
+        '[갑작스런 원형 탈락반] 동전 모양으로 머리가 뭉텅 빠지거나 스트레스 후 탈락량이 늘었다.',
+        '[두피열·홍반·각질] 머리로 열이 오르고 두피가 붉어지며 기름기·각질·가려움이 동반된다.',
+        '[약물 부작용·재발 우려] 먹는 탈모약·스테로이드 부작용이나 중단 후 다시 빠질까 걱정된다.',
+        '[거북목·상열하한 체질] 뒷목·어깨가 굳고 얼굴·두피는 뜨거운데 손발·아랫배는 차갑다.'
       ],
       doctorAdvice: {
-        caution: '남성탈모 주의',
-        severe: '남성탈모 심각'
+        caution: '탈모·두피 주의',
+        severe: '탈모·두피 심각'
       }
     },
     plates: [
       {
         type: 'motion-story',
-        indexPill: 'STORY · 고개 숙일 때 신경 쓰이는 시선',
-        metricPill: 'M자 헤어라인 · 정수리 연모화 신호',
-        title: "고개 숙일 때 신경 쓰이는 'M자와 정수리', 두피열이 보내는 신호입니다",
-        sub: '유전 탓만 하기 전에, 모낭을 빠르게 위축시키는 두피 열독부터 잡아야 합니다.',
-        caption: '[남성탈모 임상 노트] 과로와 스트레스로 상체에 몰린 열(上熱)이 DHT 민감도를 높이고 모낭 뿌리를 약화시킵니다.',
+        indexPill: 'STORY · 4대 탈모 유형별 두피 신호',
+        metricPill: 'M자·정수리 / 원형 / 여성 가르마 / 지루성두피염',
+        title: "남성·여성·원형·지루성두피염, '4대 탈모 신호'를 두피열과 모근에서 찾습니다",
+        sub: '유전이나 나이 탓만 하기 전에, 모낭을 위축시키는 두피 열독과 면역·혈류 불균형부터 바로잡아야 합니다.',
+        caption: '[4대 탈모 임상 노트] 남성 M자·정수리, 원형탈모, 여성 가르마·산후, 지루성두피염 모두 두피 열감·미세염증·혈류 정체가 모근 약화를 가속합니다.',
         frames: [
           'detail_hair_story1_30cm_tension.jpg?v=30cm1',
           'detail_hair_story1_date_bow.jpg?v=30cm1'
         ],
         thumbs: [
-          { img: 'detail_hair_story1_30cm_tension.jpg?v=30cm1', label: '정수리·M자 비어보임' },
+          { img: 'detail_hair_story1_30cm_tension.jpg?v=30cm1', label: '두피 열감 포착' },
           { img: 'detail_hair_story1_date_bow.jpg?v=30cm1', label: '가까운 시선 위축감' },
-          { img: 'life_3a_hairloss.jpg', label: '남성 탈모 진행' }
+          { img: 'life_3a_hairloss.jpg', label: '모근 약화 진행' }
         ],
         fx: 'distance-30cm-tension',
         durationSec: 6.4
@@ -793,10 +793,10 @@ const PAGES = [
       {
         type: 'clean-image',
         fullscreen: true,
-        stepLabel: 'STORY · 탈모 샴푸와 단순 억제제의 한계',
-        title: "표피만 씻거나 호르몬만 누르면, '불타는 모근 뿌리'는 그대로입니다",
-        sub: '두피 사막화를 부르는 상열(上熱)을 끄지 않으면 약을 멈추는 순간 다시 빠집니다.',
-        caption: '[남성탈모 임상 노트] 모발이 자라나는 토양인 두피의 열독과 경추 혈류 병목을 함께 해결해야 재탈모를 막습니다.',
+        stepLabel: 'STORY · 탈모 샴푸와 대증 억제의 한계',
+        title: "표피만 씻거나 증상만 누르면, '지친 모근 환경'은 그대로입니다",
+        sub: '두피 사막화를 부르는 상열(上熱)과 염증·혈류 병목을 다스리지 않으면 관리 중단 후 다시 빠지기 쉽습니다.',
+        caption: '[4대 탈모 임상 노트] 모발이 자라나는 토양인 두피의 열독·자가면역 균형·경추 혈류 병목을 함께 해결해야 모근이 건강히 버팁니다.',
         imgSrc: 'detail_hair_story2_cabinet_failure.jpg?v=30cm2',
         thumbs: [
           { img: 'detail_hair_story2_cabinet_failure.jpg?v=30cm2', label: '표피 관리의 한계' },
@@ -806,10 +806,10 @@ const PAGES = [
       },
       {
         type: 'clean-image',
-        stepLabel: 'STORY · 수승화강(水昇火降) 두피 청열 & 모유두 보호',
-        title: "머리의 열독은 내리고 '모유두세포 성장기'를 연장합니다",
-        sub: '끓어오르는 두피 온도를 낮춰 모낭 미세염증과 모근 연모화를 동시에 차단합니다.',
-        caption: '[남성탈모 임상 노트] 상열하한(上熱下寒) 불균형을 바로잡아 두피 미세염증을 가라앉히고 모낭 혈류를 회복합니다.',
+        stepLabel: 'STORY · 수승화강(水昇火降) 두피 청열 & 4유형 맞춤 모근 보호',
+        title: "두피 열독·염증은 가라앉히고 '모유두세포 성장기'를 지킵니다",
+        sub: '남성탈모 청열·여성 보혈·원형 면역안정·지루성 해독까지 유형에 맞춰 모낭 미세염증과 연모화를 차단합니다.',
+        caption: '[4대 탈모 임상 노트] 상열하한(上熱下寒) 불균형과 면역 과민을 바로잡아 두피 미세염증을 가라앉히고 모낭 혈류를 회복합니다.',
         imgSrc: 'detail_hair_story3_boiling_pot_cooling.jpg?v=30cm2',
         thumbs: [
           { img: 'detail_hair_story3_boiling_pot_cooling.jpg?v=30cm2', label: '수승화강 두피 청열' },
@@ -822,8 +822,8 @@ const PAGES = [
         fullscreen: true,
         stepLabel: 'STORY · 경추 감압 추나 & 고농축 모낭 약침',
         title: "거북목 혈류 병목을 추나로 열고, '모낭 약침'으로 뿌리를 채웁니다",
-        sub: '아빠 한의사가 내 가족에게 시술하듯 경추 순환로와 모낭 진피층을 함께 다스립니다.',
-        caption: '[남성탈모 임상 노트] 내치(청열 발모 한약)와 외치(경추 추나·모낭 약침)를 결합하여 가늘어진 모발을 굵고 탄탄하게 육모합니다.',
+        sub: '아빠 한의사가 내 가족에게 시술하듯 경추 순환로와 모낭 진피층을 유형별로 섬세하게 다스립니다.',
+        caption: '[4대 탈모 임상 노트] 내치(유형·체질별 맞춤 한약)와 외치(경추 추나·모낭 약침)를 결합하여 가늘어진 모발과 두피 장벽을 회복합니다.',
         imgSrc: 'detail_hair_story4_pulse_routine.jpg?v=30cm2',
         thumbs: [
           { img: 'detail_hair_story4_pulse_routine.jpg?v=30cm2', label: '두피열 맥진·한약' },
@@ -833,19 +833,19 @@ const PAGES = [
       },
       {
         type: 'clean-image',
-        stepLabel: 'STORY · 내 가족에게 처방하는 학술 논문 검증 남성탈모 치료',
-        title: "실제 학술 논문 검수로 입증된 '아빠 한의사 남성 모근재생'",
-        sub: '부작용 걱정 없이 모발 굵기와 정수리 볼륨을 되살리는 안전한 한방 발모 치료입니다.',
-        caption: '[학술 논문 검수] 국제 학술지(Phytotherapy Research, J Dermatol Sci) 연구를 통해 모유두세포 활성 및 성장기 연장 기전이 검증되었습니다.',
+        stepLabel: 'STORY · 내 가족에게 처방하는 학술 논문 검증 4대 탈모 치료',
+        title: "실제 학술 논문 검수로 입증된 '아빠 한의사 4대 모근재생'",
+        sub: '남녀노소·임신 준비 중에도 호르몬·스테로이드 부작용 부담을 덜고 모발 굵기와 두피 건강을 되살리는 안전한 한방 발모 치료입니다.',
+        caption: '[학술 논문 검수] 국제 학술지(Phytotherapy Research, J Dermatol Sci) 연구를 통해 모유두세포 활성 및 성장기 연장·염증 완화 기전이 검증되었습니다.',
         imgSrc: 'detail_hair_story5_30cm_confidence.jpg?v=30cm2',
         thumbs: [
-          { img: 'detail_hair_story5_30cm_confidence.jpg?v=30cm2', label: '정수리 볼륨 자신감' },
+          { img: 'detail_hair_story5_30cm_confidence.jpg?v=30cm2', label: '모발 볼륨 자신감' },
           { img: 'detail_hair_story5_date_smile.jpg', label: '가까운 시선 당당함' },
           { img: 'ba_hair_after.jpg', label: '두피열·모근 회복' }
         ],
         sciStats: [
           { num: '국제 식물요법학회지(Phytother Res) 검증', label: 'Wnt/β-catenin 신호 활성화를 통한 모낭 성장기(Anagen) 연장 입증', width: '96%' },
-          { num: '피부과학 저널(J Dermatol Sci) 등재', label: '두피 국소 열독 완화 및 남성 모유두세포 사멸 억제 검증', width: '94%' }
+          { num: '피부과학 저널(J Dermatol Sci) 등재', label: '두피 국소 열독 완화 및 모유두세포 사멸 억제 기전 검증', width: '94%' }
         ]
       }
     ],
@@ -855,7 +855,7 @@ const PAGES = [
       partBadge: '경추 · 두피열 · 모낭 인체모형',
       eyebrow: 'FINAL CARD · HUMAN BODY MODEL SHOWROOM',
       title: '인체모형으로 내 경추·두피열 원인 연결하기',
-      desc: '인체모형에서 거북목·두피열과 남성탈모의 상관관계 및 학술 논문으로 검증된 치료법을 확인하세요.',
+      desc: '인체모형에서 거북목·두피열과 4대 탈모 유형(남성·원형·여성·지루성두피염)의 상관관계 및 학술 논문으로 검증된 치료법을 확인하세요.',
       bg: 'illust_cervical_hairloss.jpg'
     },
     nextClinic: {
@@ -1736,6 +1736,21 @@ function buildPageHtml(page) {
               <span class="hst-sub">${st.sub}</span>
             </a>`).join('')}
           </div>
+        </div>` : '';
+
+  const TRUST_CORE_SLUGS = ['prostate', 'director', 'chuna', 'growth', 'diet-zero', 'hairloss', 'gongjindan'];
+  const resolvedPageSlug = page.slug || String(page.file || '').replace(/\.html$/i, '');
+  const coreTrustBlockHtml = TRUST_CORE_SLUGS.includes(resolvedPageSlug) ? `
+        <div class="detail-core-trust-bundle">
+          <div class="detail-top-trust-strip">
+            <span>대전 비래동 1:1 프라이빗 · 토/공휴일 14시 · 무료주차 · </span>
+            <a href="https://m.place.naver.com/hospital/70885113/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 실방문자 리뷰 보기 ↗</a>
+          </div>
+          <ul class="detail-first-visit-reassurance" aria-label="초진 안심 안내">
+            <li>✓ 검사·상담만 먼저 확인 가능 (치료·한약 처방 강요 없음)</li>
+            <li>✓ 건보 추나요법(연 20회) · 교통사고 자동차보험 본인부담금 0원 기준 안내</li>
+            <li>✓ 안정위 대표원장 처음부터 끝까지 1:1 프라이빗 단독 진료</li>
+          </ul>
         </div>` : '';
 
   const descHtml = page.meta.desc.map(p => `<p>${p}</p>`).join('\n          ');
@@ -5282,6 +5297,11 @@ function buildPageHtml(page) {
       user-select: none;
     }
 
+    #consult-modal {
+      z-index: 27000;
+      padding: 16px;
+    }
+
     #plate-lightbox.open, #consult-modal.open { display: flex; }
 
     #plate-lightbox {
@@ -5548,32 +5568,359 @@ function buildPageHtml(page) {
 
     .consult-modal-card {
       width: 100%;
-      max-width: 490px;
+      max-width: 500px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       background: #15181F;
       border: 1px solid var(--border-gold);
       border-radius: 24px;
-      padding: 30px;
+      padding: 24px 24px 22px;
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85);
+    }
+
+    .consult-modal-eyebrow {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #FDE68A;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid rgba(212, 175, 55, 0.36);
+      border-radius: 999px;
+      padding: 4px 10px;
+      margin-bottom: 8px;
     }
 
     .consult-modal-title {
       font-family: 'Noto Serif KR', serif;
-      font-size: 1.45rem;
+      font-size: 1.38rem;
       margin-bottom: 6px;
       color: var(--accent-light);
     }
 
-    .consult-modal-sub { font-size: 0.83rem; color: var(--text-sub); margin-bottom: 16px; line-height: 1.55; }
+    .consult-modal-sub { font-size: 0.82rem; color: var(--text-sub); margin-bottom: 12px; line-height: 1.5; word-break: keep-all; }
 
     .modal-checked-summary {
-      background: rgba(16, 185, 129, 0.1);
+      background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(110, 231, 183, 0.35);
       border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 14px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
       font-size: 0.76rem;
       color: #D1FAE5;
       line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    .consult-concierge-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .consult-channel-tel-group {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 8px;
+    }
+
+    .consult-channel-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F8FAFC;
+      transition: transform 0.18s ease, filter 0.18s ease, border-color 0.18s ease;
+    }
+
+    .consult-channel-card:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .consult-channel-card.is-naver {
+      background: linear-gradient(135deg, #03C75A 0%, #029E48 100%);
+      border-color: rgba(167, 243, 208, 0.55);
+      color: #FFFFFF;
+    }
+
+    .consult-channel-card.is-kakao {
+      background: linear-gradient(135deg, #FEE500 0%, #F5D000 100%);
+      border-color: rgba(254, 240, 138, 0.8);
+      color: #191600;
+    }
+
+    .consult-channel-card.is-tel,
+    .consult-channel-card.is-sms {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(212, 175, 55, 0.36);
+      color: #F8FAFC;
+    }
+
+    .consult-ch-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .consult-ch-main strong {
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .consult-ch-main small {
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0.88;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .consult-ch-arrow {
+      font-size: 0.9rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .consult-callback-details {
+      border-radius: 13px;
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      background: rgba(255, 255, 255, 0.04);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .consult-callback-summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #FDE68A;
+      user-select: none;
+    }
+
+    .consult-callback-summary::-webkit-details-marker { display: none; }
+
+    .consult-callback-details[open] .consult-callback-chevron {
+      transform: rotate(180deg);
+    }
+
+    .consult-callback-chevron {
+      transition: transform 0.2s ease;
+      font-size: 0.75rem;
+    }
+
+    .consult-callback-body {
+      padding: 4px 14px 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .consult-modal-note {
+      margin: 0 0 10px 0;
+      font-size: 0.74rem;
+      line-height: 1.48;
+      color: #FDE68A;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      padding: 8px 10px;
+      border-radius: 10px;
+      word-break: keep-all;
+    }
+
+    .consult-submit-status {
+      margin: 0 0 10px 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.45;
+      background: rgba(220, 38, 38, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      color: #FECACA;
+      word-break: keep-all;
+    }
+
+    .consult-success-panel {
+      padding: 13px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.45);
+      color: #ECFDF5;
+      margin-top: 8px;
+    }
+
+    .consult-success-panel strong {
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+      color: #6EE7B7;
+    }
+
+    .consult-success-panel p {
+      margin: 0 0 10px 0;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .consult-success-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .consult-success-link,
+    .consult-success-reset {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .consult-success-link.is-naver {
+      background: #03C75A;
+      border-color: #03C75A;
+      color: #FFFFFF;
+    }
+
+    .consult-success-link.is-kakao {
+      background: #FEE500;
+      border-color: #FEE500;
+      color: #191600;
+    }
+
+    .consult-modal-close-btn {
+      width: 100%;
+      padding: 11px;
+      margin-top: 4px;
+    }
+
+    .detail-core-trust-bundle {
+      margin: 10px 0 12px;
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(20, 22, 24, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      color: #F8FAFC;
+    }
+
+    .detail-top-trust-strip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.48;
+      color: #FDE68A;
+      margin-bottom: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.28);
+      word-break: keep-all;
+    }
+
+    .detail-top-trust-strip a {
+      color: #6EE7B7;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .detail-first-visit-reassurance {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .detail-first-visit-reassurance li {
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.42;
+      color: #F8FAFC;
+      word-break: keep-all;
+    }
+
+    .detail-direct-channels-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .detail-direct-channel-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #F8FAFC;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .detail-direct-channel-link:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .detail-direct-channel-link.is-naver {
+      background: rgba(3, 199, 90, 0.18);
+      border-color: rgba(3, 199, 90, 0.48);
+      color: #A7F3D0;
+    }
+
+    .detail-direct-channel-link.is-kakao {
+      background: rgba(254, 229, 0, 0.16);
+      border-color: rgba(254, 229, 0, 0.45);
+      color: #FEF08A;
+    }
+
+    .detail-direct-channel-link.is-tel {
+      background: rgba(212, 175, 55, 0.14);
+      border-color: rgba(212, 175, 55, 0.4);
+      color: #FDE68A;
+    }
+
+    @media (max-width: 640px) {
+      .consult-modal-card {
+        padding: 20px 16px 18px;
+        border-radius: 20px;
+      }
+      .consult-channel-tel-group {
+        grid-template-columns: 1fr;
+      }
+      .detail-direct-channel-link {
+        font-size: 0.68rem;
+        padding: 8px 4px;
+      }
     }
 
     .modal-form-group {
@@ -6705,17 +7052,96 @@ function buildPageHtml(page) {
       box-shadow: 0 30px 80px rgba(23, 22, 20, 0.32);
       color: #171614;
     }
+    body.theme-hanji .consult-modal-eyebrow {
+      background: #EFE7D6;
+      border-color: rgba(94, 71, 54, 0.28);
+      color: #4A3525;
+    }
     body.theme-hanji .consult-modal-title {
       color: #171614;
     }
     body.theme-hanji .consult-modal-sub {
-      color: #5E4736;
+      color: #4A3525;
     }
     body.theme-hanji .modal-checked-summary {
       background: #E8F2EC;
       border-color: rgba(45, 90, 67, 0.35);
       color: #2D5A43;
       font-weight: 600;
+    }
+    body.theme-hanji .consult-channel-card.is-tel,
+    body.theme-hanji .consult-channel-card.is-sms {
+      background: #FFFFFF;
+      border-color: rgba(94, 71, 54, 0.24);
+      color: #171614;
+    }
+    body.theme-hanji .consult-callback-details {
+      background: #FFFFFF;
+      border-color: rgba(94, 71, 54, 0.24);
+    }
+    body.theme-hanji .consult-callback-summary {
+      color: #2D5A43;
+    }
+    body.theme-hanji .consult-callback-body {
+      border-top-color: rgba(94, 71, 54, 0.14);
+    }
+    body.theme-hanji .consult-modal-note {
+      background: #EFE7D6;
+      border-color: rgba(94, 71, 54, 0.28);
+      color: #4A3525;
+    }
+    body.theme-hanji .consult-submit-status {
+      background: #FEE2E2;
+      border-color: #DC2626;
+      color: #991B1B;
+    }
+    body.theme-hanji .consult-success-panel {
+      background: #E8F2EC;
+      border-color: rgba(45, 90, 67, 0.42);
+      color: #171614;
+    }
+    body.theme-hanji .consult-success-panel strong {
+      color: #2D5A43;
+    }
+    body.theme-hanji .consult-success-reset {
+      background: #FFFFFF;
+      border-color: rgba(94, 71, 54, 0.28);
+      color: #171614;
+    }
+    body.theme-hanji .consult-modal-close-btn {
+      background: #EAE3D5;
+      border-color: rgba(94, 71, 54, 0.3);
+      color: #171614;
+    }
+    body.theme-hanji .detail-core-trust-bundle {
+      background: #F5F1E8;
+      border: 1px solid rgba(94, 71, 54, 0.28);
+      color: #171614;
+    }
+    body.theme-hanji .detail-top-trust-strip {
+      color: #4A3525;
+      border-bottom-color: rgba(94, 71, 54, 0.22);
+    }
+    body.theme-hanji .detail-top-trust-strip a {
+      color: #2D5A43;
+    }
+    body.theme-hanji .detail-first-visit-reassurance li {
+      color: #171614;
+    }
+    body.theme-hanji .detail-direct-channel-link.is-naver {
+      background: #E8F5EE;
+      border-color: rgba(45, 90, 67, 0.34);
+      color: #1B4D35;
+    }
+    body.theme-hanji .detail-direct-channel-link.is-kakao {
+      background: #FEF3C7;
+      border-color: rgba(180, 83, 9, 0.34);
+      color: #4A3525;
+    }
+    body.theme-hanji .detail-direct-channel-link.is-tel {
+      background: #F5F1E8;
+      border-color: rgba(94, 71, 54, 0.28);
+      color: #171614;
     }
     body.theme-hanji .modal-form-group label {
       color: #4A3525;
@@ -7164,7 +7590,7 @@ function buildPageHtml(page) {
     #detail-hairloss-4type-modal {
       position: fixed;
       inset: 0;
-      z-index: 12000;
+      z-index: 27000;
       background: rgba(8, 15, 11, 0.84);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -10075,7 +10501,7 @@ function buildPageHtml(page) {
       <div>
         <div class="meta-eyebrow">${page.meta.eyebrow}</div>
         <h1 id="project-details-title">${page.meta.title}</h1>
-        <div class="meta-subtitle-en">${page.meta.subtitleEn}</div>${hairlossSubSwitcherHtml}
+        <div class="meta-subtitle-en">${page.meta.subtitleEn}</div>${hairlossSubSwitcherHtml}${coreTrustBlockHtml}
 
         <div id="project-details-desc">
           ${descHtml}
@@ -10112,7 +10538,12 @@ function buildPageHtml(page) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <path stroke="currentColor" stroke-linecap="round" stroke-width="1.8" d="M7 17 17 7m0 0H8m9 0v9"/>
           </svg>
-        </button>${extraLinkHtml}
+        </button>
+        <div class="detail-direct-channels-bar" role="group" aria-label="빠른 3채널 바로 연결">
+          <a class="detail-direct-channel-link is-naver" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer">📅 네이버 예약</a>
+          <a class="detail-direct-channel-link is-kakao" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer">💬 카톡 1줄</a>
+          <a class="detail-direct-channel-link is-tel" href="tel:01056311275">📞 010-5631-1275</a>
+        </div>${extraLinkHtml}
       </div>
     </aside>
 
@@ -10242,33 +10673,87 @@ function buildPageHtml(page) {
     </div>
   </div>
 
-  <!-- Consultation Modal Synchronized with Checked Empathy Symptoms (수정사항 8 & 9 반영: 전화상담/별도 카카오 메뉴 삭제 및 신청 시 카카오 채널 자동 연결 + 내용 복사) -->
+  <!-- Consultation Modal: 3초 부담 0 선택형 컨시어지 + 실서버 DB 간편 콜백 -->
   <div id="consult-modal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="consult-modal-card">
-      <h3 class="consult-modal-title">${page.meta.title} 맞춤 진료 예약</h3>
+    <div class="consult-modal-card" role="dialog" aria-modal="true" aria-labelledby="consult-modal-title">
+      <div class="consult-modal-eyebrow">3초 부담 0 선택형 컨시어지 · 바른한의원 대전본점</div>
+      <h3 class="consult-modal-title" id="consult-modal-title">${page.meta.title} 맞춤 진료 예약</h3>
       <p class="consult-modal-sub">${page.meta.ctaNudge}</p>
       <div class="modal-checked-summary" id="modal-checked-summary">
         체크된 일상 불편감 증상이 자동으로 이곳에 연동됩니다.
       </div>
-      <form id="detail-consult-form">
-        <div class="modal-form-group">
-          <label>예약자 성함</label>
-          <input type="text" id="modal-user-name" required placeholder="성함을 입력해 주세요">
+
+      <div class="consult-concierge-stack">
+        <a class="consult-channel-card is-naver" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer">
+          <span class="consult-ch-main">
+            <strong>📅 네이버로 빈 시간 보고 10초 예약</strong>
+            <small>실시간 예약 가능 시간 확인 후 바로 확정</small>
+          </span>
+          <span class="consult-ch-arrow">↗</span>
+        </a>
+        <a class="consult-channel-card is-kakao" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer">
+          <span class="consult-ch-main">
+            <strong>💬 이름 없이 카톡 1줄 물어보기</strong>
+            <small>비용·진료 가능 여부 부담 없이 1:1 문의</small>
+          </span>
+          <span class="consult-ch-arrow">↗</span>
+        </a>
+        <div class="consult-channel-tel-group">
+          <a class="consult-channel-card is-tel" href="tel:01056311275">
+            <span class="consult-ch-main">
+              <strong>📞 원장실 직통 전화 (010-5631-1275)</strong>
+              <small>즉시 통화 연결</small>
+            </span>
+            <span class="consult-ch-arrow">↗</span>
+          </a>
+          <a class="consult-channel-card is-sms" href="sms:01056311275">
+            <span class="consult-ch-main">
+              <strong>✉️ 원장실 문자</strong>
+              <small>간단 문자 상담</small>
+            </span>
+            <span class="consult-ch-arrow">↗</span>
+          </a>
         </div>
-        <div class="modal-form-group">
-          <label>연락처</label>
-          <input type="tel" id="modal-user-phone" required placeholder="연락처를 입력해 주세요">
+      </div>
+
+      <details class="consult-callback-details" id="consult-callback-details">
+        <summary class="consult-callback-summary">
+          <span>📝 간편 콜백 남기기 (원장실 확인 후 연락드립니다)</span>
+          <span class="consult-callback-chevron">▾</span>
+        </summary>
+        <div class="consult-callback-body">
+          <div id="consult-success-card" class="consult-success-panel" hidden>
+            <strong>✅ 접수 완료! 원장실에 안전하게 전달되었습니다.</strong>
+            <p>확인 후 빠르게 연락드리겠습니다. 급하신 경우 아래 채널로 바로 연결하실 수 있습니다.</p>
+            <div class="consult-success-actions">
+              <a href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer" class="consult-success-link is-naver">📅 네이버 예약</a>
+              <a href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer" class="consult-success-link is-kakao">💬 카톡 바로가기</a>
+              <button type="button" class="consult-success-reset" id="consult-reset-btn">다시 작성</button>
+            </div>
+          </div>
+          <form id="detail-consult-form" data-api="/wp-json/bareun/v1/qna">
+            <div class="modal-form-group">
+              <label for="modal-user-name">예약자 성함</label>
+              <input type="text" id="modal-user-name" required placeholder="성함을 입력해 주세요">
+            </div>
+            <div class="modal-form-group">
+              <label for="modal-user-phone">연락처</label>
+              <input type="tel" id="modal-user-phone" required placeholder="010-0000-0000">
+            </div>
+            <div class="modal-form-group">
+              <label for="modal-user-memo">체크된 불편감 및 추가 상담 메모</label>
+              <textarea id="modal-user-memo" rows="3" placeholder="희망하시는 진료 시간대나 증상을 남겨주세요"></textarea>
+            </div>
+            <p class="consult-modal-note">
+              🔒 작성하신 내용은 <strong>비밀 접수</strong>로 암호화되어 원장실로 즉시 전달되며, 확인 후 <strong>010-5631-1275</strong>에서 연락드립니다.
+            </p>
+            <div id="consult-form-feedback" class="consult-submit-status" aria-live="polite" hidden></div>
+            <button type="submit" class="modal-submit-btn" id="detail-consult-submit-btn">📝 간편 콜백 접수하기</button>
+          </form>
         </div>
-        <div class="modal-form-group">
-          <label>체크된 불편감 및 추가 상담 메모</label>
-          <textarea id="modal-user-memo" rows="3" placeholder="희망하시는 진료 시간대나 증상을 남겨주세요"></textarea>
-        </div>
-        <p style="margin:0 0 10px 0;font-size:0.75rem;line-height:1.45;color:rgba(253,230,138,0.92);background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.32);padding:8px 10px;border-radius:10px;word-break:keep-all;">
-          💡 <strong>신청하기</strong>를 누르시면 작성하신 예약 내용과 체크 증상이 <strong>자동 복사</strong>되며 <strong>바른한의원 카카오톡 채널 채팅창으로 즉시 자동 연결</strong>됩니다. (열린 채팅창에 <strong>붙여넣기</strong>만 해주시면 됩니다)
-        </p>
-        <button type="submit" class="modal-submit-btn">💬 ${page.meta.ctaText} 신청하기 (카카오 채널 자동 연결)</button>
-      </form>
-      <button class="plate-expand-btn" style="width:100%;padding:11px;margin-top:10px;" onclick="document.getElementById('consult-modal').classList.remove('open')">창 닫기</button>
+      </details>
+
+      <button type="button" class="plate-expand-btn consult-modal-close-btn" onclick="document.getElementById('consult-modal').classList.remove('open')">창 닫기</button>
     </div>
   </div>
 
@@ -10372,10 +10857,8 @@ function buildPageHtml(page) {
       // 0. AWWWARDS VISIBILITY MODE, B2B BRAND SYNC & SCROLL-DRIVEN B/A ENGINE
       // ====================================================================
       const PAGE_FILE = '${page.file}';
-      if ((PAGE_FILE === 'hairloss.html' && !window.location.search.includes('direct=1')) || window.location.search.includes('select=1')) {
-        setTimeout(function() {
-          window.openDetailHairlossModal();
-        }, 120);
+      if (window.location.search.includes('select=1')) {
+        window.openDetailHairlossModal();
       }
       const DETAIL_BA_MAP = {
         'director.html': {
@@ -10888,78 +11371,122 @@ function buildPageHtml(page) {
         const checked = getCheckedSymptoms();
         const summaryEl = document.getElementById('modal-checked-summary');
         const memoEl = document.getElementById('modal-user-memo');
+        const consultFormEl = document.getElementById('detail-consult-form');
+        const successCardEl = document.getElementById('consult-success-card');
+        const feedbackEl = document.getElementById('consult-form-feedback');
         if (checked.length > 0) {
           summaryEl.innerHTML = '<strong>✓ 체크하신 일상 불편감 항목:</strong><br>• ' + checked.join('<br>• ');
-          memoEl.value = '[체크 증상] ' + checked.join(' / ');
+          if (memoEl) memoEl.value = '[체크 증상] ' + checked.join(' / ');
         } else {
-          summaryEl.innerHTML = '체크하신 항목이 없습니다. 좌측 체크리스트에서 불편감을 선택하시거나 아래에 직접 증상을 남겨주세요.';
+          summaryEl.innerHTML = '체크하신 항목이 없습니다. 네이버 예약·카톡 1줄·직통 전화를 바로 이용하거나 아래 간편 콜백을 남겨주세요.';
+        }
+        if (consultFormEl) consultFormEl.hidden = false;
+        if (successCardEl) successCardEl.hidden = true;
+        if (feedbackEl) {
+          feedbackEl.hidden = true;
+          feedbackEl.textContent = '';
         }
         document.getElementById('consult-modal').classList.add('open');
       };
 
-      function copyTextSyncAndAsync(text) {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.top = '-9999px';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          ta.setSelectionRange(0, text.length);
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-        } catch (_) {}
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-          navigator.clipboard.writeText(text).catch(function() {});
-        }
-      }
-
       const consultForm = document.getElementById('detail-consult-form');
+      const consultSuccessCard = document.getElementById('consult-success-card');
+      const consultFeedbackEl = document.getElementById('consult-form-feedback');
+      const consultResetBtn = document.getElementById('consult-reset-btn');
+      if (consultResetBtn && consultForm && consultSuccessCard) {
+        consultResetBtn.addEventListener('click', () => {
+          consultSuccessCard.hidden = true;
+          consultForm.hidden = false;
+          if (consultFeedbackEl) {
+            consultFeedbackEl.hidden = true;
+            consultFeedbackEl.textContent = '';
+          }
+        });
+      }
       if (consultForm) {
-        consultForm.addEventListener('submit', (e) => {
+        consultForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const name = (document.getElementById('modal-user-name').value || '').trim();
-          const phone = (document.getElementById('modal-user-phone').value || '').trim();
-          const memo = (document.getElementById('modal-user-memo').value || '').trim();
+          const nameInput = document.getElementById('modal-user-name');
+          const phoneInput = document.getElementById('modal-user-phone');
+          const memoInput = document.getElementById('modal-user-memo');
+          const submitBtn = document.getElementById('detail-consult-submit-btn');
+          const name = (nameInput ? nameInput.value : '').trim();
+          const phone = (phoneInput ? phoneInput.value : '').trim();
+          const memo = (memoInput ? memoInput.value : '').trim();
           const checked = getCheckedSymptoms();
 
-          const kakaoMsg = [
-            '[바른한의원 대전본점 맞춤 진료예약 신청]',
-            '• 희망 클리닉: ${page.meta.title} (${page.meta.reserveProgram})',
-            '• 예약자 성함: ' + name,
-            '• 연락처: ' + phone,
-            '• 체크 증상: ' + (checked.length ? checked.join(', ') : '없음'),
-            '• 상담 메모: ' + (memo || '없음')
-          ].join('\\n');
-
-          // 1) 작성 내용을 클립보드에 즉시 자동 복사
-          copyTextSyncAndAsync(kakaoMsg);
-
-          // 2) 백그라운드 알림톡 접수 연동 유지
-          fetch('/api/send-alimtalk', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              parentName: name,
-              parentTel: phone,
-              childInfo: '${page.meta.title}',
-              consultType: '${page.meta.reserveProgram}',
-              symptoms: checked,
-              parentMemo: memo
-            })
-          }).catch(() => {});
-
-          // 3) 바른한의원 카카오톡 채널 1:1 채팅창으로 즉시 자동 연결
-          const kakaoChatUrl = 'https://pf.kakao.com/_ykxcLK/chat';
-          const win = window.open(kakaoChatUrl, '_blank', 'noopener,noreferrer');
-          alert('[작성하신 예약 내용이 자동 복사되었습니다!]\\n\\n열리는 바른한의원 카카오톡 채널 상담창에 붙여넣기(Ctrl+V 또는 길게 눌러 붙여넣기) 후 전송해 주시면 대표원장실 전담 상담이 즉시 시작됩니다.\\n\\n--- 복사된 예약 내용 ---\\n' + kakaoMsg);
-          if (!win) {
-            window.location.href = kakaoChatUrl;
+          if (!name || !phone) {
+            if (consultFeedbackEl) {
+              consultFeedbackEl.textContent = '예약자 성함과 연락처를 모두 입력해 주세요.';
+              consultFeedbackEl.hidden = false;
+            }
+            return;
           }
-          document.getElementById('consult-modal').classList.remove('open');
-          consultForm.reset();
+
+          const digits = phone.replace(/\D/g, '');
+          const secretPassword = digits.length >= 4 ? digits.slice(-4) : '0000';
+          const partId = (activeBaData && activeBaData.part) ? activeBaData.part : 'prostate';
+          const payload = {
+            partId,
+            name,
+            phone,
+            isSecret: true,
+            secretPassword,
+            title: ${JSON.stringify('[빠른예약/상담] ' + (page.meta.title || '') + ' — ')} + name,
+            content: [
+              ${JSON.stringify('• 희망 클리닉: ' + (page.meta.title || '') + ' (' + (page.meta.reserveProgram || '') + ')')},
+              '• 연락처: ' + phone,
+              '• 체크 증상: ' + (checked.length ? checked.join(', ') : '없음'),
+              '• 상담 메모: ' + (memo || '없음'),
+              '• 접수 페이지: ' + PAGE_FILE + ' (' + window.location.pathname + ')'
+            ].join('\\n')
+          };
+
+          if (consultFeedbackEl) {
+            consultFeedbackEl.hidden = true;
+            consultFeedbackEl.textContent = '';
+          }
+          const origBtnText = submitBtn ? submitBtn.textContent : '📝 간편 콜백 접수하기';
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '원장실 접수 중...';
+          }
+
+          try {
+            const headers = { 'Content-Type': 'application/json' };
+            try {
+              const tok = localStorage.getItem('bareun_member_token_v5');
+              if (tok) headers['X-Bareun-Token'] = tok;
+            } catch (_) {}
+            const res = await fetch('/wp-json/bareun/v1/qna', {
+              method: 'POST',
+              headers,
+              credentials: 'same-origin',
+              body: JSON.stringify(payload)
+            });
+            let data = null;
+            try { data = await res.json(); } catch (_) {}
+            if (res.ok && data && data.ok) {
+              consultForm.reset();
+              consultForm.hidden = true;
+              if (consultSuccessCard) consultSuccessCard.hidden = false;
+            } else {
+              if (consultFeedbackEl) {
+                consultFeedbackEl.textContent = (data && data.message) || '접수 처리 중 문제가 발생했습니다. 위 네이버 예약·카톡 1줄·전화(010-5631-1275)로 바로 연결하실 수 있습니다.';
+                consultFeedbackEl.hidden = false;
+              }
+            }
+          } catch (_) {
+            if (consultFeedbackEl) {
+              consultFeedbackEl.textContent = '네트워크 연결이 불안정합니다. 위 네이버 예약·카톡 1줄·전화(010-5631-1275)로 바로 연결해 주세요.';
+              consultFeedbackEl.hidden = false;
+            }
+          } finally {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = origBtnText;
+            }
+          }
         });
       }
 

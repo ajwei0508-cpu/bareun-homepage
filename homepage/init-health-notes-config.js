@@ -187,7 +187,7 @@ function generateInitialHealthNotesConfig() {
         naver: {
           enabled: true,
           label: '네이버플레이스',
-          url: 'https://naver.me/5U1ELn8L'
+          url: 'https://m.place.naver.com/hospital/70885113/booking'
         },
         threads: {
           enabled: true,
@@ -202,7 +202,7 @@ function generateInitialHealthNotesConfig() {
         kakao: {
           enabled: true,
           label: '카카오톡',
-          url: 'https://pf.kakao.com/_ykxcLK'
+          url: 'https://pf.kakao.com/_ykxcLK/chat'
         }
       }
     },

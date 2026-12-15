@@ -118,10 +118,10 @@ const MENU_CFG_BY_ID = Object.fromEntries(ALL_CONFIG_ITEMS.map(m => [m.id, m]));
       channelBarLabel: '더 많은 건강 이야기 · 편하게 물어보기',
       channels: {
         youtube: { enabled: true, label: '유튜브', url: 'https://www.youtube.com/@bareunhaniwon' },
-        naver: { enabled: true, label: '네이버플레이스', url: 'https://naver.me/5U1ELn8L' },
+        naver: { enabled: true, label: '네이버플레이스', url: 'https://m.place.naver.com/hospital/70885113/booking' },
         threads: { enabled: true, label: '스레드', url: 'https://www.threads.net/@bareun_oriental' },
         instagram: { enabled: true, label: '인스타그램', url: 'https://www.instagram.com/bareun_oriental/' },
-        kakao: { enabled: true, label: '카카오톡', url: 'https://pf.kakao.com/_ykxcLK' }
+        kakao: { enabled: true, label: '카카오톡', url: 'https://pf.kakao.com/_ykxcLK/chat' }
       }
     };
 
@@ -4131,10 +4131,10 @@ function buildBodyExplorerHtml() {
       const yt = chCfg.youtube || { enabled: true, label: '유튜브', url: 'https://www.youtube.com/@bareunhaniwon' };
       const nv = typeof chCfg.naver === 'string'
         ? { enabled: true, label: '네이버플레이스', url: chCfg.naver }
-        : (chCfg.naver || { enabled: true, label: '네이버플레이스', url: 'https://naver.me/5U1ELn8L' });
+        : (chCfg.naver || { enabled: true, label: '네이버플레이스', url: 'https://m.place.naver.com/hospital/70885113/booking' });
       const th = chCfg.threads || { enabled: true, label: '스레드', url: 'https://www.threads.net/@bareun_oriental' };
       const ig = chCfg.instagram || { enabled: true, label: '인스타그램', url: 'https://www.instagram.com/bareun_oriental/' };
-      const kk = chCfg.kakao || { enabled: true, label: '카카오톡', url: 'https://pf.kakao.com/_ykxcLK' };
+      const kk = chCfg.kakao || { enabled: true, label: '카카오톡', url: 'https://pf.kakao.com/_ykxcLK/chat' };
       const chBtns = [];
       if (note && note.id) {
         chBtns.push(
@@ -4470,11 +4470,12 @@ function buildBodyExplorerHtml() {
               '</div>' +
               '<div class="qic-row-2" style="align-items:center;">' +
                 '<label style="display:inline-flex;align-items:center;gap:6px;font-size:0.76rem;font-weight:700;color:#0D0D0F;cursor:pointer;">' +
-                  '<input type="checkbox" id="qic-secret" checked />' +
+                  '<input type="checkbox" id="qic-secret" checked onchange="window.toggleInlineQnaSecretInput(this.checked)" />' +
                   '<span>🔒 비밀글로 보호 (체크 해제 시 공개글)</span>' +
                 '</label>' +
-                '<input type="password" id="qic-password" class="qic-input" placeholder="비밀글 열람 비밀번호 (선택)" />' +
+                '<input type="password" id="qic-password" class="qic-input" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password" placeholder="비밀글 열람 4자리 숫자 비밀번호 (필수)" />' +
               '</div>' +
+              '<div id="qic-inline-error" role="alert" style="display:none;padding:8px 11px;border-radius:8px;background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;font-size:0.75rem;font-weight:800;"></div>' +
               '<input type="text" id="qic-title" class="qic-input" placeholder="질문 제목을 입력해 주세요 *" required />' +
               '<textarea id="qic-content" class="qic-textarea" rows="3" placeholder="불편하신 증상과 궁금한 점을 편하게 남겨주시면 대표원장님의 답변이 카톡·메일로 전송됩니다. *" required></textarea>' +
               '<button type="submit" class="qic-submit-btn" id="qic-submit-btn">1:1 질문 즉시 등록하기 &rarr;</button>' +
@@ -4851,6 +4852,26 @@ function buildBodyExplorerHtml() {
       }
     };
 
+    window.toggleInlineQnaSecretInput = function(isChecked) {
+      const passEl = document.getElementById('qic-password');
+      const errEl = document.getElementById('qic-inline-error');
+      if (errEl) {
+        errEl.style.display = 'none';
+        errEl.textContent = '';
+      }
+      if (!passEl) return;
+      if (isChecked) {
+        passEl.disabled = false;
+        passEl.placeholder = '비밀글 열람 4자리 숫자 비밀번호 (필수)';
+        passEl.style.opacity = '1';
+      } else {
+        passEl.disabled = true;
+        passEl.value = '';
+        passEl.placeholder = '공개글은 비밀번호가 필요 없습니다';
+        passEl.style.opacity = '0.65';
+      }
+    };
+
     window.submitInlineQna = async function(ev) {
       ev.preventDefault();
       const partEl = document.getElementById('qic-part');
@@ -4862,11 +4883,33 @@ function buildBodyExplorerHtml() {
       const titleEl = document.getElementById('qic-title');
       const contentEl = document.getElementById('qic-content');
       const btnEl = document.getElementById('qic-submit-btn');
+      const errEl = document.getElementById('qic-inline-error');
+      if (errEl) {
+        errEl.style.display = 'none';
+        errEl.textContent = '';
+      }
 
       const name = (nameEl && nameEl.value || '').trim();
       const title = (titleEl && titleEl.value || '').trim();
       const content = (contentEl && contentEl.value || '').trim();
       if (!name || !title || !content) return;
+
+      const isSecret = secEl ? Boolean(secEl.checked) : true;
+      const secretPassword = (passEl && passEl.value || '').trim();
+      let tok = '';
+      try { tok = localStorage.getItem('bareun_member_token_v5') || ''; } catch (e) {}
+
+      if (isSecret && !tok && !/^\\d{4}$/.test(secretPassword)) {
+        if (errEl) {
+          errEl.textContent = '비밀글 보호를 위해 답변 확인용 숫자 4자리 비밀번호를 입력해 주세요.';
+          errEl.style.display = 'block';
+        }
+        if (passEl) {
+          passEl.disabled = false;
+          passEl.focus();
+        }
+        return;
+      }
 
       if (btnEl) {
         btnEl.disabled = true;
@@ -4878,15 +4921,13 @@ function buildBodyExplorerHtml() {
         name,
         phone: (phoneEl && phoneEl.value || '').trim(),
         email: (emailEl && emailEl.value || '').trim(),
-        isSecret: secEl ? Boolean(secEl.checked) : true,
-        secretPassword: (passEl && passEl.value || '').trim(),
+        isSecret,
+        secretPassword: isSecret ? secretPassword : '',
         title,
         content
       };
 
       try {
-        let tok = '';
-        try { tok = localStorage.getItem('bareun_member_token_v5') || ''; } catch (e) {}
         const headers = { 'Content-Type': 'application/json' };
         if (tok) headers['X-Bareun-Token'] = tok;
 
@@ -4902,14 +4943,26 @@ function buildBodyExplorerHtml() {
           await loadQnaForPart('all');
           renderPopupPanel();
         } else {
-          alert((data && data.message) || '질문 등록 중 오류가 발생했습니다.');
+          const msg = (data && data.message) || '질문 등록 중 오류가 발생했습니다.';
+          if (errEl) {
+            errEl.textContent = msg;
+            errEl.style.display = 'block';
+          } else {
+            alert(msg);
+          }
           if (btnEl) {
             btnEl.disabled = false;
             btnEl.textContent = '1:1 질문 즉시 등록하기 →';
           }
         }
       } catch (err) {
-        alert('네트워크 통신 중 오류가 발생했습니다.');
+        const netMsg = '네트워크 통신 중 오류가 발생했습니다.';
+        if (errEl) {
+          errEl.textContent = netMsg;
+          errEl.style.display = 'block';
+        } else {
+          alert(netMsg);
+        }
         if (btnEl) {
           btnEl.disabled = false;
           btnEl.textContent = '1:1 질문 즉시 등록하기 →';

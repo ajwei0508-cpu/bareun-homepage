@@ -3620,11 +3620,12 @@
               '</div>' +
               '<div class="qic-row-2" style="align-items:center;">' +
                 '<label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:700;color:#0D0D0F;cursor:pointer;">' +
-                  '<input type="checkbox" id="sqic-secret" checked />' +
+                  '<input type="checkbox" id="sqic-secret" checked onchange="window.toggleStandaloneQnaSecretInput(this.checked)" />' +
                   '<span>🔒 비밀글로 보호 (체크 해제 시 공개글)</span>' +
                 '</label>' +
-                '<input type="password" id="sqic-password" class="qic-input" placeholder="비밀글 열람 비밀번호 (선택)" />' +
+                '<input type="password" id="sqic-password" class="qic-input" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="new-password" placeholder="비밀글 열람 4자리 숫자 비밀번호 (필수)" />' +
               '</div>' +
+              '<div id="sqic-inline-error" role="alert" style="display:none;padding:9px 12px;border-radius:8px;background:#FEF2F2;border:1px solid #FCA5A5;color:#991B1B;font-size:0.78rem;font-weight:800;"></div>' +
               '<input type="text" id="sqic-title" class="qic-input" placeholder="질문 제목을 입력해 주세요 *" required />' +
               '<textarea id="sqic-content" class="qic-textarea" rows="4" placeholder="불편하신 증상과 궁금한 점을 남겨주시면 대표원장님의 답변이 등록된 이메일과 카카오톡으로 전송됩니다. *" required></textarea>' +
               '<button type="submit" class="qic-submit-btn" id="sqic-submit-btn">1:1 질문 즉시 등록하기 &rarr;</button>' +
@@ -3857,6 +3858,26 @@
       }
     };
 
+    window.toggleStandaloneQnaSecretInput = function(isChecked) {
+      const passEl = document.getElementById('sqic-password');
+      const errEl = document.getElementById('sqic-inline-error');
+      if (errEl) {
+        errEl.style.display = 'none';
+        errEl.textContent = '';
+      }
+      if (!passEl) return;
+      if (isChecked) {
+        passEl.disabled = false;
+        passEl.placeholder = '비밀글 열람 4자리 숫자 비밀번호 (필수)';
+        passEl.style.opacity = '1';
+      } else {
+        passEl.disabled = true;
+        passEl.value = '';
+        passEl.placeholder = '공개글은 비밀번호가 필요 없습니다';
+        passEl.style.opacity = '0.65';
+      }
+    };
+
     window.submitStandaloneQna = async function(ev) {
       ev.preventDefault();
       const partEl = document.getElementById('sqic-part');
@@ -3868,11 +3889,33 @@
       const titleEl = document.getElementById('sqic-title');
       const contentEl = document.getElementById('sqic-content');
       const btnEl = document.getElementById('sqic-submit-btn');
+      const errEl = document.getElementById('sqic-inline-error');
+      if (errEl) {
+        errEl.style.display = 'none';
+        errEl.textContent = '';
+      }
 
       const name = (nameEl && nameEl.value || '').trim();
       const title = (titleEl && titleEl.value || '').trim();
       const content = (contentEl && contentEl.value || '').trim();
       if (!name || !title || !content) return;
+
+      const isSecret = secEl ? Boolean(secEl.checked) : true;
+      const secretPassword = (passEl && passEl.value || '').trim();
+      let tok = '';
+      try { tok = localStorage.getItem('bareun_member_token_v5') || ''; } catch (e) {}
+
+      if (isSecret && !tok && !/^\d{4}$/.test(secretPassword)) {
+        if (errEl) {
+          errEl.textContent = '비밀글 보호를 위해 답변 확인용 숫자 4자리 비밀번호를 입력해 주세요.';
+          errEl.style.display = 'block';
+        }
+        if (passEl) {
+          passEl.disabled = false;
+          passEl.focus();
+        }
+        return;
+      }
 
       if (btnEl) {
         btnEl.disabled = true;
@@ -3880,16 +3923,18 @@
       }
 
       try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (tok) headers['X-Bareun-Token'] = tok;
         const res = await fetch('/wp-json/bareun/v1/qna', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers,
           body: JSON.stringify({
             partId: (partEl && partEl.value) || currentPartId,
             name,
             phone: (phoneEl && phoneEl.value || '').trim(),
             email: (emailEl && emailEl.value || '').trim(),
-            isSecret: secEl ? Boolean(secEl.checked) : true,
-            secretPassword: (passEl && passEl.value || '').trim(),
+            isSecret,
+            secretPassword: isSecret ? secretPassword : '',
             title,
             content
           })
@@ -3901,14 +3946,26 @@
           await loadQnaAll();
           renderStandalone();
         } else {
-          alert((data && data.message) || '질문 등록 중 오류가 발생했습니다.');
+          const msg = (data && data.message) || '질문 등록 중 오류가 발생했습니다.';
+          if (errEl) {
+            errEl.textContent = msg;
+            errEl.style.display = 'block';
+          } else {
+            alert(msg);
+          }
           if (btnEl) {
             btnEl.disabled = false;
             btnEl.textContent = '1:1 질문 즉시 등록하기 →';
           }
         }
       } catch (e) {
-        alert('네트워크 통신 중 오류가 발생했습니다.');
+        const netMsg = '네트워크 통신 중 오류가 발생했습니다.';
+        if (errEl) {
+          errEl.textContent = netMsg;
+          errEl.style.display = 'block';
+        } else {
+          alert(netMsg);
+        }
         if (btnEl) {
           btnEl.disabled = false;
           btnEl.textContent = '1:1 질문 즉시 등록하기 →';
