@@ -613,7 +613,7 @@
       '}',
 
       /* Page-Specific Desktop Coordinates (Zero Collision) */
-      '#bareun-concierge-fab.is-mode-detail, #bareun-concierge-fab.is-mode-director { right: 18px; bottom: 64px; }',
+      '#bareun-concierge-fab.is-mode-detail, #bareun-concierge-fab.is-mode-director { right: 68px; bottom: 12px; }',
       '#bareun-concierge-fab.is-mode-home3d { right: 20px; bottom: 96px; }',
       '#bareun-concierge-fab.is-mode-body-explorer { right: 214px; bottom: 18px; }',
 

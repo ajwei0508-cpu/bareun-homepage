@@ -24,6 +24,8 @@ const wpReset = [
   '',
   '/* WORDPRESS & ASTRA THEME CONTAINER RESET */',
   '.site-header, .site-footer, #masthead, #colophon, .entry-header, .ast-mobile-header-wrap, .ast-main-header-wrap, .ast-breadcrumbs-wrapper, .post-thumb, .post-thumb-img-content, .ast-single-post-order, #ast-scroll-top, #btn-open-detail-studio, .header-studio-btn { display: none !important; height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }',
+  '.skip-link:not(:focus), .screen-reader-text:not(:focus) { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }',
+  '.skip-link:focus { position: fixed !important; top: 8px !important; left: 8px !important; z-index: 99999 !important; width: auto !important; height: auto !important; padding: 10px 14px !important; clip: auto !important; clip-path: none !important; background: #171614 !important; color: #FDFBF7 !important; border-radius: 8px !important; }',
   '.entry-content > style, .entry-content > script, .entry-content > link, .entry-content > p:empty, .entry-content > br { display: none !important; margin: 0 !important; padding: 0 !important; height: 0 !important; }',
   '.entry-content > *, .ast-page-builder-template .entry-content[data-ast-blocks-layout] > * { margin-top: 0 !important; margin-bottom: 0 !important; }',
   '.entry-content a, .ast-container a, .site-content a { text-decoration: none !important; }',

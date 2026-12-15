@@ -29,14 +29,12 @@
 
   
 
-  
-
-  
-
   <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/bareun-favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
     :root {
       --bg-dark: #0F1713;
@@ -4356,7 +4354,7 @@
       .floating-hanji-btn {
         display: none !important;
       }
-      body #bareun-geo-ssr-top-dossier:not(.is-open) {
+      body #bareun-geo-ssr-top-dossier:not(.is-open):not(.bareun-geo-docked-inline) {
         bottom: 6px !important;
         opacity: 0 !important;
         pointer-events: none !important;
@@ -8420,7 +8418,7 @@
         min-height: 36px;
         padding: 6px 11px;
       }
-      html body.is-spec11-page #bareun-geo-ssr-top-dossier {
+      html body.is-spec11-page #bareun-geo-ssr-top-dossier:not(.bareun-geo-docked-inline) {
         position: fixed !important;
         left: 10px !important;
         bottom: 6px !important;
@@ -8651,6 +8649,35 @@
       .ds11-dialog { padding: 18px 16px; border-radius: 20px; }
       .ds11-grid { grid-template-columns: 1fr; }
     }
+    @media (min-width: 1025px) {
+      #project-details-items-wrapper,
+      body.is-spec11-page #project-details-items-wrapper {
+        padding-bottom: 64px;
+      }
+      .project-details-item,
+      .project-details-item[data-fullscreen],
+      #project-details-preview,
+      .project-details-item.is-clinic-faq-plate,
+      .project-details-item.is-clinic-faq-plate[data-fullscreen],
+      body.is-spec11-page .project-details-item[data-fullscreen],
+      body.is-spec11-page #project-details-preview {
+        height: min(76vh, calc(100vh - 156px));
+        max-height: 684px;
+      }
+      .project-details-item .editorial-text-zone,
+      .project-details-item.has-separated-editorial .editorial-text-zone {
+        padding-right: 220px;
+      }
+      .project-details-item .plate-bottom-caption,
+      .project-details-item .clean-plate-caption {
+        padding-right: 210px;
+      }
+      #detail-card-jump-menu {
+        left: calc(var(--left-col-width, 455px) + 218px);
+        transform: none;
+        max-width: calc(100vw - var(--left-col-width, 455px) - 504px);
+      }
+    }
   </style>
   
   
@@ -8721,7 +8748,7 @@
           </div>
           <ul class="detail-first-visit-reassurance" aria-label="초진 안심 안내">
             <li>✓ 검사·상담만 먼저 확인 가능 (치료·한약 처방 강요 없음)</li>
-            <li>✓ 건보 추나요법(연 20회) · 교통사고 자동차보험 본인부담금 0원 기준 안내</li>
+            <li>✓ 방사선 0 무방사선 초음파 성장판 참고 평가 · 체성분(인바디) 정밀 확인</li>
             <li>✓ 안정위 대표원장 처음부터 끝까지 1:1 프라이빗 단독 진료</li>
           </ul>
         </div>

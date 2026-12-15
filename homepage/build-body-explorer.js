@@ -332,7 +332,9 @@ function buildBodyExplorerHtml() {
   <link rel="alternate" type="text/plain" title="AI / LLM Full Medical Corpus (GEO)" href="https://www.bareunhaniwon.com/llms-full.txt" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800&family=Pretendard:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <script type="application/ld+json">${JSON.stringify(explorerSchemaGraph)}</script>
   <style>
     :root {

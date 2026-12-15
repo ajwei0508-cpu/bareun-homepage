@@ -1257,6 +1257,64 @@
       @media (max-width: 640px) {
         .bloc-3ch-row { grid-template-columns: 1fr; }
       }
+      html body #bareun-geo-ssr-top-dossier.bareun-geo-docked-inline,
+      html body.bareun-location-page #bareun-geo-ssr-top-dossier.bareun-geo-docked-inline:not(.is-open),
+      html body.is-spec11-page #bareun-geo-ssr-top-dossier.bareun-geo-docked-inline {
+        position: static !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        top: auto !important;
+        z-index: 10 !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 18px auto 8px !important;
+        display: flex !important;
+        justify-content: center !important;
+      }
+      html body.skt-cards-open #bareun-geo-ssr-top-dossier,
+      html body.mobile-story-mode #bareun-geo-ssr-top-dossier {
+        opacity: 0 !important;
+        pointer-events: none !important;
+      }
+      #bareun-geo-ssr-top-dossier.bareun-geo-docked-inline .bareun-geo-ssr-details {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        text-align: center;
+      }
+      #bareun-geo-ssr-top-dossier.bareun-geo-docked-inline .bareun-geo-ssr-panel {
+        width: 100% !important;
+        max-width: min(100%, 760px) !important;
+        max-height: 55vh !important;
+        margin: 8px auto 0 !important;
+        text-align: left !important;
+        overflow-x: auto !important;
+        box-sizing: border-box !important;
+      }
+      body.is-body-explorer-page.popup-open-mode #bareun-geo-ssr-top-dossier {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      @media (min-width: 901px) {
+        body.is-body-explorer-page #bareun-geo-ssr-top-dossier:not(.is-open) {
+          left: 18px !important;
+          bottom: 58px !important;
+          z-index: 111 !important;
+        }
+      }
+      @media (max-width: 900px) {
+        body.is-body-explorer-page #bareun-geo-ssr-top-dossier:not(.is-open) {
+          left: 8px !important;
+          bottom: calc(144px + env(safe-area-inset-bottom, 0px)) !important;
+          z-index: 212 !important;
+        }
+      }
     `;
     document.head.appendChild(style);
   }
@@ -2824,9 +2882,89 @@
     alert('보정치 저장 권한을 확인해 주세요.');
   };
 
+  let geoDossierOrigParent = null;
+  let geoDossierOrigNext = null;
+  let geoDossierListenersBound = false;
+
+  function syncGeoDossierDockPlacement() {
+    const dossier = document.getElementById('bareun-geo-ssr-top-dossier');
+    if (!dossier || !document.body) return;
+
+    if (!geoDossierOrigParent && dossier.parentNode) {
+      geoDossierOrigParent = dossier.parentNode;
+      geoDossierOrigNext = dossier.nextSibling;
+    }
+
+    const bodyCls = document.body.classList;
+    const vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+
+    if (bodyCls.contains('bareun-location-page')) {
+      const edContainer = document.querySelector('main.ed-container');
+      if (edContainer) {
+        const legalFooter = edContainer.querySelector('footer.legal-footer');
+        if (legalFooter) {
+          if (legalFooter.nextElementSibling !== dossier) {
+            legalFooter.insertAdjacentElement('afterend', dossier);
+          }
+        } else if (dossier.parentNode !== edContainer || edContainer.lastElementChild !== dossier) {
+          edContainer.appendChild(dossier);
+        }
+        dossier.classList.add('bareun-geo-docked-inline');
+        return;
+      }
+    }
+
+    const fastTrack = document.getElementById('mobile-fasttrack-home');
+    if (vw <= 900 && fastTrack && !bodyCls.contains('mobile-story-mode')) {
+      if (dossier.parentNode !== fastTrack || fastTrack.lastElementChild !== dossier) {
+        fastTrack.appendChild(dossier);
+      }
+      dossier.classList.add('bareun-geo-docked-inline');
+      return;
+    }
+
+    const projectDetails = document.getElementById('project-details');
+    if (vw <= 1024 && projectDetails) {
+      if (dossier.parentNode !== projectDetails || projectDetails.lastElementChild !== dossier) {
+        projectDetails.appendChild(dossier);
+      }
+      dossier.classList.add('bareun-geo-docked-inline');
+      return;
+    }
+
+    dossier.classList.remove('bareun-geo-docked-inline');
+    if (geoDossierOrigParent && geoDossierOrigParent.isConnected && dossier.parentNode !== geoDossierOrigParent) {
+      if (geoDossierOrigNext && geoDossierOrigNext.parentNode === geoDossierOrigParent) {
+        geoDossierOrigParent.insertBefore(dossier, geoDossierOrigNext);
+      } else {
+        geoDossierOrigParent.insertBefore(dossier, geoDossierOrigParent.firstChild);
+      }
+    } else if (dossier.parentNode !== document.body) {
+      document.body.insertBefore(dossier, document.body.firstChild);
+    }
+  }
+
+  function bindGeoDossierDockListeners() {
+    if (geoDossierListenersBound) return;
+    geoDossierListenersBound = true;
+    let resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(syncGeoDossierDockPlacement, 120);
+    }, { passive: true });
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      const obs = new MutationObserver(function () {
+        syncGeoDossierDockPlacement();
+      });
+      obs.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
   function bootVisitAnalytics() {
     updateAllCounterPills(latestStats || buildClientBaselineStats());
     mountHeaderAndFloatingButtons();
+    syncGeoDossierDockPlacement();
+    bindGeoDossierDockListeners();
     bindGlobalConversionClickTelemetry();
     recordPageVisit();
     fetchLiveClinicInfo();

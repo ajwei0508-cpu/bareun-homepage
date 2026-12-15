@@ -29,14 +29,12 @@
 
   
 
-  
-
-  
-
   <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/bareun-favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
     :root {
       --bg-dark: #121713;
@@ -4356,7 +4354,7 @@
       .floating-hanji-btn {
         display: none !important;
       }
-      body #bareun-geo-ssr-top-dossier:not(.is-open) {
+      body #bareun-geo-ssr-top-dossier:not(.is-open):not(.bareun-geo-docked-inline) {
         bottom: 6px !important;
         opacity: 0 !important;
         pointer-events: none !important;
@@ -8420,7 +8418,7 @@
         min-height: 36px;
         padding: 6px 11px;
       }
-      html body.is-spec11-page #bareun-geo-ssr-top-dossier {
+      html body.is-spec11-page #bareun-geo-ssr-top-dossier:not(.bareun-geo-docked-inline) {
         position: fixed !important;
         left: 10px !important;
         bottom: 6px !important;
@@ -8651,6 +8649,35 @@
       .ds11-dialog { padding: 18px 16px; border-radius: 20px; }
       .ds11-grid { grid-template-columns: 1fr; }
     }
+    @media (min-width: 1025px) {
+      #project-details-items-wrapper,
+      body.is-spec11-page #project-details-items-wrapper {
+        padding-bottom: 64px;
+      }
+      .project-details-item,
+      .project-details-item[data-fullscreen],
+      #project-details-preview,
+      .project-details-item.is-clinic-faq-plate,
+      .project-details-item.is-clinic-faq-plate[data-fullscreen],
+      body.is-spec11-page .project-details-item[data-fullscreen],
+      body.is-spec11-page #project-details-preview {
+        height: min(76vh, calc(100vh - 156px));
+        max-height: 684px;
+      }
+      .project-details-item .editorial-text-zone,
+      .project-details-item.has-separated-editorial .editorial-text-zone {
+        padding-right: 220px;
+      }
+      .project-details-item .plate-bottom-caption,
+      .project-details-item .clean-plate-caption {
+        padding-right: 210px;
+      }
+      #detail-card-jump-menu {
+        left: calc(var(--left-col-width, 455px) + 218px);
+        transform: none;
+        max-width: calc(100vw - var(--left-col-width, 455px) - 504px);
+      }
+    }
   </style>
   
   
@@ -8735,6 +8762,17 @@
               <span class="hst-sub">비강 내시경 · 점막 면역 · 숙면 호흡</span>
             </a>
           </div>
+        </div>
+        <div class="detail-core-trust-bundle">
+          <div class="detail-top-trust-strip">
+            <span>대전 비래동 1:1 프라이빗 · 토/공휴일 14시 · 무료주차 · </span>
+            <a href="https://m.place.naver.com/hospital/70885113/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 실방문자 리뷰 보기 ↗</a>
+          </div>
+          <ul class="detail-first-visit-reassurance" aria-label="초진 안심 안내">
+            <li>✓ 검사·상담만 먼저 확인 가능 (치료·한약 처방 강요 없음)</li>
+            <li>✓ 9대 과학 정밀검진 기반 원인 분석 · 식약처 GMP 인증 원내 직탕</li>
+            <li>✓ 안정위 대표원장 처음부터 끝까지 1:1 프라이빗 단독 진료</li>
+          </ul>
         </div>
 
         <div id="project-details-desc">

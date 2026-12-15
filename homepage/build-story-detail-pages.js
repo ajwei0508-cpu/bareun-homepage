@@ -1738,9 +1738,30 @@ function buildPageHtml(page) {
           </div>
         </div>` : '';
 
-  const TRUST_CORE_SLUGS = ['prostate', 'director', 'chuna', 'growth', 'diet-zero', 'hairloss', 'gongjindan'];
-  const resolvedPageSlug = page.slug || String(page.file || '').replace(/\.html$/i, '');
-  const coreTrustBlockHtml = TRUST_CORE_SLUGS.includes(resolvedPageSlug) ? `
+  const resolvedPageSlug = String(page.slug || String(page.file || '').replace(/\.html$/i, '')).trim().toLowerCase();
+  function getReassuranceLine2(slug) {
+    const s = String(slug || '').toLowerCase();
+    if (['chuna', 'chuna-yakchim', 'traffic-accident', 'knee-joint', 'tmj-asymmetry', 'ultrasound-yakchim'].includes(s)) {
+      return '✓ 건보 추나요법(연 20회) · 교통사고 자동차보험 본인부담금 0원 기준 안내';
+    }
+    if (s === 'hairloss' || s.startsWith('hairloss-')) {
+      return '✓ 200배 고배율 두피 확대경 · 적외선 체열(DITI)로 두피열·모낭 정밀 확인';
+    }
+    if (s === 'prostate') {
+      return '✓ 체열(DITI)·자율신경(HRV)·맥진으로 배뇨·골반 울혈 원인 정밀 확인';
+    }
+    if (s === 'growth') {
+      return '✓ 방사선 0 무방사선 초음파 성장판 참고 평가 · 체성분(인바디) 정밀 확인';
+    }
+    if (s === 'diet-zero') {
+      return '✓ 복용 전 원내 간수치(AST·ALT) · 인바디 체성분 안전 점검 우선 시행';
+    }
+    if (s === 'gongjindan') {
+      return '✓ 식약처 CITES 인증 정품 사향 · 원내 직접 제환 및 맞춤 상담';
+    }
+    return '✓ 9대 과학 정밀검진 기반 원인 분석 · 식약처 GMP 인증 원내 직탕';
+  }
+  const coreTrustBlockHtml = (resolvedPageSlug && resolvedPageSlug !== 'home') ? `
         <div class="detail-core-trust-bundle">
           <div class="detail-top-trust-strip">
             <span>대전 비래동 1:1 프라이빗 · 토/공휴일 14시 · 무료주차 · </span>
@@ -1748,7 +1769,7 @@ function buildPageHtml(page) {
           </div>
           <ul class="detail-first-visit-reassurance" aria-label="초진 안심 안내">
             <li>✓ 검사·상담만 먼저 확인 가능 (치료·한약 처방 강요 없음)</li>
-            <li>✓ 건보 추나요법(연 20회) · 교통사고 자동차보험 본인부담금 0원 기준 안내</li>
+            <li>${getReassuranceLine2(resolvedPageSlug)}</li>
             <li>✓ 안정위 대표원장 처음부터 끝까지 1:1 프라이빗 단독 진료</li>
           </ul>
         </div>` : '';
@@ -3009,7 +3030,9 @@ function buildPageHtml(page) {
   <link rel="icon" type="image/svg+xml" href="https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/bareun-favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Pretendard:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
     :root {
       --bg-dark: ${page.theme.bgDark};
@@ -10453,6 +10476,25 @@ function buildPageHtml(page) {
       .clinical-pillars {
         grid-template-columns: 1fr !important;
         gap: 7px !important;
+      }
+    }
+    @media (min-width: 1025px) {
+      #project-details-items-wrapper {
+        padding-bottom: 64px;
+      }
+      .project-details-item,
+      .project-details-item[data-fullscreen],
+      #project-details-preview {
+        height: min(76vh, calc(100vh - 156px));
+        max-height: 684px;
+      }
+      .project-details-item .editorial-text-zone,
+      .project-details-item.has-separated-editorial .editorial-text-zone {
+        padding-right: 220px;
+      }
+      .project-details-item .plate-bottom-caption,
+      .project-details-item .clean-plate-caption {
+        padding-right: 210px;
       }
     }
   </style>
