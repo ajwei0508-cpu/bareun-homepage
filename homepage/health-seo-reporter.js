@@ -232,6 +232,14 @@ async function collectLiveReport() {
   }
 
   const checkedAt = kstNowString();
+
+  let cro = null;
+  try {
+    const { runAudit } = require('./cro-team-audit.js');
+    const croRes = await runAudit();
+    if (croRes && croRes.report) cro = croRes.report;
+  } catch (e) {}
+
   const yeti = findBot('yeti');
   const bing = findBot('bingbot');
   const oai = findBot('oai-searchbot');
@@ -247,12 +255,17 @@ async function collectLiveReport() {
 
   const smsSubject = alerts.length > 0
     ? '[바른한의원 긴급 점검 알림]'
-    : '[바른한의원 건강글·노출 보고]';
+    : '[바른한의원 건강글·전환 보고]';
+
+  const croSmsLines = cro ? [
+    `■ 전환(CRO): 건강도 ${cro.scores.total}/100점 · 진짜한국인 ${cro.traffic.real_human}/${cro.traffic.sampleSize}건(${cro.traffic.humanRatioPct}%)`,
+    `  └ 카톡 ${cro.funnel.kakaoClicks} · 네이버예약 ${cro.funnel.naverClicks} · 전화 ${cro.funnel.telClicks} · 비급여미공개 ${cro.ux.zeroFeeCount}건`
+  ] : [];
 
   const smsLines = [
     alerts.length > 0
       ? `[바른한의원 긴급 알림] ${alerts.length}건 확인 필요`
-      : `[바른한의원 건강글·노출 주간보고]`,
+      : `[바른한의원 건강글·전환 주간보고]`,
     `기준: ${checkedAt.replace(' KST', '')}`,
     `■ 발행: 총 ${totalPosts || posts.length}편 (최근 ${latestDateShort} · ${daysSinceLastPost ?? '-'}일전)`,
     `  └ ${latestTitleShort}`,
@@ -260,6 +273,7 @@ async function collectLiveReport() {
     `  └ 네이버Yeti ${yeti.total} · Bing ${bing.total} · ChatGPT ${oai.total}`,
     `■ 실유입: 오늘 ${Number(mv.todayPv || 0)}PV / 7일 ${Number(mv.weekPv || 0)}PV`,
     `  └ 네이버 ${naverSearch} · 구글 ${googleSearch} · AI유입 ${aiHuman}`,
+    ...croSmsLines,
     `■ 구글GSC: ${topGscLine}`,
     `■ 검수: 의료법·042 위반 ${lawRiskCount + legacy042Count}건 · 미답변Q&A ${waitingQnas.length}건`,
     ...(alerts.length > 0 ? [`⚠️ 확인: ${alerts.join(' / ')}`] : []),
@@ -267,8 +281,13 @@ async function collectLiveReport() {
   ];
   const smsText = smsLines.join('\n');
 
+  const croMdLines = cro ? [
+    `- **CRO 전환 건강도**: **${cro.scores.total}/100점** (기술 ${cro.scores.tech} · 모바일 ${cro.scores.mobile} · UX ${cro.scores.ux} · 트래픽질 ${cro.scores.traffic})`,
+    `- **진짜 한국인 유입 분리**: 최근 ${cro.traffic.sampleSize}건 중 **${cro.traffic.real_human}건 (${cro.traffic.humanRatioPct}%)** / 카톡 ${cro.funnel.kakaoClicks} · 네이버예약 ${cro.funnel.naverClicks} · 전화 ${cro.funnel.telClicks} · 비급여 0원 ${cro.ux.zeroFeeCount}건`
+  ] : [];
+
   const markdown = [
-    `# 📰 바른한의원 대전본점 — 건강글 발행 · 노출 자동 리포트`,
+    `# 📰 바른한의원 대전본점 — 건강글 발행 · 노출 · 전환(CRO) 자동 리포트`,
     `- **점검 시각**: ${checkedAt}`,
     `- **종합 상태**: ${alerts.length === 0 ? '✅ 전 항목 정상 가동' : `🚨 주의/경보 ${alerts.length}건 (${alerts.join(' / ')})`}`,
     `- **누적 건강글**: **${totalPosts}편** (사이트맵 ${sitemapUrlCount}개 · llms.txt ${llmsRes.status})`,
@@ -276,6 +295,7 @@ async function collectLiveReport() {
     `- **실서버 유입**: 오늘 ${mv.todayPv || 0} PV (${mv.todayUv || 0} UV) · 최근 7일 ${mv.weekPv || 0} PV · 최근 30일 ${mv.monthPv || 0} PV`,
     `- **검색·AI 유입**: 네이버 ${naverSearch} · 구글 ${googleSearch} · GEO AI ${aiHuman}`,
     `- **검색·AI 봇 스캔**: 누적 ${botStats.totalHits || 0}회 (오늘 +${botStats.todayHits || 0} / Yeti ${yeti.total}, Bing ${bing.total}, OAI ${oai.total})`,
+    ...croMdLines,
     `- **GSC 연동**: \`${extStatus.gscSiteUrl || '-'}\` · 상위 키워드: ${topGscLine}`,
     `- **미답변 Q&A**: **${waitingQnas.length}건**`,
     ``,

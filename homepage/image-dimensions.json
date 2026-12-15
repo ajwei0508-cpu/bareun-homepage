@@ -3425,5 +3425,69 @@
     "w": 1376,
     "h": 768,
     "webp": "webp/detail_director_story3_clean_v2.webp"
+  },
+  "bareun_real_exterior.jpg": {
+    "origW": 1280,
+    "origH": 960,
+    "w": 1280,
+    "h": 960,
+    "webp": "webp/bareun_real_exterior.webp",
+    "kb": 90.9
+  },
+  "bareun_real_entrance.jpg": {
+    "origW": 1440,
+    "origH": 1920,
+    "w": 960,
+    "h": 1280,
+    "webp": "webp/bareun_real_entrance.webp",
+    "kb": 88.8
+  },
+  "bareun_real_herbs_plaques.jpg": {
+    "origW": 1440,
+    "origH": 1920,
+    "w": 720,
+    "h": 960,
+    "webp": "webp/bareun_real_herbs_plaques.webp",
+    "kb": 82.7
+  },
+  "bareun_real_safety_plaques.jpg": {
+    "origW": 1440,
+    "origH": 1920,
+    "w": 960,
+    "h": 1280,
+    "webp": "webp/bareun_real_safety_plaques.webp",
+    "kb": 90.8
+  },
+  "bareun_real_awards.jpg": {
+    "origW": 1440,
+    "origH": 1920,
+    "w": 720,
+    "h": 960,
+    "webp": "webp/bareun_real_awards.webp",
+    "kb": 81.6
+  },
+  "bareun_real_ultrasound.jpg": {
+    "origW": 4000,
+    "origH": 2252,
+    "w": 1280,
+    "h": 721,
+    "webp": "webp/bareun_real_ultrasound.webp",
+    "kb": 39.8
+  },
+  "bareun_real_director_profile.png": {
+    "origW": 1000,
+    "origH": 1716,
+    "w": 746,
+    "h": 1280,
+    "webp": "webp/bareun_real_director_profile.webp",
+    "kb": 78.6
+  },
+  "bareun_real_kyungokgo.jpg": {
+    "origW": 884,
+    "origH": 476,
+    "w": 884,
+    "h": 476,
+    "webp": "webp/bareun_real_kyungokgo.webp",
+    "kb": 31.7
   }
 }

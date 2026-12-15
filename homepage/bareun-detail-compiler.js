@@ -920,7 +920,7 @@ function buildPageHtml(page) {
         <div class="detail-core-trust-bundle">
           <div class="detail-top-trust-strip">
             <span>대전 비래동 1:1 프라이빗 · 토/공휴일 14시 · 무료주차 · </span>
-            <a href="https://m.place.naver.com/hospital/70885113/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 실방문자 리뷰 보기 ↗</a>
+            <a href="https://m.place.naver.com/hospital/70885113/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 리뷰 1,784건(방문자 804) 보기 ↗</a>
           </div>
           <ul class="detail-first-visit-reassurance" aria-label="초진 안심 안내">
             <li>✓ 검사·상담만 먼저 확인 가능 (치료·한약 처방 강요 없음)</li>
@@ -928,6 +928,37 @@ function buildPageHtml(page) {
             <li>✓ 안정위 대표원장 처음부터 끝까지 1:1 프라이빗 단독 진료</li>
           </ul>
         </div>` : '';
+
+  const directorCredentialsHtml = (resolvedPageSlug === 'director') ? `
+        <section class="director-credentials-box" aria-label="안정위 대표원장 공식 약력 및 협력·지정 현황">
+          <div class="dir-cred-head">
+            <span class="dir-cred-kicker">OFFICIAL CREDENTIALS · 네이버 플레이스 공식 약력</span>
+            <h2 class="dir-cred-title">안정위 대표원장 공식 약력 및 5대 대학병원 협력 지정</h2>
+          </div>
+          <ul class="dir-cred-list">
+            <li><strong>학력 · 경력</strong>대전대학교 한의과대학 졸업(한의학사) · 임상 경력 15년차 · 대표원장 직접 1:1 진료 및 원내 직탕</li>
+            <li><strong>방송 · 출강</strong>WBS 한방건강 TV 방송 강의 · WBC 원음라디오 생방송 진료 상담 · 충청대학교 의료미용과 출강</li>
+            <li><strong>학회 정회원</strong>대한한의학회 · 진단학회 · 대한통증학회 · 대한한의사추나학회 · 소아닥터키 네트워크 · 한방초음파</li>
+            <li><strong>5대 종합병원 협력</strong>충남대학교병원 · 건양대학교병원 · 을지대학교병원 · 대전성모병원 · 선병원 협력 지정 한의원</li>
+            <li><strong>공식 인증 · 나눔</strong>멸균 일회용침 안심한의원(2017009) · 산재·자동차보험 지정 · KCIA 대덕구 우수 한의원 · 자혜원·성우 보육원 공진단 3,141개+ 후원</li>
+          </ul>
+          <div class="dir-cred-photos">
+            <figure class="dir-cred-photo-item">
+              <img src="bareun_real_director_profile.png" alt="안정위 대표원장 공식 프로필 및 학회·협력 약력" loading="lazy">
+              <figcaption>안정위 대표원장 공식 약력 프로필</figcaption>
+            </figure>
+            <figure class="dir-cred-photo-item">
+              <img src="bareun_real_herbs_plaques.jpg" alt="대전대학교 학위증·정품 한약재 및 5대 대학병원 협력현판 실사" loading="lazy">
+              <figcaption>학위증 · 정품 약재 · 5대 대학병원 협력현판</figcaption>
+            </figure>
+          </div>
+        </section>` : '';
+
+  const growthRealProofHtml = (resolvedPageSlug === 'growth') ? `
+        <figure class="growth-real-proof-card" aria-label="대표원장 친아들 3년 성장 실사 기록">
+          <img src="growth_hero_father_son_16x9.jpg" alt="안정위 대표원장과 친아들의 초등학교 5학년~중학교 1학년 3년 실제 성장 기록 사진" loading="eager">
+          <figcaption><strong>대표원장 친아들 초5~중1 3년 실사 기록</strong> · 내 아이에게 직접 달여 먹인 동일 기준의 성장 관리 · 방사선 0 초음파 참고 검진</figcaption>
+        </figure>` : '';
 
   const descHtml = page.meta.desc.map(p => `<p>${p}</p>`).join('\n          ');
 
@@ -1331,7 +1362,7 @@ function buildPageHtml(page) {
             <div class="efficacy-visual-frame growth-tall-frame is-full-stage-frame is-growth-tall-motion">
               <div class="growth-tall-seq-stage">
                 <img class="growth-tall-seq-img seq-1" src="${s4Frames[0]}" alt="또래보다 작던 키 (성장 전)" loading="lazy" draggable="false">
-                <img class="growth-tall-seq-img seq-2" src="${s4Frames[1]}" alt="성장기 골격 발달으로 키가 자라는 중" loading="lazy" draggable="false">
+                <img class="growth-tall-seq-img seq-2" src="${s4Frames[1]}" alt="성장기 골격 발달로 키가 자라는 중" loading="lazy" draggable="false">
                 <img class="growth-tall-seq-img seq-3" src="${s4Frames[2]}" alt="위로 쑥쑥 폭풍 키 성장 완료" loading="lazy" draggable="false">
               </div>
               <div class="growth-tall-boost-layer" aria-hidden="true">
@@ -1428,7 +1459,7 @@ function buildPageHtml(page) {
       ];
       const trustData = p.customTrust || [
         { strong: '5,475일+ (15년)', span: '누적 치료경험' },
-        { strong: '98.6%', span: '복용 환자 치료 만족도' },
+        { strong: '1:1 안전', span: '복용 전 간수치·체성분 사전 점검' },
         { strong: '100%', span: '식약처 인증 정품 청정 약재' },
         { strong: '1:1 전담 케어', span: '감량 후 요요방지 밀착 코칭' }
       ];
@@ -1803,7 +1834,7 @@ function buildPageHtml(page) {
             </svg>`,
           metrics: [
             { code: 'SASANG 01 · 장부 대소', tag: '4-CONSTITUTION', title: '태양 · 태음 · 소양 · 소음 판별', desc: '폐·비·간·신 타고난 장부의 강약 구조와 체질적 병리 뿌리 분석', pct: '99%' },
-            { code: 'SASANG 02 · 정밀 진맥', tag: '27-PULSE', title: '대표원장 眞(진)장부맥학 · 복진', desc: '양 손목 촌·관·척 진맥과 복진·체형·성정을 결합한 입체 진단', pct: '98%' },
+            { code: 'SASANG 02 · 정밀 진맥', tag: '27-PULSE', title: '대표원장 통합 맥진·복진 · 복진', desc: '양 손목 촌·관·척 진맥과 복진·체형·성정을 결합한 입체 진단', pct: '98%' },
             { code: 'SASANG 03 · 맞춤 처방', tag: 'BESPOKE HERB', title: '내 체질 단독 한약 · 섭생 가이드', desc: '같은 질환도 체질마다 다른 약재 배합과 평생 체질 식단표 설계', pct: '100%' }
           ]
         },
@@ -1942,7 +1973,7 @@ function buildPageHtml(page) {
               </g>
             </svg>`,
           metrics: [
-            { code: 'LAB 01 · 간 안전성', tag: 'AST/ALT SAFE', title: '간 기능 수치 (AST · ALT) 점검', desc: '한약 복용 전·후 간 효소 수치를 객관적으로 확인해 간 부담 ZERO 보장', pct: '99%' },
+            { code: 'LAB 01 · 간 안전성', tag: 'AST/ALT SAFE', title: '간 기능 수치 (AST · ALT) 점검', desc: '한약 복용 전·후 간 효소(AST·ALT) 수치를 확인하여 안전성을 꼼꼼히 점검합니다.', pct: '99%' },
             { code: 'LAB 02 · 당 대사', tag: 'HbA1c CARE', title: '공복혈당 · 당화혈색소 정밀 측정', desc: '당뇨 전단계·인슐린 저항성 및 혈당 스파이크 대사 지표를 체계적 관리', pct: '97%' },
             { code: 'LAB 03 · 내분비·지질', tag: 'METABOLIC', title: '콜레스테롤 · 중성지방 · 내분비', desc: '고지혈증·대사증후군 위험 인자와 내분비 호르몬 불균형을 통합 조절', pct: '96%' }
           ]
@@ -5229,6 +5260,102 @@ function buildPageHtml(page) {
       margin-top: 8px;
     }
 
+    .director-credentials-box,
+    .growth-real-proof-card {
+      margin: 10px 0 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: rgba(24, 26, 28, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.34);
+      color: #F8FAFC;
+    }
+    .dir-cred-kicker {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #F5D36C;
+      margin-bottom: 3px;
+    }
+    .dir-cred-title {
+      margin: 0 0 9px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.35;
+    }
+    .dir-cred-list {
+      list-style: none;
+      margin: 0 0 11px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dir-cred-list li {
+      font-size: 0.74rem;
+      line-height: 1.48;
+      color: #E2E8F0;
+      word-break: keep-all;
+    }
+    .dir-cred-list strong {
+      display: inline-block;
+      margin-right: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+    .dir-cred-photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .dir-cred-photo-item {
+      margin: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .dir-cred-photo-item img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .dir-cred-photo-item figcaption {
+      padding: 6px 7px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #FDE68A;
+      text-align: center;
+    }
+    .growth-real-proof-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .growth-real-proof-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .growth-real-proof-card figcaption {
+      padding: 9px 12px;
+      font-size: 0.73rem;
+      line-height: 1.48;
+      color: #E2E8F0;
+      word-break: keep-all;
+    }
+    .growth-real-proof-card figcaption strong {
+      color: #6EE7B7;
+    }
+
     .detail-direct-channel-link {
       display: inline-flex;
       align-items: center;
@@ -6487,6 +6614,38 @@ function buildPageHtml(page) {
     }
     body.theme-hanji .detail-first-visit-reassurance li {
       color: #171614;
+    }
+    body.theme-hanji .director-credentials-box,
+    body.theme-hanji .growth-real-proof-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(94, 71, 54, 0.24);
+      color: #171614;
+    }
+    body.theme-hanji .dir-cred-kicker {
+      color: #2D5A43;
+    }
+    body.theme-hanji .dir-cred-title {
+      color: #171614;
+    }
+    body.theme-hanji .dir-cred-list li {
+      color: #4A3525;
+    }
+    body.theme-hanji .dir-cred-list strong {
+      background: #E8F5EE;
+      color: #1B4D35;
+    }
+    body.theme-hanji .dir-cred-photo-item {
+      background: #F5F1E8;
+      border-color: rgba(94, 71, 54, 0.22);
+    }
+    body.theme-hanji .dir-cred-photo-item figcaption {
+      color: #4A3525;
+    }
+    body.theme-hanji .growth-real-proof-card figcaption {
+      color: #4A3525;
+    }
+    body.theme-hanji .growth-real-proof-card figcaption strong {
+      color: #2D5A43;
     }
     body.theme-hanji .detail-direct-channel-link.is-naver {
       background: #E8F5EE;
@@ -11049,7 +11208,7 @@ ${collectedDevCss.join('\n')}
       <div>
         <div class="meta-eyebrow">${page.meta.eyebrow}</div>
         <h1 id="project-details-title">${page.meta.title}<span style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;"> — ${page.slug === 'growth' || page.file === 'growth.html' ? '대전 소아·청소년 성장 상담 및 성장관리 · ' : ''}대전 대덕구 비래동 바른한의원 대전본점 (안정위 대표원장 · 010-5631-1275)</span></h1>
-        <div class="meta-subtitle-en">${page.meta.subtitleEn}</div>${hairlossSubSwitcherHtml}${specialty11SwitcherHtml}${coreTrustBlockHtml}
+        <div class="meta-subtitle-en">${page.meta.subtitleEn}</div>${hairlossSubSwitcherHtml}${specialty11SwitcherHtml}${coreTrustBlockHtml}${directorCredentialsHtml}${growthRealProofHtml}
 
         <div id="project-details-desc">
           ${descHtml}
@@ -11224,10 +11383,15 @@ ${collectedDevCss.join('\n')}
         체크리스트의 <strong>5가지 주요 항목이 모두 확인</strong>되었습니다. 현재 증상과 체질, 생활습관을 종합적으로 점검하기 위해 <strong>안정위 대표원장의 1:1 진맥 및 진료 상담</strong>을 받아보시길 권장합니다.
       </p>
 
-      <div class="urgent-actions-row">
+      <div class="urgent-actions-row" style="display:flex;flex-direction:column;gap:8px;width:100%;">
         <button type="button" class="urgent-btn-primary" onclick="window.closeUrgent5CheckModal(); window.openConsultModal();">
-          📅 대표원장 1:1 진료 상담 예약하기 ↗
+          📅 3초 부담 0 선택형 예약·상담 열기 ↗
         </button>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;">
+          <a href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 6px;border-radius:10px;background:#03C75A;color:#fff;font-size:12px;font-weight:800;text-decoration:none;">📅 네이버예약</a>
+          <a href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 6px;border-radius:10px;background:#FEE500;color:#171614;font-size:12px;font-weight:800;text-decoration:none;">💬 카톡 1줄</a>
+          <a href="tel:01056311275" style="display:inline-flex;align-items:center;justify-content:center;padding:10px 6px;border-radius:10px;background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.28);font-size:12px;font-weight:800;text-decoration:none;">📞 전화문의</a>
+        </div>
       </div>
 
       <button type="button" class="urgent-btn-close" onclick="window.closeUrgent5CheckModal()">
@@ -11976,58 +12140,19 @@ ${collectedDevCss.join('\n')}
         noiseSrc.start(startTime);
       }
 
-      // Play "쾅! 쾅!" Heavy Double Impact Sound Effect when all 5 items are checked
       window.playHeavyDoubleImpactSound = function() {
-        try {
-          const ctx = getAudioCtx();
-          if (!ctx) return;
-          const now = ctx.currentTime + 0.01;
-          triggerSingleBoomHit(ctx, now, 0.95);        // 1st "쾅!"
-          triggerSingleBoomHit(ctx, now + 0.36, 1.15); // 2nd heavier "쾅!"
-        } catch (_) {}
+        // P1 Calm Medical UX: intentionally disabled jarring boom sound
       };
 
-      // Subtle clinical check feedback pulse for 1~4 checks
-      function playStepCheckPulse(stepCount) {
-        try {
-          const ctx = getAudioCtx();
-          if (!ctx) return;
-          const now = ctx.currentTime + 0.005;
-          const osc = ctx.createOscillator();
-          const g = ctx.createGain();
-          osc.type = 'sine';
-          const baseFreq = stepCount === 4 ? 190 : (stepCount === 3 ? 240 : 310);
-          osc.frequency.setValueAtTime(baseFreq, now);
-          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, now + 0.09);
-          g.gain.setValueAtTime(0.14, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-          osc.connect(g);
-          g.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.11);
-        } catch (_) {}
+      function playStepCheckPulse() {
+        // Calm silent checklist interaction
       }
 
       window.triggerUrgent5CheckAlert = function() {
         if (!urgentModalEl) return;
         urgentModalEl.classList.remove('open');
-        void urgentModalEl.offsetWidth; // Force reflow so stamp slam animations replay cleanly
+        void urgentModalEl.offsetWidth;
         urgentModalEl.classList.add('open');
-
-        window.playHeavyDoubleImpactSound();
-
-        // Sync 1st & 2nd screen shake with "쾅! (0ms)" and "쾅! (360ms)"
-        document.body.classList.remove('urgent-impact-shaking');
-        void document.body.offsetWidth;
-        document.body.classList.add('urgent-impact-shaking');
-        setTimeout(function() {
-          document.body.classList.remove('urgent-impact-shaking');
-          void document.body.offsetWidth;
-          document.body.classList.add('urgent-impact-shaking');
-        }, 360);
-        setTimeout(function() {
-          document.body.classList.remove('urgent-impact-shaking');
-        }, 860);
       };
 
       window.closeUrgent5CheckModal = function() {
@@ -12105,64 +12230,60 @@ ${collectedDevCss.join('\n')}
           if (docCommentDesc) docCommentDesc.textContent = tInfo.desc;
           if (justChecked) playStepCheckPulse(Math.min(3, cnt));
         } else if (cnt === 1) {
-          countBadge.textContent = '🩺 1개 체크 · 초기 관리 권장';
+          countBadge.textContent = '🩺 1개 체크 · 초기 생활 점검';
           countBadge.classList.add('active', 'is-tier-1');
           if (diagnosisBox) {
             diagnosisBox.style.display = 'flex';
             diagnosisBox.classList.add('tier-1');
           }
-          if (docCommentPill) docCommentPill.textContent = '1개 체크 · 관리 요망';
-          if (docCommentBarFill) docCommentBarFill.style.width = '12%';
-          if (docCommentTitle) docCommentTitle.textContent = '초기 관리 권장 (' + COND_NAME + ' 예방 · 관리 단계)';
-          if (docCommentDesc) docCommentDesc.textContent = '초기 불편감 신호가 감지되었습니다. 증상이 더 깊어지기 전에 내원하셔서 예방 및 맞춤 관리를 받아보시길 권합니다.';
-          if (justChecked) playStepCheckPulse(1);
+          if (docCommentPill) docCommentPill.textContent = '1/5 체크 · 초기 생활 점검';
+          if (docCommentBarFill) docCommentBarFill.style.width = '20%';
+          if (docCommentTitle) docCommentTitle.textContent = '초기 생활 점검 (' + COND_NAME + ' 가벼운 관리 구간)';
+          if (docCommentDesc) docCommentDesc.textContent = '가벼운 초기 신호가 확인되었습니다. 생활 습관 점검과 함께 궁금하신 점은 부담 없이 카톡 1줄로 먼저 물어보실 수 있습니다.';
         } else if (cnt === 2) {
-          countBadge.textContent = '⚠️ 2개 체크 · 주의 (20% 진행중)';
+          countBadge.textContent = '🌿 2개 체크 · 예방 관리 권장';
           countBadge.classList.add('active', 'is-tier-2');
           if (diagnosisBox) {
             diagnosisBox.style.display = 'flex';
             diagnosisBox.classList.add('tier-2');
           }
-          if (docCommentPill) docCommentPill.textContent = '2개 체크 · 20% 진행중';
-          if (docCommentBarFill) docCommentBarFill.style.width = '20%';
-          if (docCommentTitle) docCommentTitle.textContent = '주의 (20% 진행중) · ' + COND_NAME + ' 주의 단계';
-          if (docCommentDesc) docCommentDesc.textContent = '증상이 서서히 자리 잡고 있습니다(20% 진행중). 자연 회복만 기다리기보다 정밀 진맥과 초기 치료로 진행을 차단해야 할 시점입니다.';
-          if (justChecked) playStepCheckPulse(2);
+          if (docCommentPill) docCommentPill.textContent = '2/5 체크 · 예방 관리 권장';
+          if (docCommentBarFill) docCommentBarFill.style.width = '40%';
+          if (docCommentTitle) docCommentTitle.textContent = '예방 관리 권장 · ' + COND_NAME + ' 초기 점검';
+          if (docCommentDesc) docCommentDesc.textContent = '불편 신호가 점차 쌓이고 있는 시기입니다. 검사·상담만 먼저 받아보실 수 있으니 편하신 시간에 상태를 확인해 보세요.';
         } else if (cnt === 3) {
-          countBadge.textContent = '🔶 3개 체크 · 위험 (50% 고생중)';
+          countBadge.textContent = '✦ 3개 체크 · 원내 객관 검진 권장';
           countBadge.classList.add('active', 'is-tier-3');
           if (diagnosisBox) {
             diagnosisBox.style.display = 'flex';
             diagnosisBox.classList.add('tier-3');
           }
-          if (docCommentPill) docCommentPill.textContent = '3개 체크 · 50% 고생중';
-          if (docCommentBarFill) docCommentBarFill.style.width = '50%';
-          if (docCommentTitle) docCommentTitle.textContent = '위험 (50% 고생중) · ' + COND_NAME + ' 위험 단계';
-          if (docCommentDesc) docCommentDesc.textContent = '이미 일상 속에서 상당한 불편감으로 고생하고 계십니다(50% 고생중). 만성화되기 직전이므로 대표원장 정밀 진단을 통한 집중 치료가 필요합니다.';
-          if (justChecked) playStepCheckPulse(3);
+          if (docCommentPill) docCommentPill.textContent = '3/5 체크 · 원내 검진 권장';
+          if (docCommentBarFill) docCommentBarFill.style.width = '60%';
+          if (docCommentTitle) docCommentTitle.textContent = '원내 객관 검진 권장 · ' + COND_NAME + ' 맞춤 상담';
+          if (docCommentDesc) docCommentDesc.textContent = '일상 불편감이 3가지 이상 겹쳐 있습니다. 초음파·체열(DITI)·맥진 등 객관 검진을 통해 원인을 정확히 짚어보시는 것이 좋습니다.';
         } else if (cnt === 4) {
-          countBadge.textContent = '🚨 4개 체크 · 심각 (70% 위태함)';
-          countBadge.classList.add('active', 'is-tier-4');
+          countBadge.textContent = '🩺 4개 체크 · 1:1 맞춤 진료 권장';
+          countBadge.classList.add('active', 'is-tier-3');
           if (diagnosisBox) {
             diagnosisBox.style.display = 'flex';
-            diagnosisBox.classList.add('tier-4');
+            diagnosisBox.classList.add('tier-3');
           }
-          if (docCommentPill) docCommentPill.textContent = '4개 체크 · 70% 위태함';
-          if (docCommentBarFill) docCommentBarFill.style.width = '70%';
-          if (docCommentTitle) docCommentTitle.textContent = '심각 (70% 위태함) · ' + COND_NAME + ' 심각 단계';
-          if (docCommentDesc) docCommentDesc.textContent = '신체 균형이 무너지며 매우 위태로운 단계에 접어들었습니다(70% 위태함). 미루실수록 치료 기간이 길어지니 빠른 시일 내에 진료받으셔야 합니다.';
-          if (justChecked) playStepCheckPulse(4);
+          if (docCommentPill) docCommentPill.textContent = '4/5 체크 · 맞춤 진료 권장';
+          if (docCommentBarFill) docCommentBarFill.style.width = '80%';
+          if (docCommentTitle) docCommentTitle.textContent = '1:1 맞춤 진료 권장 · ' + COND_NAME + ' 체계적 관리';
+          if (docCommentDesc) docCommentDesc.textContent = '신체 균형 점검이 필요한 시점입니다. 대표원장과의 차분한 1:1 진찰 후 개인 상태에 맞는 치료 방향을 상의해 보세요.';
         } else if (cnt >= 5) {
-          countBadge.textContent = '🆘 5개 모두 체크 · 당장 진료 요망!';
-          countBadge.classList.add('active', 'is-tier-5');
+          countBadge.textContent = '✦ 5개 체크 · 대표원장 1:1 정밀 검진 권장';
+          countBadge.classList.add('active', 'is-tier-3');
           if (diagnosisBox) {
             diagnosisBox.style.display = 'flex';
-            diagnosisBox.classList.add('tier-5');
+            diagnosisBox.classList.add('tier-3');
           }
-          if (docCommentPill) docCommentPill.textContent = '5개 모두 체크 · 100% 긴급';
+          if (docCommentPill) docCommentPill.textContent = '5/5 체크 · 1:1 정밀 검진 권장';
           if (docCommentBarFill) docCommentBarFill.style.width = '100%';
-          if (docCommentTitle) docCommentTitle.textContent = '“세심한 1:1 진맥 및 진료 상담을 권장합니다”';
-          if (docCommentDesc) docCommentDesc.textContent = '체크하신 5가지 주요 항목이 모두 확인되었습니다. 현재 증상과 체질, 생활습관을 종합적으로 점검하기 위해 안정위 대표원장과의 1:1 진맥 및 진료 상담을 받아보시길 권장합니다.';
+          if (docCommentTitle) docCommentTitle.textContent = '“안정위 대표원장 1:1 정밀 검진 및 상담을 권장합니다”';
+          if (docCommentDesc) docCommentDesc.textContent = '선택하신 5가지 항목이 모두 해당됩니다. 현재 증상과 체질, 검진 지표를 종합적으로 살피기 위해 안정위 대표원장과의 차분한 1:1 진맥 및 진료 상담을 권장합니다.';
           if (justChecked) {
             window.triggerUrgent5CheckAlert();
           }
@@ -15049,11 +15170,18 @@ ${collectedDevCss.join('\n')}
       // 5. MASTER 60FPS ANIMATION LOOP
       // ====================================================================
       let lastNow = performance.now();
+      let lastMobileRectScanMs = 0;
 
       function animateAll(now) {
+        if (document.hidden) {
+          lastNow = now;
+          requestAnimationFrame(animateAll);
+          return;
+        }
         const dt = Math.min(0.1, (now - lastNow) * 0.001);
         lastNow = now;
         const timeSec = now * 0.001;
+        let mobileClosestIdx = 0;
 
         if (window.innerWidth <= 1024) {
           moveContainer.style.transform = 'none';
@@ -15070,19 +15198,23 @@ ${collectedDevCss.join('\n')}
             window.syncIdeaA3DScroll(scrollNorm);
           }
 
-          const vpCenterY = window.innerHeight * 0.5;
-          let closestIdx = 0, minDistance = Infinity;
-          plates.forEach((plate, idx) => {
-            const rect = plate.getBoundingClientRect();
-            const distY = (rect.top + rect.height * 0.5) - vpCenterY;
-            if (Math.abs(distY) < minDistance) { minDistance = Math.abs(distY); closestIdx = idx; }
-            const cleanMedia = plate.querySelector('.lusion-clean-media');
-            if (cleanMedia && !plate.classList.contains('is-ba-scan-plate') && plate.id !== 'runway-scroll-ba-plate') {
-              cleanMedia.style.transform = 'none';
-            }
-          });
-          plates.forEach((p, idx) => p.classList.toggle('is-active-plate', idx === closestIdx));
-          if (typeof window.__syncCardJumpActive === 'function') window.__syncCardJumpActive(closestIdx);
+          if (now - lastMobileRectScanMs >= 140) {
+            lastMobileRectScanMs = now;
+            const vpCenterY = window.innerHeight * 0.5;
+            let closestIdx = 0, minDistance = Infinity;
+            plates.forEach((plate, idx) => {
+              const rect = plate.getBoundingClientRect();
+              const distY = (rect.top + rect.height * 0.5) - vpCenterY;
+              if (Math.abs(distY) < minDistance) { minDistance = Math.abs(distY); closestIdx = idx; }
+              const cleanMedia = plate.querySelector('.lusion-clean-media');
+              if (cleanMedia && !plate.classList.contains('is-ba-scan-plate') && plate.id !== 'runway-scroll-ba-plate') {
+                cleanMedia.style.transform = 'none';
+              }
+            });
+            mobileClosestIdx = closestIdx;
+            plates.forEach((p, idx) => p.classList.toggle('is-active-plate', idx === closestIdx));
+            if (typeof window.__syncCardJumpActive === 'function') window.__syncCardJumpActive(closestIdx);
+          }
         } else {
           // Mobile Touch Momentum Inertia Coasting (same feel as Desktop Wheel)
           if (!isTouchActive && Math.abs(touchInertiaVelX) > 1.0) {
@@ -15131,8 +15263,11 @@ ${collectedDevCss.join('\n')}
           if (typeof window.__syncCardJumpActive === 'function') window.__syncCardJumpActive(closestIdx);
         }
 
-        // Advance Every Plate's Multi-Frame Motion Video & 60fps FX Overlay
+        // Advance Active Plate's Multi-Frame Motion Video & FX Overlay (Offscreen plates skipped)
+        const activePlateEl = plates.find(p => p.classList.contains('is-active-plate'));
         motionStages.forEach((ms, sIdx) => {
+          const isStageActive = !activePlateEl || (ms.stage && activePlateEl.contains(ms.stage));
+          if (!isStageActive) return;
           ms.elapsed = (ms.elapsed + dt) % ms.duration;
           const cycleNorm = ms.elapsed / ms.duration;
           if (ms.progFill) ms.progFill.style.width = (cycleNorm * 100).toFixed(1) + '%';
@@ -15148,16 +15283,17 @@ ${collectedDevCss.join('\n')}
             }
           }
 
-          // Continuous 3D Ken Burns / Breathing Zoom camera motion
-          const isBreathingZoom = ms.fxType === 'warm-breath-zoom';
-          const zoom = isBreathingZoom
-            ? 1.055 + 0.055 * Math.sin(timeSec * 1.35)
-            : 1.03 + 0.06 * Math.sin(timeSec * 0.7 + sIdx);
-          const panX = Math.cos(timeSec * 0.55 + sIdx) * (isBreathingZoom ? 8 : 12);
-          const panY = Math.sin(timeSec * 0.45 + sIdx) * (isBreathingZoom ? 5 : 8);
-          const transformStr = 'scale(' + zoom.toFixed(4) + ') translate3d(' + panX.toFixed(1) + 'px, ' + panY.toFixed(1) + 'px, 0)';
-          if (ms.layerA) ms.layerA.style.transform = transformStr;
-          if (ms.layerB) ms.layerB.style.transform = transformStr;
+          if (window.innerWidth > 900) {
+            const isBreathingZoom = ms.fxType === 'warm-breath-zoom';
+            const zoom = isBreathingZoom
+              ? 1.055 + 0.055 * Math.sin(timeSec * 1.35)
+              : 1.03 + 0.06 * Math.sin(timeSec * 0.7 + sIdx);
+            const panX = Math.cos(timeSec * 0.55 + sIdx) * (isBreathingZoom ? 8 : 12);
+            const panY = Math.sin(timeSec * 0.45 + sIdx) * (isBreathingZoom ? 5 : 8);
+            const transformStr = 'scale(' + zoom.toFixed(4) + ') translate3d(' + panX.toFixed(1) + 'px, ' + panY.toFixed(1) + 'px, 0)';
+            if (ms.layerA) ms.layerA.style.transform = transformStr;
+            if (ms.layerB) ms.layerB.style.transform = transformStr;
+          }
 
           drawPlateMotionFx(ms, timeSec, cycleNorm);
         });
@@ -15167,15 +15303,18 @@ ${collectedDevCss.join('\n')}
       }
 
       // ====================================================================
-      // 6. OUR SIGNATURE 3D PORCELAIN HUMAN BODY MODEL FOR 9TH CARD (수정사항 3)
+      // 6. OUR SIGNATURE 3D PORCELAIN HUMAN BODY MODEL (ON-DEMAND LAZY LOAD)
       // ====================================================================
-      (async function initOur3DBodyModelInCard9() {
+      (function observeCard93DLazy() {
         const canvas = document.getElementById('diet-our-3d-body-canvas');
         const stageEl = document.getElementById('diet-our-3d-body-stage');
         const hintEl = document.getElementById('diet-3d-loading-hint');
         if (!canvas || !stageEl) return;
-
-        try {
+        let started = false;
+        async function bootCard93D() {
+          if (started) return;
+          started = true;
+          try {
           const THREE = await import('https://esm.sh/three@0.166.0');
           const { GLTFLoader } = await import('https://esm.sh/three@0.166.0/examples/jsm/loaders/GLTFLoader.js');
           const { DRACOLoader } = await import('https://esm.sh/three@0.166.0/examples/jsm/loaders/DRACOLoader.js');
@@ -15400,12 +15539,25 @@ ${collectedDevCss.join('\n')}
 
           function render3DLoop() {
             requestAnimationFrame(render3DLoop);
+            if (document.hidden) return;
             controls.update();
             renderer.render(scene, camera);
           }
           render3DLoop();
         } catch (err) {
           console.warn('3D Body Model fallback:', err);
+        }
+        }
+        if ('IntersectionObserver' in window) {
+          const io3d = new IntersectionObserver((entries) => {
+            if (entries.some((en) => en.isIntersecting)) {
+              io3d.disconnect();
+              bootCard93D();
+            }
+          }, { rootMargin: '250px' });
+          io3d.observe(canvas);
+        } else {
+          setTimeout(bootCard93D, 1500);
         }
       })();
 
@@ -15546,7 +15698,7 @@ function stripOuterDocumentForWP(fullHtml) {
 }
 
 function rewriteAssetsForWP(html) {
-  const assetPrefix = '(?:brochure\\/|ba_|illust_|prev_life_|life_|bareun_|card_|detail_|director_exam_|director_|diet_minimal_|chuna_minimal_|chuna-|chuna_|gongjindan|prostate_minimal_|prostate-|prostate_|growth-|growth_|empathy-|empathy_|efficacy-)';
+  const assetPrefix = '(?:brochure\\/|ba_|illust_|prev_life_|life_|bareun_|card_|detail_|director_exam_|director_|diet_minimal_|chuna_minimal_|chuna-|chuna_|gongjindan|prostate_minimal_|prostate-|prostate_|growth-|growth_|hairloss-|hairloss_|empathy-|empathy_|efficacy-)';
   const pageSlugUnion = '(ask-doctor|body-explorer|director|chuna|growth|diet-zero|hairloss|hairloss-male|hairloss-alopecia|hairloss-female|hairloss-seborrheic|gongjindan|prostate|lifting-compare)';
 
   let out = html

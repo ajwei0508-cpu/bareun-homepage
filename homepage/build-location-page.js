@@ -131,6 +131,7 @@ function buildLocationHtml(info) {
   const hn = info.holidayNotice || { enabled: false, badge: '진료 안내', text: '' };
 
   const groupShortNames = {
+    'daedeok-donggu-core': '대덕·동구 5분권',
     'daejeon-city': '대전 시내권',
     'chungcheong-ic': '충청 · 광역 IC',
     'ktx-national': '전국 KTX · SRT'
@@ -1374,6 +1375,115 @@ function buildLocationHtml(info) {
       white-space: nowrap;
     }
 
+    /* Real Clinic Gallery & Official Naver Place Review Card (P1 Trust Upgrade) */
+    .real-clinic-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .real-clinic-photo-card {
+      margin: 0;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      box-shadow: 0 8px 20px rgba(23, 22, 20, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .real-clinic-photo-box {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #EAE4D7;
+    }
+    .real-clinic-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .real-clinic-photo-cap {
+      padding: 10px 12px 11px;
+      font-size: 11.8px;
+      line-height: 1.45;
+      color: var(--ink-body);
+    }
+    .real-clinic-photo-cap strong {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .naver-review-trust-card {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(45, 90, 67, 0.07) 0%, rgba(200, 167, 102, 0.09) 100%);
+      border: 1px solid rgba(45, 90, 67, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .naver-review-trust-copy strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .naver-review-trust-copy span {
+      font-size: 12.2px;
+      color: var(--ink-muted);
+    }
+    .naver-review-trust-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: #1B2B23;
+      color: #F6F1E6;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid rgba(200, 167, 102, 0.45);
+    }
+    .insurance-benefit-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 16px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(45, 90, 67, 0.08);
+      border: 1px solid rgba(45, 90, 67, 0.22);
+      font-size: 12px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .insurance-benefit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(45, 90, 67, 0.22);
+      font-weight: 600;
+      color: var(--forest);
+      font-size: 11.5px;
+    }
+    @media (max-width: 720px) {
+      .real-clinic-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
     /* 04. Medical Law Art. 45 Editorial Treatment Ledger (Container Query Responsive Table) */
     .fee-intro {
       font-size: 13px;
@@ -1986,11 +2096,11 @@ function buildLocationHtml(info) {
 
             <figure class="archival-mat">
               <div class="archival-photo-wrap">
-                <img src="detail_director_story1_enter_clean.jpg" alt="한지 창호 너머 햇살과 따뜻한 약차가 준비된 바른한의원 진료 공간">
+                <img src="bareun_real_herbs_plaques.jpg" alt="바른한약이야기 원내 약재 전시 및 5대 대학병원 협력현판 실사">
               </div>
               <figcaption class="archival-caption">
-                <span>HANJI SANCTUARY</span>
-                <span>DAEJEON 2F</span>
+                <span>PARTNER HOSPITALS · 5</span>
+                <span>DAEJEON 2F REAL</span>
               </figcaption>
             </figure>
           </div>
@@ -2000,6 +2110,55 @@ function buildLocationHtml(info) {
           <div class="greeting-sign">
             <span class="greeting-sign-name" id="loc-greeting-sign">${esc(info.greetingSign)}</span>
             <span class="greeting-sign-meta">${esc(phone)} · ${esc(info.shortAddress)}</span>
+          </div>
+
+          <div class="naver-review-trust-card" aria-label="네이버 플레이스 공식 리뷰 안내">
+            <div class="naver-review-trust-copy">
+              <strong>네이버 플레이스 누적 리뷰 1,784건 (방문자 리뷰 804 · 블로그 980)</strong>
+              <span>과장 후기 발췌 없이, 실제 내원객 영수증·방문자 리뷰를 네이버 공식 페이지에서 직접 확인하실 수 있습니다.</span>
+            </div>
+            <a class="naver-review-trust-btn" href="https://m.place.naver.com/hospital/70885113/review/visitor" target="_blank" rel="noopener noreferrer">네이버 리뷰 직접 보기 ↗</a>
+          </div>
+        </section>
+
+        <!-- Real Clinic Photo Proof Gallery (Naver Place Official Registered) -->
+        <section class="ed-section reveal-on-scroll" id="real-clinic-photos" aria-label="실제 바른한의원 대전본점 원내·외관 실사">
+          <div class="sec-head">
+            <div class="sec-head-left">
+              <span class="sec-num" aria-hidden="true">01</span>
+              <div>
+                <div class="sec-kicker">VERIFIED REAL PHOTOS · 네이버 플레이스 공식 등록 실사</div>
+                <h2 class="sec-title">실제 바른한의원 대전본점 원내·외관 및 검사장비</h2>
+              </div>
+            </div>
+            <span class="sec-aside">대전 대덕구 비래동로7번길 1, 2층 (해뜰약국 2층)</span>
+          </div>
+
+          <div class="real-clinic-gallery-grid">
+            <figure class="real-clinic-photo-card">
+              <div class="real-clinic-photo-box"><img src="bareun_real_exterior.jpg" alt="바른한의원 대전본점 2층 건물 외관 실사 (1층 해뜰약국 2층)" loading="lazy"></div>
+              <figcaption class="real-clinic-photo-cap"><strong>건물 외관 · 간판 (2층)</strong>비래동 해뜰약국 2층 위치 · 건물 뒤 주차 가능</figcaption>
+            </figure>
+            <figure class="real-clinic-photo-card">
+              <div class="real-clinic-photo-box"><img src="bareun_real_entrance.jpg" alt="바른한의원 대전본점 2층 원내 입구 유리문 및 원장 프로필" loading="lazy"></div>
+              <figcaption class="real-clinic-photo-cap"><strong>2층 원내 입구</strong>안정위 대표원장 1:1 전담 진료 안내</figcaption>
+            </figure>
+            <figure class="real-clinic-photo-card">
+              <div class="real-clinic-photo-box"><img src="bareun_real_herbs_plaques.jpg" alt="바른한약이야기 약재 전시 및 충남대·건양대·을지대·대전성모·선병원 협력현판" loading="lazy"></div>
+              <figcaption class="real-clinic-photo-cap"><strong>5대 대학병원 협력 · 약재관</strong>학위증·정품 약재·5대 종합병원 협력현판</figcaption>
+            </figure>
+            <figure class="real-clinic-photo-card">
+              <div class="real-clinic-photo-box"><img src="bareun_real_safety_plaques.jpg" alt="멸균 일회용침 사용 안심한의원 인증패 및 닥터키네트워크 지정한의원" loading="lazy"></div>
+              <figcaption class="real-clinic-photo-cap"><strong>안심한의원 인증(2017009)</strong>GMP 멸균 일회용침·부항 및 닥터키 지정</figcaption>
+            </figure>
+            <figure class="real-clinic-photo-card">
+              <div class="real-clinic-photo-box"><img src="bareun_real_ultrasound.jpg" alt="필립스(Philips Healthcare) MSK L12-5 실제 성장판 초음파 계측 화면" loading="lazy"></div>
+              <figcaption class="real-clinic-photo-cap"><strong>Philips 초음파 검사 실사</strong>방사선 없는 성장판·근골격 정밀 계측</figcaption>
+            </figure>
+            <figure class="real-clinic-photo-card">
+              <div class="real-clinic-photo-box"><img src="bareun_real_awards.jpg" alt="한국소비자 베스트브랜드 및 KCIA 대전 대덕구 우수 한의원 배너" loading="lazy"></div>
+              <figcaption class="real-clinic-photo-cap"><strong>소비자만족 우수 한의원</strong>KCIA 대덕구 우수 · 베스트브랜드 수상</figcaption>
+            </figure>
           </div>
         </section>
 
@@ -2125,6 +2284,13 @@ function buildLocationHtml(info) {
           <p class="fee-intro">
             의료법 제45조 및 동법 시행규칙 제42조의2에 의거하여 건강보험 비급여 대상 항목을 투명하게 고지합니다. 실제 처방 및 시술 비용은 증상의 중증도, 체질, 약재 구성(녹용·사향 등)과 치료 기간에 따라 대표원장 1:1 진찰 후 상세히 안내해 드립니다.
           </p>
+
+          <div class="insurance-benefit-banner" aria-label="건강보험 급여 및 자동차보험 안내">
+            <span class="insurance-benefit-pill">✓ 추나요법 건강보험 적용 (연 20회)</span>
+            <span class="insurance-benefit-pill">✓ 침 · 부항 · 물리치료 급여 적용</span>
+            <span class="insurance-benefit-pill">✓ 교통사고 자동차보험 본인부담금 0원</span>
+            <span class="insurance-benefit-pill">✓ 네이버페이 실손24 · 제로페이</span>
+          </div>
 
           <div class="fee-filter-bar" id="loc-fee-filter-bar" role="group" aria-label="비급여 항목 분류 필터">
             ${feeFilterHtml}
@@ -2439,6 +2605,7 @@ function buildLocationHtml(info) {
           var rg = document.getElementById('loc-regional-groups');
           var jBar = document.getElementById('loc-regional-jump-bar');
           var shortMap = {
+            'daedeok-donggu-core': '대덕·동구 5분권',
             'daejeon-city': '대전 시내권',
             'chungcheong-ic': '충청 · 광역 IC',
             'ktx-national': '전국 KTX · SRT'

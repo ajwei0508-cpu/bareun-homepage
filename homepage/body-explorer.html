@@ -2479,6 +2479,64 @@
         font-size: 0.72rem;
         padding: 7px 13px;
       }
+      body.motion-banner-open .mobile-3d-touch-hint {
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+      .hip-clinic-bridge-strip {
+        margin: 0 0 10px;
+        padding: 9px 11px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, rgba(45, 90, 67, 0.08) 0%, rgba(200, 167, 102, 0.12) 100%);
+        border: 1px solid rgba(45, 90, 67, 0.25);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .hip-clinic-bridge-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .hip-cb-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 0.71rem;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .hip-cb-btn.is-clinic {
+        background: #1B2B23;
+        color: #FDE68A;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+      }
+      .hip-cb-btn.is-naver {
+        background: #03C75A;
+        color: #FFFFFF;
+      }
+      .hip-cb-btn.is-kakao {
+        background: #FEE500;
+        color: #171614;
+      }
+      .hip-cb-btn.is-tel {
+        background: #FFFFFF;
+        color: #171614;
+        border: 1px solid rgba(23, 22, 20, 0.22);
+      }
+      .inline-sc-actions-row {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed rgba(15, 23, 42, 0.16);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
       .mobile-3d-touch-hint {
         position: fixed;
         top: 48px;
@@ -3999,17 +4057,42 @@
           '</div>'
         : '';
 
+      const bridgeInfo = getClinicBridgeForPart(note.partId || currentPartId);
+      const clinicBridgeHtml =
+        '<div class="hip-clinic-bridge-strip" role="group" aria-label="관련 진료과목 및 빠른 상담">' +
+          '<a class="hip-cb-btn is-clinic" href="' + escHtml(bridgeInfo.href) + '">' + escHtml(bridgeInfo.label) + ' →</a>' +
+          '<div class="hip-clinic-bridge-links">' +
+            '<a class="hip-cb-btn is-naver" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer">📅 네이버예약</a>' +
+            '<a class="hip-cb-btn is-kakao" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer">💬 카톡 1줄</a>' +
+            '<a class="hip-cb-btn is-tel" href="tel:01056311275">📞 010-5631-1275</a>' +
+          '</div>' +
+        '</div>';
+
       const deepSectionHtml = hasDeepContent ? buildDeepEditorialSectionHtml(note, mMeta, isExpanded) : '';
 
       return (
         '<article class="' + boxClasses + '" style="' + inlineVars + '" aria-label="부위별 건강 정보 팝업">' +
           '<div class="hip-header">' + headerInnerHtml + '</div>' +
           quickDetailBarHtml +
+          clinicBridgeHtml +
           empathyHeroHtml +
           '<div class="hip-sections">' + sectionsHtml + '</div>' +
           deepSectionHtml +
         '</article>'
       );
+    }
+
+    function getClinicBridgeForPart(partId) {
+      const p = String(partId || '').toLowerCase();
+      if (p.includes('knee') || p.includes('growth')) return { href: 'growth.html', label: '소아·청소년 키성장 / 관절 클리닉' };
+      if (p.includes('lumbar') || p.includes('cervical') || p.includes('spine') || p.includes('shoulder') || p.includes('chuna')) return { href: 'chuna.html', label: '바른 추나·척추교정 클리닉' };
+      if (p.includes('head') || p.includes('scalp') || p.includes('hair')) return { href: 'hairloss.html', label: '4대 유형 탈모·두피열 클리닉' };
+      if (p.includes('prostate') || p.includes('pelvis')) return { href: 'prostate.html', label: '전립선·남성활력 클리닉' };
+      if (p.includes('digest') || p.includes('gut') || p.includes('stomach')) return { href: 'gastritis-reflux.html', label: '위염·역류성식도염 클리닉' };
+      if (p.includes('uterus') || p.includes('infert')) return { href: 'infertility.html', label: '난임·착상 클리닉' };
+      if (p.includes('gongjindan') || p.includes('syncope')) return { href: 'gongjindan.html', label: '황제공진단·자율신경 클리닉' };
+      if (p.includes('diet')) return { href: 'diet-zero.html', label: '식욕ZERO 대사 다이어트 클리닉' };
+      return { href: 'director.html', label: '대표원장 9대 정밀검진 보기' };
     }
 
     function stripAiEmojisJs(raw) {
@@ -4115,7 +4198,15 @@
       } else if (count <= 2) {
         resEl.innerHTML = '<strong>현재 선택: ' + count + ' / ' + total + '개 해당 (2주 리듬 조정 구간)</strong> · 비교표의 권장 실천법을 2주간 먼저 적용해 몸의 긴장을 완화해 보세요.';
       } else {
-        resEl.innerHTML = '<strong>현재 선택: ' + count + ' / ' + total + '개 해당 (세심한 상태 점검 권장)</strong> · 여러 생활 피로 신호가 겹쳐 있습니다. 생활 교정과 함께 불편감이 이어진다면 가까운 의료기관에서 정확한 상태를 살펴보세요.';
+        const bridge = getClinicBridgeForPart(currentPartId);
+        resEl.innerHTML =
+          '<strong>현재 선택: ' + count + ' / ' + total + '개 해당 (안정위 대표원장 1:1 점검 권장)</strong> · 여러 생활 피로 신호가 겹쳐 있습니다. 대전 비래동 바른한의원에서 정확한 원인 검진을 받아보세요.' +
+          '<div class="inline-sc-actions-row">' +
+            '<a class="hip-cb-btn is-clinic" href="' + escHtml(bridge.href) + '">' + escHtml(bridge.label) + ' →</a>' +
+            '<a class="hip-cb-btn is-naver" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer">📅 네이버 10초 예약</a>' +
+            '<a class="hip-cb-btn is-kakao" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer">💬 카톡 1줄 문의</a>' +
+            '<a class="hip-cb-btn is-tel" href="tel:01056311275">📞 010-5631-1275</a>' +
+          '</div>';
       }
     };
 
@@ -5350,10 +5441,12 @@
       if (!motionBannerEl) return;
       motionBannerEl.textContent = text;
       motionBannerEl.classList.add('show');
+      document.body.classList.add('motion-banner-open');
     }
     function hideMotionLinkBanner() {
       if (!motionBannerEl) return;
       motionBannerEl.classList.remove('show');
+      document.body.classList.remove('motion-banner-open');
     }
 
     window.closeInfoPopup = function() {
@@ -5849,8 +5942,10 @@
     let femaleBodyObj = null;
     let currentGender = 'male';
 
-    loadModelWithFallback('models/skinMB2.glb', (gltf) => {
+    let femaleSkinLoading = false;
+    function onMaleSkinLoaded(gltf) {
       maleBodyObj = gltf.scene;
+      maleBodyObj.visible = (currentGender === 'male');
       maleBodyObj.traverse(c => {
         if (c.isMesh) {
           c.material = maleSkinMat;
@@ -5859,19 +5954,28 @@
       });
       scene.add(maleBodyObj);
       if (loaderOverlay) loaderOverlay.classList.add('hidden');
-    });
+    }
+    if (window.innerWidth <= 900) {
+      loadModelWithFallback('models/skinMB2Mobile.glb', onMaleSkinLoaded);
+    } else {
+      loadModelWithFallback('models/skinMB2.glb', onMaleSkinLoaded);
+    }
 
-    loadModelWithFallback('models/skinF2.glb', (gltf) => {
-      femaleBodyObj = gltf.scene;
-      femaleBodyObj.visible = false;
-      femaleBodyObj.traverse(c => {
-        if (c.isMesh) {
-          c.material = femaleSkinMat;
-          c.renderOrder = 10;
-        }
+    function ensureFemaleSkinLoaded() {
+      if (femaleBodyObj || femaleSkinLoading) return;
+      femaleSkinLoading = true;
+      loadModelWithFallback('models/skinF2.glb', (gltf) => {
+        femaleBodyObj = gltf.scene;
+        femaleBodyObj.visible = (currentGender === 'female');
+        femaleBodyObj.traverse(c => {
+          if (c.isMesh) {
+            c.material = femaleSkinMat;
+            c.renderOrder = 10;
+          }
+        });
+        scene.add(femaleBodyObj);
       });
-      scene.add(femaleBodyObj);
-    });
+    }
 
     // 2.2 Smooth Lifelike Cel-Shaded Clay Shader for Organs, Bones & Joints (Synchronized with FK Motion + Focus Glow)
     function createToonClayMaterial(hiHex, midHex, shdHex, outHex, initialOpacity = 0.96, smoothFactor = 0.72, extraPulseMode = 0.0) {
@@ -5957,7 +6061,12 @@
 
     // 2.3 Full Head-to-Toe Skeleton (Skeleton.glb — All 9 Anatomical Bone Groups) + Joints.glb Articular Cartilage
     const boneIllustrationMap = {};
-    loadModelWithFallback('models/Skeleton.glb', (gltf) => {
+    let skeletonLoaded = false;
+    let skeletonLoading = false;
+    function ensureSkeletonLoaded() {
+      if (skeletonLoaded || skeletonLoading) return;
+      skeletonLoading = true;
+      loadModelWithFallback('models/Skeleton.glb', (gltf) => {
       gltf.scene.traverse(c => {
         if (c.isMesh) {
           const gName = c.name || c.parent?.name || '';
@@ -5975,14 +6084,20 @@
           boneIllustrationMap[gName] = { mesh: c, mat: mat };
         }
       });
-      scene.add(gltf.scene);
-      updateAnatomyHighlight();
-    });
+        skeletonLoaded = true;
+        scene.add(gltf.scene);
+        updateAnatomyHighlight();
+      });
+    }
 
     // 2.3a Full-Body Articular Capsules, Menisci & Intervertebral Discs (Joints.glb: TMJ to Finger & Toe Joints)
     let jointsGlbGroup = null;
     const jointsGlbMats = [];
-    loadModelWithFallback('models/Joints.glb', (gltf) => {
+    let jointsLoading = false;
+    function ensureJointsLoaded() {
+      if (jointsGlbGroup || jointsLoading) return;
+      jointsLoading = true;
+      loadModelWithFallback('models/Joints.glb', (gltf) => {
       jointsGlbGroup = gltf.scene;
       jointsGlbGroup.visible = false;
       jointsGlbGroup.traverse(c => {
@@ -6000,9 +6115,10 @@
           jointsGlbMats.push(jMat);
         }
       });
-      scene.add(jointsGlbGroup);
-      updateAnatomyHighlight();
-    });
+        scene.add(jointsGlbGroup);
+        updateAnatomyHighlight();
+      });
+    }
 
     // 2.3b Clean Custom 3D Intervertebral Discs for Clinic Cervical/Lumbar Views
     function createSpinalDiscs3DGroup() {
@@ -6095,7 +6211,12 @@
       }
     ];
 
-    STYLIZED_ORGANS.forEach(cfg => {
+    const organLoading = {};
+    function ensureOrganLoaded(targetKey) {
+      if (!targetKey || loadedOrgans[targetKey] || organLoading[targetKey]) return;
+      const cfg = STYLIZED_ORGANS.find(o => o.key === targetKey);
+      if (!cfg) return;
+      organLoading[targetKey] = true;
       loadModelWithFallback(cfg.file, (gltf) => {
         const mat = createToonClayMaterial(...cfg.activeCols, 0.96, cfg.smooth, cfg.pulse);
         const rootMesh = gltf.scene.children[0] || gltf.scene;
@@ -6123,7 +6244,7 @@
         };
         updateAnatomyHighlight();
       });
-    });
+    }
 
     // 2.5 Custom 3D Uterus + Fallopian Tubes + Ovaries Graphic
     function createUterus3DGroup() {
@@ -6313,9 +6434,13 @@
     }
 
     let vascularGroup = null;
+    let vascularLoading = false;
     const vascularArtMat = createVascularMaterial('#EB665E', '#C73B35', '#8C1F1B', '#4D0E0B', 0.92, -1.0);
     const vascularVenMat = createVascularMaterial('#6EA7F0', '#3E76C2', '#224C87', '#112A4D', 0.89,  1.0);
-    loadModelWithFallback('models/Vascular.glb', (gltf) => {
+    function ensureVascularLoaded() {
+      if (vascularGroup || vascularLoading) return;
+      vascularLoading = true;
+      loadModelWithFallback('models/Vascular.glb', (gltf) => {
       vascularGroup = gltf.scene;
       vascularGroup.visible = false;
       vascularGroup.traverse(c => {
@@ -6324,9 +6449,10 @@
           c.renderOrder = 5;
         }
       });
-      scene.add(vascularGroup);
-      updateAnatomyHighlight();
-    });
+        scene.add(vascularGroup);
+        updateAnatomyHighlight();
+      });
+    }
 
     // 2.8 Full Head-to-Toe Central & Peripheral Nervous System (Brainstem -> Spinal Cord -> Cranial/Brachial/Intercostal/Sciatic -> Fingers & Toes)
     function createNeuralImpulseMaterial() {
@@ -6759,6 +6885,9 @@
 
       // 4-SYSTEM BOTTOM MENU MODES ('muscle' | 'nerve' | 'joint' | 'vessel')
       if (sysMode) {
+        if (sysMode === 'vessel') { ensureVascularLoaded(); ensureOrganLoaded('heart'); }
+        if (sysMode === 'joint') { ensureSkeletonLoaded(); ensureJointsLoaded(); }
+        if (sysMode === 'nerve') { ensureOrganLoaded('brain'); }
         uterus3D.group.visible = false;
         prostate3D.group.visible = false;
         autonomicNerveGroup.visible = false;
@@ -6810,6 +6939,14 @@
       const isSupportBone = Boolean(activeMenuCfg && activeMenuCfg.supportBoneOpacity);
       const showDiscsFlag = Boolean(activeMenuCfg && activeMenuCfg.showDiscs);
       const showJointsFlag = Boolean(activeMenuCfg && activeMenuCfg.showJointsGlb);
+      if (activeBones.length > 0) ensureSkeletonLoaded();
+      if (showJointsFlag) ensureJointsLoaded();
+      if (activeOrgans.includes('vascular')) ensureVascularLoaded();
+      activeOrgans.forEach((oKey) => {
+        if (['brain','heart','liver','stomach','intestine','kidneys','thyroid'].includes(oKey)) {
+          ensureOrganLoaded(oKey);
+        }
+      });
 
       fullBodyNerveGroup.visible = activeOrgans.includes('fullBodyNerve');
       if (jointsGlbGroup) jointsGlbGroup.visible = showJointsFlag;
@@ -6959,6 +7096,7 @@
 
     window.setDonginGender = function(gender) {
       currentGender = gender;
+      if (gender === 'female') ensureFemaleSkinLoaded();
       document.getElementById('btn-gender-male')?.classList.toggle('active', gender === 'male');
       document.getElementById('btn-gender-female')?.classList.toggle('active', gender === 'female');
       if (maleBodyObj) maleBodyObj.visible = (gender === 'male');
@@ -7068,6 +7206,7 @@
         majorHotspotNodes.forEach(item => projectHotspotNode(item, w, h, true));
       }
 
+      if (document.hidden) return;
       renderer.render(scene, camera);
     }
 

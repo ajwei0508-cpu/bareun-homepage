@@ -52,9 +52,9 @@ const PAGES = [
         title: "병명 뒤에 가려진 '당신의 일상'부터 먼저 묻습니다",
         sub: '자율신경·수면·소화·스트레스까지 깊이 경청하며 영상 검사에 보이지 않는 병의 뿌리를 찾습니다.',
         caption: '[원장 임상 노트] 초진 시 자율신경·수면·소화·한열 반응을 입체 검사해 기능성 질환의 근본 원인을 파악합니다.',
-        imgSrc: 'card_1_director.jpg?v=dir1only',
+        imgSrc: 'director_hero_consult_clean.jpg?v=dir1only',
         thumbs: [
-          { img: 'card_1_director.jpg?v=dir1only', label: '안정위 대표원장' },
+          { img: 'director_hero_consult_clean.jpg?v=dir1only', label: '안정위 대표원장' },
           { img: 'detail_director_story1_enter.jpg?v=dir1only', label: '따뜻한 맞이' },
           { img: 'detail_director_consult.jpg?v=dir1only', label: '1:1 심층 문진' }
         ]
@@ -64,8 +64,8 @@ const PAGES = [
         fullscreen: true,
         stepLabel: 'STORY · 양 손목 정밀 진맥',
         title: "손끝으로 읽어내는 '오장육부와 자율신경'의 파동",
-        sub: '창조한 眞(진)장부맥학으로 오장육부의 기능이상을 정밀하게 판독합니다.',
-        caption: '[원장 임상 노트] 창조한 眞(진)장부맥학으로 오장육부의 기능이상을 정밀하게 판독합니다.',
+        sub: '15년 임상 맥진·복진과 9대 객관 검진을 결합한 통합 진단으로 오장육부의 기능 균형을 살핍니다.',
+        caption: '[원장 임상 노트] 15년 임상 맥진·복진과 9대 객관 검진을 결합한 통합 진단으로 오장육부의 기능 균형을 살핍니다.',
         imgSrc: 'detail_director_story2_clean.jpg?v=dir1only'
       },
       {
@@ -190,7 +190,7 @@ const PAGES = [
         fullscreen: true,
         fx: 'exam-retina-shader-9',
         title: "성장판 개방도부터 골연령 · 최종예상키까지 예측하는 — '소아 · 청소년 성장 검사'",
-        sub: '무방사선 성장판 초음파와 뼈나이(골연령)·뼈길이 계측, 체형 불균형·성조숙증 징후를 종합 검사하여 우리 아이의 숨은 키와 성장 관리 적기을 찾아냅니다.',
+        sub: '무방사선 성장판 초음파와 뼈나이(골연령)·뼈길이 계측, 체형 불균형·성조숙증 징후를 종합 검사하여 우리 아이의 숨은 키와 성장 관리 적기를 찾아냅니다.',
         caption: '[성장 검사 · 성장판 & 최종예상키] 성장판 개방 상태, 골연령, 뼈길이, 최종예상키를 종합 검사하여 우리 아이 맞춤 성장 솔루션을 설계합니다.',
         imgSrc: 'director_exam_card9_growth_check.jpg?v=dir1only'
       }
@@ -314,10 +314,10 @@ const PAGES = [
       {
         type: 'clean-image',
         fullscreen: true,
-        title: "근육 인대 관절 통증을 제어해주는 최신 물리치료 + 진료 경험 15년 — '추나 환자 만족도 98.6%'",
+        title: "근육·인대·관절 통증을 섬세하게 다루는 15년 임상 대표원장 1:1 직접 수기 추나 · 물리치료 병행",
         sub: '통증이 발생하는 원인을 해결해 최상의 효과를 나타내기 위한 물리치료 시스템',
         caption: '[최신 물리치료 시스템] 통증이 발생하는 원인을 해결해 최상의 효과를 나타내기 위한 물리치료 시스템입니다.',
-        imgSrc: 'chuna_minimal_card6_physiotherapy.jpg?v=chuna6v4'
+        imgSrc: 'bareun_real_safety_plaques.jpg?v=chuna6v4'
       },
       {
         type: 'clean-image',
@@ -339,7 +339,7 @@ const PAGES = [
         type: 'motion-story',
         fullscreen: true,
         hideTopBar: true,
-        title: "육아 · 업무 · 갱년기로 갑자기 찾아온 목·허리·골반 통증 — '참 곤란하다'",
+        title: "육아 · 업무 · 갱년기로 갑자기 찾아온 목·허리·골반 통증 — '일상 속 멈추고 싶은 불편함'",
         sub: '육아 중 아이를 안다 삐끗한 허리, 중요한 업무 중 굳어버린 거북목과 디스크 통증, 갱년기 갑자기 찾아온 골반·관절 통증까지 — 갑작스러운 통증으로 움직이지 못해 가장 난감하고 곤란한 순간입니다.',
         caption: '[통증으로 곤란한 3대 상황] 육아 · 업무 · 갱년기로 갑자기 찾아온 목·허리·골반 통증 때문에 움직이기 힘들어 곤란한 순간입니다.',
         frames: [
@@ -429,14 +429,14 @@ const PAGES = [
         fullscreen: true,
         stepLabel: 'MAIN STORY · 대표원장 친아들 실제 성장 기록 & 친필 서약',
         title: "내 아이에게 먹이지 못할 약이라면, 세상 어떤 아이에게도 '처방하지 않습니다'",
-        sub: '안정위 대표원장이 친아들에게 직접 처방하며 입증한 바른 성장 한약입니다.',
+        sub: '안정위 대표원장이 친아들에게 직접 달여 먹인 동일 기준으로 정직하게 처방하는 원내 직탕 성장 한약입니다.',
         caption: '[대표원장 친필 서약] 내 아이가 마시는 탕약과 조금의 차이도 없이 동일한 식약처 GMP 최상급 청정 규격 한약재로 정성껏 처방합니다.'
       },
       {
         type: 'clean-image',
         fullscreen: true,
         title: "단순 칼슘·영양제만으로는 '닫혀가는 성장판과 면역 누수'를 막지 못합니다",
-        sub: '잦은 감기·비염·소화불량으로 새는 면역 에너지를 방치한 채 영양제만 먹여서는 성장기 골격 발달으로 에너지가 도달하지 못합니다.',
+        sub: '잦은 감기·비염·소화불량으로 새는 면역 에너지를 방치한 채 영양제만 먹여서는 성장기 골격 발달로 에너지가 도달하지 못합니다.',
         caption: '[에너지 누수 차단 핵심] 비염·소화불량으로 새는 면역 에너지를 막고 성장기 골격 발달에 집중시키는 것이 핵심입니다.',
         imgSrc: 'detail_growth_story2_supplements_limit.jpg?v=grw2'
       },
@@ -481,7 +481,7 @@ const PAGES = [
         type: 'clean-image',
         fullscreen: true,
         title: "다양한 운동분야에서 선수 준비하는 아이들 전용 - '스포츠 성장 클리닉'",
-        sub: '펜싱 · 유도 · 태권도 · 럭비 · 스키 · 축구 · 농구 등 다양한 운동분야에서 엘리트 선수를 준비하는 아이들이 폭발적인 키 성장과 탄탄한 피지컬 완성, 도핑 걱정 없는 맞춤 한약 처방을 위해 많이 내원하고 있습니다.',
+        sub: '펜싱 · 유도 · 태권도 · 럭비 · 스키 · 축구 · 농구 등 다양한 운동분야에서 엘리트 선수를 준비하는 아이들이 균형 잡힌 키 성장과 탄탄한 피지컬 완성, 도핑 걱정 없는 맞춤 한약 처방을 위해 많이 내원하고 있습니다.',
         caption: '[선수 준비하는 아이들 전용 - 스포츠 성장 클리닉] 다양한 운동분야에서 선수를 준비하는 아이들이 키 성장과 피지컬 강화를 위해 내원합니다.',
         imgSrc: 'growth_minimal_card6_youth_athletes_v2.jpg?v=grw6v2'
       },
@@ -491,7 +491,7 @@ const PAGES = [
         title: "무방사선 초음파 성장판 참고 평가 & 체성분·성장속도 종합 분석",
         sub: '신장·체중 성장도표 백분위, 체성분(InBody), 무방사선 초음파 성장판 연골 상태 참고 평가 및 사춘기 성숙도 점검 (※ 초음파 검사는 X-ray 골연령 검사와 검사 목적·평가 범위가 다릅니다)',
         caption: '[방사선 노출 성장 엑스레이 검사는 이제 그만 - 안전한 초음파 검사] 신장·체중 성장도표 백분위, 체성분(InBody), 무방사선 초음파 성장판 연골 상태 참고 평가 및 사춘기 성숙도 점검 (※ 초음파 검사는 X-ray 골연령 검사와 검사 목적·평가 범위가 다릅니다)을 진행합니다.',
-        imgSrc: 'growth_minimal_card7_ultrasound_noface.jpg?v=grw7v2'
+        imgSrc: 'bareun_real_ultrasound.jpg?v=grw7v2'
       },
       {
         type: 'clean-image',
@@ -505,8 +505,8 @@ const PAGES = [
         type: 'motion-story',
         fullscreen: true,
         hideTopBar: true,
-        title: "교실 맨 앞줄 작은 키 · 밤새 코 막힌 구강호흡 · 밥 안 먹는 편식 — '참 곤란하다'",
-        sub: '새 학기마다 교실 맨 앞줄에 서는 작은 키, 비염과 코막힘으로 밤새 입을 벌리고 뒤척이는 수면 부족, 아무리 챙겨줘도 입을 다무는 식욕 부진까지 — 성장 관리 적기이 흘러가 가장 애타고 곤란한 순간입니다.',
+        title: "교실 맨 앞줄 작은 키 · 밤새 코 막힌 구강호흡 · 밥 안 먹는 편식 — '일상 속 멈추고 싶은 불편함'",
+        sub: '새 학기마다 교실 맨 앞줄에 서는 작은 키, 비염과 코막힘으로 밤새 입을 벌리고 뒤척이는 수면 부족, 아무리 챙겨줘도 입을 다무는 식욕 부진까지 — 성장 관리 적기가 흘러가 가장 애타고 곤란한 순간입니다.',
         caption: '[성장 정체로 곤란한 3대 상황] 또래보다 작은 키 · 비염 구강호흡 · 식욕 부진으로 부모님 마음이 가장 곤란한 순간입니다.',
         frames: [
           'detail_growth_story1_wall_chart.jpg?v=grw1',
@@ -578,7 +578,7 @@ const PAGES = [
       glowB: 'rgba(212, 175, 55, 0.09)'
     },
     meta: {
-      eyebrow: 'MUSCLE & METABOLIC DIET · 운동 없이 근육량을 올려 뱃살지방을 분해하는 근육다이어트',
+      eyebrow: 'MUSCLE & METABOLIC DIET · 무리한 절식·근손실 부담을 줄이고 체성분 균형을 돕는 맞춤 대사 다이어트',
       title: '바른 근육다이어트 · 식욕ZERO',
       subtitleEn: 'Muscle-Up & Belly Fat Lipolysis Without Exhausting Exercise',
       desc: [
@@ -605,10 +605,10 @@ const PAGES = [
         type: 'motion-story',
         fullscreen: true,
         indexPill: 'CORE MOTION · 바른 근육다이어트',
-        metricPill: '운동 없이 근육량 ▲ · 뱃살지방 집중 분해 ▼',
-        title: "운동 없이 근육량을 올려 뱃살지방을 분해하는 다이어트 — '근육다이어트'",
+        metricPill: '근손실 부담 완화 · 체성분·내장지방 균형 관리',
+        title: "무리한 절식·근손실 부담을 줄여 체성분 균형을 돕는 — '맞춤 대사 다이어트'",
         sub: '억지로 굶거나 힘든 운동 없이, 체내 근육량을 끌어올려 기초대사 스스로 뱃살과 내장지방을 태우게 만드는 핵심 다이어트입니다.',
-        caption: '[근육다이어트 핵심 원리] 운동 없이 근육량을 높여 기초대사량을 활성화하고 복부 뱃살지방을 집중 분해합니다.',
+        caption: '[맞춤 대사 다이어트] 근손실 부담을 줄이고 체내 기초대사 균형을 도와 복부 체지방 관리를 지원합니다.',
         frames: [
           'diet_minimal_card1_muscle_burn_a.jpg',
           'diet_minimal_card1_muscle_burn_b.jpg',
@@ -675,7 +675,7 @@ const PAGES = [
       {
         type: 'clean-image',
         fullscreen: true,
-        title: "운동 없이 되찾는 '탄탄하고 날씬한 바디라인'",
+        title: "무리한 절식 없이 되찾는 '균형 잡힌 탄탄한 바디라인'",
         sub: '근육량이 살아나 기초대사가 높아지면 감량 후에도 다시 찌지 않는 슬림한 라인이 유지됩니다.',
         caption: '[라인 회복 완성] 근육량 증가로 기초대사를 높여 감량 후에도 탄탄하고 날씬한 라인을 유지합니다.',
         imgSrc: 'diet_minimal_card8_slim_woman.jpg'
@@ -684,7 +684,7 @@ const PAGES = [
         type: 'motion-story',
         fullscreen: true,
         hideTopBar: true,
-        title: "육아 · 결혼식 전 · 갱년기로 갑자기 불어난 체중 — '참 곤란하다'",
+        title: "육아 · 결혼식 전 · 갱년기로 갑자기 불어난 체중 — '일상 속 멈추고 싶은 불편함'",
         sub: '출산·육아 중 안 잠기는 바지, 결혼식 코앞인데 끼는 웨딩드레스, 굶어도 배만 나오는 갱년기 나잇살까지 — 갑자기 늘어난 체중으로 가장 난감하고 곤란한 순간입니다.',
         caption: '[체중 증가로 곤란한 3대 상황] 육아 · 결혼식 전 · 갱년기로 체중이 늘어나 옷이 맞지 않아 곤란한 순간입니다.',
         frames: [
@@ -703,7 +703,7 @@ const PAGES = [
       partBadge: '바른 3D 인체모형 · 다이어트 꿀팁 창고',
       eyebrow: '3D HUMAN BODY MODEL · DIET HONEY-TIP WAREHOUSE',
       title: "알아두면 살이 더 잘 빠지는 '다이어트 꿀팁 창고'",
-      desc: '운동 없이 근육량을 지키며 뱃살·내장지방 감량 속도를 높여주는 대표원장 실전 생활 꿀팁입니다.',
+      desc: '근육량을 지키며 복부·내장지방 감량 관리에 도움을 주는 대표원장 실전 생활 가이드입니다.',
       bg: 'illust_gut_metabolism.jpg',
       extraInfoItems: [
         {
@@ -724,7 +724,7 @@ const PAGES = [
         {
           badge: '꿀팁 04 · 심부 체온 1°C 높이기',
           title: '찬 음료 대신 따뜻한 차로 근육 대사열 유지',
-          desc: '체온이 1°C 오르면 기초대사량이 약 14% 상승해 운동 없이도 뱃살이 잘 빠지는 체질로 바뀝니다.'
+          desc: '기초 체온과 혈류 리듬을 따뜻하게 유지하면 대사 효율과 체지방 관리에 도움이 됩니다.'
         }
       ]
     }
@@ -1641,7 +1641,7 @@ const PAGES = [
         type: 'motion-story',
         fullscreen: true,
         hideTopBar: true,
-        title: "젊을때는 고생하고 나이가드니 남성 갱년기 오듯 무력해진 나 — '참 곤란하다'",
+        title: "젊을때는 고생하고 나이가드니 남성 갱년기 오듯 무력해진 나 — '일상 속 멈추고 싶은 불편함'",
         sub: '새벽마다 서너 번 깨고 · 운전·회의 중 급한 빈뇨 · 묵직한 회음부 통증과 활력 저하 누구에게 말하기도 힘들어 가장 답답하고 곤란한 순간입니다.',
         caption: '[남성 갱년기 & 배뇨 장애로 곤란한 순간] 무력해진 활력 · 운전·회의 중 급한 빈뇨 · 새벽 야간뇨로 가장 답답하고 곤란한 순간입니다.',
         frames: [
@@ -1765,7 +1765,7 @@ function buildPageHtml(page) {
         <div class="detail-core-trust-bundle">
           <div class="detail-top-trust-strip">
             <span>대전 비래동 1:1 프라이빗 · 토/공휴일 14시 · 무료주차 · </span>
-            <a href="https://m.place.naver.com/hospital/70885113/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 실방문자 리뷰 보기 ↗</a>
+            <a href="https://m.place.naver.com/hospital/70885113/review/visitor" target="_blank" rel="noopener noreferrer">네이버 플레이스 리뷰 1,784건(방문자 804) 보기 ↗</a>
           </div>
           <ul class="detail-first-visit-reassurance" aria-label="초진 안심 안내">
             <li>✓ 검사·상담만 먼저 확인 가능 (치료·한약 처방 강요 없음)</li>
@@ -2129,7 +2129,7 @@ function buildPageHtml(page) {
             <div class="efficacy-visual-frame growth-tall-frame is-full-stage-frame is-growth-tall-motion">
               <div class="growth-tall-seq-stage">
                 <img class="growth-tall-seq-img seq-1" src="${s4Frames[0]}" alt="또래보다 작던 키 (성장 전)" loading="lazy" draggable="false">
-                <img class="growth-tall-seq-img seq-2" src="${s4Frames[1]}" alt="성장기 골격 발달으로 키가 자라는 중" loading="lazy" draggable="false">
+                <img class="growth-tall-seq-img seq-2" src="${s4Frames[1]}" alt="성장기 골격 발달로 키가 자라는 중" loading="lazy" draggable="false">
                 <img class="growth-tall-seq-img seq-3" src="${s4Frames[2]}" alt="위로 쑥쑥 폭풍 키 성장 완료" loading="lazy" draggable="false">
               </div>
               <div class="growth-tall-boost-layer" aria-hidden="true">
@@ -2226,7 +2226,7 @@ function buildPageHtml(page) {
       ];
       const trustData = p.customTrust || [
         { strong: '5,475일+ (15년)', span: '누적 치료경험' },
-        { strong: '98.6%', span: '복용 환자 치료 만족도' },
+        { strong: '1:1 안전', span: '복용 전 간수치·체성분 사전 점검' },
         { strong: '100%', span: '식약처 인증 정품 청정 약재' },
         { strong: '1:1 전담 케어', span: '감량 후 요요방지 밀착 코칭' }
       ];
@@ -2601,7 +2601,7 @@ function buildPageHtml(page) {
             </svg>`,
           metrics: [
             { code: 'SASANG 01 · 장부 대소', tag: '4-CONSTITUTION', title: '태양 · 태음 · 소양 · 소음 판별', desc: '폐·비·간·신 타고난 장부의 강약 구조와 체질적 병리 뿌리 분석', pct: '99%' },
-            { code: 'SASANG 02 · 정밀 진맥', tag: '27-PULSE', title: '대표원장 眞(진)장부맥학 · 복진', desc: '양 손목 촌·관·척 진맥과 복진·체형·성정을 결합한 입체 진단', pct: '98%' },
+            { code: 'SASANG 02 · 정밀 진맥', tag: '27-PULSE', title: '대표원장 통합 맥진·복진 · 복진', desc: '양 손목 촌·관·척 진맥과 복진·체형·성정을 결합한 입체 진단', pct: '98%' },
             { code: 'SASANG 03 · 맞춤 처방', tag: 'BESPOKE HERB', title: '내 체질 단독 한약 · 섭생 가이드', desc: '같은 질환도 체질마다 다른 약재 배합과 평생 체질 식단표 설계', pct: '100%' }
           ]
         },
@@ -2740,7 +2740,7 @@ function buildPageHtml(page) {
               </g>
             </svg>`,
           metrics: [
-            { code: 'LAB 01 · 간 안전성', tag: 'AST/ALT SAFE', title: '간 기능 수치 (AST · ALT) 점검', desc: '한약 복용 전·후 간 효소 수치를 객관적으로 확인해 간 부담 ZERO 보장', pct: '99%' },
+            { code: 'LAB 01 · 간 안전성', tag: 'AST/ALT SAFE', title: '간 기능 수치 (AST · ALT) 점검', desc: '한약 복용 전·후 간 효소(AST·ALT) 수치를 확인하여 안전성을 꼼꼼히 점검합니다.', pct: '99%' },
             { code: 'LAB 02 · 당 대사', tag: 'HbA1c CARE', title: '공복혈당 · 당화혈색소 정밀 측정', desc: '당뇨 전단계·인슐린 저항성 및 혈당 스파이크 대사 지표를 체계적 관리', pct: '97%' },
             { code: 'LAB 03 · 내분비·지질', tag: 'METABOLIC', title: '콜레스테롤 · 중성지방 · 내분비', desc: '고지혈증·대사증후군 위험 인자와 내분비 호르몬 불균형을 통합 조절', pct: '96%' }
           ]

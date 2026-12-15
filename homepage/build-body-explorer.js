@@ -2780,6 +2780,64 @@ function buildBodyExplorerHtml() {
         font-size: 0.72rem;
         padding: 7px 13px;
       }
+      body.motion-banner-open .mobile-3d-touch-hint {
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+      .hip-clinic-bridge-strip {
+        margin: 0 0 10px;
+        padding: 9px 11px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, rgba(45, 90, 67, 0.08) 0%, rgba(200, 167, 102, 0.12) 100%);
+        border: 1px solid rgba(45, 90, 67, 0.25);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+      }
+      .hip-clinic-bridge-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      .hip-cb-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 0.71rem;
+        font-weight: 800;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .hip-cb-btn.is-clinic {
+        background: #1B2B23;
+        color: #FDE68A;
+        border: 1px solid rgba(212, 175, 55, 0.45);
+      }
+      .hip-cb-btn.is-naver {
+        background: #03C75A;
+        color: #FFFFFF;
+      }
+      .hip-cb-btn.is-kakao {
+        background: #FEE500;
+        color: #171614;
+      }
+      .hip-cb-btn.is-tel {
+        background: #FFFFFF;
+        color: #171614;
+        border: 1px solid rgba(23, 22, 20, 0.22);
+      }
+      .inline-sc-actions-row {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px dashed rgba(15, 23, 42, 0.16);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
       .mobile-3d-touch-hint {
         position: fixed;
         top: 48px;
@@ -3823,17 +3881,42 @@ function buildBodyExplorerHtml() {
           '</div>'
         : '';
 
+      const bridgeInfo = getClinicBridgeForPart(note.partId || currentPartId);
+      const clinicBridgeHtml =
+        '<div class="hip-clinic-bridge-strip" role="group" aria-label="관련 진료과목 및 빠른 상담">' +
+          '<a class="hip-cb-btn is-clinic" href="' + escHtml(bridgeInfo.href) + '">' + escHtml(bridgeInfo.label) + ' →</a>' +
+          '<div class="hip-clinic-bridge-links">' +
+            '<a class="hip-cb-btn is-naver" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer">📅 네이버예약</a>' +
+            '<a class="hip-cb-btn is-kakao" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer">💬 카톡 1줄</a>' +
+            '<a class="hip-cb-btn is-tel" href="tel:01056311275">📞 010-5631-1275</a>' +
+          '</div>' +
+        '</div>';
+
       const deepSectionHtml = hasDeepContent ? buildDeepEditorialSectionHtml(note, mMeta, isExpanded) : '';
 
       return (
         '<article class="' + boxClasses + '" style="' + inlineVars + '" aria-label="부위별 건강 정보 팝업">' +
           '<div class="hip-header">' + headerInnerHtml + '</div>' +
           quickDetailBarHtml +
+          clinicBridgeHtml +
           empathyHeroHtml +
           '<div class="hip-sections">' + sectionsHtml + '</div>' +
           deepSectionHtml +
         '</article>'
       );
+    }
+
+    function getClinicBridgeForPart(partId) {
+      const p = String(partId || '').toLowerCase();
+      if (p.includes('knee') || p.includes('growth')) return { href: 'growth.html', label: '소아·청소년 키성장 / 관절 클리닉' };
+      if (p.includes('lumbar') || p.includes('cervical') || p.includes('spine') || p.includes('shoulder') || p.includes('chuna')) return { href: 'chuna.html', label: '바른 추나·척추교정 클리닉' };
+      if (p.includes('head') || p.includes('scalp') || p.includes('hair')) return { href: 'hairloss.html', label: '4대 유형 탈모·두피열 클리닉' };
+      if (p.includes('prostate') || p.includes('pelvis')) return { href: 'prostate.html', label: '전립선·남성활력 클리닉' };
+      if (p.includes('digest') || p.includes('gut') || p.includes('stomach')) return { href: 'gastritis-reflux.html', label: '위염·역류성식도염 클리닉' };
+      if (p.includes('uterus') || p.includes('infert')) return { href: 'infertility.html', label: '난임·착상 클리닉' };
+      if (p.includes('gongjindan') || p.includes('syncope')) return { href: 'gongjindan.html', label: '황제공진단·자율신경 클리닉' };
+      if (p.includes('diet')) return { href: 'diet-zero.html', label: '식욕ZERO 대사 다이어트 클리닉' };
+      return { href: 'director.html', label: '대표원장 9대 정밀검진 보기' };
     }
 
     function stripAiEmojisJs(raw) {
@@ -3939,7 +4022,15 @@ function buildBodyExplorerHtml() {
       } else if (count <= 2) {
         resEl.innerHTML = '<strong>현재 선택: ' + count + ' / ' + total + '개 해당 (2주 리듬 조정 구간)</strong> · 비교표의 권장 실천법을 2주간 먼저 적용해 몸의 긴장을 완화해 보세요.';
       } else {
-        resEl.innerHTML = '<strong>현재 선택: ' + count + ' / ' + total + '개 해당 (세심한 상태 점검 권장)</strong> · 여러 생활 피로 신호가 겹쳐 있습니다. 생활 교정과 함께 불편감이 이어진다면 가까운 의료기관에서 정확한 상태를 살펴보세요.';
+        const bridge = getClinicBridgeForPart(currentPartId);
+        resEl.innerHTML =
+          '<strong>현재 선택: ' + count + ' / ' + total + '개 해당 (안정위 대표원장 1:1 점검 권장)</strong> · 여러 생활 피로 신호가 겹쳐 있습니다. 대전 비래동 바른한의원에서 정확한 원인 검진을 받아보세요.' +
+          '<div class="inline-sc-actions-row">' +
+            '<a class="hip-cb-btn is-clinic" href="' + escHtml(bridge.href) + '">' + escHtml(bridge.label) + ' →</a>' +
+            '<a class="hip-cb-btn is-naver" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener noreferrer">📅 네이버 10초 예약</a>' +
+            '<a class="hip-cb-btn is-kakao" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener noreferrer">💬 카톡 1줄 문의</a>' +
+            '<a class="hip-cb-btn is-tel" href="tel:01056311275">📞 010-5631-1275</a>' +
+          '</div>';
       }
     };
 
@@ -5174,10 +5265,12 @@ function buildBodyExplorerHtml() {
       if (!motionBannerEl) return;
       motionBannerEl.textContent = text;
       motionBannerEl.classList.add('show');
+      document.body.classList.add('motion-banner-open');
     }
     function hideMotionLinkBanner() {
       if (!motionBannerEl) return;
       motionBannerEl.classList.remove('show');
+      document.body.classList.remove('motion-banner-open');
     }
 
     window.closeInfoPopup = function() {
