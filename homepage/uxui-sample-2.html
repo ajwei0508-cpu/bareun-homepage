@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMPLE 02 · Obsidian Diagnostic Observatory — 바른한의원 대전본점</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230C0E12'/%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23DC6A38' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --bg: #0C0E12;           /* Volcanic Obsidian Basalt */
+      --surface: #13161C;      /* Anodized Leica Graphite */
+      --surface-alt: #1A1F28;  /* Smoked Optical Deck */
+      --ink: #F1EFEA;          /* Museum Bone White */
+      --ink-muted: #8A92A0;    /* Brushed Titanium Grey */
+      --copper: #DC6A38;       /* DITI Infrared Thermal Copper */
+      --doppler: #6FA9C9;      /* Ultrasound Doppler Ice-Blue */
+      --hairline: rgba(241, 239, 234, 0.11);
+      --hairline-strong: rgba(241, 239, 234, 0.24);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.62; -webkit-font-smoothing: antialiased;
+      overflow-x: clip; word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+    .serif-kr { font-family: 'Noto Serif KR', Georgia, serif; }
+    .serif-en { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 0 clamp(20px, 3.6vw, 52px); }
+
+    /* ========================================================================
+       LEICA VIEWFINDER TELEMETRY BAR (ZERO CANDY PILLS)
+       ======================================================================== */
+    .vf-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: 58px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(18px, 3.6vw, 52px);
+      background: rgba(12, 14, 18, 0.84);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .vf-left { display: flex; align-items: center; gap: 14px; }
+    .vf-brand { font-size: 14px; font-weight: 700; letter-spacing: 0.04em; display: flex; align-items: center; gap: 10px; }
+    .vf-depth {
+      font-size: 10.5px; letter-spacing: 0.14em; color: var(--doppler);
+      padding-left: 14px; border-left: 1px solid var(--hairline);
+    }
+
+    .vf-tabs { position: relative; display: flex; align-items: center; gap: 26px; height: 100%; }
+    .vf-tab {
+      font-size: 12px; letter-spacing: 0.04em; color: var(--ink-muted);
+      height: 100%; display: inline-flex; align-items: center; gap: 6px;
+      position: relative; transition: color 0.25s var(--ease);
+    }
+    .vf-tab span.mono { font-size: 10px; color: var(--copper); }
+    .vf-tab:hover, .vf-tab.active { color: var(--ink); }
+    .vf-tab::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1.5px;
+      background: var(--copper); transform: scaleX(0); transform-origin: center;
+      transition: transform 0.35s var(--ease);
+    }
+    .vf-tab:hover::after, .vf-tab.active::after { transform: scaleX(1); }
+
+    .vf-right { display: flex; align-items: center; gap: 14px; }
+    .vf-tel { font-size: 11.5px; letter-spacing: 0.1em; color: var(--ink-muted); padding: 6px 12px; border: 1px solid var(--hairline); }
+    .vf-tel:hover { border-color: var(--doppler); color: var(--ink); }
+    .vf-cta {
+      height: 36px; padding: 0 18px; border-radius: 2px;
+      background: var(--ink); color: #0C0E12;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    .vf-cta:hover { background: var(--copper); color: #FFFFFF; }
+
+    /* ========================================================================
+       SEC 01 · OBSIDIAN 3-SPECTRUM OPTICAL SCANNER HERO
+       ======================================================================== */
+    .obs-hero {
+      position: relative; min-height: min(92vh, 880px);
+      padding-top: 58px; display: flex; flex-direction: column; justify-content: flex-end;
+      overflow: hidden; border-bottom: 1px solid var(--hairline);
+      cursor: none; touch-action: none;
+    }
+    .obs-hero-base {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 62% 24%;
+      filter: brightness(0.78) contrast(1.06) saturate(0.92);
+    }
+    .obs-hero-vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(12,14,18,0.92) 0%, rgba(12,14,18,0.58) 48%, rgba(12,14,18,0.28) 100%),
+        linear-gradient(180deg, rgba(12,14,18,0.45) 0%, rgba(12,14,18,0.12) 45%, rgba(12,14,18,0.94) 100%);
+    }
+
+    /* Real-time 3-Spectrum Cursor Aperture */
+    .obs-aperture {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      --ax: 72%; --ay: 42%; --ar: 132px;
+      clip-path: circle(var(--ar) at var(--ax) var(--ay));
+      will-change: clip-path;
+    }
+    .obs-aperture-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 62% 24%;
+      transform-origin: var(--ax) var(--ay); transform: scale(1.12);
+      transition: opacity 0.35s var(--ease), filter 0.35s var(--ease);
+    }
+    .obs-hero[data-spectrum="visible"] .obs-aperture-img { filter: brightness(1.06) contrast(1.08) saturate(1.04); }
+    .obs-hero[data-spectrum="thermal"] .obs-aperture-img { opacity: 0.25; }
+    .obs-hero[data-spectrum="doppler"] .obs-aperture-img { opacity: 0.22; }
+    .obs-aperture-spec {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0; transition: opacity 0.35s var(--ease);
+    }
+    .obs-hero[data-spectrum="thermal"] .obs-aperture-spec,
+    .obs-hero[data-spectrum="doppler"] .obs-aperture-spec { opacity: 0.94; }
+    .obs-scanlines {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: repeating-linear-gradient(0deg, rgba(111,169,201,0.12) 0px, rgba(111,169,201,0.12) 1px, transparent 1px, transparent 6px);
+    }
+
+    .obs-reticle {
+      position: absolute; left: 0; top: 0; z-index: 3; width: 264px; height: 264px;
+      margin-left: -132px; margin-top: -132px; border-radius: 50%;
+      pointer-events: none; will-change: transform;
+      border: 1px solid rgba(220, 106, 56, 0.85);
+      box-shadow: 0 0 0 1px rgba(111, 169, 201, 0.32), inset 0 0 28px rgba(220, 106, 56, 0.14);
+    }
+    .obs-reticle::before, .obs-reticle::after {
+      content: ''; position: absolute; background: rgba(241, 239, 234, 0.55);
+    }
+    .obs-reticle::before { left: 50%; top: 50%; width: 24px; height: 1px; transform: translate(-50%, -50%); }
+    .obs-reticle::after { left: 50%; top: 50%; width: 1px; height: 24px; transform: translate(-50%, -50%); }
+    .obs-reticle-data {
+      position: absolute; left: 50%; top: -28px; transform: translateX(-50%);
+      background: rgba(12, 14, 18, 0.9); border: 1px solid var(--copper);
+      color: var(--ink); padding: 3px 9px; font-size: 9.5px; letter-spacing: 0.14em; white-space: nowrap;
+    }
+
+    .obs-hero-inner {
+      position: relative; z-index: 6; padding: 48px 0 44px;
+      pointer-events: none;
+    }
+    .obs-hero-inner * { pointer-events: auto; }
+    .obs-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: 0.2em; color: var(--copper); margin-bottom: 20px;
+    }
+    .obs-kicker-bar { width: 32px; height: 1px; background: var(--copper); }
+    .obs-h1 {
+      font-family: 'Noto Serif KR', serif; font-weight: 300;
+      font-size: clamp(34px, 4.4vw, 62px); line-height: 1.2; letter-spacing: -0.03em;
+      max-width: 15ch; margin-bottom: 20px;
+    }
+    .obs-h1 strong { font-weight: 600; color: #FFFFFF; }
+    .obs-lead { font-size: 15px; color: rgba(241, 239, 234, 0.78); max-width: 48ch; line-height: 1.78; margin-bottom: 30px; }
+
+    .obs-controls-bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px;
+      padding-top: 24px; border-top: 1px solid var(--hairline);
+    }
+    .spectrum-group { display: inline-flex; border: 1px solid var(--hairline-strong); background: rgba(12,14,18,0.75); }
+    .spectrum-btn {
+      padding: 10px 16px; font-size: 11px; letter-spacing: 0.12em; color: var(--ink-muted);
+      border-right: 1px solid var(--hairline); transition: all 0.25s var(--ease);
+    }
+    .spectrum-btn:last-child { border-right: none; }
+    .spectrum-btn.active { background: var(--copper); color: #FFFFFF; }
+    .spectrum-btn[data-spec="doppler"].active { background: var(--doppler); color: #0C0E12; font-weight: 600; }
+
+    .btn-bone {
+      height: 44px; padding: 0 24px; border-radius: 2px;
+      background: var(--ink); color: #0C0E12; font-size: 13px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s var(--ease);
+    }
+    .btn-bone:hover { background: var(--copper); color: #FFFFFF; }
+    .btn-ghost {
+      height: 44px; padding: 0 20px; border-radius: 2px;
+      border: 1px solid var(--hairline-strong); color: var(--ink); font-size: 13px;
+      display: inline-flex; align-items: center; gap: 10px; transition: all 0.3s var(--ease);
+    }
+    .btn-ghost:hover { border-color: var(--doppler); color: var(--doppler); }
+
+    /* ========================================================================
+       SHARED SECTIONS
+       ======================================================================== */
+    .sec { padding: clamp(64px, 8vw, 108px) 0; border-bottom: 1px solid var(--hairline); }
+    .sec-head {
+      display: grid; grid-template-columns: 2fr 6fr 4fr; gap: 24px; align-items: end;
+      padding-bottom: 28px; margin-bottom: 44px; border-bottom: 1px solid var(--hairline);
+    }
+    .sec-tag { font-size: 11px; letter-spacing: 0.18em; color: var(--copper); }
+    .sec-h2 {
+      font-family: 'Noto Serif KR', serif; font-weight: 400;
+      font-size: clamp(24px, 2.8vw, 38px); line-height: 1.28; letter-spacing: -0.028em;
+    }
+    .sec-p { font-size: 14px; color: var(--ink-muted); line-height: 1.74; }
+
+    /* ========================================================================
+       SEC 02 · DUAL-WRIST PULSE & HRV OSCILLOSCOPE (HOLD TO STABILIZE)
+       ======================================================================== */
+    .pulse-grid { display: grid; grid-template-columns: 6fr 6fr; gap: clamp(24px, 3.6vw, 48px); align-items: stretch; }
+    .pulse-console {
+      background: var(--surface); border: 1px solid var(--hairline);
+      padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .console-top {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid var(--hairline);
+      font-size: 10.5px; letter-spacing: 0.14em; color: var(--doppler);
+    }
+    .osc-wrap {
+      position: relative; background: #080A0D; border: 1px solid var(--hairline);
+      height: 220px; overflow: hidden; margin-bottom: 18px;
+    }
+    #hrv-canvas { width: 100%; height: 100%; display: block; }
+    .osc-overlay-metrics {
+      position: absolute; top: 12px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; pointer-events: none;
+      font-size: 10.5px; letter-spacing: 0.12em;
+    }
+    .state-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+    .state-btn {
+      padding: 11px 12px; text-align: left; border: 1px solid var(--hairline);
+      background: var(--surface-alt); font-size: 12.5px; color: var(--ink-muted);
+      transition: all 0.25s var(--ease);
+    }
+    .state-btn.active { border-color: var(--copper); color: var(--ink); background: rgba(220, 106, 56, 0.12); }
+
+    .hold-sensor {
+      width: 100%; padding: 16px 20px; border: 1px solid var(--doppler);
+      background: rgba(111, 169, 201, 0.08); color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px; font-weight: 600; user-select: none; touch-action: none;
+      transition: all 0.25s var(--ease);
+    }
+    .hold-sensor.holding { background: rgba(111, 169, 201, 0.24); border-color: #FFFFFF; }
+    .hold-meter { width: 110px; height: 4px; background: rgba(241,239,234,0.14); overflow: hidden; }
+    .hold-meter-fill { height: 100%; width: 0%; background: var(--doppler); transition: width 0.06s linear; }
+
+    .pulse-photo-panel {
+      background: var(--surface); border: 1px solid var(--hairline);
+      display: flex; flex-direction: column;
+    }
+    .pulse-photo-panel img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .pulse-photo-body { padding: clamp(22px, 3vw, 32px); flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .pulse-diag-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    .pulse-diag-mini {
+      padding: 10px; border: 1px solid var(--hairline); background: var(--bg);
+      text-align: left; transition: border-color 0.25s;
+    }
+    .pulse-diag-mini:hover { border-color: var(--doppler); }
+
+    /* ========================================================================
+       SEC 03 · MAGNETIC LIGHTBOX FILMSTRIP + INLINE ANATOMICAL WIPE SLIDER
+       ======================================================================== */
+    .lightbox-stage {
+      display: grid; grid-template-columns: 7fr 5fr; gap: 0;
+      border: 1px solid var(--hairline); background: var(--surface); margin-bottom: 18px;
+    }
+    .lb-wipe-box {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+      background: #080A0D; user-select: none; touch-action: none; cursor: ew-resize;
+      border-right: 1px solid var(--hairline);
+    }
+    .lb-wipe-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .lb-wipe-top { clip-path: inset(0 calc(100% - var(--lbpos, 50%)) 0 0); }
+    .lb-wipe-line {
+      position: absolute; top: 0; bottom: 0; left: var(--lbpos, 50%); width: 1.5px;
+      background: var(--copper); pointer-events: none;
+    }
+    .lb-wipe-knob {
+      position: absolute; top: 50%; left: var(--lbpos, 50%); transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 50%; background: rgba(12,14,18,0.92);
+      border: 1.5px solid var(--copper); display: grid; place-items: center; pointer-events: none;
+    }
+    .lb-badge {
+      position: absolute; bottom: 14px; padding: 5px 10px;
+      background: rgba(12,14,18,0.86); border: 1px solid var(--hairline);
+      font-size: 10px; letter-spacing: 0.14em; pointer-events: none;
+    }
+    .lb-badge.l { left: 14px; color: var(--doppler); }
+    .lb-badge.r { right: 14px; color: var(--copper); }
+
+    .lb-detail { padding: clamp(24px, 3vw, 38px); display: flex; flex-direction: column; justify-content: space-between; }
+    .lb-tag { font-size: 10.5px; letter-spacing: 0.16em; color: var(--copper); margin-bottom: 12px; }
+    .lb-h3 { font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 400; margin-bottom: 12px; }
+    .lb-desc { font-size: 14.5px; color: var(--ink-muted); line-height: 1.76; margin-bottom: 22px; }
+    .lb-exam-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
+    .lb-exam-tag {
+      padding: 5px 10px; border: 1px solid rgba(111, 169, 201, 0.35);
+      background: rgba(111, 169, 201, 0.08); color: var(--doppler);
+      font-size: 10.5px; letter-spacing: 0.08em;
+    }
+
+    .filmstrip {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+    }
+    .film-tile {
+      border: 1px solid var(--hairline); background: var(--surface);
+      padding: 8px; text-align: left; transition: all 0.28s var(--ease);
+    }
+    .film-tile img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin-bottom: 8px; opacity: 0.62; transition: opacity 0.25s; }
+    .film-tile:hover img, .film-tile.active img { opacity: 1; }
+    .film-tile.active { border-color: var(--copper); background: var(--surface-alt); }
+    .film-tile-no { font-size: 9.5px; color: var(--copper); letter-spacing: 0.12em; }
+    .film-tile-name { font-size: 12px; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ========================================================================
+       SEC 04 · 9-INSTRUMENT BAY + 11-SPECIALTY RADAR FILTER MATRIX
+       ======================================================================== */
+    .exam-bay-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 56px; }
+    .exam-bay {
+      background: var(--surface); border: 1px solid var(--hairline);
+      overflow: hidden; transition: border-color 0.3s var(--ease), transform 0.35s var(--ease);
+    }
+    .exam-bay:hover { border-color: var(--doppler); transform: translateY(-2px); }
+    .exam-bay-img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; filter: brightness(0.92); }
+    .exam-bay-body { padding: 16px 18px; }
+    .exam-bay-code { font-size: 10px; letter-spacing: 0.14em; color: var(--doppler); margin-bottom: 6px; }
+    .exam-bay-name { font-family: 'Noto Serif KR', serif; font-size: 16px; margin-bottom: 6px; }
+    .exam-bay-desc { font-size: 12.5px; color: var(--ink-muted); line-height: 1.62; }
+
+    .radar-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .radar-filter {
+      padding: 8px 16px; border: 1px solid var(--hairline); font-size: 12px;
+      color: var(--ink-muted); transition: all 0.25s var(--ease);
+    }
+    .radar-filter.active { background: var(--ink); color: #0C0E12; border-color: var(--ink); font-weight: 600; }
+
+    .radar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .radar-card {
+      background: var(--surface); border: 1px solid var(--hairline);
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+    }
+    .radar-card:hover { border-color: var(--copper); background: var(--surface-alt); }
+    .radar-card-top { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: 0.12em; color: var(--doppler); }
+    .radar-card-title { font-family: 'Noto Serif KR', serif; font-size: 17px; }
+    .radar-card-sub { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* ========================================================================
+       FOOTER & DRAWER
+       ======================================================================== */
+    .obs-footer { padding: 64px 0 88px; background: #090B0E; }
+    .footer-grid { display: grid; grid-template-columns: 4fr 3fr 3fr 2fr; gap: 32px; }
+    .footer-h { font-family: 'Noto Serif KR', serif; font-size: 22px; margin-bottom: 10px; }
+    .footer-k { font-size: 10px; letter-spacing: 0.16em; color: var(--copper); margin-bottom: 10px; }
+    .footer-p { font-size: 13px; color: var(--ink-muted); line-height: 1.8; }
+
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(0,0,0,0.65); opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease); }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100vw); z-index: 1201;
+      background: var(--surface); border-left: 1px solid var(--hairline-strong);
+      padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(100%); transition: transform 0.42s var(--ease); overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-field { margin-bottom: 16px; }
+    .drawer-field label { display: block; font-size: 10.5px; letter-spacing: 0.14em; color: var(--doppler); margin-bottom: 6px; }
+    .drawer-field input, .drawer-field select {
+      width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--hairline-strong);
+      background: var(--bg); color: var(--ink); font: inherit; font-size: 14px;
+    }
+    .drawer-channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+    .drawer-ch { padding: 11px 6px; text-align: center; border: 1px solid var(--hairline); font-size: 12px; }
+    .drawer-ch:hover { border-color: var(--copper); color: var(--copper); }
+
+    .hub-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 880;
+      background: var(--surface-alt); color: var(--ink); padding: 10px 16px;
+      font-size: 11px; letter-spacing: 0.12em; border: 1px solid var(--copper);
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: background 0.25s var(--ease);
+    }
+    .hub-float:hover { background: var(--copper); color: #FFFFFF; }
+
+    @media (max-width: 1024px) {
+      .pulse-grid, .lightbox-stage, .exam-bay-grid, .radar-grid, .footer-grid { grid-template-columns: 1fr; }
+      .sec-head { grid-template-columns: 1fr; gap: 10px; }
+      .filmstrip { grid-template-columns: repeat(4, 1fr); }
+      .vf-tabs, .vf-tel, .vf-depth { display: none; }
+      .lb-wipe-box { border-right: none; border-bottom: 1px solid var(--hairline); }
+    }
+    @media (max-width: 640px) {
+      .filmstrip { grid-template-columns: repeat(2, 1fr); }
+      .state-row, .pulse-diag-pills { grid-template-columns: 1fr; }
+      .obs-reticle { width: 176px; height: 176px; margin-left: -88px; margin-top: -88px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LEICA VIEWFINDER TELEMETRY BAR -->
+  <header class="vf-nav">
+    <div class="vf-left">
+      <a href="#top" class="vf-brand">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" stroke="#DC6A38" stroke-width="1.2"/>
+          <line x1="8" y1="0" x2="8" y2="4" stroke="#F1EFEA" stroke-width="1"/>
+          <line x1="8" y1="12" x2="8" y2="16" stroke="#F1EFEA" stroke-width="1"/>
+          <line x1="0" y1="8" x2="4" y2="8" stroke="#F1EFEA" stroke-width="1"/>
+          <line x1="12" y1="8" x2="16" y2="8" stroke="#F1EFEA" stroke-width="1"/>
+        </svg>
+        <span data-b2b="clinicName">바른한의원</span>
+      </a>
+      <span class="vf-depth mono" id="vf-depth">CH.01 · 00%</span>
+    </div>
+
+    <nav class="vf-tabs" aria-label="관측소 섹션">
+      <a href="#sec-pulse" class="vf-tab"><span class="mono">01</span><span>맥진·HRV 계측</span></a>
+      <a href="#sec-lightbox" class="vf-tab"><span class="mono">02</span><span>7대 클리닉 투시</span></a>
+      <a href="#sec-bays" class="vf-tab"><span class="mono">03</span><span>9대 장비·11대 특화</span></a>
+      <a href="body-explorer.html" class="vf-tab"><span class="mono">3D</span><span>인체탐색</span></a>
+    </nav>
+
+    <div class="vf-right">
+      <a href="tel:01056311275" class="vf-tel mono" data-b2b="phone">010-5631-1275</a>
+      <button type="button" class="vf-cta mono" data-open-drawer><span>BOOK</span><span>↗</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SEC 01 · 3-SPECTRUM OPTICAL SCANNER HERO -->
+    <section class="obs-hero" id="obs-hero" data-spectrum="thermal">
+      <img class="obs-hero-base" src="director_hero_consult_clean.jpg" alt="안정위 대표원장 진료실" fetchpriority="high">
+      <div class="obs-hero-vignette"></div>
+
+      <div class="obs-aperture" id="obs-aperture">
+        <img class="obs-aperture-img" src="director_hero_consult_clean.jpg" alt="">
+        <img class="obs-aperture-spec" id="obs-spec-img" src="director_exam_card2_thermography.jpg" alt="">
+        <div class="obs-scanlines"></div>
+      </div>
+
+      <div class="obs-reticle" id="obs-reticle">
+        <div class="obs-reticle-data mono" id="obs-reticle-data">DITI · ΔT 0.05°C · X64 Y44</div>
+      </div>
+
+      <div class="wrap obs-hero-inner">
+        <div class="obs-kicker mono"><span class="obs-kicker-bar"></span><span data-b2b="heroKicker">BAREUN DAEJEON · INTEGRATIVE KOREAN MEDICINE</span></div>
+        <h1 class="obs-h1">
+          <span data-b2b="heroTitle1">내 가족에게 처방한</span><br>
+          <strong data-b2b="heroTitle2">치료만 합니다</strong>
+        </h1>
+        <p class="obs-lead" data-b2b="heroSub">초음파·적외선 체열·자율신경(HRV) 9대 과학 정밀검진과 안정위 대표원장 1:1 진맥으로 원인을 투명하게 확인하고, 식약처 인증 GMP 청정 약재를 원내에서 직접 달입니다.</p>
+
+        <div class="obs-controls-bar">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <div class="spectrum-group mono" role="group" aria-label="광학 스펙트럼 모드">
+              <button type="button" class="spectrum-btn" data-spec="visible">01 VISIBLE 시진</button>
+              <button type="button" class="spectrum-btn active" data-spec="thermal">02 THERMAL 체열</button>
+              <button type="button" class="spectrum-btn" data-spec="doppler">03 DOPPLER 초음파</button>
+            </div>
+            <span class="mono" style="font-size:11px;color:var(--ink-muted);">화면을 움직여 실시간 광학 투시 스캔</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn-bone" data-open-drawer><span>정밀검진 예약</span><span>→</span></button>
+            <a href="#sec-pulse" class="btn-ghost"><span>맥진 파형 체험</span><span>↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 02 · DUAL-WRIST PULSE & HRV OSCILLOSCOPE -->
+    <section class="sec" id="sec-pulse">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-tag mono">01 / BIOMETRIC PULSE</div>
+          <h2 class="sec-h2">양손 진맥과 자율신경(HRV)을<br>손끝으로 체험하는 오실로스코프</h2>
+          <p class="sec-p">증상 상태를 선택하거나 하단 센서를 길게 눌러 보세요. 과항진된 교감신경 파형이 균형 리듬으로 안정되는 원리를 실시간 듀얼 채널 오실로스코프로 시각화합니다.</p>
+        </div>
+
+        <div class="pulse-grid">
+          <div class="pulse-console">
+            <div>
+              <div class="console-top mono">
+                <span>DUAL-CHANNEL HRV / PULSE TELEMETRY</span>
+                <span id="hrv-state-code">MODE: SYMPATHETIC</span>
+              </div>
+              <div class="osc-wrap">
+                <canvas id="hrv-canvas" width="560" height="220"></canvas>
+                <div class="osc-overlay-metrics mono">
+                  <span style="color:var(--copper);" id="hrv-bpm">HR 86 BPM</span>
+                  <span style="color:var(--doppler);" id="hrv-sdnn">SDNN 28ms · LF/HF 3.1</span>
+                </div>
+              </div>
+              <div class="state-row" id="hrv-states">
+                <button type="button" class="state-btn active" data-hstate="0">01 · 교감신경 과항진 · 번아웃</button>
+                <button type="button" class="state-btn" data-hstate="1">02 · 상열하한 · 두피열·수족냉증</button>
+                <button type="button" class="state-btn" data-hstate="2">03 · 골반울혈 · 만성피로·야간뇨</button>
+                <button type="button" class="state-btn" data-hstate="3">04 · 바른 자율신경 균형 상태</button>
+              </div>
+            </div>
+
+            <button type="button" class="hold-sensor" id="hold-sensor">
+              <span id="hold-label">여기를 길게 눌러 맥파 안정화 시뮬레이션</span>
+              <span class="hold-meter"><span class="hold-meter-fill" id="hold-fill"></span></span>
+            </button>
+          </div>
+
+          <div class="pulse-photo-panel">
+            <img src="detail_director_story2_both_wrists_pulse.jpg" alt="안정위 대표원장 양손 진맥">
+            <div class="pulse-photo-body">
+              <div>
+                <div class="mono" style="font-size:10.5px;letter-spacing:0.14em;color:var(--copper);margin-bottom:8px;">CLINICAL PHILOSOPHY · 1:1 DIAGNOSIS</div>
+                <h3 class="serif-kr" style="font-size:23px;font-weight:400;margin-bottom:10px;" id="hrv-explain-title">과긴장된 자율신경의 미세한 맥파까지 읽습니다</h3>
+                <p style="font-size:14px;color:var(--ink-muted);line-height:1.75;" id="hrv-explain-desc">만성 스트레스와 수면 부족은 교감신경을 과항진시켜 소화불량·어지럼증·두피열·면역 저하로 이어집니다. HRV 정밀 계측과 양손 진맥을 대조해 처방 강도를 조절합니다.</p>
+              </div>
+              <div class="pulse-diag-pills" id="pulse-stats-mini"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 03 · MAGNETIC LIGHTBOX FILMSTRIP + INLINE ANATOMICAL WIPE -->
+    <section class="sec" id="sec-lightbox">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-tag mono">02 / OPTICAL LIGHTBOX</div>
+          <h2 class="sec-h2">진료실 실사와 해부학 치료 원리를<br>직접 벗겨보는 7대 클리닉 라이트박스</h2>
+          <p class="sec-p">하단 필름스트립에서 원하는 진료를 선택하고, 중앙 원형 핸들을 좌우로 드래그해 실제 진료 장면과 내부 치료 메커니즘을 직접 교차 확인하세요.</p>
+        </div>
+
+        <div class="lightbox-stage">
+          <div class="lb-wipe-box" id="lb-wipe-box" style="--lbpos: 50%;">
+            <img id="lb-img-seq" src="ba_director_after.jpg" alt="치료 메커니즘">
+            <img id="lb-img-clinic" class="lb-wipe-top" src="card_1_director.jpg" alt="임상 진료실">
+            <div class="lb-wipe-line"></div>
+            <div class="lb-wipe-knob" aria-hidden="true">
+              <svg width="16" height="10" viewBox="0 0 16 10" fill="none"><path d="M4 1L1 5L4 9M12 1L15 5L12 9" stroke="#DC6A38" stroke-width="1.4"/></svg>
+            </div>
+            <div class="lb-badge l mono">CLINICAL VIEW</div>
+            <div class="lb-badge r mono">MECHANISM SCAN</div>
+          </div>
+
+          <div class="lb-detail">
+            <div>
+              <div class="lb-tag mono" id="lb-tag">FOUNDER · 1:1 PULSE</div>
+              <h3 class="lb-h3" id="lb-title">대표원장 · 통합진맥</h3>
+              <p class="lb-desc" id="lb-desc"></p>
+              <div class="mono" style="font-size:10px;letter-spacing:0.14em;color:var(--ink-muted);margin-bottom:8px;">LINKED DIAGNOSTIC INSTRUMENTS</div>
+              <div class="lb-exam-tags" id="lb-exams"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--hairline);">
+              <span style="font-size:12px;color:var(--doppler);" id="lb-note"></span>
+              <div style="display:flex;gap:8px;">
+                <a id="lb-link" href="director.html" class="btn-ghost" style="height:40px;font-size:12px;">상세보기 ↗</a>
+                <button type="button" class="btn-bone" style="height:40px;font-size:12px;" id="lb-book">예약 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="filmstrip" id="filmstrip"></div>
+      </div>
+    </section>
+
+    <!-- SEC 04 · 9-INSTRUMENT DIAGNOSTIC BAYS + 11-SPECIALTY RADAR -->
+    <section class="sec" id="sec-bays">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-tag mono">03 / DIAGNOSTIC SUITE &amp; RADAR</div>
+          <h2 class="sec-h2">9대 정밀검진 베이 &amp;<br>11대 특화 클리닉 레이더 인덱스</h2>
+          <p class="sec-p">객관적 영상·혈류·대사 계측 장비 9종과 질환별 11대 특화 클리닉을 카테고리별로 즉시 탐색할 수 있습니다.</p>
+        </div>
+
+        <div class="exam-bay-grid" id="exam-bay-grid"></div>
+
+        <div style="padding-top:24px;border-top:1px solid var(--hairline);">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:18px;">
+            <h3 class="serif-kr" style="font-size:24px;font-weight:400;">11대 특화 클리닉 정밀 인덱스</h3>
+            <div class="radar-filters" id="radar-filters" style="margin-bottom:0;">
+              <button type="button" class="radar-filter active" data-rcat="ALL">전체 (11)</button>
+              <button type="button" class="radar-filter" data-rcat="여성 · 순환">여성 · 순환</button>
+              <button type="button" class="radar-filter" data-rcat="통증 · 관절">통증 · 관절</button>
+              <button type="button" class="radar-filter" data-rcat="호흡 · 소화 · 신경">호흡 · 소화 · 신경</button>
+              <button type="button" class="radar-filter" data-rcat="턱관절 · 리프팅">턱관절 · 리프팅</button>
+            </div>
+          </div>
+          <div class="radar-grid" id="radar-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="obs-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-h" data-b2b="clinicFull">바른한의원 대전본점</div>
+        <p class="footer-p">
+          대표원장: <span data-b2b="director">안정위 대표원장</span> · 사업자번호 <span class="mono" data-b2b="bizNo">211-91-10479</span><br>
+          <span data-b2b="address">대전광역시 대덕구 비래동로7번길 1, 2층 (대전IC 3분 · 무료주차)</span>
+        </p>
+      </div>
+      <div>
+        <div class="footer-k mono">OPERATING HOURS</div>
+        <p class="footer-p" data-b2b="hours">평일 09:00–19:00 · 토·공휴일 09:00–14:00 (점심없이 진료)</p>
+      </div>
+      <div>
+        <div class="footer-k mono">CONCIERGE TERMINAL</div>
+        <p class="footer-p mono" style="font-size:17px;color:var(--ink);" data-b2b="phone">010-5631-1275</p>
+        <p class="footer-p" style="margin-top:6px;">
+          <a href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener">네이버 예약 ↗</a> ·
+          <a href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener">카카오톡 상담 ↗</a>
+        </p>
+      </div>
+      <div>
+        <div class="footer-k mono">SHOWROOM</div>
+        <p class="footer-p">
+          <a href="uxui-samples.html">3종 비교 허브 ↗</a><br>
+          <a href="uxui-sample-1.html">Sample 01 · Celadon</a><br>
+          <a href="uxui-sample-3.html">Sample 03 · Whanki</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="reserve-drawer">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--hairline);">
+        <div>
+          <div class="mono" style="font-size:10px;letter-spacing:0.16em;color:var(--copper);">OBSERVATORY CONCIERGE</div>
+          <h3 class="serif-kr" style="font-size:21px;margin-top:4px;">1:1 정밀검진 · 상담 예약</h3>
+        </div>
+        <button type="button" id="drawer-close" style="padding:7px 12px;border:1px solid var(--hairline);font-size:12px;">닫기 ×</button>
+      </div>
+      <form id="drawer-form">
+        <div class="drawer-field"><label class="mono">CLINIC PROGRAM</label><select id="drawer-program"></select></div>
+        <div class="drawer-field"><label class="mono">PATIENT NAME</label><input type="text" placeholder="성함을 입력해 주세요" required></div>
+        <div class="drawer-field"><label class="mono">PHONE NUMBER</label><input type="tel" placeholder="010-0000-0000" required></div>
+        <button type="submit" class="btn-bone" style="width:100%;justify-content:center;margin-top:8px;">예약 접수 요청 (샘플 미리보기) →</button>
+        <p id="drawer-msg" style="font-size:12px;color:var(--doppler);margin-top:10px;min-height:18px;"></p>
+      </form>
+      <div class="drawer-channels">
+        <a class="drawer-ch" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener">네이버 예약 ↗</a>
+        <a class="drawer-ch" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener">카카오 상담 ↗</a>
+        <a class="drawer-ch mono" href="tel:01056311275">전화 연결</a>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--ink-muted);line-height:1.6;">※ 검사·상담만 먼저 투명하게 확인하실 수 있습니다. 체질 및 증상에 따른 개인차가 있을 수 있습니다.</p>
+  </aside>
+
+  <a class="hub-float mono" href="uxui-samples.html"><span>SAMPLE 02 / 03</span><span>비교 허브 ↗</span></a>
+
+  <script src="uxui-b2b-presets.js"></script>
+  <script>
+    (function () {
+      let preset = window.BAREUN_B2B.getPreset(window.BAREUN_B2B.getInitialKey());
+      let activeClinicIdx = 0;
+      let lbPos = 50;
+      let activeRadarCat = 'ALL';
+
+      /* 1. LIVE TELEMETRY SCROLL DEPTH */
+      const depthEl = document.getElementById('vf-depth');
+      window.addEventListener('scroll', () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.round((window.scrollY / max) * 100));
+        const ch = pct < 25 ? '01' : (pct < 55 ? '02' : (pct < 82 ? '03' : '04'));
+        depthEl.textContent = `CH.${ch} · ${String(pct).padStart(2, '0')}%`;
+      }, { passive: true });
+
+      /* 2. 3-SPECTRUM OPTICAL SCANNER APERTURE */
+      const hero = document.getElementById('obs-hero');
+      const ap = document.getElementById('obs-aperture');
+      const ret = document.getElementById('obs-reticle');
+      const retData = document.getElementById('obs-reticle-data');
+      const specImg = document.getElementById('obs-spec-img');
+      let ax = 72, ay = 42, atx = 72, aty = 42, autoScan = true, st = 0;
+
+      document.querySelectorAll('.spectrum-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.spec;
+          hero.dataset.spectrum = mode;
+          document.querySelectorAll('.spectrum-btn').forEach(b => b.classList.toggle('active', b === btn));
+          if (mode === 'thermal') specImg.src = 'director_exam_card2_thermography.jpg';
+          else if (mode === 'doppler') specImg.src = 'director_exam_card1_ultrasound.jpg';
+        });
+      });
+      function moveHeroPtr(e) {
+        autoScan = false;
+        const r = hero.getBoundingClientRect();
+        atx = Math.max(10, Math.min(90, ((e.clientX - r.left) / r.width) * 100));
+        aty = Math.max(14, Math.min(84, ((e.clientY - r.top) / r.height) * 100));
+      }
+      hero.addEventListener('pointermove', moveHeroPtr);
+      hero.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a')) return;
+        moveHeroPtr(e);
+      });
+      function tickHero() {
+        if (autoScan) {
+          st += 0.015;
+          atx = 72 + Math.sin(st) * 11;
+          aty = 42 + Math.cos(st * 1.4) * 10;
+        }
+        ax += (atx - ax) * 0.14; ay += (aty - ay) * 0.14;
+        const r = hero.getBoundingClientRect();
+        const rad = window.innerWidth <= 640 ? 88 : 132;
+        ap.style.setProperty('--ax', ax.toFixed(2) + '%');
+        ap.style.setProperty('--ay', ay.toFixed(2) + '%');
+        ap.style.setProperty('--ar', rad + 'px');
+        ret.style.transform = `translate3d(${(ax / 100) * r.width}px, ${(ay / 100) * r.height}px, 0)`;
+        const m = hero.dataset.spectrum;
+        const prefix = m === 'thermal' ? 'DITI · ΔT 0.05°C' : (m === 'doppler' ? 'SONO · 12MHz 0mSv' : 'OPTIC · 1.12×');
+        retData.textContent = `${prefix} · X${Math.round(ax)} Y${Math.round(ay)}`;
+        requestAnimationFrame(tickHero);
+      }
+      requestAnimationFrame(tickHero);
+
+      /* 3. DUAL-WRIST PULSE & HRV OSCILLOSCOPE */
+      const HRV_STATES = [
+        { code: 'MODE: SYMPATHETIC OVERDRIVE', bpm: 88, sdnn: 26, lf: 3.2, jitter: 1.0, title: '교감신경 과항진 · 번아웃 맥파 패턴', desc: '만성 스트레스와 수면 부족으로 교감신경이 긴장되면 심박변이도(SDNN)가 좁아지고 상열·불면·만성피로가 누적됩니다. HRV와 양손 진맥을 대조해 진정·보강 처방을 설계합니다.' },
+        { code: 'MODE: THERMAL IMBALANCE', bpm: 79, sdnn: 38, lf: 2.4, jitter: 0.65, title: '상열하한 · 두피열·수족냉증 순환 편차', desc: '위로는 열이 몰리고 손발과 하복부는 차가운 순환 불균형 상태입니다. 적외선 체열진단과 말초혈관 탄성 검사를 병행해 수승화강 처방의 강도를 결정합니다.' },
+        { code: 'MODE: PELVIC CONGESTION', bpm: 74, sdnn: 42, lf: 2.1, jitter: 0.55, title: '골반 울혈 · 만성피로·야간뇨 회복 패턴', desc: '하복부 순환 저하와 자율신경 피로가 겹치면 야간뇨·잔뇨감과 깊은 피로가 동반됩니다. 하복부 체열·초음파 확인 후 골반 정렬과 온양 치료를 진행합니다.' },
+        { code: 'MODE: AUTONOMIC HARMONY', bpm: 64, sdnn: 74, lf: 1.1, jitter: 0.08, title: '바른 자율신경 균형 · 이상적 맥파 리듬', desc: '교감신경과 부교감신경이 조화롭게 진동하는 회복 탄력성 상태입니다. 바른한의원은 증상 완화뿐 아니라 재발을 줄이는 균형 지점을 객관적 지표로 확인합니다.' }
+      ];
+      let hStateIdx = 0, holding = false, calmFactor = 0, oscPhase = 0;
+      const hCanvas = document.getElementById('hrv-canvas');
+      const hCtx = hCanvas.getContext('2d');
+      const holdBtn = document.getElementById('hold-sensor');
+      const holdFill = document.getElementById('hold-fill');
+
+      function setHrvState(i) {
+        hStateIdx = i;
+        const s = HRV_STATES[i];
+        document.getElementById('hrv-state-code').textContent = s.code;
+        document.getElementById('hrv-explain-title').textContent = s.title;
+        document.getElementById('hrv-explain-desc').textContent = s.desc;
+        document.querySelectorAll('.state-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+      }
+      document.querySelectorAll('.state-btn').forEach(b => b.addEventListener('click', () => setHrvState(Number(b.dataset.hstate))));
+      holdBtn.addEventListener('pointerdown', (e) => { holding = true; holdBtn.classList.add('holding'); holdBtn.setPointerCapture(e.pointerId); });
+      const stopHold = () => { holding = false; holdBtn.classList.remove('holding'); };
+      holdBtn.addEventListener('pointerup', stopHold);
+      holdBtn.addEventListener('pointercancel', stopHold);
+
+      function tickOsc() {
+        oscPhase += 0.055;
+        calmFactor += ((holding ? 1 : 0) - calmFactor) * 0.045;
+        holdFill.style.width = Math.round(calmFactor * 100) + '%';
+        document.getElementById('hold-label').textContent = holding
+          ? `맥파 안정화 시뮬레이션 진행 중 (${Math.round(calmFactor * 100)}%)`
+          : '여기를 길게 눌러 맥파 안정화 시뮬레이션';
+
+        const s = HRV_STATES[hStateIdx];
+        const curBpm = Math.round(s.bpm + (64 - s.bpm) * calmFactor);
+        const curSdnn = Math.round(s.sdnn + (74 - s.sdnn) * calmFactor);
+        const curLf = (s.lf + (1.1 - s.lf) * calmFactor).toFixed(1);
+        const curJitter = s.jitter * (1 - calmFactor * 0.9);
+        document.getElementById('hrv-bpm').textContent = `HR ${curBpm} BPM`;
+        document.getElementById('hrv-sdnn').textContent = `SDNN ${curSdnn}ms · LF/HF ${curLf}`;
+
+        const w = hCanvas.width, h = hCanvas.height;
+        hCtx.clearRect(0, 0, w, h);
+        hCtx.strokeStyle = 'rgba(241,239,234,0.06)'; hCtx.lineWidth = 1;
+        for (let x = 0; x < w; x += 40) { hCtx.beginPath(); hCtx.moveTo(x, 0); hCtx.lineTo(x, h); hCtx.stroke(); }
+        for (let y = 0; y < h; y += 36) { hCtx.beginPath(); hCtx.moveTo(0, y); hCtx.lineTo(w, y); hCtx.stroke(); }
+
+        // Channel 1: Thermal Copper Pulse
+        hCtx.strokeStyle = '#DC6A38'; hCtx.lineWidth = 2; hCtx.beginPath();
+        for (let x = 0; x < w; x += 2) {
+          const t = (x / w) * 12 + oscPhase * (curBpm / 70);
+          const qrs = Math.pow(Math.max(0, Math.sin(t)), 18) * -54;
+          const noise = Math.sin(x * 0.23 + oscPhase * 5) * 14 * curJitter;
+          const y = h * 0.44 + Math.sin(t * 2) * 7 + qrs + noise;
+          if (x === 0) hCtx.moveTo(x, y); else hCtx.lineTo(x, y);
+        }
+        hCtx.stroke();
+
+        // Channel 2: Doppler Ice-Blue Autonomic Breath Harmonic
+        hCtx.strokeStyle = '#6FA9C9'; hCtx.lineWidth = 1.6; hCtx.beginPath();
+        for (let x = 0; x < w; x += 2) {
+          const t = (x / w) * 6 + oscPhase * 0.7;
+          const y = h * 0.74 + Math.sin(t) * (16 + calmFactor * 10) + Math.cos(t * 3.1) * 8 * curJitter;
+          if (x === 0) hCtx.moveTo(x, y); else hCtx.lineTo(x, y);
+        }
+        hCtx.stroke();
+        requestAnimationFrame(tickOsc);
+      }
+      requestAnimationFrame(tickOsc);
+
+      /* 4. MAGNETIC LIGHTBOX FILMSTRIP + INLINE WIPE */
+      const lbBox = document.getElementById('lb-wipe-box');
+      function updateLbWipe(p) {
+        lbPos = Math.max(5, Math.min(95, p));
+        lbBox.style.setProperty('--lbpos', lbPos.toFixed(1) + '%');
+      }
+      let lbDragging = false;
+      const moveLb = (e) => { const r = lbBox.getBoundingClientRect(); updateLbWipe(((e.clientX - r.left) / r.width) * 100); };
+      lbBox.addEventListener('pointerdown', (e) => { lbDragging = true; lbBox.setPointerCapture(e.pointerId); moveLb(e); });
+      lbBox.addEventListener('pointermove', (e) => { if (lbDragging) moveLb(e); });
+      lbBox.addEventListener('pointerup', () => { lbDragging = false; });
+
+      function renderLightbox() {
+        const c = preset.clinics[activeClinicIdx];
+        document.getElementById('lb-img-clinic').src = c.img;
+        document.getElementById('lb-img-seq').src = c.seq;
+        document.getElementById('lb-tag').textContent = c.tag;
+        document.getElementById('lb-title').textContent = c.name;
+        document.getElementById('lb-desc').textContent = c.desc;
+        document.getElementById('lb-note').textContent = c.note;
+        document.getElementById('lb-link').href = c.slug;
+        document.getElementById('lb-book').onclick = () => openDrawer(c.name);
+        document.getElementById('lb-exams').innerHTML = c.exams.map(id => {
+          const ex = preset.exams.find(e => e.id === id);
+          return ex ? `<span class="lb-exam-tag mono">${ex.id} · ${ex.name}</span>` : '';
+        }).join('');
+
+        document.getElementById('filmstrip').innerHTML = preset.clinics.map((item, i) => `
+          <button type="button" class="film-tile ${i === activeClinicIdx ? 'active' : ''}" data-fidx="${i}">
+            <img src="${item.img}" alt="${item.name}">
+            <div class="film-tile-no mono">PLATE ${item.id}</div>
+            <div class="film-tile-name">${item.name}</div>
+          </button>
+        `).join('');
+        document.querySelectorAll('.film-tile').forEach(t => {
+          t.addEventListener('click', () => { activeClinicIdx = Number(t.dataset.fidx); renderLightbox(); });
+        });
+      }
+
+      /* 5. 11-SPECIALTY RADAR MATRIX */
+      function renderRadar() {
+        const items = activeRadarCat === 'ALL'
+          ? window.BAREUN_B2B.SPEC11
+          : window.BAREUN_B2B.SPEC11.filter(s => s.cat === activeRadarCat);
+        document.getElementById('radar-grid').innerHTML = items.map(s => `
+          <a class="radar-card" href="${s.url}">
+            <div>
+              <div class="radar-card-top mono"><span>SPEC ${s.no}</span><span>${s.cat}</span></div>
+              <h4 class="radar-card-title" style="margin:8px 0 6px;">${s.name}</h4>
+              <p class="radar-card-sub">${s.sub}</p>
+            </div>
+            <div class="mono" style="font-size:10.5px;color:var(--copper);display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--hairline);">
+              <span>PROTOCOL DETAIL</span><span>OPEN ↗</span>
+            </div>
+          </a>
+        `).join('');
+      }
+      document.querySelectorAll('.radar-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeRadarCat = btn.dataset.rcat;
+          document.querySelectorAll('.radar-filter').forEach(b => b.classList.toggle('active', b === btn));
+          renderRadar();
+        });
+      });
+
+      /* 6. DRAWER */
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('reserve-drawer');
+      const progSel = document.getElementById('drawer-program');
+      function openDrawer(pre) {
+        if (pre) { for (const o of progSel.options) if (o.value === pre) progSel.value = pre; }
+        backdrop.classList.add('open'); drawer.classList.add('open');
+      }
+      const closeDrawer = () => { backdrop.classList.remove('open'); drawer.classList.remove('open'); };
+      document.querySelectorAll('[data-open-drawer]').forEach(b => b.addEventListener('click', () => openDrawer()));
+      document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.getElementById('drawer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('drawer-msg').textContent = `${progSel.value} 예약 요청이 정상 시뮬레이션되었습니다.`;
+      });
+
+      /* 7. APPLY B2B PRESET */
+      function applyPreset(p) {
+        preset = p;
+        document.querySelectorAll('[data-b2b]').forEach(el => { if (p[el.dataset.b2b]) el.textContent = p[el.dataset.b2b]; });
+        document.getElementById('pulse-stats-mini').innerHTML = p.stats.slice(0, 3).map(s => `
+          <div class="pulse-diag-mini">
+            <div class="mono" style="font-size:9px;color:var(--doppler);margin-bottom:3px;">${s.k}</div>
+            <div class="mono" style="font-size:20px;font-weight:600;">${s.v}</div>
+            <div style="font-size:11px;color:var(--ink-muted);">${s.u}</div>
+          </div>
+        `).join('');
+        document.getElementById('exam-bay-grid').innerHTML = p.exams.map(ex => `
+          <article class="exam-bay">
+            <img class="exam-bay-img" src="${ex.img}" alt="${ex.name}" loading="lazy">
+            <div class="exam-bay-body">
+              <div class="exam-bay-code mono">${ex.id} · ${ex.code}</div>
+              <h3 class="exam-bay-name">${ex.name}</h3>
+              <p class="exam-bay-desc">${ex.desc}</p>
+            </div>
+          </article>
+        `).join('');
+        progSel.innerHTML = p.clinics.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+        renderLightbox();
+        renderRadar();
+      }
+
+      applyPreset(preset);
+      setHrvState(0);
+      window.BAREUN_B2B.listen(applyPreset);
+    })();
+  </script>
+</body>
+</html>

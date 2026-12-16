@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMPLE 03 · Whanki Monumental Monograph — 바른한의원 대전본점</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23142347'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23ECECE7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400&family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --bg: #ECECE7;           /* Raw Architectural Limestone Plaster */
+      --paper: #F7F7F3;        /* Archival Cotton Rag */
+      --indigo: #142347;       /* Kim Whanki Cosmic Indigo (쪽빛 감청) */
+      --cobalt: #1B3B8A;       /* Royal Mineral Cobalt (청람) */
+      --oxblood: #7A2835;      /* Roasted Jujube Oxblood (숙지황 버건디) */
+      --ink: #121826;          /* Deep Prussian Charcoal */
+      --ink-muted: #525B6E;    /* Mineral Slate */
+      --hairline: rgba(18, 24, 38, 0.16);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.64; -webkit-font-smoothing: antialiased;
+      overflow-x: clip; word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .mono { font-family: 'Space Mono', monospace; font-variant-numeric: tabular-nums; }
+    .serif-kr { font-family: 'Noto Serif KR', Georgia, serif; }
+    .batang { font-family: 'Gowun Batang', Georgia, serif; }
+    .didone { font-family: 'Bodoni Moda', Georgia, serif; }
+    .wrap { max-width: 1400px; margin: 0 auto; padding: 0 clamp(20px, 3.6vw, 52px); }
+
+    /* ========================================================================
+       SWISS 6-CELL EDITORIAL MASTHEAD GRID (MONOCLE × WALLPAPER*)
+       ======================================================================== */
+    .masthead {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: 64px; background: var(--bg);
+      border-bottom: 1px solid var(--hairline);
+      display: grid; grid-template-columns: 2.2fr 1fr 1fr 1fr 1fr 1.35fr;
+    }
+    .mh-cell {
+      display: flex; align-items: center; justify-content: center;
+      border-right: 1px solid var(--hairline); padding: 0 14px;
+      font-size: 12.5px; font-weight: 500; letter-spacing: 0.01em;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .mh-cell:hover { background: rgba(27, 59, 138, 0.06); color: var(--cobalt); }
+    .mh-brand { justify-content: flex-start; gap: 12px; padding-left: clamp(18px, 3vw, 40px); }
+    .mh-brand-name { font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
+    .mh-brand-tag { font-size: 9.5px; letter-spacing: 0.16em; color: var(--ink-muted); }
+    .mh-num { font-size: 10px; color: var(--oxblood); margin-right: 7px; }
+    .mh-cta {
+      border-right: none; background: var(--indigo); color: #F7F7F3;
+      font-weight: 700; font-size: 12.5px; letter-spacing: 0.08em; gap: 8px;
+    }
+    .mh-cta:hover { background: var(--oxblood); color: #FFFFFF; }
+
+    /* ========================================================================
+       SEC 01 · MONOGRAPH HERO + HOCKNEY PHYSICS PHOTO-CONTACT STACK
+       ======================================================================== */
+    .mono-hero {
+      padding: 108px 0 72px; border-bottom: 1px solid var(--hairline);
+    }
+    .mono-hero-grid {
+      display: grid; grid-template-columns: 6fr 6fr; gap: clamp(32px, 4.5vw, 72px);
+      align-items: center;
+    }
+    .folio-kicker {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 10.5px; letter-spacing: 0.18em; color: var(--cobalt); margin-bottom: 22px;
+    }
+    .folio-kicker::before { content: ''; width: 24px; height: 2px; background: var(--oxblood); }
+    .mono-h1 {
+      font-family: 'Noto Serif KR', serif; font-weight: 600;
+      font-size: clamp(36px, 4.4vw, 62px); line-height: 1.2; letter-spacing: -0.035em;
+      margin-bottom: 24px;
+    }
+    .mono-h1 span.accent-line { color: var(--cobalt); }
+    .mono-lead {
+      font-family: 'Gowun Batang', serif; font-size: 16px; line-height: 1.85;
+      color: var(--ink-muted); max-width: 44ch; margin-bottom: 32px;
+    }
+    .mono-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 36px; }
+    .btn-indigo {
+      height: 50px; padding: 0 28px; background: var(--indigo); color: #F7F7F3;
+      font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 12px;
+      transition: background 0.3s var(--ease);
+    }
+    .btn-indigo:hover { background: var(--oxblood); }
+    .btn-rule {
+      height: 50px; padding: 0 22px; border: 1px solid var(--ink);
+      font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px;
+      transition: all 0.3s var(--ease);
+    }
+    .btn-rule:hover { background: var(--paper); border-color: var(--cobalt); color: var(--cobalt); }
+
+    .mono-ticker-bar {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--hairline); padding-top: 18px; gap: 16px;
+    }
+    .mt-k { font-size: 9.5px; letter-spacing: 0.14em; color: var(--oxblood); margin-bottom: 4px; }
+    .mt-v { font-family: 'Bodoni Moda', serif; font-size: 32px; line-height: 1; }
+    .mt-v small { font-family: 'Pretendard', sans-serif; font-size: 12px; color: var(--ink-muted); margin-left: 6px; }
+
+    /* Interactive Hockney Physics Photo-Contact Stack */
+    .deck-zone { display: flex; flex-direction: column; align-items: center; }
+    .deck-stage {
+      position: relative; width: 100%; max-width: 560px; height: 420px;
+      user-select: none; touch-action: none;
+    }
+    .deck-card {
+      position: absolute; inset: 0; background: var(--paper);
+      border: 1px solid var(--hairline); padding: 14px 14px 54px;
+      box-shadow: 0 22px 46px rgba(18, 24, 38, 0.12);
+      transform-origin: 50% 80%; will-change: transform, opacity;
+      transition: transform 0.55s var(--ease), opacity 0.45s var(--ease), box-shadow 0.35s var(--ease);
+    }
+    .deck-card.is-top { cursor: grab; z-index: 30; }
+    .deck-card.is-top.dragging { cursor: grabbing; transition: none; box-shadow: 0 32px 64px rgba(18, 24, 38, 0.22); }
+    .deck-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .deck-card-meta {
+      position: absolute; left: 16px; right: 16px; bottom: 14px;
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 12px; color: var(--ink);
+    }
+    .deck-card-meta span.mono { font-size: 10.5px; color: var(--oxblood); }
+
+    .deck-controls {
+      width: 100%; max-width: 560px; margin-top: 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 14px; border-top: 1px solid var(--hairline);
+    }
+    .deck-hint { font-size: 12px; color: var(--ink-muted); }
+    .deck-nav { display: flex; gap: 8px; align-items: center; }
+    .deck-btn {
+      height: 36px; padding: 0 14px; border: 1px solid var(--hairline); background: var(--paper);
+      font-size: 12px; font-weight: 600; transition: all 0.25s var(--ease);
+    }
+    .deck-btn:hover { background: var(--indigo); color: #F7F7F3; border-color: var(--indigo); }
+
+    /* ========================================================================
+       SEC 02 · WHANKI COSMIC INDIGO SLIDING APOTHECARY DRAWER WALL (DONALD JUDD)
+       ======================================================================== */
+    .indigo-band {
+      background: var(--indigo); color: #F7F7F3;
+      padding: clamp(72px, 8.5vw, 112px) 0;
+    }
+    .indigo-head {
+      display: grid; grid-template-columns: 2fr 6fr 4fr; gap: 24px; align-items: end;
+      padding-bottom: 30px; margin-bottom: 42px;
+      border-bottom: 1px solid rgba(247, 247, 243, 0.16);
+    }
+    .indigo-tag { font-size: 11px; letter-spacing: 0.18em; color: #9BB4E8; }
+    .indigo-h2 { font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: clamp(26px, 2.9vw, 40px); line-height: 1.28; }
+    .indigo-p { font-size: 14px; color: rgba(247, 247, 243, 0.72); line-height: 1.74; }
+
+    .apothecary-wall {
+      display: flex; height: 520px; border: 1px solid rgba(247, 247, 243, 0.2);
+      overflow: hidden; background: #0E1A36;
+    }
+    .drawer-slab {
+      position: relative; flex: 0.72; min-width: 68px;
+      border-right: 1px solid rgba(247, 247, 243, 0.16);
+      overflow: hidden; cursor: pointer;
+      transition: flex 0.62s var(--ease), background 0.35s var(--ease);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .drawer-slab:last-child { border-right: none; }
+    .drawer-slab:hover:not(.open) { background: rgba(247, 247, 243, 0.06); }
+    .drawer-slab.open { flex: 4.8; cursor: default; background: #101E3F; }
+
+    .slab-spine {
+      position: absolute; inset: 0; display: flex; flex-direction: column;
+      justify-content: space-between; align-items: center; padding: 24px 10px;
+      transition: opacity 0.3s var(--ease);
+    }
+    .drawer-slab.open .slab-spine { opacity: 0; pointer-events: none; }
+    .slab-spine-no { font-size: 11px; color: #9BB4E8; letter-spacing: 0.16em; }
+    .slab-spine-title {
+      writing-mode: vertical-rl; text-orientation: mixed;
+      font-family: 'Noto Serif KR', serif; font-size: 16px; letter-spacing: 0.12em;
+      color: rgba(247, 247, 243, 0.88);
+    }
+    .slab-spine-dot { width: 8px; height: 8px; border: 1px solid rgba(247, 247, 243, 0.45); }
+
+    .slab-content {
+      position: absolute; inset: 0; display: grid; grid-template-columns: 1.15fr 1fr;
+      opacity: 0; pointer-events: none; transition: opacity 0.45s var(--ease) 0.12s;
+    }
+    .drawer-slab.open .slab-content { opacity: 1; pointer-events: auto; }
+    .slab-img-col { position: relative; overflow: hidden; border-right: 1px solid rgba(247,247,243,0.14); }
+    .slab-img-col img { width: 100%; height: 100%; object-fit: cover; }
+    .slab-img-badge {
+      position: absolute; top: 16px; left: 16px; background: rgba(20, 35, 71, 0.88);
+      padding: 5px 10px; font-size: 10px; letter-spacing: 0.14em; color: #F7F7F3;
+      border-left: 2px solid #D97A88;
+    }
+    .slab-info-col { padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .slab-h3 { font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 500; margin: 10px 0 12px; }
+    .slab-desc { font-size: 14px; color: rgba(247,247,243,0.78); line-height: 1.76; }
+    .slab-note { font-size: 12px; color: #9BB4E8; padding: 12px 0; border-top: 1px solid rgba(247,247,243,0.14); border-bottom: 1px solid rgba(247,247,243,0.14); margin: 18px 0; }
+    .slab-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 11px 18px; background: #F7F7F3; color: var(--indigo);
+      font-size: 12.5px; font-weight: 700; transition: all 0.25s var(--ease);
+    }
+    .slab-btn:hover { background: var(--oxblood); color: #FFFFFF; }
+
+    /* ========================================================================
+       SEC 03 · KIM WHANKI GENERATIVE DOT-CONSTELLATION & LIFECYCLE SCRUBBER
+       ======================================================================== */
+    .sec { padding: clamp(68px, 8.5vw, 108px) 0; border-bottom: 1px solid var(--hairline); }
+    .sec-head {
+      display: grid; grid-template-columns: 2fr 6fr 4fr; gap: 24px; align-items: end;
+      padding-bottom: 28px; margin-bottom: 42px; border-bottom: 1px solid var(--hairline);
+    }
+    .sec-k { font-size: 11px; letter-spacing: 0.18em; color: var(--oxblood); font-weight: 700; }
+    .sec-h2 { font-family: 'Noto Serif KR', serif; font-weight: 600; font-size: clamp(24px, 2.8vw, 38px); line-height: 1.28; letter-spacing: -0.03em; }
+    .sec-p { font-size: 14px; color: var(--ink-muted); line-height: 1.74; }
+
+    .whanki-stage {
+      position: relative; border: 1px solid var(--hairline); background: var(--paper);
+      overflow: hidden;
+    }
+    .whanki-grid { display: grid; grid-template-columns: 6fr 6fr; min-height: 440px; }
+    .whanki-canvas-pane {
+      position: relative; background: #132142; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 28px;
+    }
+    #whanki-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .whanki-canvas-overlay {
+      position: relative; z-index: 2; color: #F7F7F3;
+      background: rgba(14, 24, 52, 0.72); backdrop-filter: blur(8px);
+      padding: 20px 22px; border-left: 2.5px solid #D97A88;
+    }
+    .whanki-photo-pane { position: relative; overflow: hidden; background: #181C24; }
+    .whanki-photo-pane img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.65s var(--ease);
+    }
+    .whanki-photo-caption {
+      position: absolute; left: 20px; bottom: 20px; right: 20px;
+      background: rgba(247, 247, 243, 0.94); padding: 14px 18px;
+      border: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+
+    .scrubber-bar {
+      padding: 22px 28px; background: var(--bg); border-top: 1px solid var(--hairline);
+    }
+    .scrubber-stops {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px;
+    }
+    .scrub-stop {
+      padding: 10px 8px; text-align: left; border: 1px solid var(--hairline);
+      background: var(--paper); font-size: 12px; color: var(--ink-muted);
+      transition: all 0.25s var(--ease);
+    }
+    .scrub-stop span.mono { display: block; font-size: 10px; color: var(--oxblood); margin-bottom: 2px; }
+    .scrub-stop.active { background: var(--indigo); color: #F7F7F3; border-color: var(--indigo); }
+    .scrub-stop.active span.mono { color: #9BB4E8; }
+
+    .scrub-range {
+      width: 100%; -webkit-appearance: none; appearance: none; height: 2px;
+      background: var(--hairline); outline: none;
+    }
+    .scrub-range::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 22px; height: 22px; background: var(--oxblood);
+      border: 2px solid var(--paper); cursor: ew-resize;
+    }
+
+    /* ========================================================================
+       SEC 04 · SWISS 2-COLUMN 11-SPECIALTY ARCHIVE + PINNED OXBLOOD FOLIO
+       ======================================================================== */
+    .archive-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 52px); align-items: start; }
+    .archive-list { border-top: 1.5px solid var(--ink); }
+    .archive-item {
+      display: grid; grid-template-columns: 42px 1fr auto; gap: 16px; align-items: center;
+      padding: 16px 12px; border-bottom: 1px solid var(--hairline);
+      cursor: pointer; transition: background 0.25s var(--ease), padding-left 0.3s var(--ease);
+    }
+    .archive-item:hover, .archive-item.active { background: var(--paper); padding-left: 20px; }
+    .archive-item.active { border-left: 3px solid var(--oxblood); }
+    .archive-title { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 600; }
+    .archive-sub { font-size: 12.5px; color: var(--ink-muted); margin-top: 2px; }
+
+    .oxblood-folio {
+      position: sticky; top: 88px; background: var(--oxblood); color: #F7F7F3;
+      padding: 28px; border: 1px solid rgba(18,24,38,0.2);
+    }
+    .oxblood-folio img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; margin: 16px 0 20px; border: 1px solid rgba(247,247,243,0.22); }
+    .oxblood-btn {
+      display: inline-flex; align-items: center; justify-content: space-between; width: 100%;
+      padding: 14px 18px; background: #F7F7F3; color: var(--oxblood);
+      font-size: 13px; font-weight: 700; margin-top: 20px;
+      transition: background 0.25s, color 0.25s;
+    }
+    .oxblood-btn:hover { background: var(--indigo); color: #F7F7F3; }
+
+    /* ========================================================================
+       COLOPHON FOOTER & DRAWER
+       ======================================================================== */
+    .colophon { padding: 64px 0 92px; background: var(--paper); }
+    .colophon-grid { display: grid; grid-template-columns: 4fr 3fr 3fr 2fr; gap: 32px; }
+    .col-k { font-size: 10px; letter-spacing: 0.16em; color: var(--oxblood); font-weight: 700; margin-bottom: 10px; }
+    .col-p { font-size: 13px; color: var(--ink-muted); line-height: 1.8; }
+
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 1200; background: rgba(18,24,38,0.52); opacity: 0; pointer-events: none; transition: opacity 0.3s var(--ease); }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100vw); z-index: 1201;
+      background: var(--paper); border-left: 1px solid var(--hairline);
+      padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(100%); transition: transform 0.42s var(--ease); overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-field { margin-bottom: 16px; }
+    .drawer-field label { display: block; font-size: 10.5px; letter-spacing: 0.14em; color: var(--cobalt); margin-bottom: 6px; }
+    .drawer-field input, .drawer-field select { width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--hairline); background: var(--bg); font: inherit; font-size: 14px; }
+    .drawer-ch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+    .drawer-ch { padding: 11px 6px; text-align: center; border: 1px solid var(--hairline); font-size: 12px; font-weight: 600; }
+    .drawer-ch:hover { background: var(--indigo); color: #F7F7F3; }
+
+    .hub-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 880;
+      background: var(--indigo); color: #F7F7F3; padding: 10px 16px;
+      font-size: 11px; letter-spacing: 0.12em; border: 1px solid rgba(247,247,243,0.22);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .hub-float:hover { background: var(--oxblood); }
+
+    @media (max-width: 1024px) {
+      .masthead { grid-template-columns: 1fr auto; }
+      .masthead .mh-nav-cell { display: none; }
+      .mono-hero-grid, .whanki-grid, .archive-grid, .colophon-grid { grid-template-columns: 1fr; }
+      .sec-head, .indigo-head { grid-template-columns: 1fr; gap: 10px; }
+      .apothecary-wall { flex-direction: column; height: auto; }
+      .drawer-slab { flex: none !important; min-height: 62px; border-right: none; border-bottom: 1px solid rgba(247,247,243,0.16); }
+      .drawer-slab.open { min-height: 460px; }
+      .slab-spine { flex-direction: row; padding: 16px 20px; }
+      .slab-spine-title { writing-mode: horizontal-tb; }
+      .slab-content { position: relative; grid-template-columns: 1fr; display: none; }
+      .drawer-slab.open .slab-content { display: grid; }
+      .scrubber-stops { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .deck-stage { height: 320px; }
+      .scrubber-stops { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- SWISS 6-CELL EDITORIAL MASTHEAD -->
+  <header class="masthead">
+    <a href="#top" class="mh-cell mh-brand">
+      <span class="mh-brand-name" data-b2b="clinicName">바른한의원</span>
+      <span class="mh-brand-tag mono" data-b2b="clinicSub">DAEJEON MAIN</span>
+    </a>
+    <a href="#sec-apothecary" class="mh-cell mh-nav-cell"><span class="mh-num mono">01</span><span>쪽빛 약장</span></a>
+    <a href="#sec-whanki" class="mh-cell mh-nav-cell"><span class="mh-num mono">02</span><span>생애주기</span></a>
+    <a href="#sec-archive" class="mh-cell mh-nav-cell"><span class="mh-num mono">03</span><span>11대 특화</span></a>
+    <a href="body-explorer.html" class="mh-cell mh-nav-cell"><span class="mh-num mono">3D</span><span>인체탐색</span></a>
+    <button type="button" class="mh-cell mh-cta mono" data-open-drawer><span>진료예약</span><span>↗</span></button>
+  </header>
+
+  <main id="top">
+    <!-- SEC 01 · MONOGRAPH HERO + HOCKNEY PHYSICS PHOTO-CONTACT STACK -->
+    <section class="mono-hero">
+      <div class="wrap mono-hero-grid">
+        <div>
+          <div class="folio-kicker mono"><span data-b2b="heroKicker">BAREUN DAEJEON · INTEGRATIVE KOREAN MEDICINE</span></div>
+          <h1 class="mono-h1">
+            <span data-b2b="heroTitle1">내 가족에게 처방한</span><br>
+            <span class="accent-line" data-b2b="heroTitle2">치료만 합니다</span>
+          </h1>
+          <p class="mono-lead" data-b2b="heroSub">초음파·적외선 체열·자율신경(HRV) 9대 과학 정밀검진과 안정위 대표원장 1:1 진맥으로 원인을 투명하게 확인하고, 식약처 인증 GMP 청정 약재를 원내에서 직접 달입니다.</p>
+
+          <div class="mono-cta-row">
+            <button type="button" class="btn-indigo" data-open-drawer><span>1:1 정밀검진 예약</span><span>→</span></button>
+            <a href="#sec-apothecary" class="btn-rule"><span>모던 한의학 약장 열기</span><span>↓</span></a>
+          </div>
+
+          <div class="mono-ticker-bar" id="mono-stats"></div>
+        </div>
+
+        <div class="deck-zone">
+          <div class="deck-stage" id="deck-stage" aria-label="잡아서 넘기는 바른한의원 아카이브 사진 덱"></div>
+          <div class="deck-controls">
+            <span class="deck-hint">사진을 잡아서 옆으로 넘기거나 클릭해 바른한의원의 실제 이야기를 넘겨보세요.</span>
+            <div class="deck-nav">
+              <span class="mono" style="font-size:11px;color:var(--oxblood);" id="deck-counter">01 / 07</span>
+              <button type="button" class="deck-btn" id="deck-prev">←</button>
+              <button type="button" class="deck-btn" id="deck-next">다음 컷 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 02 · WHANKI COSMIC INDIGO SLIDING APOTHECARY DRAWER WALL -->
+    <section class="indigo-band" id="sec-apothecary">
+      <div class="wrap">
+        <div class="indigo-head">
+          <div class="indigo-tag mono">01 / INDIGO APOTHECARY</div>
+          <h2 class="indigo-h2">김환기 쪽빛 건축 약장 —<br>7대 핵심 진료 서랍</h2>
+          <p class="indigo-p">전통 한의학 약장을 현대 건축적 비례로 재해석했습니다. 원하는 진료 서랍을 클릭하거나 커서를 올려 서랍을 밀어 열어보세요.</p>
+        </div>
+
+        <div class="apothecary-wall" id="apothecary-wall"></div>
+      </div>
+    </section>
+
+    <!-- SEC 03 · KIM WHANKI GENERATIVE DOT-CONSTELLATION & LIFECYCLE SCRUBBER -->
+    <section class="sec" id="sec-whanki">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-k mono">02 / WHANKI CONSTELLATION</div>
+          <h2 class="sec-h2">한 가족의 평생을 수놓는<br>쪽빛 점화 생애주기 타임라인</h2>
+          <p class="sec-p">하단 슬라이더를 좌우로 밀어 난임·키성장·다이어트·탈모·추나·공진단까지 6단계 생애주기를 탐색하세요. 240개의 쪽빛·숙지황 점화가 단계별 균형 별자리로 실시간 변주됩니다.</p>
+        </div>
+
+        <div class="whanki-stage">
+          <div class="whanki-grid">
+            <div class="whanki-canvas-pane">
+              <canvas id="whanki-canvas" width="640" height="440"></canvas>
+              <div class="whanki-canvas-overlay">
+                <div class="mono" style="font-size:10.5px;letter-spacing:0.16em;color:#9BB4E8;margin-bottom:6px;" id="lc-stage">STAGE 01 · 기다림과 시작</div>
+                <h3 class="serif-kr" style="font-size:24px;font-weight:400;margin-bottom:8px;" id="lc-title">간절한 기다림 끝에 찾아온 새 생명</h3>
+                <p class="batang" style="font-size:14.5px;color:rgba(247,247,243,0.85);line-height:1.75;" id="lc-desc"></p>
+              </div>
+            </div>
+            <div class="whanki-photo-pane">
+              <img id="lc-img" src="life_1a0_infertility_before.jpg" alt="생애주기 스토리 도판">
+              <div class="whanki-photo-caption">
+                <div>
+                  <div class="mono" style="font-size:10px;color:var(--oxblood);" id="lc-plate-no">LIFECYCLE PLATE 01 / 06</div>
+                  <div style="font-size:13.5px;font-weight:600;margin-top:2px;" id="lc-sub">바른한의원 대전본점 생애주기 아카이브</div>
+                </div>
+                <a id="lc-link" href="infertility.html" class="btn-indigo" style="height:38px;padding:0 16px;font-size:12px;">클리닉 보기 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="scrubber-bar">
+            <div class="scrubber-stops" id="scrubber-stops"></div>
+            <input type="range" class="scrub-range" id="lc-range" min="0" max="500" value="0" aria-label="생애주기 타임라인 스크러버">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 04 · SWISS 2-COLUMN 11-SPECIALTY ARCHIVE + OXBLOOD FOLIO -->
+    <section class="sec" id="sec-archive">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-k mono">03 / OXBLOOD FOLIO ARCHIVE</div>
+          <h2 class="sec-h2">11대 특화 클리닉 도록 &amp;<br>숙지황 버건디 라이브 프리뷰</h2>
+          <p class="sec-p">좌측 목록에 마우스를 올리거나 탭하면 우측 숙지황 버건디 도록 패널이 실시간 갱신됩니다. 불필요한 배지 없이 오직 의학적 품격으로 안내합니다.</p>
+        </div>
+
+        <div class="archive-grid">
+          <div class="archive-list" id="archive-list"></div>
+          <aside class="oxblood-folio">
+            <div style="display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:0.16em;opacity:0.8;" class="mono">
+              <span id="folio-no">FOLIO 01 / 11</span>
+              <span id="folio-cat">여성 · 순환</span>
+            </div>
+            <img id="folio-img" src="spec_infertility_hero.jpg" alt="특화 클리닉 프리뷰">
+            <h3 class="serif-kr" style="font-size:25px;font-weight:400;margin-bottom:8px;" id="folio-title">바른 난임 · 착상</h3>
+            <p class="batang" style="font-size:14.5px;opacity:0.86;line-height:1.72;" id="folio-sub">자궁 온기 · 내막 혈류 · 부부 맞춤</p>
+            <a id="folio-link" href="infertility.html" class="oxblood-btn"><span>해당 특화 클리닉 상세 보기</span><span>↗</span></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <div class="wrap colophon-grid">
+      <div>
+        <div class="serif-kr" style="font-size:23px;font-weight:700;margin-bottom:10px;" data-b2b="clinicFull">바른한의원 대전본점</div>
+        <p class="col-p">
+          대표원장: <span data-b2b="director">안정위 대표원장</span> · 사업자등록번호: <span class="mono" data-b2b="bizNo">211-91-10479</span><br>
+          <span data-b2b="address">대전광역시 대덕구 비래동로7번길 1, 2층 (대전IC 3분 · 무료주차)</span>
+        </p>
+      </div>
+      <div>
+        <div class="col-k mono">CLINIC HOURS</div>
+        <p class="col-p" data-b2b="hours">평일 09:00–19:00 · 토·공휴일 09:00–14:00 (점심없이 진료)</p>
+      </div>
+      <div>
+        <div class="col-k mono">DIRECT CONCIERGE</div>
+        <p class="col-p mono" style="font-size:17px;color:var(--ink);font-weight:700;" data-b2b="phone">010-5631-1275</p>
+        <p class="col-p" style="margin-top:6px;">
+          <a href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener">네이버 예약 ↗</a> ·
+          <a href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener">카카오톡 상담 ↗</a>
+        </p>
+      </div>
+      <div>
+        <div class="col-k mono">SHOWROOM</div>
+        <p class="col-p">
+          <a href="uxui-samples.html">3종 비교 허브 ↗</a><br>
+          <a href="uxui-sample-1.html">Sample 01 · Celadon</a><br>
+          <a href="uxui-sample-2.html">Sample 02 · Obsidian</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="reserve-drawer">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--hairline);">
+        <div>
+          <div class="mono" style="font-size:10px;letter-spacing:0.16em;color:var(--oxblood);">MONOGRAPH CONCIERGE</div>
+          <h3 class="serif-kr" style="font-size:21px;margin-top:4px;">1:1 정밀검진 · 상담 예약</h3>
+        </div>
+        <button type="button" id="drawer-close" style="padding:7px 12px;border:1px solid var(--hairline);font-size:12px;">닫기 ×</button>
+      </div>
+      <form id="drawer-form">
+        <div class="drawer-field"><label class="mono">PROGRAM</label><select id="drawer-program"></select></div>
+        <div class="drawer-field"><label class="mono">NAME</label><input type="text" placeholder="성함을 입력해 주세요" required></div>
+        <div class="drawer-field"><label class="mono">PHONE</label><input type="tel" placeholder="010-0000-0000" required></div>
+        <button type="submit" class="btn-indigo" style="width:100%;justify-content:center;margin-top:8px;">예약 접수 요청 (샘플 미리보기) →</button>
+        <p id="drawer-msg" style="font-size:12px;color:var(--cobalt);margin-top:10px;min-height:18px;"></p>
+      </form>
+      <div class="drawer-ch-grid">
+        <a class="drawer-ch" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener">네이버 예약 ↗</a>
+        <a class="drawer-ch" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener">카카오 상담 ↗</a>
+        <a class="drawer-ch mono" href="tel:01056311275">전화 연결</a>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--ink-muted);line-height:1.6;">※ 검사·상담만 먼저 부담 없이 확인하실 수 있습니다. 체질 및 증상에 따른 개인차가 있을 수 있습니다.</p>
+  </aside>
+
+  <a class="hub-float mono" href="uxui-samples.html"><span>SAMPLE 03 / 03</span><span>비교 허브 ↗</span></a>
+
+  <script src="uxui-b2b-presets.js"></script>
+  <script>
+    (function () {
+      let preset = window.BAREUN_B2B.getPreset(window.BAREUN_B2B.getInitialKey());
+      let deckOrder = [0, 1, 2, 3, 4, 5, 6];
+      let openSlabIdx = 0;
+      let lcFloat = 0;
+      let activeArchiveIdx = 0;
+
+      const DECK_PLATES = [
+        { img: 'director_hero_consult_clean.jpg', cap: '안정위 대표원장 · 15년 단독 1:1 진료', no: 'PLATE 01 / 07' },
+        { img: 'growth_hero_father_son_16x9.jpg', cap: '실제 원장 아들에게 처방한 키성장 기준', no: 'PLATE 02 / 07' },
+        { img: 'card_2_chuna.jpg', cap: '경추·요추·골반 3차원 수기 추나요법', no: 'PLATE 03 / 07' },
+        { img: 'detail_director_story4_clean.jpg', cap: '식약처 인증 GMP 청정 약재 원내 직탕', no: 'PLATE 04 / 07' },
+        { img: 'bareun_real_kyungokgo.jpg', cap: '식약처 CITES 정품 사향 황제공진단', no: 'PLATE 05 / 07' },
+        { img: 'director_editorial_sanctuary.jpg', cap: '대전 비래동 프라이빗 한옥 채광 진료실', no: 'PLATE 06 / 07' },
+        { img: 'card_7_prostate.jpg', cap: '1:1 프라이빗 전립선 · 남성활력 상담', no: 'PLATE 07 / 07' }
+      ];
+
+      /* 1. HOCKNEY PHYSICS PHOTO-CONTACT STACK */
+      const deckStage = document.getElementById('deck-stage');
+      const deckCounter = document.getElementById('deck-counter');
+      const cardEls = DECK_PLATES.map((p, i) => {
+        const el = document.createElement('div');
+        el.className = 'deck-card';
+        el.innerHTML = `<img src="${p.img}" alt="${p.cap}" ${i === 0 ? 'fetchpriority="high"' : ''}><div class="deck-card-meta"><strong>${p.cap}</strong><span class="mono">${p.no}</span></div>`;
+        deckStage.appendChild(el);
+        return el;
+      });
+
+      const TILTS = [0, -2.6, 2.2, -3.5, 3.0, -1.8, 1.5];
+      function layoutDeck() {
+        deckOrder.forEach((origIdx, stackPos) => {
+          const el = cardEls[origIdx];
+          el.classList.toggle('is-top', stackPos === 0);
+          el.style.zIndex = String(30 - stackPos);
+          const scale = 1 - Math.min(stackPos, 4) * 0.032;
+          const ty = Math.min(stackPos, 4) * 9;
+          const rot = TILTS[stackPos % TILTS.length];
+          el.style.opacity = stackPos > 4 ? '0' : String(1 - stackPos * 0.12);
+          el.style.transform = `translate3d(0, ${ty}px, 0) scale(${scale.toFixed(3)}) rotate(${rot}deg)`;
+        });
+        deckCounter.textContent = `${String(deckOrder[0] + 1).padStart(2, '0')} / 07`;
+      }
+      function dealNext(dir = 1) {
+        const topEl = cardEls[deckOrder[0]];
+        topEl.style.transform = `translate3d(${dir * 420}px, -40px, 0) rotate(${dir * 16}deg)`;
+        topEl.style.opacity = '0';
+        setTimeout(() => {
+          deckOrder.push(deckOrder.shift());
+          layoutDeck();
+        }, 210);
+      }
+      function dealPrev() {
+        deckOrder.unshift(deckOrder.pop());
+        layoutDeck();
+      }
+      document.getElementById('deck-next').addEventListener('click', () => dealNext(1));
+      document.getElementById('deck-prev').addEventListener('click', dealPrev);
+
+      let dragging = false, sx = 0, sy = 0, dx = 0, dy = 0;
+      deckStage.addEventListener('pointerdown', (e) => {
+        const topEl = cardEls[deckOrder[0]];
+        dragging = true; sx = e.clientX; sy = e.clientY; dx = 0; dy = 0;
+        topEl.classList.add('dragging');
+        deckStage.setPointerCapture(e.pointerId);
+      });
+      deckStage.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dx = e.clientX - sx; dy = e.clientY - sy;
+        const topEl = cardEls[deckOrder[0]];
+        topEl.style.transform = `translate3d(${dx}px, ${dy * 0.45}px, 0) rotate(${(dx * 0.055).toFixed(2)}deg)`;
+      });
+      deckStage.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        const topEl = cardEls[deckOrder[0]];
+        topEl.classList.remove('dragging');
+        if (Math.abs(dx) > 90) dealNext(dx > 0 ? 1 : -1);
+        else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) dealNext(1);
+        else layoutDeck();
+      });
+      layoutDeck();
+
+      /* 2. WHANKI INDIGO SLIDING APOTHECARY DRAWER WALL */
+      function renderApothecary() {
+        const wall = document.getElementById('apothecary-wall');
+        wall.innerHTML = preset.clinics.map((c, i) => `
+          <article class="drawer-slab ${i === openSlabIdx ? 'open' : ''}" data-slab="${i}">
+            <div class="slab-spine">
+              <span class="slab-spine-no mono">${c.id}</span>
+              <span class="slab-spine-title">${c.name}</span>
+              <span class="slab-spine-dot"></span>
+            </div>
+            <div class="slab-content">
+              <div class="slab-img-col">
+                <img src="${c.img}" alt="${c.name}">
+                <div class="slab-img-badge mono">${c.tag}</div>
+              </div>
+              <div class="slab-info-col">
+                <div>
+                  <div class="mono" style="font-size:10.5px;color:#9BB4E8;letter-spacing:0.16em;">DRAWER ${c.id} / 07</div>
+                  <h3 class="slab-h3">${c.name}</h3>
+                  <p class="slab-desc">${c.desc}</p>
+                  <div class="slab-note">${c.note}</div>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <a href="${c.slug}" class="slab-btn"><span>${c.cta}</span><span>↗</span></a>
+                  <button type="button" class="slab-btn" style="background:transparent;color:#F7F7F3;border:1px solid rgba(247,247,243,0.32);" data-slab-book="${c.name}">예약 →</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join('');
+        wall.querySelectorAll('.drawer-slab').forEach(slab => {
+          slab.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            openSlabIdx = Number(slab.dataset.slab);
+            wall.querySelectorAll('.drawer-slab').forEach((s, idx) => s.classList.toggle('open', idx === openSlabIdx));
+          });
+        });
+        wall.querySelectorAll('[data-slab-book]').forEach(btn => {
+          btn.addEventListener('click', () => openDrawer(btn.dataset.slabBook));
+        });
+      }
+
+      /* 3. KIM WHANKI GENERATIVE DOT-CONSTELLATION + LIFECYCLE SCRUBBER */
+      const LC = window.BAREUN_B2B.LIFECYCLE;
+      const wCanvas = document.getElementById('whanki-canvas');
+      const wCtx = wCanvas.getContext('2d');
+      const lcRange = document.getElementById('lc-range');
+      const stopsEl = document.getElementById('scrubber-stops');
+
+      stopsEl.innerHTML = LC.map((s, i) => `
+        <button type="button" class="scrub-stop ${i === 0 ? 'active' : ''}" data-lc="${i}">
+          <span class="mono">${s.step}</span>${s.stage}
+        </button>
+      `).join('');
+      stopsEl.querySelectorAll('.scrub-stop').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.lc);
+          lcRange.value = String(i * 100);
+          setLifecycle(i);
+        });
+      });
+
+      function setLifecycle(idx) {
+        const clamped = Math.max(0, Math.min(LC.length - 1, idx));
+        const item = LC[clamped];
+        document.getElementById('lc-stage').textContent = `STAGE ${item.step} · ${item.stage}`;
+        document.getElementById('lc-title').textContent = item.title;
+        document.getElementById('lc-desc').textContent = item.desc;
+        document.getElementById('lc-img').src = item.img;
+        document.getElementById('lc-plate-no').textContent = `LIFECYCLE PLATE ${item.step} / 06`;
+        document.getElementById('lc-link').href = item.clinic;
+        stopsEl.querySelectorAll('.scrub-stop').forEach((b, i) => b.classList.toggle('active', i === clamped));
+      }
+      lcRange.addEventListener('input', () => {
+        lcFloat = Number(lcRange.value) / 100;
+        setLifecycle(Math.round(lcFloat));
+      });
+      setLifecycle(0);
+
+      // 240 Kim Whanki square-bordered dot motifs arranged in harmonic grid
+      const cols = 20, rows = 12;
+      let wPhase = 0, smoothLc = 0;
+      function tickWhanki() {
+        wPhase += 0.018;
+        smoothLc += (lcFloat - smoothLc) * 0.08;
+        const w = wCanvas.width, h = wCanvas.height;
+        wCtx.fillStyle = '#132142';
+        wCtx.fillRect(0, 0, w, h);
+
+        const cw = w / cols, ch = h / rows;
+        const centerX = (0.25 + (smoothLc / 5) * 0.5) * w;
+        const centerY = (0.36 + Math.sin(smoothLc * 1.1) * 0.14) * h;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = c * cw + cw * 0.5;
+            const y = r * ch + ch * 0.5;
+            const dist = Math.hypot(x - centerX, y - centerY);
+            const wave = Math.sin(dist * 0.025 - wPhase * 1.8 + smoothLc * 1.4);
+            const alpha = 0.22 + (wave * 0.5 + 0.5) * 0.58;
+
+            // Hand-painted Whanki square cell border
+            wCtx.strokeStyle = `rgba(155, 180, 232, ${(alpha * 0.28).toFixed(3)})`;
+            wCtx.lineWidth = 0.8;
+            wCtx.strokeRect(c * cw + 3, r * ch + 3, cw - 6, ch - 6);
+
+            // Inner mineral dot
+            const rad = 3.2 + (wave * 0.5 + 0.5) * 4.4;
+            const isOxblood = ((r * 7 + c * 3) % 19 === 0) || (dist < 82);
+            wCtx.fillStyle = isOxblood
+              ? `rgba(217, 122, 136, ${(alpha * 0.92).toFixed(3)})`
+              : `rgba(236, 236, 231, ${(alpha * 0.78).toFixed(3)})`;
+            wCtx.beginPath();
+            wCtx.arc(x, y, rad, 0, Math.PI * 2);
+            wCtx.fill();
+          }
+        }
+        requestAnimationFrame(tickWhanki);
+      }
+      requestAnimationFrame(tickWhanki);
+
+      /* 4. SWISS 11-SPECIALTY ARCHIVE + PINNED OXBLOOD FOLIO */
+      const archList = document.getElementById('archive-list');
+      function selectArchive(i) {
+        activeArchiveIdx = i;
+        const s = window.BAREUN_B2B.SPEC11[i];
+        document.getElementById('folio-no').textContent = `FOLIO ${s.no} / 11`;
+        document.getElementById('folio-cat').textContent = s.cat;
+        document.getElementById('folio-img').src = s.img;
+        document.getElementById('folio-title').textContent = s.name;
+        document.getElementById('folio-sub').textContent = s.sub;
+        document.getElementById('folio-link').href = s.url;
+        archList.querySelectorAll('.archive-item').forEach((el, idx) => el.classList.toggle('active', idx === i));
+      }
+      archList.innerHTML = window.BAREUN_B2B.SPEC11.map((s, i) => `
+        <div class="archive-item ${i === 0 ? 'active' : ''}" data-aidx="${i}">
+          <span class="mono" style="font-size:11px;color:var(--oxblood);">${s.no}</span>
+          <div><div class="archive-title">${s.name}</div><div class="archive-sub">${s.cat} · ${s.sub}</div></div>
+          <span class="mono" style="font-size:12px;">↗</span>
+        </div>
+      `).join('');
+      archList.querySelectorAll('.archive-item').forEach(el => {
+        el.addEventListener('mouseenter', () => selectArchive(Number(el.dataset.aidx)));
+        el.addEventListener('click', () => selectArchive(Number(el.dataset.aidx)));
+      });
+
+      /* 5. DRAWER */
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('reserve-drawer');
+      const progSel = document.getElementById('drawer-program');
+      function openDrawer(pre) {
+        if (pre) { for (const o of progSel.options) if (o.value === pre) progSel.value = pre; }
+        backdrop.classList.add('open'); drawer.classList.add('open');
+      }
+      const closeDrawer = () => { backdrop.classList.remove('open'); drawer.classList.remove('open'); };
+      document.querySelectorAll('[data-open-drawer]').forEach(b => b.addEventListener('click', () => openDrawer()));
+      document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.getElementById('drawer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('drawer-msg').textContent = `${progSel.value} 예약 요청이 정상 시뮬레이션되었습니다.`;
+      });
+
+      /* 6. APPLY B2B PRESET */
+      function applyPreset(p) {
+        preset = p;
+        document.querySelectorAll('[data-b2b]').forEach(el => { if (p[el.dataset.b2b]) el.textContent = p[el.dataset.b2b]; });
+        document.getElementById('mono-stats').innerHTML = p.stats.slice(0, 2).map(s => `
+          <div><div class="mt-k mono">${s.k}</div><div class="mt-v">${s.v}<small>${s.u}</small></div></div>
+        `).join('');
+        progSel.innerHTML = p.clinics.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+        renderApothecary();
+      }
+      applyPreset(preset);
+      window.BAREUN_B2B.listen(applyPreset);
+    })();
+  </script>
+</body>
+</html>

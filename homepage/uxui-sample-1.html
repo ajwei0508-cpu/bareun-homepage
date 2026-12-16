@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMPLE 01 · Celadon &amp; Vermilion Gallery — 바른한의원 대전본점</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2311141A'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23C83728'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Serif+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --bg: #F4F5F7;
+      --surface: #FFFFFF;
+      --surface-alt: #E9ECEF;
+      --ink: #11141A;
+      --ink-muted: #57606F;
+      --accent: #C83728;      /* Joseon Sealing-Wax Vermilion (낙관 주홍) */
+      --celadon: #245966;     /* Goryeo Deep Mineral Celadon-Teal (청자 심해비색) */
+      --hairline: rgba(17, 20, 26, 0.13);
+      --hairline-strong: rgba(17, 20, 26, 0.28);
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--ink);
+      line-height: 1.62; -webkit-font-smoothing: antialiased;
+      overflow-x: clip; word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
+    .serif-kr { font-family: 'Noto Serif KR', Georgia, serif; }
+    .serif-en { font-family: 'Instrument Serif', Georgia, serif; }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 0 clamp(20px, 3.6vw, 52px); }
+
+    /* ========================================================================
+       TOP EXHIBITION INDEX RAIL (ZERO CANDY PILLS)
+       ======================================================================== */
+    .rail-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: 62px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(18px, 3.6vw, 52px);
+      background: rgba(244, 245, 247, 0.90);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .rail-brand { display: flex; align-items: center; gap: 12px; }
+    .rail-mark {
+      width: 14px; height: 14px; border: 1.25px solid var(--ink);
+      display: grid; place-items: center; position: relative;
+    }
+    .rail-mark::after {
+      content: ''; width: 5px; height: 5px; background: var(--accent);
+      transition: transform 0.4s var(--ease);
+    }
+    .rail-brand:hover .rail-mark::after { transform: scale(1.35); }
+    .rail-title { font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .rail-sub { font-size: 10px; letter-spacing: 0.18em; color: var(--ink-muted); padding-left: 10px; border-left: 1px solid var(--hairline); }
+
+    .rail-links { display: flex; align-items: center; gap: 28px; }
+    .rail-link {
+      position: relative; font-size: 13px; font-weight: 500; letter-spacing: -0.01em;
+      color: var(--ink-muted); padding: 6px 0; transition: color 0.3s var(--ease);
+    }
+    .rail-link sup { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--celadon); margin-left: 3px; }
+    .rail-link::after {
+      content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1.5px;
+      background: var(--accent); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.38s var(--ease);
+    }
+    .rail-link:hover { color: var(--ink); }
+    .rail-link:hover::after { transform: scaleX(1); }
+
+    .rail-actions { display: flex; align-items: center; gap: 16px; }
+    .rail-status { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--ink-muted); letter-spacing: 0.06em; }
+    .rail-dot { width: 5px; height: 5px; background: var(--accent); display: inline-block; }
+    .btn-stamp {
+      height: 38px; padding: 0 20px; background: var(--ink); color: #F4F5F7;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: background 0.35s var(--ease), transform 0.35s var(--ease);
+    }
+    .btn-stamp:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .scroll-progress {
+      position: fixed; top: 61px; left: 0; right: 0; height: 2px; z-index: 901;
+      background: transparent; pointer-events: none;
+    }
+    .scroll-progress-bar {
+      height: 100%; width: 100%; background: var(--accent);
+      transform: scaleX(0); transform-origin: left; will-change: transform;
+    }
+
+    /* ========================================================================
+       SEC 01 · EXHIBITION HERO + LEICA CRYSTAL OPTICAL LOUPE
+       ======================================================================== */
+    .hero {
+      padding: 108px 0 64px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4vw, 64px);
+      align-items: stretch;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 8px 0;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: 0.18em; color: var(--celadon);
+      text-transform: uppercase; margin-bottom: 24px;
+    }
+    .kicker-rule { width: 28px; height: 1px; background: var(--celadon); }
+    .hero-title {
+      font-family: 'Noto Serif KR', serif; font-weight: 400;
+      font-size: clamp(34px, 4.1vw, 58px); line-height: 1.22; letter-spacing: -0.035em;
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: normal; color: var(--celadon); font-weight: 600;
+      border-bottom: 1.5px solid rgba(200, 55, 40, 0.45); padding-bottom: 2px;
+    }
+    .hero-lead {
+      font-size: 15px; line-height: 1.78; color: var(--ink-muted); max-width: 46ch;
+      margin-bottom: 32px;
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 36px; }
+    .btn-primary {
+      height: 48px; padding: 0 26px; background: var(--ink); color: #F4F5F7;
+      font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; gap: 12px;
+      transition: background 0.35s var(--ease);
+    }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-outline {
+      height: 48px; padding: 0 22px; border: 1px solid var(--hairline-strong);
+      color: var(--ink); font-size: 13px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 10px;
+      transition: border-color 0.3s var(--ease), color 0.3s var(--ease), background 0.3s var(--ease);
+    }
+    .btn-outline:hover { border-color: var(--celadon); color: var(--celadon); background: var(--surface); }
+
+    .hero-meta-strip {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      border-top: 1px solid var(--hairline);
+    }
+    .hero-meta-cell {
+      padding: 16px 14px 4px 0; border-right: 1px solid var(--hairline);
+    }
+    .hero-meta-cell:nth-child(2n) { border-right: none; padding-left: 16px; }
+    .hero-meta-k { font-size: 10px; letter-spacing: 0.14em; color: var(--ink-muted); margin-bottom: 4px; }
+    .hero-meta-v { font-family: 'Instrument Serif', serif; font-size: 32px; line-height: 1; color: var(--ink); }
+    .hero-meta-v span { font-family: 'Pretendard', sans-serif; font-size: 12px; color: var(--ink-muted); margin-left: 6px; }
+
+    /* Interactive Crystal Optical Loupe Stage */
+    .loupe-stage-wrap {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .loupe-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10.5px; letter-spacing: 0.14em; color: var(--ink-muted);
+      padding-bottom: 8px; border-bottom: 1px solid var(--hairline);
+    }
+    .loupe-modes { display: flex; gap: 6px; }
+    .loupe-mode-btn {
+      padding: 4px 10px; font-size: 10.5px; letter-spacing: 0.1em;
+      border: 1px solid var(--hairline); color: var(--ink-muted);
+      transition: all 0.25s var(--ease);
+    }
+    .loupe-mode-btn.active { background: var(--ink); color: #F4F5F7; border-color: var(--ink); }
+
+    .loupe-stage {
+      position: relative; aspect-ratio: 16 / 10; width: 100%;
+      background: #DCE0E5; overflow: hidden;
+      border: 1px solid var(--hairline); cursor: none; touch-action: none;
+    }
+    .loupe-base-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      object-position: 50% 28%;
+      filter: contrast(1.02) saturate(0.95);
+    }
+    .loupe-reveal-layer {
+      position: absolute; inset: 0; pointer-events: none;
+      --lx: 54%; --ly: 44%; --lr: 108px;
+      clip-path: circle(var(--lr) at var(--lx) var(--ly));
+      will-change: clip-path;
+    }
+    .loupe-reveal-img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      object-position: 50% 28%;
+      transform-origin: var(--lx) var(--ly);
+      transform: scale(1.22);
+      filter: contrast(1.1) saturate(1.06);
+      transition: opacity 0.35s var(--ease);
+    }
+    .loupe-reveal-diag {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transition: opacity 0.35s var(--ease);
+    }
+    .loupe-stage[data-mode="diti"] .loupe-reveal-diag,
+    .loupe-stage[data-mode="sono"] .loupe-reveal-diag { opacity: 0.92; }
+
+    .loupe-grid-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(36,89,102,0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(36,89,102,0.16) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .loupe-callouts {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .loupe-callout {
+      position: absolute; background: rgba(17, 20, 26, 0.86); color: #F4F5F7;
+      padding: 4px 9px; font-size: 10.5px; letter-spacing: 0.08em;
+      border-left: 2px solid var(--accent); white-space: nowrap;
+    }
+
+    /* Olafur Eliasson Chromatic Rim Glass Ring */
+    .loupe-ring {
+      position: absolute; left: 0; top: 0; width: 216px; height: 216px;
+      margin-left: -108px; margin-top: -108px; border-radius: 50%;
+      pointer-events: none; will-change: transform;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 0 0 1px rgba(17, 20, 26, 0.4),
+        inset 0 0 0 1px rgba(36, 89, 102, 0.45),
+        inset 3px 0 8px rgba(200, 55, 40, 0.22),
+        inset -3px 0 8px rgba(36, 89, 102, 0.28),
+        0 18px 40px rgba(17, 20, 26, 0.22);
+    }
+    .loupe-ring::before, .loupe-ring::after {
+      content: ''; position: absolute; background: rgba(200, 55, 40, 0.85);
+    }
+    .loupe-ring::before { left: 50%; top: 50%; width: 18px; height: 1px; transform: translate(-50%, -50%); }
+    .loupe-ring::after { left: 50%; top: 50%; width: 1px; height: 18px; transform: translate(-50%, -50%); }
+    .loupe-ring-tag {
+      position: absolute; left: 50%; bottom: -26px; transform: translateX(-50%);
+      background: var(--ink); color: #F4F5F7; padding: 3px 8px;
+      font-size: 9.5px; letter-spacing: 0.14em; white-space: nowrap;
+    }
+
+    .loupe-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      font-size: 11.5px; color: var(--ink-muted); padding-top: 4px;
+    }
+    .loupe-hint { color: var(--celadon); font-weight: 500; }
+
+    /* ========================================================================
+       SHARED SECTION HEADERS
+       ======================================================================== */
+    .sec { padding: clamp(64px, 8vw, 104px) 0; border-bottom: 1px solid var(--hairline); }
+    .sec-head {
+      display: grid; grid-template-columns: 2fr 6fr 4fr; gap: 24px;
+      align-items: end; padding-bottom: 32px; margin-bottom: 44px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .sec-idx { font-size: 11px; letter-spacing: 0.18em; color: var(--accent); font-weight: 600; }
+    .sec-title {
+      font-family: 'Noto Serif KR', serif; font-weight: 400;
+      font-size: clamp(24px, 2.7vw, 38px); line-height: 1.28; letter-spacing: -0.03em;
+    }
+    .sec-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.72; }
+
+    /* ========================================================================
+       SEC 02 · SWISS HOROLOGY 9-POINT SCIENTIFIC DIAGNOSTIC CHRONOGRAPH
+       ======================================================================== */
+    .chrono-grid {
+      display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+    .chrono-instrument {
+      background: var(--surface); border: 1px solid var(--hairline);
+      padding: clamp(22px, 3vw, 36px); display: flex; flex-direction: column; align-items: center;
+    }
+    .chrono-top {
+      width: 100%; display: flex; justify-content: space-between;
+      font-size: 10px; letter-spacing: 0.16em; color: var(--ink-muted);
+      padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--hairline);
+    }
+    .chrono-dial-wrap {
+      position: relative; width: min(360px, 100%); aspect-ratio: 1;
+      user-select: none; touch-action: none;
+    }
+    .chrono-svg { width: 100%; height: 100%; overflow: visible; }
+    .chrono-canvas-wrap {
+      position: absolute; left: 50%; top: 50%; width: 52%; height: 52%;
+      transform: translate(-50%, -50%); border-radius: 50%;
+      background: #0F1419; border: 1px solid rgba(36, 89, 102, 0.55);
+      overflow: hidden; display: grid; place-items: center;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.6);
+    }
+    #chrono-canvas { width: 100%; height: 100%; display: block; }
+    .chrono-center-code {
+      position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%);
+      font-size: 9px; letter-spacing: 0.14em; color: #9AD2DE; white-space: nowrap;
+      pointer-events: none;
+    }
+    .dial-node { cursor: pointer; }
+    .dial-node circle { transition: fill 0.28s var(--ease), r 0.28s var(--ease); }
+    .dial-node text { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; transition: fill 0.28s var(--ease); }
+
+    .chrono-nav-strip {
+      width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--hairline);
+    }
+    .chrono-pill {
+      padding: 7px 8px; text-align: left; border: 1px solid var(--hairline);
+      font-size: 11px; color: var(--ink-muted); transition: all 0.25s var(--ease);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .chrono-pill span.mono { font-size: 9.5px; color: var(--celadon); }
+    .chrono-pill:hover { border-color: var(--ink); color: var(--ink); }
+    .chrono-pill.active { background: var(--ink); color: #F4F5F7; border-color: var(--ink); }
+    .chrono-pill.active span.mono { color: #F08A7E; }
+
+    .chrono-evidence {
+      background: var(--surface); border: 1px solid var(--hairline);
+      display: flex; flex-direction: column;
+    }
+    .chrono-photo-frame {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #161A20;
+    }
+    .chrono-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.65s var(--ease), opacity 0.35s var(--ease);
+    }
+    .chrono-plate-tag {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(17, 20, 26, 0.86); color: #F4F5F7;
+      padding: 5px 11px; font-size: 10.5px; letter-spacing: 0.14em;
+      border-left: 2px solid var(--accent);
+    }
+    .chrono-body { padding: clamp(22px, 3vw, 34px); }
+    .chrono-metric-line {
+      font-size: 11px; letter-spacing: 0.14em; color: var(--celadon); margin-bottom: 10px;
+    }
+    .chrono-exam-name {
+      font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 500;
+      letter-spacing: -0.025em; margin-bottom: 12px;
+    }
+    .chrono-exam-desc { font-size: 14.5px; color: var(--ink-muted); line-height: 1.75; margin-bottom: 22px; }
+    .chrono-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 16px; border-top: 1px solid var(--hairline); font-size: 12px; color: var(--ink-muted);
+    }
+
+    /* ========================================================================
+       SEC 03 · 3-SECOND CLINICAL COMPASS (7 CORE CLINICS + MECHANISM TOGGLE)
+       ======================================================================== */
+    .compass-layout {
+      display: grid; grid-template-columns: 4fr 8fr; gap: 0;
+      border: 1px solid var(--hairline); background: var(--surface);
+    }
+    .compass-list { border-right: 1px solid var(--hairline); display: flex; flex-direction: column; }
+    .compass-item {
+      padding: 20px 24px; text-align: left; border-bottom: 1px solid var(--hairline);
+      display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: baseline;
+      transition: background 0.28s var(--ease), padding-left 0.35s var(--ease);
+    }
+    .compass-item:last-child { border-bottom: none; }
+    .compass-item:hover { background: var(--bg); }
+    .compass-item.active {
+      background: var(--ink); color: #F4F5F7; padding-left: 30px;
+    }
+    .compass-num { font-size: 11px; letter-spacing: 0.12em; color: var(--celadon); }
+    .compass-item.active .compass-num { color: #F08A7E; }
+    .compass-name { font-family: 'Noto Serif KR', serif; font-size: 17px; font-weight: 500; }
+    .compass-sub { font-size: 12px; color: var(--ink-muted); margin-top: 3px; display: block; }
+    .compass-item.active .compass-sub { color: rgba(244, 245, 247, 0.72); }
+    .compass-arrow { font-size: 13px; opacity: 0.35; transition: transform 0.3s var(--ease), opacity 0.3s; }
+    .compass-item.active .compass-arrow { opacity: 1; transform: translateX(3px); }
+
+    .compass-stage { padding: clamp(24px, 3.2vw, 40px); display: flex; flex-direction: column; justify-content: space-between; }
+    .compass-stage-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .compass-tag { font-size: 11px; letter-spacing: 0.16em; color: var(--celadon); font-weight: 600; }
+    .view-toggle { display: inline-flex; border: 1px solid var(--hairline); }
+    .view-toggle button {
+      padding: 6px 14px; font-size: 11.5px; color: var(--ink-muted);
+      transition: all 0.25s var(--ease);
+    }
+    .view-toggle button.active { background: var(--celadon); color: #FFFFFF; }
+
+    .compass-visual {
+      position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #14181E;
+      margin-bottom: 24px;
+    }
+    .compass-visual img {
+      width: 100%; height: 100%; object-fit: cover;
+      animation: shutterWipe 0.5s var(--ease) both;
+    }
+    @keyframes shutterWipe {
+      from { clip-path: inset(0 100% 0 0); transform: scale(1.04); }
+      to { clip-path: inset(0 0 0 0); transform: scale(1); }
+    }
+    .compass-info-grid {
+      display: grid; grid-template-columns: 7fr 5fr; gap: 28px; align-items: start;
+      margin-bottom: 22px;
+    }
+    .compass-h3 { font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 500; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .compass-desc { font-size: 14.5px; color: var(--ink-muted); line-height: 1.74; }
+
+    .exam-matrix-box {
+      background: var(--bg); border: 1px solid var(--hairline); padding: 14px 16px;
+    }
+    .exam-matrix-label { font-size: 10px; letter-spacing: 0.14em; color: var(--ink-muted); margin-bottom: 10px; }
+    .exam-matrix-cells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .exam-cell {
+      padding: 5px 6px; font-size: 10px; border: 1px solid var(--hairline);
+      color: var(--ink-muted); opacity: 0.34; transition: all 0.3s var(--ease);
+    }
+    .exam-cell.lit {
+      opacity: 1; background: var(--surface); border-color: var(--celadon);
+      color: var(--ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--accent);
+    }
+
+    .compass-bottom {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      padding-top: 18px; border-top: 1px solid var(--hairline);
+    }
+    .compass-note { font-size: 12.5px; color: var(--celadon); font-weight: 500; }
+
+    /* ========================================================================
+       SEC 04 · TACTILE PRINCIPLE WIPE CURTAIN + TELEMETRY BAR
+       ======================================================================== */
+    .wipe-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(24px, 3.6vw, 48px); align-items: stretch; }
+    .wipe-stage {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+      border: 1px solid var(--hairline); background: #14171D;
+      user-select: none; touch-action: none; cursor: ew-resize;
+    }
+    .wipe-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .wipe-after { clip-path: inset(0 calc(100% - var(--pos, 52%)) 0 0); }
+    .wipe-divider {
+      position: absolute; top: 0; bottom: 0; left: var(--pos, 52%); width: 1.5px;
+      background: #FFFFFF; box-shadow: 0 0 12px rgba(0, 0, 0, 0.5); pointer-events: none;
+    }
+    .wipe-handle {
+      position: absolute; top: 50%; left: var(--pos, 52%); transform: translate(-50%, -50%);
+      width: 46px; height: 46px; border-radius: 50%; background: var(--surface);
+      border: 1.5px solid var(--ink); display: grid; place-items: center;
+      box-shadow: 0 10px 28px rgba(17, 20, 26, 0.25); pointer-events: none;
+    }
+    .wipe-label {
+      position: absolute; top: 14px; padding: 5px 11px;
+      background: rgba(17, 20, 26, 0.84); color: #F4F5F7;
+      font-size: 10.5px; letter-spacing: 0.14em; pointer-events: none;
+    }
+    .wipe-label.left { left: 14px; border-left: 2px solid var(--accent); }
+    .wipe-label.right { right: 14px; border-right: 2px solid var(--celadon); }
+
+    .wipe-panel {
+      background: var(--surface); border: 1px solid var(--hairline);
+      padding: clamp(22px, 3vw, 34px); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .wipe-tabs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
+    .wipe-tab {
+      padding: 12px 14px; text-align: left; border: 1px solid var(--hairline);
+      font-size: 13px; color: var(--ink-muted); display: flex; justify-content: space-between;
+      transition: all 0.25s var(--ease);
+    }
+    .wipe-tab.active { background: var(--ink); color: #F4F5F7; border-color: var(--ink); }
+    .telemetry-box {
+      padding: 18px; background: var(--bg); border: 1px solid var(--hairline);
+    }
+    .telemetry-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .telemetry-val { font-size: 24px; font-weight: 600; color: var(--celadon); }
+    .telemetry-bar-bg { height: 4px; background: rgba(17, 20, 26, 0.1); overflow: hidden; margin-bottom: 10px; }
+    .telemetry-bar-fill { height: 100%; background: var(--accent); width: 52%; transition: width 0.08s linear; }
+    .legal-micro { font-size: 11px; color: var(--ink-muted); line-height: 1.55; margin-top: 12px; }
+
+    /* ========================================================================
+       SEC 05 · 11-SPECIALTY ARISTIDE INDEX + VERMILION SEAL DOSSIER COMPOSER
+       ======================================================================== */
+    .spec-dossier-grid { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 4vw, 52px); align-items: start; }
+    .spec-table { border-top: 1px solid var(--hairline-strong); position: relative; }
+    .spec-row {
+      display: grid; grid-template-columns: 38px 104px 1fr 22px; gap: 14px; align-items: center;
+      padding: 15px 10px; border-bottom: 1px solid var(--hairline);
+      transition: background 0.25s var(--ease), padding-left 0.3s var(--ease);
+    }
+    .spec-row:hover { background: var(--surface); padding-left: 18px; }
+    .spec-no { font-size: 11px; color: var(--ink-muted); }
+    .spec-cat { font-size: 10.5px; letter-spacing: 0.06em; color: var(--celadon); }
+    .spec-name { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 500; }
+    .spec-sub { font-size: 12px; color: var(--ink-muted); margin-left: 10px; }
+    .spec-go { font-size: 13px; color: var(--accent); opacity: 0.35; transition: opacity 0.25s; }
+    .spec-row:hover .spec-go { opacity: 1; }
+
+    /* Aristide Floating Preview Plate */
+    .aristide-float {
+      position: fixed; z-index: 800; width: 256px; aspect-ratio: 16 / 10;
+      pointer-events: none; opacity: 0; border: 1px solid var(--ink);
+      background: var(--surface); padding: 4px;
+      box-shadow: 0 24px 50px rgba(17, 20, 26, 0.22);
+      transition: opacity 0.28s var(--ease); will-change: transform;
+    }
+    .aristide-float.visible { opacity: 1; }
+    .aristide-float img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Vermilion Seal Dossier Composer */
+    .dossier-card {
+      background: var(--surface); border: 1px solid var(--hairline-strong);
+      padding: clamp(24px, 3vw, 34px); position: relative; overflow: hidden;
+    }
+    .dossier-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--hairline);
+    }
+    .dossier-title { font-family: 'Noto Serif KR', serif; font-size: 21px; font-weight: 600; }
+    .symptom-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+    .sym-btn {
+      padding: 8px 13px; font-size: 12.5px; border: 1px solid var(--hairline);
+      background: var(--bg); color: var(--ink); transition: all 0.22s var(--ease);
+    }
+    .sym-btn:hover { border-color: var(--celadon); }
+    .sym-btn.selected { background: var(--celadon); color: #FFFFFF; border-color: var(--celadon); }
+
+    .dossier-sheet {
+      background: #FAF9F5; border: 1px solid var(--hairline);
+      padding: 20px; margin-bottom: 18px; position: relative; min-height: 170px;
+    }
+    .dossier-sheet-k { font-size: 10px; letter-spacing: 0.16em; color: var(--ink-muted); margin-bottom: 8px; }
+    .dossier-sheet-rec { font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .dossier-sheet-text { font-size: 13px; color: var(--ink-muted); line-height: 1.7; }
+
+    /* Authentic Joseon Vermilion Stamp Seal */
+    .vermilion-seal {
+      position: absolute; right: 18px; bottom: 16px; width: 64px; height: 64px;
+      border: 2.5px solid var(--accent); color: var(--accent);
+      display: grid; place-items: center; text-align: center;
+      font-family: 'Noto Serif KR', serif; font-weight: 700; font-size: 15px; line-height: 1.15;
+      letter-spacing: 0.14em; padding: 6px;
+      background: rgba(200, 55, 40, 0.04);
+      opacity: 0; transform: scale(2.1) rotate(-14deg);
+      transition: transform 0.42s var(--ease), opacity 0.3s var(--ease);
+      pointer-events: none;
+    }
+    .vermilion-seal.stamped {
+      opacity: 0.88; transform: scale(1) rotate(-6deg);
+    }
+    .dossier-actions { display: flex; gap: 10px; }
+    .dossier-actions button { flex: 1; justify-content: center; }
+
+    /* ========================================================================
+       SEC 06 · ARCHITECTURAL FOOTER & RESERVATION DRAWER
+       ======================================================================== */
+    .site-footer { padding: 64px 0 88px; background: var(--surface); }
+    .footer-grid { display: grid; grid-template-columns: 4fr 3fr 3fr 2fr; gap: 32px; }
+    .footer-brand { font-family: 'Noto Serif KR', serif; font-size: 24px; font-weight: 600; margin-bottom: 10px; }
+    .footer-col-k { font-size: 10px; letter-spacing: 0.18em; color: var(--celadon); margin-bottom: 12px; }
+    .footer-p { font-size: 13px; color: var(--ink-muted); line-height: 1.8; }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Clean Slide-Over Reservation Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 1200; background: rgba(17, 20, 26, 0.48);
+      opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease);
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: min(460px, 100vw); z-index: 1201;
+      background: var(--surface); border-left: 1px solid var(--hairline-strong);
+      padding: 32px 28px; display: flex; flex-direction: column; justify-content: space-between;
+      transform: translateX(100%); transition: transform 0.45s var(--ease);
+      overflow-y: auto;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 24px; }
+    .drawer-field { margin-bottom: 16px; }
+    .drawer-field label { display: block; font-size: 11px; letter-spacing: 0.12em; color: var(--ink-muted); margin-bottom: 6px; }
+    .drawer-field input, .drawer-field select {
+      width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--hairline-strong);
+      background: var(--bg); font: inherit; font-size: 14px; color: var(--ink);
+    }
+    .drawer-channels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--hairline); }
+    .drawer-ch {
+      padding: 12px 8px; text-align: center; border: 1px solid var(--hairline);
+      font-size: 12px; font-weight: 600; transition: all 0.25s var(--ease);
+    }
+    .drawer-ch:hover { background: var(--ink); color: #F4F5F7; border-color: var(--ink); }
+
+    /* Floating Hub Return Link */
+    .hub-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 880;
+      background: var(--ink); color: #F4F5F7; padding: 10px 16px;
+      font-size: 11px; letter-spacing: 0.12em; border: 1px solid rgba(255,255,255,0.16);
+      display: inline-flex; align-items: center; gap: 10px;
+      box-shadow: 0 12px 30px rgba(17, 20, 26, 0.22);
+      transition: background 0.25s var(--ease);
+    }
+    .hub-float:hover { background: var(--accent); }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .chrono-grid, .compass-layout, .wipe-grid, .spec-dossier-grid, .footer-grid { grid-template-columns: 1fr; }
+      .sec-head { grid-template-columns: 1fr; gap: 10px; }
+      .compass-list { border-right: none; border-bottom: 1px solid var(--hairline); display: grid; grid-template-columns: repeat(2, 1fr); }
+      .compass-info-grid { grid-template-columns: 1fr; }
+      .rail-links, .rail-status, .rail-sub { display: none; }
+    }
+    @media (max-width: 640px) {
+      .compass-list { grid-template-columns: 1fr; }
+      .spec-row { grid-template-columns: 28px 1fr 18px; }
+      .spec-cat, .spec-sub { display: none; }
+      .chrono-nav-strip { grid-template-columns: repeat(2, 1fr); }
+      .loupe-ring { width: 152px; height: 152px; margin-left: -76px; margin-top: -76px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
+
+  <!-- TOP EXHIBITION INDEX RAIL -->
+  <header class="rail-nav">
+    <a href="#top" class="rail-brand">
+      <span class="rail-mark" aria-hidden="true"></span>
+      <span class="rail-title" data-b2b="clinicName">바른한의원</span>
+      <span class="rail-sub mono" data-b2b="clinicSub">DAEJEON MAIN</span>
+    </a>
+    <nav class="rail-links" aria-label="주요 섹션">
+      <a href="#sec-chrono" class="rail-link">정밀진단<sup>09</sup></a>
+      <a href="#sec-compass" class="rail-link">맞춤진료실<sup>07</sup></a>
+      <a href="#sec-wipe" class="rail-link">치료원리<sup>03</sup></a>
+      <a href="#sec-spec" class="rail-link">특화클리닉<sup>11</sup></a>
+      <a href="body-explorer.html" class="rail-link">인체탐색<sup>3D</sup></a>
+    </nav>
+    <div class="rail-actions">
+      <span class="rail-status mono"><span class="rail-dot"></span><span>09:00–19:00</span></span>
+      <button type="button" class="btn-stamp" data-open-drawer><span>진료예약</span><span>↗</span></button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- SEC 01 · EXHIBITION HERO + CRYSTAL OPTICAL LOUPE -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-left">
+          <div>
+            <div class="kicker mono"><span class="kicker-rule"></span><span data-b2b="heroKicker">BAREUN DAEJEON · INTEGRATIVE KOREAN MEDICINE</span></div>
+            <h1 class="hero-title">
+              <span data-b2b="heroTitle1">내 가족에게 처방한</span><br>
+              <em data-b2b="heroTitle2">치료만 합니다</em>
+            </h1>
+            <p class="hero-lead" data-b2b="heroSub">초음파·적외선 체열·자율신경(HRV) 9대 과학 정밀검진과 안정위 대표원장 1:1 진맥으로 원인을 투명하게 확인하고, 식약처 인증 GMP 청정 약재를 원내에서 직접 달입니다.</p>
+            <div class="hero-cta-row">
+              <button type="button" class="btn-primary" data-open-drawer><span>1:1 정밀검진 · 상담 예약</span><span>→</span></button>
+              <a href="#sec-compass" class="btn-outline"><span>내 증상 3초 맞춤 진료실</span><span>↓</span></a>
+            </div>
+          </div>
+
+          <div class="hero-meta-strip" id="hero-stats"></div>
+        </div>
+
+        <div class="loupe-stage-wrap">
+          <div class="loupe-topbar mono">
+            <span>PLATE 01 · INTERACTIVE OPTICAL LOUPE</span>
+            <div class="loupe-modes">
+              <button type="button" class="loupe-mode-btn active" data-loupe-mode="optic">01 OPTIC</button>
+              <button type="button" class="loupe-mode-btn" data-loupe-mode="diti">02 DITI 체열</button>
+              <button type="button" class="loupe-mode-btn" data-loupe-mode="sono">03 SONO 초음파</button>
+            </div>
+          </div>
+
+          <div class="loupe-stage" id="loupe-stage" data-mode="optic">
+            <img class="loupe-base-img" src="director_hero_consult_clean.jpg" alt="안정위 대표원장 1:1 진료실" fetchpriority="high">
+            <div class="loupe-reveal-layer" id="loupe-reveal">
+              <img class="loupe-reveal-img" src="director_hero_consult_clean.jpg" alt="">
+              <img class="loupe-reveal-diag" id="loupe-diag-img" src="director_exam_card2_thermography.jpg" alt="">
+              <div class="loupe-grid-overlay"></div>
+              <div class="loupe-callouts" id="loupe-callouts" style="display:none;">
+                <div class="loupe-callout mono" style="left: 16%; top: 24%;">01 · 양손 촌관척 맥진</div>
+                <div class="loupe-callout mono" style="right: 14%; top: 34%;">02 · 무방사선 0.0 mSv 초음파</div>
+                <div class="loupe-callout mono" style="left: 24%; bottom: 18%;">03 · 15년 1:1 단독 책임진료</div>
+              </div>
+            </div>
+            <div class="loupe-ring" id="loupe-ring">
+              <div class="loupe-ring-tag mono" id="loupe-coord">1.22× · X:54 Y:44</div>
+            </div>
+          </div>
+
+          <div class="loupe-caption">
+            <span class="loupe-hint">포인터(또는 손가락)를 사진 위로 움직여 광학 렌즈·체열·초음파 투시를 체험해 보세요.</span>
+            <span class="mono" data-b2b="director">안정위 대표원장</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 02 · SWISS HOROLOGY 9-POINT DIAGNOSTIC CHRONOGRAPH -->
+    <section class="sec" id="sec-chrono">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-idx mono">01 / INSTRUMENT</div>
+          <h2 class="sec-title">감에 의존하지 않는<br>9대 과학 정밀검진 계측기</h2>
+          <p class="sec-desc">원형 크로노그래프 베젤을 클릭하거나 드래그해 돌려 보세요. 초음파·적외선 체열·자율신경(HRV) 등 9가지 과학 검진이 어떻게 원인을 데이터로 밝혀내는지 직접 확인할 수 있습니다.</p>
+        </div>
+
+        <div class="chrono-grid">
+          <div class="chrono-instrument">
+            <div class="chrono-top mono">
+              <span>CHRONO-DIAGNOSTIC BEZEL</span>
+              <span id="chrono-angle-readout">01 / 09 · 000°</span>
+            </div>
+            <div class="chrono-dial-wrap" id="chrono-dial-wrap">
+              <svg class="chrono-svg" viewBox="0 0 360 360" id="chrono-svg"></svg>
+              <div class="chrono-canvas-wrap">
+                <canvas id="chrono-canvas" width="240" height="240"></canvas>
+                <div class="chrono-center-code mono" id="chrono-center-code">SONO · 0.0mSv</div>
+              </div>
+            </div>
+            <div class="chrono-nav-strip" id="chrono-nav-strip"></div>
+          </div>
+
+          <div class="chrono-evidence">
+            <div class="chrono-photo-frame">
+              <img id="chrono-photo" src="director_exam_card1_ultrasound.jpg" alt="정밀검진 도판">
+              <div class="chrono-plate-tag mono" id="chrono-plate-tag">EXAM 01 · SONO · 0.0mSv</div>
+            </div>
+            <div class="chrono-body">
+              <div class="chrono-metric-line mono" id="chrono-metric">DEPTH 12–48mm · 12MHz</div>
+              <h3 class="chrono-exam-name" id="chrono-name">정밀 초음파 진단</h3>
+              <p class="chrono-exam-desc" id="chrono-desc">방사선 노출 없이 근막·관절·하복부·소아 성장판 개방도를 실시간 영상으로 판독합니다.</p>
+              <div class="chrono-foot">
+                <span>※ 모든 검사는 진료 전 원인 파악을 위한 객관적 참고 지표로 활용됩니다.</span>
+                <button type="button" class="btn-outline" style="height:36px;padding:0 14px;font-size:12px;" data-open-drawer>이 검사 상담하기 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 03 · 3-SECOND CLINICAL COMPASS (7 CORE CLINICS) -->
+    <section class="sec" id="sec-compass">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-idx mono">02 / CLINICAL COMPASS</div>
+          <h2 class="sec-title">내 증상에 맞춰 재조립되는<br>3초 맞춤 진료실</h2>
+          <p class="sec-desc">19개 카드를 한꺼번에 나열하지 않습니다. 지금 가장 불편한 진료를 선택하면 해당 클리닉에 적용되는 정밀검진 항목과 치료 원리 도판이 즉시 점등됩니다.</p>
+        </div>
+
+        <div class="compass-layout">
+          <div class="compass-list" id="compass-list"></div>
+          <div class="compass-stage">
+            <div>
+              <div class="compass-stage-top">
+                <span class="compass-tag mono" id="compass-tag">FOUNDER · 1:1 PULSE</span>
+                <div class="view-toggle">
+                  <button type="button" class="active" data-compass-view="clinic">실제 진료실</button>
+                  <button type="button" data-compass-view="seq">치료 메커니즘 원리</button>
+                </div>
+              </div>
+              <div class="compass-visual">
+                <img id="compass-img" src="card_1_director.jpg" alt="핵심 클리닉 도판">
+              </div>
+              <div class="compass-info-grid">
+                <div>
+                  <h3 class="compass-h3" id="compass-title">대표원장 · 통합진맥</h3>
+                  <p class="compass-desc" id="compass-desc"></p>
+                </div>
+                <div class="exam-matrix-box">
+                  <div class="exam-matrix-label mono">APPLIED DIAGNOSTIC MATRIX (09)</div>
+                  <div class="exam-matrix-cells" id="compass-exam-matrix"></div>
+                </div>
+              </div>
+            </div>
+            <div class="compass-bottom">
+              <span class="compass-note" id="compass-note"></span>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <a id="compass-detail-link" href="director.html" class="btn-outline" style="height:42px;">상세페이지 이동 ↗</a>
+                <button type="button" class="btn-primary" style="height:42px;" id="compass-book-btn">이 클리닉 예약하기 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 04 · TACTILE PRINCIPLE WIPE CURTAIN -->
+    <section class="sec" id="sec-wipe">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-idx mono">03 / OPTICAL PROOF</div>
+          <h2 class="sec-title">손끝으로 직접 확인하는<br>진단·순환 회복 원리 커튼</h2>
+          <p class="sec-desc">중앙의 원형 핸들을 좌우로 밀어 치료 전·후의 원리 모델과 원내 정밀 검수 기준을 직접 비교해 보세요. 슬라이더 이동에 맞춰 하단 계측 수치가 실시간 보간됩니다.</p>
+        </div>
+
+        <div class="wipe-grid">
+          <div class="wipe-stage" id="wipe-stage" style="--pos: 52%;">
+            <img id="wipe-before-img" src="ba_director_before.jpg" alt="개선 전 원리">
+            <img id="wipe-after-img" class="wipe-after" src="ba_director_after.jpg" alt="개선 후 원리">
+            <div class="wipe-divider"></div>
+            <div class="wipe-handle" aria-hidden="true">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="none"><path d="M5 1L1 6L5 11M13 1L17 6L13 11" stroke="#11141A" stroke-width="1.5"/></svg>
+            </div>
+            <div class="wipe-label left mono" id="wipe-label-left">AFTER · 탕전·정제 완료</div>
+            <div class="wipe-label right mono" id="wipe-label-right">BEFORE · 원물 검수 단계</div>
+          </div>
+
+          <div class="wipe-panel">
+            <div>
+              <div class="kicker mono" style="margin-bottom:14px;"><span class="kicker-rule"></span><span>SELECT COMPARISON PLATE</span></div>
+              <div class="wipe-tabs" id="wipe-tabs">
+                <button type="button" class="wipe-tab active" data-wipe="0"><span>01 · GMP 원내 직탕 · 유효성분 추출 원리</span><span class="mono">GMP</span></button>
+                <button type="button" class="wipe-tab" data-wipe="1"><span>02 · 척추·골반 3D 수기 정렬 메커니즘</span><span class="mono">CHUNA</span></button>
+                <button type="button" class="wipe-tab" data-wipe="2"><span>03 · 두피 상열 청열 · 모근 순환 원리</span><span class="mono">SCALP</span></button>
+              </div>
+            </div>
+
+            <div class="telemetry-box">
+              <div class="telemetry-row">
+                <span class="mono" style="font-size:10.5px;letter-spacing:0.12em;color:var(--ink-muted);" id="wipe-metric-label">EXTRACTION PURITY MODEL</span>
+                <span class="telemetry-val mono" id="wipe-metric-val">52%</span>
+              </div>
+              <div class="telemetry-bar-bg"><div class="telemetry-bar-fill" id="wipe-bar"></div></div>
+              <p style="font-size:13px;color:var(--ink);line-height:1.65;" id="wipe-caption">320종 잔류농약·중금속 검수를 통과한 식약처 인증 약재를 원내 무균 탕전실에서 정밀 온도 곡선으로 직접 추출합니다.</p>
+              <p class="legal-micro">※ 이해를 돕기 위한 임상 원리 모델이며, 실제 치료 경과 및 반응은 개인의 체질과 증상에 따라 달라질 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEC 05 · 11-SPECIALTY ARISTIDE INDEX + VERMILION SEAL DOSSIER -->
+    <section class="sec" id="sec-spec">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="sec-idx mono">04 / ARCHIVE &amp; SEAL</div>
+          <h2 class="sec-title">11대 특화 아카이브와<br>나만의 맞춤 처방 인장 카드</h2>
+          <p class="sec-desc">좌측 목록에 커서를 올리면 해당 진료 도판이 부유합니다. 우측에서 현재 증상을 선택하고 <strong>낙관 인장 찍기</strong>를 눌러 나만의 예비 진료 요약을 완성해 보세요.</p>
+        </div>
+
+        <div class="spec-dossier-grid">
+          <div>
+            <div class="spec-table" id="spec-table"></div>
+          </div>
+
+          <div class="dossier-card">
+            <div class="dossier-head">
+              <h3 class="dossier-title">맞춤 예비 진단 도시에</h3>
+              <span class="mono" style="font-size:10.5px;color:var(--celadon);">NO. 2026-BAREUN</span>
+            </div>
+            <p style="font-size:13px;color:var(--ink-muted);margin-bottom:14px;">현재 가장 신경 쓰이는 증상을 1~3개 선택하세요.</p>
+            <div class="symptom-grid" id="symptom-grid"></div>
+
+            <div class="dossier-sheet">
+              <div class="dossier-sheet-k mono">RECOMMENDED CLINICAL PATH</div>
+              <div class="dossier-sheet-rec" id="dossier-rec">증상을 선택하면 맞춤 클리닉이 구성됩니다</div>
+              <p class="dossier-sheet-text" id="dossier-text">선택하신 증상에 맞춰 바른한의원의 9대 정밀검진 조합과 우선 진료 경로를 정리해 드립니다.</p>
+              <div class="vermilion-seal" id="vermilion-seal"><span data-b2b="sealText">안정위 인</span></div>
+            </div>
+
+            <div class="dossier-actions">
+              <button type="button" class="btn-outline" id="btn-stamp-seal"><span>원장 검수 인장 찍기</span></button>
+              <button type="button" class="btn-primary" id="btn-dossier-book"><span>이 요약으로 예약 →</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARISTIDE FLOATING THUMBNAIL -->
+  <div class="aristide-float" id="aristide-float" aria-hidden="true">
+    <img id="aristide-float-img" src="spec_infertility_hero.jpg" alt="">
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-brand" data-b2b="clinicFull">바른한의원 대전본점</div>
+        <p class="footer-p">
+          대표원장: <span data-b2b="director">안정위 대표원장</span> · 사업자등록번호: <span class="mono" data-b2b="bizNo">211-91-10479</span><br>
+          <span data-b2b="address">대전광역시 대덕구 비래동로7번길 1, 2층 (대전IC 3분 · 무료주차)</span>
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-k mono">CLINIC HOURS</div>
+        <p class="footer-p" data-b2b="hours">평일 09:00–19:00 · 토·공휴일 09:00–14:00 (점심없이 진료)</p>
+      </div>
+      <div>
+        <div class="footer-col-k mono">DIRECT CONCIERGE</div>
+        <p class="footer-p mono" style="font-size:17px;color:var(--ink);font-weight:600;" data-b2b="phone">010-5631-1275</p>
+        <p class="footer-p" style="margin-top:6px;">
+          <a href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener">네이버 예약 ↗</a> ·
+          <a href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener">카카오톡 상담 ↗</a>
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-k mono">SHOWROOM</div>
+        <div class="footer-links">
+          <a href="uxui-samples.html">3종 비교 허브 ↗</a>
+          <a href="uxui-sample-2.html">Sample 02 · Obsidian</a>
+          <a href="uxui-sample-3.html">Sample 03 · Whanki</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RESERVATION DRAWER -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="reserve-drawer" aria-label="1:1 진료예약 서랍">
+    <div>
+      <div class="drawer-top">
+        <div>
+          <div class="mono" style="font-size:10px;letter-spacing:0.16em;color:var(--celadon);">PRIVATE CONCIERGE</div>
+          <h3 class="serif-kr" style="font-size:22px;font-weight:600;margin-top:4px;">1:1 정밀검진 · 상담 예약</h3>
+        </div>
+        <button type="button" id="drawer-close" style="padding:8px 12px;border:1px solid var(--hairline);font-size:12px;">닫기 ×</button>
+      </div>
+      <form id="drawer-form">
+        <div class="drawer-field">
+          <label class="mono">PROGRAM / 관심 진료</label>
+          <select id="drawer-program"></select>
+        </div>
+        <div class="drawer-field">
+          <label class="mono">NAME / 성함</label>
+          <input type="text" id="drawer-name" placeholder="성함을 입력해 주세요" required>
+        </div>
+        <div class="drawer-field">
+          <label class="mono">PHONE / 연락처</label>
+          <input type="tel" id="drawer-phone" placeholder="010-0000-0000" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:6px;">예약 접수 요청 (샘플 미리보기) →</button>
+        <p id="drawer-msg" style="font-size:12.5px;color:var(--celadon);margin-top:10px;min-height:18px;"></p>
+      </form>
+      <div class="drawer-channels">
+        <a class="drawer-ch" href="https://m.place.naver.com/hospital/70885113/booking" target="_blank" rel="noopener">네이버 예약 ↗</a>
+        <a class="drawer-ch" href="https://pf.kakao.com/_ykxcLK/chat" target="_blank" rel="noopener">카카오 상담 ↗</a>
+        <a class="drawer-ch mono" href="tel:01056311275">전화 연결</a>
+      </div>
+    </div>
+    <p class="legal-micro">※ 검사·상담만 먼저 부담 없이 확인하실 수 있습니다. (시술·처방 강요 없음)</p>
+  </aside>
+
+  <a class="hub-float mono" href="uxui-samples.html"><span>SAMPLE 01 / 03</span><span>비교 허브 ↗</span></a>
+
+  <script src="uxui-b2b-presets.js"></script>
+  <script>
+    (function () {
+      let preset = window.BAREUN_B2B.getPreset(window.BAREUN_B2B.getInitialKey());
+      let activeExamIdx = 0;
+      let activeClinicIdx = 0;
+      let activeClinicView = 'clinic';
+      let activeWipeIdx = 0;
+      let wipePos = 52;
+      const selectedSyms = new Set();
+
+      /* 1. SCROLL PROGRESS */
+      const progBar = document.getElementById('scroll-progress-bar');
+      window.addEventListener('scroll', () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progBar.style.transform = `scaleX(${Math.min(1, window.scrollY / max)})`;
+      }, { passive: true });
+
+      /* 2. LEICA CRYSTAL OPTICAL LOUPE (DAMPED HYDRAULIC PHYSICS) */
+      const loupeStage = document.getElementById('loupe-stage');
+      const loupeReveal = document.getElementById('loupe-reveal');
+      const loupeRing = document.getElementById('loupe-ring');
+      const loupeCoord = document.getElementById('loupe-coord');
+      const loupeDiagImg = document.getElementById('loupe-diag-img');
+
+      let lx = 54, ly = 44, tx = 54, ty = 44, autoTour = true, tourT = 0;
+      function setLoupeMode(mode) {
+        loupeStage.dataset.mode = mode;
+        document.querySelectorAll('.loupe-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.loupeMode === mode));
+        if (mode === 'diti') loupeDiagImg.src = 'director_exam_card2_thermography.jpg';
+        else if (mode === 'sono') loupeDiagImg.src = 'director_exam_card1_ultrasound.jpg';
+      }
+      document.querySelectorAll('.loupe-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => setLoupeMode(btn.dataset.loupeMode));
+      });
+      function updatePointerTarget(e) {
+        autoTour = false;
+        const r = loupeStage.getBoundingClientRect();
+        tx = Math.max(8, Math.min(92, ((e.clientX - r.left) / r.width) * 100));
+        ty = Math.max(12, Math.min(88, ((e.clientY - r.top) / r.height) * 100));
+      }
+      loupeStage.addEventListener('pointermove', updatePointerTarget);
+      loupeStage.addEventListener('pointerdown', (e) => {
+        loupeStage.setPointerCapture(e.pointerId);
+        updatePointerTarget(e);
+      });
+      function tickLoupe() {
+        if (autoTour) {
+          tourT += 0.016;
+          tx = 50 + Math.sin(tourT) * 20;
+          ty = 44 + Math.sin(tourT * 2) * 11;
+        }
+        lx += (tx - lx) * 0.14;
+        ly += (ty - ly) * 0.14;
+        const r = loupeStage.getBoundingClientRect();
+        const rad = window.innerWidth <= 640 ? 76 : 108;
+        loupeReveal.style.setProperty('--lx', lx.toFixed(2) + '%');
+        loupeReveal.style.setProperty('--ly', ly.toFixed(2) + '%');
+        loupeReveal.style.setProperty('--lr', rad + 'px');
+        loupeRing.style.transform = `translate3d(${(lx / 100) * r.width}px, ${(ly / 100) * r.height}px, 0)`;
+        const mLabel = loupeStage.dataset.mode === 'diti' ? 'DITI 0.05°C' : (loupeStage.dataset.mode === 'sono' ? 'SONO 12MHz' : '1.22× OPTIC');
+        loupeCoord.textContent = `${mLabel} · X:${Math.round(lx)} Y:${Math.round(ly)}`;
+        requestAnimationFrame(tickLoupe);
+      }
+      requestAnimationFrame(tickLoupe);
+
+      /* 3. SWISS HOROLOGY 9-EXAM CHRONOGRAPH DIAL + LIVE CANVAS WAVEFORM */
+      const svg = document.getElementById('chrono-svg');
+      const chronoCanvas = document.getElementById('chrono-canvas');
+      const ctx = chronoCanvas.getContext('2d');
+      let dialAngle = 0, targetAngle = 0, wavePhase = 0;
+
+      function buildChronoDial() {
+        const cx = 180, cy = 180, rOuter = 152, rTicks = 132;
+        let markup = `
+          <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="rgba(17,20,26,0.16)" stroke-width="1"/>
+          <circle cx="${cx}" cy="${cy}" r="112" fill="none" stroke="rgba(17,20,26,0.10)" stroke-width="1"/>
+        `;
+        for (let i = 0; i < 72; i++) {
+          const a = (i * 5 - 90) * Math.PI / 180;
+          const len = i % 8 === 0 ? 9 : 4;
+          const x1 = cx + Math.cos(a) * (rOuter - len);
+          const y1 = cy + Math.sin(a) * (rOuter - len);
+          const x2 = cx + Math.cos(a) * rOuter;
+          const y2 = cy + Math.sin(a) * rOuter;
+          markup += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(17,20,26,${i % 8 === 0 ? 0.35 : 0.14})" stroke-width="1"/>`;
+        }
+        markup += `<g id="chrono-needle" style="transform-origin:180px 180px;"><line x1="180" y1="180" x2="180" y2="30" stroke="#C83728" stroke-width="1.6"/><polygon points="180,24 175,35 185,35" fill="#C83728"/></g>`;
+        preset.exams.forEach((ex, i) => {
+          const deg = i * 40;
+          const rad = (deg - 90) * Math.PI / 180;
+          const nx = cx + Math.cos(rad) * rTicks;
+          const ny = cy + Math.sin(rad) * rTicks;
+          markup += `
+            <g class="dial-node" data-exam-idx="${i}">
+              <circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="${i === activeExamIdx ? 15 : 12}" fill="${i === activeExamIdx ? '#11141A' : '#FFFFFF'}" stroke="${i === activeExamIdx ? '#C83728' : 'rgba(17,20,26,0.28)'}" stroke-width="1.2"/>
+              <text x="${nx.toFixed(1)}" y="${(ny + 3.5).toFixed(1)}" text-anchor="middle" fill="${i === activeExamIdx ? '#F4F5F7' : '#11141A'}">${ex.id}</text>
+            </g>
+          `;
+        });
+        svg.innerHTML = markup;
+        svg.querySelectorAll('.dial-node').forEach(node => {
+          node.addEventListener('click', () => selectExam(Number(node.dataset.examIdx)));
+        });
+      }
+
+      const dialWrap = document.getElementById('chrono-dial-wrap');
+      let draggingDial = false;
+      function angleToIdx(e) {
+        const r = dialWrap.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        let deg = Math.atan2(dy, dx) * 180 / Math.PI + 90;
+        if (deg < 0) deg += 360;
+        return Math.round(deg / 40) % 9;
+      }
+      dialWrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.dial-node')) return;
+        draggingDial = true;
+        dialWrap.setPointerCapture(e.pointerId);
+        selectExam(angleToIdx(e));
+      });
+      dialWrap.addEventListener('pointermove', (e) => { if (draggingDial) selectExam(angleToIdx(e)); });
+      dialWrap.addEventListener('pointerup', () => { draggingDial = false; });
+
+      function selectExam(idx) {
+        activeExamIdx = idx;
+        targetAngle = idx * 40;
+        const ex = preset.exams[idx];
+        document.getElementById('chrono-angle-readout').textContent = `${ex.id} / 09 · ${String(idx * 40).padStart(3, '0')}°`;
+        document.getElementById('chrono-center-code').textContent = ex.code;
+        document.getElementById('chrono-photo').src = ex.img;
+        document.getElementById('chrono-plate-tag').textContent = `EXAM ${ex.id} · ${ex.code}`;
+        document.getElementById('chrono-metric').textContent = ex.metric;
+        document.getElementById('chrono-name').textContent = ex.name;
+        document.getElementById('chrono-desc').textContent = ex.desc;
+        buildChronoDial();
+        document.querySelectorAll('.chrono-pill').forEach((p, i) => p.classList.toggle('active', i === idx));
+      }
+
+      function renderChronoWave() {
+        wavePhase += 0.045;
+        // Shortest angular interpolation
+        let diff = ((targetAngle - dialAngle + 540) % 360) - 180;
+        dialAngle += diff * 0.16;
+        const needle = document.getElementById('chrono-needle');
+        if (needle) needle.style.transform = `rotate(${dialAngle.toFixed(2)}deg)`;
+
+        const w = chronoCanvas.width, h = chronoCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+        // Subtle clinical grid
+        ctx.strokeStyle = 'rgba(154,210,222,0.12)'; ctx.lineWidth = 1;
+        for (let g = 30; g < w; g += 30) {
+          ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, h); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(w, g); ctx.stroke();
+        }
+        const mode = preset.exams[activeExamIdx].mode;
+        ctx.strokeStyle = mode === 'diti' ? '#E26252' : '#7BC4D4';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (mode === 'sasang') {
+          const cx = w / 2, cy = h / 2;
+          for (let i = 0; i <= 4; i++) {
+            const a = (i * 90 - 90) * Math.PI / 180;
+            const rad = 46 + Math.sin(wavePhase + i * 1.4) * 18;
+            const px = cx + Math.cos(a) * rad, py = cy + Math.sin(a) * rad;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        } else if (mode === 'hrv' || mode === 'apg') {
+          for (let x = 0; x < w; x += 2) {
+            const t = (x / w) * 8 + wavePhase;
+            const spike = Math.pow(Math.max(0, Math.sin(t)), 14) * -46;
+            const y = h * 0.54 + Math.sin(t * 2.2) * 8 + spike;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        } else if (mode === 'diti') {
+          for (let r = 20; r <= 78; r += 16) {
+            ctx.beginPath();
+            ctx.strokeStyle = r < 45 ? 'rgba(200,55,40,0.85)' : 'rgba(123,196,212,0.55)';
+            ctx.arc(w / 2 + Math.sin(wavePhase) * 6, h / 2 - 4, r + Math.sin(wavePhase * 1.4 + r) * 4, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        } else {
+          for (let x = 0; x < w; x += 2) {
+            const env = Math.sin((x / w) * Math.PI);
+            const y = h * 0.5 + Math.sin(x * 0.085 - wavePhase * 1.6) * 28 * env + Math.cos(x * 0.03 + wavePhase) * 10 * env;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+        requestAnimationFrame(renderChronoWave);
+      }
+      requestAnimationFrame(renderChronoWave);
+
+      /* 4. 3-SECOND CLINICAL COMPASS */
+      function renderCompass() {
+        const listEl = document.getElementById('compass-list');
+        listEl.innerHTML = preset.clinics.map((c, i) => `
+          <button type="button" class="compass-item ${i === activeClinicIdx ? 'active' : ''}" data-cidx="${i}">
+            <span class="compass-num mono">${c.id}</span>
+            <span><span class="compass-name">${c.name}</span><span class="compass-sub">${c.sub}</span></span>
+            <span class="compass-arrow">→</span>
+          </button>
+        `).join('');
+        listEl.querySelectorAll('.compass-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeClinicIdx = Number(btn.dataset.cidx);
+            renderCompass();
+          });
+        });
+
+        const c = preset.clinics[activeClinicIdx];
+        document.getElementById('compass-tag').textContent = c.tag;
+        document.getElementById('compass-title').textContent = c.name;
+        document.getElementById('compass-desc').textContent = c.desc;
+        document.getElementById('compass-note').textContent = c.note;
+        document.getElementById('compass-detail-link').href = c.slug;
+        document.getElementById('compass-book-btn').onclick = () => openDrawer(c.name);
+
+        const imgEl = document.getElementById('compass-img');
+        imgEl.style.animation = 'none';
+        imgEl.offsetHeight;
+        imgEl.src = activeClinicView === 'clinic' ? c.img : c.seq;
+        imgEl.style.animation = '';
+
+        document.getElementById('compass-exam-matrix').innerHTML = preset.exams.map(ex => `
+          <div class="exam-cell mono ${c.exams.includes(ex.id) ? 'lit' : ''}">${ex.id} ${ex.name.slice(0, 4)}</div>
+        `).join('');
+      }
+      document.querySelectorAll('[data-compass-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeClinicView = btn.dataset.compassView;
+          document.querySelectorAll('[data-compass-view]').forEach(b => b.classList.toggle('active', b === btn));
+          renderCompass();
+        });
+      });
+
+      /* 5. TACTILE WIPE CURTAIN */
+      const WIPES = [
+        { before: 'ba_director_before.jpg', after: 'ba_director_after.jpg', lA: 'AFTER · GMP 원내 직탕 추출', lB: 'BEFORE · 원물 검수 단계', k: 'GMP EXTRACTION CALIBRATION', fmt: p => `${Math.round(p)}% PURIFIED`, cap: '320종 잔류농약·중금속 검수를 통과한 식약처 인증 약재를 원내 무균 탕전실에서 정밀 온도 곡선으로 직접 추출합니다.' },
+        { before: 'card_2_chuna.jpg', after: 'bareun_seq_04_pain_chuna_9joints.jpg', lA: 'MECHANISM · 9관절 3D 정렬', lB: 'CLINICAL · 수기 추나 진료', k: 'SPINAL ALIGNMENT MODEL', fmt: p => `${(3.8 - (p / 100) * 3.1).toFixed(1)}° TILT DELTA`, cap: '틀어진 경추·요추·골반의 3차원 각도를 대표원장의 정밀 수기 추나로 바로잡아 신경 압박을 구조적으로 완화합니다.' },
+        { before: 'life_3a_treatment.jpg', after: 'bareun_seq_03_scalp_cooling.jpg', lA: 'MECHANISM · 두피 청열·모근 회복', lB: 'CLINICAL · 모낭 광학 검진', k: 'SCALP THERMAL BALANCE MODEL', fmt: p => `${(36.9 - (p / 100) * 2.1).toFixed(1)}°C SCALP TEMP`, cap: '상열하한으로 달아오른 두피열을 수승화강 처방과 정밀 발모 약침으로 식혀 모유두 세포의 순환 환경을 회복합니다.' }
+      ];
+      const wipeStage = document.getElementById('wipe-stage');
+      function updateWipe(pct) {
+        wipePos = Math.max(4, Math.min(96, pct));
+        wipeStage.style.setProperty('--pos', wipePos.toFixed(1) + '%');
+        document.getElementById('wipe-bar').style.width = wipePos.toFixed(1) + '%';
+        document.getElementById('wipe-metric-val').textContent = WIPES[activeWipeIdx].fmt(wipePos);
+      }
+      function setWipePlate(i) {
+        activeWipeIdx = i;
+        const w = WIPES[i];
+        document.getElementById('wipe-before-img').src = w.before;
+        document.getElementById('wipe-after-img').src = w.after;
+        document.getElementById('wipe-label-left').textContent = w.lA;
+        document.getElementById('wipe-label-right').textContent = w.lB;
+        document.getElementById('wipe-metric-label').textContent = w.k;
+        document.getElementById('wipe-caption').textContent = w.cap;
+        document.querySelectorAll('.wipe-tab').forEach((t, idx) => t.classList.toggle('active', idx === i));
+        updateWipe(wipePos);
+      }
+      document.querySelectorAll('.wipe-tab').forEach(t => t.addEventListener('click', () => setWipePlate(Number(t.dataset.wipe))));
+      let wiping = false;
+      function pointerToWipe(e) {
+        const r = wipeStage.getBoundingClientRect();
+        updateWipe(((e.clientX - r.left) / r.width) * 100);
+      }
+      wipeStage.addEventListener('pointerdown', (e) => { wiping = true; wipeStage.setPointerCapture(e.pointerId); pointerToWipe(e); });
+      wipeStage.addEventListener('pointermove', (e) => { if (wiping) pointerToWipe(e); });
+      wipeStage.addEventListener('pointerup', () => { wiping = false; });
+
+      /* 6. 11-SPECIALTY ARISTIDE HOVER PROJECTION + VERMILION SEAL COMPOSER */
+      const specTable = document.getElementById('spec-table');
+      const floatBox = document.getElementById('aristide-float');
+      const floatImg = document.getElementById('aristide-float-img');
+      let fx = 0, fy = 0, ftx = 0, fty = 0;
+      specTable.innerHTML = window.BAREUN_B2B.SPEC11.map(s => `
+        <a class="spec-row" href="${s.url}" data-preview="${s.img}">
+          <span class="spec-no mono">${s.no}</span>
+          <span class="spec-cat">${s.cat}</span>
+          <span><span class="spec-name">${s.name}</span><span class="spec-sub">${s.sub}</span></span>
+          <span class="spec-go">↗</span>
+        </a>
+      `).join('');
+      specTable.querySelectorAll('.spec-row').forEach(row => {
+        row.addEventListener('mouseenter', (e) => {
+          if (window.innerWidth <= 1024) return;
+          floatImg.src = row.dataset.preview;
+          ftx = e.clientX + 24; fty = e.clientY - 70;
+          fx = ftx; fy = fty;
+          floatBox.classList.add('visible');
+        });
+        row.addEventListener('mousemove', (e) => { ftx = e.clientX + 24; fty = e.clientY - 70; });
+        row.addEventListener('mouseleave', () => floatBox.classList.remove('visible'));
+      });
+      function tickFloat() {
+        fx += (ftx - fx) * 0.16; fy += (fty - fy) * 0.16;
+        floatBox.style.transform = `translate3d(${fx.toFixed(1)}px, ${fy.toFixed(1)}px, 0)`;
+        requestAnimationFrame(tickFloat);
+      }
+      requestAnimationFrame(tickFloat);
+
+      const SYMPTOMS = [
+        { k: '허리·목 통증', cIdx: 1 },
+        { k: '아이 키성장·비염', cIdx: 2 },
+        { k: '체중·부종·대사', cIdx: 3 },
+        { k: '두피열·탈모', cIdx: 4 },
+        { k: '만성피로·기력저하', cIdx: 5 },
+        { k: '야간뇨·전립선', cIdx: 6 },
+        { k: '정밀검진·체질진맥', cIdx: 0 }
+      ];
+      const symGrid = document.getElementById('symptom-grid');
+      const sealEl = document.getElementById('vermilion-seal');
+      function updateDossier() {
+        sealEl.classList.remove('stamped');
+        if (selectedSyms.size === 0) {
+          document.getElementById('dossier-rec').textContent = '증상을 선택하면 맞춤 클리닉이 구성됩니다';
+          document.getElementById('dossier-text').textContent = '선택하신 증상에 맞춰 9대 정밀검진 조합과 우선 진료 경로를 정리해 드립니다.';
+          return;
+        }
+        const firstIdx = [...selectedSyms][0];
+        const primary = preset.clinics[firstIdx] || preset.clinics[0];
+        const names = [...selectedSyms].map(i => preset.clinics[i].name).join(' · ');
+        const exams = primary.exams.map(id => {
+          const ex = preset.exams.find(e => e.id === id);
+          return ex ? ex.name : '';
+        }).filter(Boolean).join(', ');
+        document.getElementById('dossier-rec').textContent = names;
+        document.getElementById('dossier-text').textContent = `권장 우선 검진: ${exams} — ${primary.note}`;
+      }
+      symGrid.innerHTML = SYMPTOMS.map(s => `<button type="button" class="sym-btn" data-sidx="${s.cIdx}">${s.k}</button>`).join('');
+      symGrid.querySelectorAll('.sym-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.sidx);
+          if (selectedSyms.has(idx)) { selectedSyms.delete(idx); btn.classList.remove('selected'); }
+          else if (selectedSyms.size < 3) { selectedSyms.add(idx); btn.classList.add('selected'); }
+          updateDossier();
+        });
+      });
+      document.getElementById('btn-stamp-seal').addEventListener('click', () => {
+        if (selectedSyms.size === 0) {
+          selectedSyms.add(0);
+          symGrid.querySelector('[data-sidx="0"]').classList.add('selected');
+          updateDossier();
+        }
+        sealEl.classList.remove('stamped');
+        void sealEl.offsetWidth;
+        sealEl.classList.add('stamped');
+      });
+      document.getElementById('btn-dossier-book').addEventListener('click', () => {
+        const firstIdx = selectedSyms.size ? [...selectedSyms][0] : 0;
+        openDrawer(preset.clinics[firstIdx].name);
+      });
+
+      /* 7. RESERVATION DRAWER */
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawer = document.getElementById('reserve-drawer');
+      const programSel = document.getElementById('drawer-program');
+      function openDrawer(preselect) {
+        if (preselect) {
+          for (const opt of programSel.options) {
+            if (opt.value === preselect) { programSel.value = preselect; break; }
+          }
+        }
+        backdrop.classList.add('open'); drawer.classList.add('open');
+      }
+      function closeDrawer() { backdrop.classList.remove('open'); drawer.classList.remove('open'); }
+      document.querySelectorAll('[data-open-drawer]').forEach(b => b.addEventListener('click', () => openDrawer()));
+      document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      document.getElementById('drawer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('drawer-msg').textContent = `${programSel.value} 상담 요청이 정상 시뮬레이션되었습니다. (실서버 연동 시 즉시 알림톡/게시판 접수)`;
+      });
+
+      /* 8. APPLY B2B SPECIALTY PRESET */
+      function applyPreset(p) {
+        preset = p;
+        document.querySelectorAll('[data-b2b]').forEach(el => {
+          const k = el.dataset.b2b;
+          if (p[k]) el.textContent = p[k];
+        });
+        document.getElementById('hero-stats').innerHTML = p.stats.map(s => `
+          <div class="hero-meta-cell">
+            <div class="hero-meta-k mono">${s.k}</div>
+            <div class="hero-meta-v">${s.v}<span>${s.u}</span></div>
+          </div>
+        `).join('');
+        const callouts = document.getElementById('loupe-callouts').querySelectorAll('.loupe-callout');
+        p.loupeTags.forEach((t, i) => { if (callouts[i]) callouts[i].textContent = `0${i + 1} · ${t}`; });
+
+        document.getElementById('chrono-nav-strip').innerHTML = p.exams.map((ex, i) => `
+          <button type="button" class="chrono-pill ${i === activeExamIdx ? 'active' : ''}" data-eidx="${i}">
+            <span class="mono">${ex.id}</span><span>${ex.name.slice(0, 6)}</span>
+          </button>
+        `).join('');
+        document.querySelectorAll('.chrono-pill').forEach(btn => {
+          btn.addEventListener('click', () => selectExam(Number(btn.dataset.eidx)));
+        });
+        programSel.innerHTML = p.clinics.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+        selectExam(activeExamIdx);
+        renderCompass();
+        updateDossier();
+      }
+
+      applyPreset(preset);
+      setWipePlate(0);
+      window.BAREUN_B2B.listen(applyPreset);
+    })();
+  </script>
+</body>
+</html>
