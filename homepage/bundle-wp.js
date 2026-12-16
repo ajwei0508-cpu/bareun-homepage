@@ -49,7 +49,7 @@ const wpReset = [
 ].join('\n');
 
 const ghBase = 'https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/';
-const ASSET_VER = 'art2612p3';
+const ASSET_VER = 'art2612p4';
 
 function minifyJsSafe(code) {
   try {
