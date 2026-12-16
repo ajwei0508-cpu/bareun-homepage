@@ -1,11 +1,48 @@
 # 📋 [3d진료] 바른한의원 풀스크린 3D 인체모형(우측 『진료 살펴보기』 대표 건강 글 제목·구조·본문·레이아웃·색감 전체 메뉴 일괄 적용 스튜디오 + 4대 계통 실시간 모션) — 작업 인수인계서 (HANDOFF_LATEST)
 
-> **최종 업데이트**: 2026-11-26 v9.35 (**커스텀 스튜디오 전 챕터(6대 영역 · 18개 항목) 전수 정밀 검수 & 11건 실전 반영 버그 완치**: ① 홈 메인 문구(`.dialogue-char.lit`/`.gold-accent`) 색감·트랜지션 멈춤 현상 완치 ② 홈 피날레 6대 카드 제목·설명·버튼 정밀 선택자 분리 ③ `body.theme-hanji` & `visit-tracker.js` 오시는길 버튼까지 100% 제압하는 `html:not(#_) body:not(#_)` 최고 우선순위 CSS 엔진 적용 ④ 상세페이지 카드 스타일 토글(단계 배지 `indexPill` 폴백 포함)·FAQ(`Q1` 번호 보존)·체크리스트 실시간 치환 클래스 정합화 ⑤ 오시는길/비급여 조기 인스펙터 부착(`attachInspectorWhenReady`) & 실제 클래스 보존 ⑥ 3D 건강글(`body-explorer.html`) 비주얼 오버라이드 영구 저장·컴파일 연동 · 18/18 전수 100% PASS, `pageErrors: 0` · 로컬/카페24 실서버 스튜디오 동기화 완료) · 2026-11-26 v9.34 (0.01초 제로-리셋 직관 편집 UX v4.0)
+> **최종 업데이트**: **2026-12-17 v9.40** (**판매용 하이엔드 의료 UX/UI 풀페이지 샘플 3종 + 5초 타 과목 B2B 라이브 치환 쇼룸 제작 완료 · 홈페이지 원장 얼굴 18장 10번 마스터마케팅 동일인물·흰색가운·명품넥타이 일괄 교체 & 임신테스트기 1장면 원복 · 카페24 실서버 배포 완료**)
 > **작성자**: 하이엔드 홈페이지 총괄 디렉터 **아트 (Art)**
+> **최신 Git 커밋**: `origin/main` 동기화 완료 (로컬 `p0-verify --mode=local` 31/31 PASS · 실서버 `26/26 HTTP 200` · 동결 파일 10종 무변경)
 
 ---
 
-## 🚀 최신 (2026-11-26 v9.35 · 커스텀 스튜디오 전 챕터 18개 항목 전수 정밀 검수 & 색감·폰트·테두리·실시간 치환 버그 11건 일괄 완치)
+## 🎯 다른 PC에서 이어서 할 작업 (PENDING NEXT STEP — 2026-12-17)
+
+1. **다른 PC 진입 명령**: **`3번 실행해줘`** (자동 `git pull` → `HANDOFF_LATEST.md` 확인 → `node serve.js` 실행)
+2. **즉시 열어볼 비교 쇼룸 URL**:
+   - **3종 통합 비교 & 5초 B2B 과목 치환 쇼룸**: `http://localhost:3000/uxui-samples.html`
+   - **SAMPLE 01 — 청자·낙관주홍 미술관** (이우환 × 올라퍼 엘리아슨 × Studio Freight · Aristide): `http://localhost:3000/uxui-sample-1.html`
+   - **SAMPLE 02 — 옵시디언 정밀진단 관측소** (제임스 터렐 × 아니쉬 카푸어 × Lusion · Leica · Polestar): `http://localhost:3000/uxui-sample-2.html`
+   - **SAMPLE 03 — 김환기 쪽빛 모노그래프** (김환기 × 도널드 저드 × 데이비드 호크니 × Obys · Hermès): `http://localhost:3000/uxui-sample-3.html`
+3. **대기 중인 의사결정 및 다음 실행 계획**:
+   - 사용자가 위 3종 샘플 중 **최종 채택할 방향(1/2/3번 또는 2개 샘플의 하이브리드 조합)**을 결정하면:
+     1. 채택된 디자인 시스템·색감·인터랙션(광학 루페·9대 검진 크로노그래프·3초 맞춤 진료실·쪽빛 약장·HRV 오실로스코프·호크니 물리 덱 등)을 바른한의원 본점 메인(`story-3d.html`/`index.html`) 및 상세페이지 전체에 이식
+     2. `node bundle-wp.js` → `node p0-verify.js --mode=local` (31/31 PASS) → GitHub `origin main` 자동 푸시 → 카페24 실서버 배포(`node deploy-cafe24.js`) → 실서버 라이브 검증(`node p0-verify.js --mode=live`)까지 일괄 완결
+   - **필수 준수 규칙**: AEO·SEO·GEO·자동포스팅 **동결 파일 10종 절대 무변경** + 모든 이미지 작업은 **Antigravity 내장 `image-generator` 전용(비용 0원)**.
+
+---
+
+## 🚀 최신 완료 내역 (2026-12-17 v9.40 · `30167b6` → `3212cc1`)
+
+1. **판매용 하이엔드 의료 UX/UI 풀페이지 샘플 3종 + 5초 타 과목 B2B 쇼룸 구축 (`3212cc1`)**:
+   - **신규 파일 5종 (기존 실서버·동결 파이프라인과 100% 격리)**:
+     - `homepage/uxui-b2b-presets.js` — 5개 진료과목(`한의원·바른본점`, `피부과·리프팅`, `치과·임플란트`, `척추·관절 정형외과`, `성형외과·윤곽`) 0ms 라이브 치환 화이트라벨 데이터 엔진
+     - `homepage/uxui-samples.html` — 3종 통합 비교 + 5초 B2B 과목 치환기 + PC(100%)/모바일(390px) 라이브 프리뷰 전환 쇼룸
+     - `homepage/uxui-sample-1.html` — **청자·낙관주홍 미술관** (`#F4F5F7` 백자 알라바스터 + `#C83728` 낙관 주홍 + `#245966` 고려 청자 · 히어로 라이카 광학 루페 · 회전형 9대 정밀검진 크로노그래프 · 3초 맞춤 진료실 · 낙관 인장 찍기 도시에 · 11대 아리스티드 호버 프로젝션)
+     - `homepage/uxui-sample-2.html` — **옵시디언 정밀진단 관측소** (`#0C0E12` 화산암 옵시디언 + `#DC6A38` 체열 코퍼 + `#6FA9C9` 초음파 도플러 블루 · 히어로 3-스펙트럼 투시경 · 길게 누르는 양손 진맥/HRV 오실로스코프 · 7대 클리닉 해부학 드래그 와이프 필름스트립 · 9대 장비 베이 & 11대 레이더)
+     - `homepage/uxui-sample-3.html` — **김환기 쪽빛 모노그래프** (`#ECECE7` 석회 플라스터 + `#142347` 김환기 쪽빛 감청 + `#7A2835` 숙지황 버건디 · 잡아 던지는 호크니 7장 물리 사진 덱 · 7단 김환기 쪽빛 슬라이딩 약장 · 240점 쪽빛 점화 생성 캔버스 생애주기 스크러버 · 숙지황 버건디 11대 도록)
+   - **전수 실브라우저 검증 완료**: 4개 페이지 PC(`1440px`)·모바일(`390px`) 모두 콘솔 에러 `0건`, 깨진 이미지 `0건`, 가로 넘침 `0px`.
+2. **홈페이지 전체 원장 얼굴 AI 이미지 18장 일괄 업그레이드 & 임신테스트기 1장면 원복 · 카페24 실서버 배포 완료 (`18ee543`)**:
+   - 전체 25개 페이지 329개 이미지 전수 시각 검수 → 실사 사진 보존, AI 원장 얼굴 18장 전체(`card_1_director`, `card_2_chuna`, `card_7_prostate`, `director_hero_consult_clean`, `detail_director_story2_clean`, `detail_director_story2_both_wrists_pulse`, `detail_director_story4_clean`, `detail_director_story5_no_director`, `chuna_minimal_card7_hand_palpation_herb`, `prostate_minimal_card7_pulse_custom_herb`, `detail_chuna_cervical`, `detail_hair_pharmacopuncture`, `detail_hair_story4_pulse_routine`, `life_3a_treatment`, `life_1a1_infertility_treatment`, `life_1d_growth_clinic`, `life_4a2_ankle_acupuncture`, `life_4a_treatment`)를 10번 마스터마케팅 동일인물 레퍼런스 + **흰색 가운·와이셔츠·명품 실크 넥타이**로 비용 0원 재생성.
+   - 18장 전부 `webp/*.webp` 재압축 + `bundle-wp.js` `ASSET_VER = 'art2612p4'` 갱신.
+   - `story-3d.html`/`index.html`에서 샘플 2번 3D 라이프사이클 오프닝(`"바른한의원 대전본점 스토리를 시작합니다"`)은 유지하고, 첫 장면 `FRAMES[0]`·포스터·프리로드만 원래 임신테스트기(`life_1a0_infertility_before.jpg?v=pov11`, `"간절한 기다림"`)로 정상 원복.
+   - 카페24 실서버 배포 완료 (`26/26 HTTP 200`, 기존 AEO 포스트 95편 보존, `p0-verify --mode=live` 웹사이트·CRO `57/57 PASS`).
+3. **메인 스토리보드 60fps 제로-스터터 WebGL 파이프라인 & Awwwards 오프닝 모션 샘플 3종 (`30167b6`, `6cb0e77`, `1484707`, `39f9ea8`)**:
+   - 이미지 전환 끊김 7대 원인 완치(실측 `avgMs: 4.49ms, p95Ms: 4.3ms`, 0 errors) + `intro-samples.html` / `intro-sample-1~3.html` 제작 및 샘플 2번 실서버 통합 완료.
+
+---
+
+## 🚀 이전 (2026-11-26 v9.35 · 커스텀 스튜디오 전 챕터 18개 항목 전수 정밀 검수 & 색감·폰트·테두리·실시간 치환 버그 11건 일괄 완치)
 
 1. **홈 첫 화면 메인 문구(`#dialogue-main-quote`) & 보조 문구(`#dialogue-sub-whisper`) 색감·폰트 미반영 완치 (`detail-pages-editor.html`, `home-story-compiler.js`)**:
    - **원인**: ① 클릭 시 `#dialogue-main-quote` 대신 바깥 `#story-dialogue-stage`가 잡히던 선택자 오차 ② 글자별 `<span class="dialogue-char lit">`·`.gold-accent` 자식 태그가 부모 색상을 덮어쓰고, 60fps 모션 중 `transition: color 0.2s`가 크롬에서 멈춰 색이 흰색으로 고정되던 현상.
