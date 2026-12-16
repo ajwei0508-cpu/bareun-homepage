@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample 03 · Immersive Garden × Cartier — 3D 광학 모루유리 프리즘 창살 리빌 | 바른한의원 대전본점</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --hanji: #FAF7F1;
+      --gold: #DFC388;
+      --ink: #141715;
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Pretendard', -apple-system, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #141715; color: var(--hanji);
+      font-family: var(--font-sans); user-select: none;
+    }
+
+    #prism-gl {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      display: block; z-index: 1; cursor: pointer;
+    }
+
+    /* Post-Unfold Architectural Header */
+    .cartier-header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 25;
+      height: 68px; padding: 0 clamp(20px, 3.8vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(180deg, rgba(16, 19, 17, 0.52) 0%, transparent 100%);
+      opacity: 0; transform: translate3d(0, -10px, 0);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    body.prism-opened .cartier-header { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
+    .cartier-brand {
+      display: flex; align-items: center; gap: 11px;
+      font-family: var(--font-serif); font-size: 16px; font-weight: 500;
+      letter-spacing: 0.05em; color: #FAF7F1;
+    }
+    .cartier-brand span.gem { width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); }
+    .cartier-nav { display: flex; gap: 24px; font-size: 12.5px; color: rgba(250, 247, 241, 0.84); }
+
+    /* Architectural Brass Center Meridian + Editorial Split Typography */
+    .prism-stage-ui {
+      position: fixed; inset: 0; z-index: 12;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      pointer-events: none; padding: 32px; text-align: center;
+    }
+
+    .meridian-line {
+      position: fixed; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: linear-gradient(180deg, transparent 0%, rgba(223, 195, 136, 0.52) 28%, rgba(223, 195, 136, 0.52) 72%, transparent 100%);
+      transform-origin: center top; transform: scaleY(0);
+      animation: meridianDraw 1.05s 0.06s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    body.prism-unfolding .meridian-line {
+      animation: meridianOut 0.48s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+    @keyframes meridianOut {
+      0% { transform: scaleY(1); opacity: 1; }
+      100% { transform: scaleY(0); opacity: 0; }
+    }
+
+    @keyframes meridianDraw {
+      0% { transform: scaleY(0); opacity: 0; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    .prism-meta-top {
+      position: fixed; top: clamp(22px, 3.2vh, 36px); left: clamp(24px, 4vw, 52px); right: clamp(24px, 4vw, 52px);
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em;
+      color: rgba(250, 247, 241, 0.78);
+      transition: opacity 0.55s ease;
+    }
+    body.prism-unfolding .prism-meta-top { opacity: 0; }
+
+    /* Monumental Split Glass Typography */
+    .prism-title-block {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      transition: opacity 0.55s ease, transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    body.prism-unfolding .prism-title-block {
+      opacity: 0; transform: scale(1.06);
+    }
+
+    .prism-kicker {
+      font-family: var(--font-display); font-style: italic; font-size: clamp(14px, 1.4vw, 19px);
+      letter-spacing: 0.18em; color: #EFE1BF;
+      opacity: 0; transform: translate3d(0, 12px, 0);
+      animation: prismUp 0.85s 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .prism-split-row {
+      overflow: hidden; padding: 4px 10px;
+    }
+    .prism-heading {
+      display: block; font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(32px, 4.4vw, 62px); line-height: 1.24; letter-spacing: -0.02em;
+      color: #FAF7F1; text-shadow: 0 12px 44px rgba(10, 12, 11, 0.55);
+      opacity: 0;
+    }
+    .prism-heading.h1 {
+      transform: translate3d(-36px, 0, 0);
+      animation: prismSlideCenter 1.0s 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .prism-heading.h2 {
+      color: #EFE1BF; font-weight: 300;
+      transform: translate3d(36px, 0, 0);
+      animation: prismSlideCenter 1.0s 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .prism-sub {
+      font-size: clamp(12.5px, 1.08vw, 14.5px); letter-spacing: 0.08em;
+      color: rgba(250, 247, 241, 0.82); text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+      opacity: 0; transform: translate3d(0, 12px, 0);
+      animation: prismUp 0.85s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .prism-hint {
+      position: fixed; bottom: 88px; left: 0; right: 0; text-align: center;
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.24em;
+      color: rgba(250, 247, 241, 0.62);
+      opacity: 0; animation: prismUp 0.8s 0.68s ease forwards;
+      transition: opacity 0.4s ease;
+    }
+    body.prism-unfolding .prism-hint { opacity: 0 !important; }
+
+    @keyframes prismSlideCenter {
+      0% { opacity: 0; }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes prismUp {
+      0% { opacity: 0; transform: translate3d(0, 12px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Post-Unfold Scene 0 Prologue Overlay */
+    .prism-prologue {
+      position: fixed; left: clamp(24px, 5.5vw, 76px); bottom: 108px; z-index: 18;
+      max-width: 560px; pointer-events: none;
+      opacity: 0; transform: translate3d(0, 26px, 0);
+      transition: opacity 0.95s 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.prism-opened .prism-prologue { opacity: 1; transform: translate3d(0, 0, 0); }
+    .prism-prologue .tag {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em;
+      color: #E7D2A3; margin-bottom: 12px; display: block;
+    }
+    .prism-prologue h1 {
+      font-family: var(--font-serif); font-size: clamp(26px, 3vw, 44px);
+      font-weight: 400; line-height: 1.35; letter-spacing: -0.025em;
+      color: #FAF7F1; text-shadow: 0 8px 34px rgba(10, 12, 11, 0.55); margin-bottom: 12px;
+    }
+    .prism-prologue p {
+      font-size: 14px; line-height: 1.7; color: rgba(250, 247, 241, 0.86);
+      text-shadow: 0 4px 18px rgba(10, 12, 11, 0.65);
+    }
+
+    /* Director's Sample Switcher Dock */
+    .director-dock {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 90;
+      display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+      background: rgba(14, 18, 16, 0.88); border: 1px solid rgba(214, 186, 130, 0.28);
+      border-radius: 999px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      font-family: var(--font-sans); font-size: 11.5px; white-space: nowrap;
+      max-width: 96vw; overflow-x: auto;
+    }
+    .dock-link, .dock-btn {
+      appearance: none; border: none; text-decoration: none; cursor: pointer;
+      padding: 7px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      color: rgba(250, 247, 241, 0.72); background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .dock-link:hover, .dock-btn:hover { color: #FAF7F1; background: rgba(255, 255, 255, 0.08); }
+    .dock-link.active { background: #F4EFE6; color: #141916; }
+    .dock-sep { width: 1px; height: 16px; background: rgba(214, 186, 130, 0.22); margin: 0 2px; }
+    .dock-btn.is-gold { color: #E7D2A3; border: 1px solid rgba(214, 186, 130, 0.34); }
+    .dock-btn.is-img.selected { background: rgba(214, 186, 130, 0.22); color: #F4EFE6; }
+  </style>
+</head>
+<body>
+  <canvas id="prism-gl"></canvas>
+
+  <header class="cartier-header">
+    <div class="cartier-brand"><span class="gem"></span><span>바른한의원 대전본점</span></div>
+    <nav class="cartier-nav">
+      <span>추나·척추</span><span>소아성장</span><span>탈모·모근</span><span>식욕ZERO</span><span>황제공진단</span><span>010-5631-1275</span>
+    </nav>
+  </header>
+
+  <div class="prism-stage-ui" id="prism-ui">
+    <div class="meridian-line"></div>
+    <div class="prism-meta-top">
+      <span>SAMPLE 03 · IMMERSIVE GARDEN × CARTIER</span>
+      <span>ARCHITECTURAL FLUTED GLASS · 22 PRISMS</span>
+    </div>
+    <div class="prism-title-block">
+      <span class="prism-kicker">Architecture of Healing · Daejeon Main</span>
+      <div class="prism-split-row"><span class="prism-heading h1">바른한의원 대전본점</span></div>
+      <div class="prism-split-row"><span class="prism-heading h2">스토리를 시작합니다</span></div>
+      <p class="prism-sub">한옥 창살 너머, 내 가족에게 처방한 바른 의학의 기록</p>
+    </div>
+    <div class="prism-hint">MOVE CURSOR ACROSS GLASS PRISMS · CLICK OR SCROLL TO UNFOLD</div>
+  </div>
+
+  <section class="prism-prologue">
+    <span class="tag">PROLOGUE · INTEGRATED KOREAN MEDICINE</span>
+    <h1>빛이 스미는 진료실,<br>바른 진단의 시작</h1>
+    <p>질환 하나에 머무르지 않고 아이의 성장, 척추의 균형, 모근과 기력까지 — 온 가족의 생애주기를 1:1 정밀 진맥으로 함께합니다.</p>
+  </section>
+
+  <div class="director-dock" role="toolbar" aria-label="모션 샘플 전환">
+    <a class="dock-link" href="intro-sample-1.html">01 수묵 유체 (Lusion)</a>
+    <a class="dock-link" href="intro-sample-2.html">02 3D 라이프사이클 (Aristide)</a>
+    <a class="dock-link active" href="intro-sample-3.html">03 광학 프리즘 창살 (Cartier)</a>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn is-img selected" data-img="director_editorial_sanctuary.jpg">진료실</button>
+    <button type="button" class="dock-btn is-img" data-img="bareun_editorial_herbs.jpg">약재정물</button>
+    <button type="button" class="dock-btn is-img" data-img="card_1_director.jpg">대표원장</button>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn is-gold" id="btn-replay">↻ 다시 재생 (R)</button>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('prism-gl');
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+      if (!gl) return;
+
+      const VS = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const FS = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform sampler2D uTex;
+        uniform vec2 uRes;
+        uniform vec2 uTexSize;
+        uniform vec2 uMouse;
+        uniform float uTime;
+        uniform float uOpen; // 0.0 = 22 fluted architectural glass prisms, 1.0 = optically flattened razor-sharp room
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+        }
+
+        vec2 coverUv(vec2 uv) {
+          float sa = uRes.x / max(uRes.y, 1.0);
+          float ta = uTexSize.x / max(uTexSize.y, 1.0);
+          vec2 s = vec2(1.0);
+          if (sa > ta) s.y = ta / sa; else s.x = sa / ta;
+          s /= 1.045;
+          return (uv - 0.5) * s + 0.5;
+        }
+
+        void main() {
+          const float NUM_FLUTES = 22.0;
+          float fluteCoord = vUv.x * NUM_FLUTES;
+          float fluteIdx = floor(fluteCoord);
+          float localX = fract(fluteCoord) * 2.0 - 1.0; // -1..+1 across each cylindrical prism
+
+          // Harmonic Center-Out Unfolding Wave (center prisms open first, rippling gracefully outward!)
+          float distCenter = abs((fluteIdx + 0.5) / NUM_FLUTES - 0.5) * 2.0;
+          float prismOpen = smoothstep(distCenter * 0.52, distCenter * 0.52 + 0.48, uOpen);
+          float glassStrength = 1.0 - prismOpen;
+          float waveSpark = sin(prismOpen * 3.14159265);
+
+          // Real Cylindrical Glass Normal + Snell-Style Lens Bending
+          float cylNormX = sin(localX * 1.5707963);
+          float cylCurve = cos(localX * 1.5707963);
+          float mouseBias = (uMouse.x - 0.5) * 0.45;
+          float lightSweep = sin(uTime * 0.65 + fluteIdx * 0.28 - uMouse.x * 4.5);
+
+          // Base image UV with gentle breath & optical scale settle
+          vec2 baseUv = coverUv(vec2(vUv.x, 1.0 - vUv.y));
+          float scale = mix(1.11, 1.0, prismOpen) * (1.0 + sin(uTime * 0.48) * 0.005);
+          vec2 parallax = (uMouse - 0.5) * vec2(0.015, -0.011);
+          vec2 uv = (baseUv - 0.5) / scale + 0.5 - parallax;
+
+          // Refract horizontally inside each cylindrical flute + subtle vertical stretch
+          float refractX = (cylNormX * 0.042 + mouseBias * 0.012) * glassStrength;
+          float refractY = (cylCurve - 0.5) * 0.008 * glassStrength;
+          vec2 rUv = uv + vec2(refractX, refractY);
+
+          // Whisper-refined Cartier optical dispersion (champagne glass clarity, zero rainbow noise)
+          float ca = (cylNormX * 0.0022 * glassStrength) + (waveSpark * 0.0032);
+
+          // Soft frosted optical diffusion while glass is closed (5-tap vertical architectural blur)
+          float frost = 0.0065 * glassStrength;
+          vec3 col = vec3(0.0);
+          for (int i = -2; i <= 2; i++) {
+            float fi = float(i);
+            vec2 off = vec2(0.0, fi * frost);
+            col.r += texture2D(uTex, clamp(rUv + off + vec2(ca, 0.0), 0.002, 0.998)).r;
+            col.g += texture2D(uTex, clamp(rUv + off, 0.002, 0.998)).g;
+            col.b += texture2D(uTex, clamp(rUv + off - vec2(ca, 0.0), 0.002, 0.998)).b;
+          }
+          col /= 5.0;
+
+          // Darken slightly behind frosted fluted glass so monumental typography glows effortlessly
+          col *= mix(0.64, 1.0, prismOpen);
+
+          // Architectural Glass Rib Edges + Moving Champagne-Gold Specular Caustics (Reacts to Cursor!)
+          float fluteEdge = exp(-pow((1.0 - abs(localX)) / 0.09, 2.0));
+          float specPos = clamp(sin(uTime * 0.55 + distCenter * 2.2) * 0.35 + (uMouse.x - 0.5) * 1.1, -0.85, 0.85);
+          float specular = exp(-pow((localX - specPos) / 0.22, 2.0)) * (0.55 + 0.45 * lightSweep);
+
+          vec3 warmGlassTint = vec3(0.92, 0.86, 0.72);
+          vec3 goldCaustic = vec3(0.95, 0.84, 0.58);
+
+          // Glass prism ridges & sheen while closed
+          col += warmGlassTint * specular * 0.19 * glassStrength;
+          col -= vec3(0.08, 0.09, 0.08) * fluteEdge * 0.65 * glassStrength;
+          col += goldCaustic * fluteEdge * 0.14 * glassStrength;
+
+          // Twin Golden Caustic Light Ribbons sweeping across the viewport as prisms unfold!
+          col += goldCaustic * (0.28 * waveSpark + 0.36 * waveSpark * fluteEdge);
+
+          // Post-open subtle Cartier optical cursor lens sheen + warm bottom-left readability scrim
+          float aspect = uRes.x / max(uRes.y, 1.0);
+          float mDist = length((vUv - uMouse) * vec2(aspect, 1.0));
+          col += goldCaustic * exp(-mDist * 3.2) * 0.055 * prismOpen;
+
+          float scrim = smoothstep(0.55, 0.0, vUv.y) * smoothstep(0.75, 0.05, vUv.x) * 0.46 * prismOpen;
+          col *= vec3(1.03, 1.01, 0.98) * (1.0 - scrim);
+
+          float grain = (hash(vUv * uRes + fract(uTime * 11.0)) - 0.5) * 0.012;
+          gl_FragColor = vec4(clamp(col + grain, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return sh;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'aPos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uTex = gl.getUniformLocation(prog, 'uTex');
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+      const uTexSize = gl.getUniformLocation(prog, 'uTexSize');
+      const uMouse = gl.getUniformLocation(prog, 'uMouse');
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uOpen = gl.getUniformLocation(prog, 'uOpen');
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([30, 32, 28, 255]));
+
+      let texW = 16, texH = 9;
+      function loadHero(src) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          texW = img.naturalWidth || 16;
+          texH = img.naturalHeight || 9;
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        };
+        img.src = src;
+      }
+      loadHero('director_editorial_sanctuary.jpg');
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      let mouse = { x: 0.5, y: 0.5 }, sm = { x: 0.5, y: 0.5 };
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX / Math.max(1, window.innerWidth);
+        mouse.y = 1.0 - (e.clientY / Math.max(1, window.innerHeight));
+      }, { passive: true });
+
+      const HOLD_MS = 2000;
+      const UNFOLD_MS = 1480;
+      let startTime = performance.now();
+      let unfoldStart = null;
+      let opened = false;
+
+      function triggerUnfold() {
+        if (unfoldStart !== null) return;
+        unfoldStart = performance.now();
+        document.body.classList.add('prism-unfolding');
+      }
+
+      function replay() {
+        startTime = performance.now();
+        unfoldStart = null;
+        opened = false;
+        document.body.classList.remove('prism-unfolding', 'prism-opened');
+        const ui = document.getElementById('prism-ui');
+        const clone = ui.cloneNode(true);
+        ui.parentNode.replaceChild(clone, ui);
+      }
+
+      canvas.addEventListener('click', triggerUnfold);
+      window.addEventListener('wheel', triggerUnfold, { passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'r' || e.key === 'R') replay();
+        if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') triggerUnfold();
+        if (e.key === '1') location.href = 'intro-sample-1.html';
+        if (e.key === '2') location.href = 'intro-sample-2.html';
+      });
+      document.getElementById('btn-replay').addEventListener('click', (e) => { e.stopPropagation(); replay(); });
+      document.querySelectorAll('.dock-btn.is-img').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.dock-btn.is-img').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          loadHero(btn.dataset.img);
+        });
+      });
+
+      let last = performance.now();
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const dt = Math.max(0.001, Math.min(0.05, (now - last) * 0.001));
+        last = now;
+
+        const a = 1 - Math.exp(-6.0 * dt);
+        sm.x += (mouse.x - sm.x) * a;
+        sm.y += (mouse.y - sm.y) * a;
+
+        if (unfoldStart === null && (now - startTime) >= HOLD_MS) {
+          triggerUnfold();
+        }
+
+        let openProg = 0.0;
+        if (unfoldStart !== null) {
+          const p = Math.min(1, (now - unfoldStart) / UNFOLD_MS);
+          openProg = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          if (p >= 0.72 && !opened) {
+            opened = true;
+            document.body.classList.add('prism-opened');
+          }
+        }
+
+        gl.uniform1i(uTex, 0);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform2f(uTexSize, texW, texH);
+        gl.uniform2f(uMouse, sm.x, sm.y);
+        gl.uniform1f(uTime, now * 0.001);
+        gl.uniform1f(uOpen, openProg);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample 02 · Aristide Benoist × Obys Agency — 3D 라이프사이클 필름 스택 & 카메라 플런지 | 바른한의원 대전본점</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --stone: #EAE4D8;
+      --ink: #191815;
+      --forest: #1D3529;
+      --gold: #C9A96E;
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Pretendard', -apple-system, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--stone); color: var(--ink);
+      font-family: var(--font-sans); user-select: none;
+    }
+
+    /* Counter-Directional Architectural Typographic Kinetic Bands (Obys Signature) */
+    .kinetic-bg-bands {
+      position: fixed; inset: 0; z-index: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 6vh 0; overflow: hidden; pointer-events: none;
+      transition: opacity 0.7s ease;
+    }
+    body.stage-expanded .kinetic-bg-bands { opacity: 0; }
+    .band-row {
+      display: flex; white-space: nowrap; will-change: transform;
+      font-family: var(--font-display); font-size: clamp(72px, 11.5vw, 168px);
+      font-weight: 400; line-height: 0.92; letter-spacing: 0.04em;
+      color: rgba(25, 24, 21, 0.055);
+    }
+    .band-row.r1 { animation: marqueeLeft 22s linear infinite; }
+    .band-row.r2 { animation: marqueeRight 26s linear infinite; font-style: italic; color: rgba(29, 53, 41, 0.065); }
+    .band-row.r3 { animation: marqueeLeft 20s linear infinite; }
+    @keyframes marqueeLeft { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+    @keyframes marqueeRight { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(0, 0, 0); } }
+
+    /* Top Architectural Index Bar */
+    .top-meta-strip {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+      height: 66px; padding: 0 clamp(20px, 3.8vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em;
+      color: rgba(25, 24, 21, 0.62);
+      transition: color 0.7s ease, background 0.7s ease;
+    }
+    body.stage-expanded .top-meta-strip {
+      color: rgba(250, 247, 241, 0.9);
+      background: linear-gradient(180deg, rgba(16, 19, 17, 0.56) 0%, transparent 100%);
+    }
+    .chapter-ticker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 10.5px; color: var(--forest);
+      font-weight: 700; transition: color 0.6s ease;
+    }
+    body.stage-expanded .chapter-ticker { color: #E7D2A3; }
+
+    /* 3D Spatial Contact-Sheet Deck Stage (Aristide Benoist Signature) */
+    .spatial-deck-stage {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+      perspective: 1600px; cursor: pointer;
+    }
+
+    .deck-world {
+      position: relative; width: 100vw; height: 100vh;
+      transform-style: preserve-3d;
+      display: flex; align-items: center; justify-content: center;
+      will-change: transform;
+    }
+
+    .folio-plate {
+      position: absolute;
+      width: min(56vw, 760px); aspect-ratio: 16 / 9;
+      overflow: hidden; background: #191815;
+      box-shadow: 0 30px 90px rgba(25, 24, 21, 0.22);
+      opacity: 0;
+      transform: translate3d(0, 90px, -240px) scale(0.76) rotateZ(0deg);
+      will-change: transform, opacity, width, height;
+      transition:
+        transform 0.68s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .folio-plate img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform: scale(1.16);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .folio-plate.entered { opacity: 1; }
+    .folio-plate.entered img { transform: scale(1.02); }
+
+    .folio-plate-label {
+      position: absolute; left: 16px; bottom: 14px; z-index: 4;
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.2em;
+      color: rgba(250, 247, 241, 0.92); background: rgba(18, 20, 18, 0.64);
+      padding: 5px 10px;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Wing-Explode Exit for Underlying 6 Life-Cycle Plates */
+    .folio-plate.wing-out {
+      transition:
+        transform 1.05s cubic-bezier(0.76, 0, 0.24, 1),
+        opacity 0.72s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0;
+    }
+
+    /* Hero Final Sanctuary Plate — Elastic Full-Bleed Camera Plunge! */
+    .folio-plate.is-hero {
+      z-index: 25;
+      box-shadow: 0 38px 110px rgba(20, 18, 15, 0.34);
+    }
+    .folio-plate.is-hero.plunge-full {
+      transition:
+        transform 1.12s cubic-bezier(0.76, 0, 0.24, 1),
+        width 1.12s cubic-bezier(0.76, 0, 0.24, 1),
+        height 1.12s cubic-bezier(0.76, 0, 0.24, 1),
+        box-shadow 1.0s ease;
+      width: 100vw; height: 100vh; aspect-ratio: auto;
+      transform: translate3d(0, 0, 0) scale(1) rotateZ(0deg) rotateX(0deg) rotateY(0deg) !important;
+      box-shadow: none;
+    }
+    .folio-plate.is-hero.plunge-full img {
+      transform: scale(1.0);
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .folio-plate.is-hero.plunge-full .folio-plate-label { opacity: 0; }
+    .hero-scrim {
+      position: absolute; inset: 0; pointer-events: none; opacity: 1;
+      background: radial-gradient(ellipse 70% 60% at 50% 48%, rgba(16, 19, 17, 0.42) 0%, rgba(16, 19, 17, 0.14) 100%);
+      transition: opacity 0.9s 0.25s ease, background 0.9s ease;
+    }
+    .folio-plate.is-hero.plunge-full .hero-scrim {
+      opacity: 1;
+      background:
+        linear-gradient(90deg, rgba(16, 19, 17, 0.56) 0%, rgba(16, 19, 17, 0.16) 46%, rgba(16, 19, 17, 0.04) 100%),
+        linear-gradient(180deg, rgba(16, 19, 17, 0.28) 0%, transparent 22%, transparent 66%, rgba(16, 19, 17, 0.62) 100%);
+    }
+
+    /* Center Monumental Typography Lockup Over Hero Plate */
+    .center-lockup {
+      position: fixed; inset: 0; z-index: 40;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; pointer-events: none; padding: 24px;
+      opacity: 0; transform: translate3d(0, 20px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.lockup-visible .center-lockup { opacity: 1; transform: translate3d(0, 0, 0); }
+    body.stage-expanded .center-lockup {
+      opacity: 0; transform: translate3d(0, -34px, 0) scale(1.04);
+      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+    .lockup-line-wrap { overflow: hidden; }
+    .lockup-line {
+      display: block; font-family: var(--font-serif); font-weight: 500;
+      font-size: clamp(30px, 4.4vw, 62px); line-height: 1.24; letter-spacing: -0.03em;
+      color: #FAF7F1; text-shadow: 0 10px 40px rgba(10, 12, 11, 0.62);
+      transform: translate3d(0, 110%, 0);
+      transition: transform 0.82s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body.lockup-visible .lockup-line.l1 { transform: translate3d(0, 0, 0); transition-delay: 0.04s; }
+    body.lockup-visible .lockup-line.l2 { transform: translate3d(0, 0, 0); transition-delay: 0.14s; color: #EFE1BF; font-weight: 300; }
+
+    .lockup-sub {
+      margin-top: 14px; font-size: 13.5px; letter-spacing: 0.08em;
+      color: rgba(250, 247, 241, 0.86); text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Post-Plunge Prologue Content + 6-Pillar Mini Strip */
+    .prologue-after {
+      position: fixed; left: clamp(24px, 5.5vw, 76px); bottom: 104px; z-index: 35;
+      max-width: 600px; pointer-events: none;
+      opacity: 0; transform: translate3d(0, 28px, 0);
+      transition: opacity 0.9s 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.stage-expanded .prologue-after { opacity: 1; transform: translate3d(0, 0, 0); }
+    .prologue-after .eyebrow {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em;
+      color: #E7D2A3; margin-bottom: 12px; display: block;
+    }
+    .prologue-after h1 {
+      font-family: var(--font-serif); font-size: clamp(26px, 3vw, 44px);
+      font-weight: 400; line-height: 1.35; letter-spacing: -0.025em;
+      color: #FAF7F1; margin-bottom: 14px;
+    }
+    .pillar-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pillar-pills span {
+      font-size: 11.5px; padding: 5px 11px; letter-spacing: 0.02em;
+      border: 1px solid rgba(244, 239, 230, 0.34); color: rgba(250, 247, 241, 0.9);
+      background: rgba(16, 19, 17, 0.46);
+    }
+
+    /* Director's Sample Switcher Dock */
+    .director-dock {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 90;
+      display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+      background: rgba(14, 18, 16, 0.88); border: 1px solid rgba(214, 186, 130, 0.28);
+      border-radius: 999px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      font-family: var(--font-sans); font-size: 11.5px; white-space: nowrap;
+      max-width: 96vw; overflow-x: auto;
+    }
+    .dock-link, .dock-btn {
+      appearance: none; border: none; text-decoration: none; cursor: pointer;
+      padding: 7px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      color: rgba(250, 247, 241, 0.72); background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .dock-link:hover, .dock-btn:hover { color: #FAF7F1; background: rgba(255, 255, 255, 0.08); }
+    .dock-link.active { background: #F4EFE6; color: #141916; }
+    .dock-sep { width: 1px; height: 16px; background: rgba(214, 186, 130, 0.22); margin: 0 2px; }
+    .dock-btn.is-gold { color: #E7D2A3; border: 1px solid rgba(214, 186, 130, 0.34); }
+    .dock-btn.is-img.selected { background: rgba(214, 186, 130, 0.22); color: #F4EFE6; }
+  </style>
+</head>
+<body>
+  <div class="kinetic-bg-bands" aria-hidden="true">
+    <div class="band-row r1">GROWTH · CHUNA · HAIR · VITALITY · BAREUN · GROWTH · CHUNA · HAIR · VITALITY · BAREUN ·&nbsp;</div>
+    <div class="band-row r2">Integrated Korean Medicine · Family Lifecycle · Integrated Korean Medicine · Family Lifecycle ·&nbsp;</div>
+    <div class="band-row r3">SPINE · BALANCE · LONGEVITY · SANCTUARY · DAEJEON · SPINE · BALANCE · LONGEVITY · SANCTUARY ·&nbsp;</div>
+  </div>
+
+  <header class="top-meta-strip">
+    <span>SAMPLE 02 · ARISTIDE BENOIST × OBYS</span>
+    <span class="chapter-ticker" id="chapter-ticker">01 / 06 · PEDIATRIC GROWTH</span>
+    <span>BAREUN DAEJEON</span>
+  </header>
+
+  <main class="spatial-deck-stage" id="deck-stage">
+    <div class="deck-world" id="deck-world"></div>
+  </main>
+
+  <div class="center-lockup">
+    <div class="lockup-line-wrap"><span class="lockup-line l1">바른한의원 대전본점</span></div>
+    <div class="lockup-line-wrap"><span class="lockup-line l2">스토리를 시작합니다</span></div>
+    <p class="lockup-sub">아이의 키성장부터 척추 추나 · 황제공진단까지 · 온 가족 주치의</p>
+  </div>
+
+  <section class="prologue-after">
+    <span class="eyebrow">FAMILY LIFECYCLE · INTEGRATED CLINIC</span>
+    <h1>어느 한 질환이 아닌,<br>한 가족의 평생을 돌보는 한의원</h1>
+    <div class="pillar-pills">
+      <span>01 소아 키성장</span><span>02 식욕ZERO 체형</span><span>03 4대 모근재생</span>
+      <span>04 척추·관절 추나</span><span>05 황제공진단</span><span>06 백세 활력</span>
+    </div>
+  </section>
+
+  <div class="director-dock" role="toolbar" aria-label="모션 샘플 전환">
+    <a class="dock-link" href="intro-sample-1.html">01 수묵 유체 (Lusion)</a>
+    <a class="dock-link active" href="intro-sample-2.html">02 3D 라이프사이클 (Aristide)</a>
+    <a class="dock-link" href="intro-sample-3.html">03 광학 프리즘 창살 (Cartier)</a>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn is-img selected" data-img="director_editorial_sanctuary.jpg">진료실</button>
+    <button type="button" class="dock-btn is-img" data-img="bareun_editorial_herbs.jpg">약재정물</button>
+    <button type="button" class="dock-btn is-img" data-img="card_1_director.jpg">대표원장</button>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn is-gold" id="btn-replay">↻ 다시 재생 (R)</button>
+  </div>
+
+  <script>
+    (function () {
+      const world = document.getElementById('deck-world');
+      const ticker = document.getElementById('chapter-ticker');
+      let heroSrc = 'director_editorial_sanctuary.jpg';
+
+      // 6 Non-Infertility Life-Cycle Plates -> Final Hero Sanctuary Plate
+      const PLATES = [
+        { src: 'life_1d_growth_peers.jpg', label: '01 · 소아 키성장 · GROWTH', rot: -6.5, tx: -34, ty: 12, wing: [-78, -22, 240, -34] },
+        { src: 'life_2b_slim_therapy.jpg', label: '02 · 체형 대사 · BALANCE', rot: 5.2, tx: 32, ty: -10, wing: [78, -18, 220, 32] },
+        { src: 'life_3b_hair_restored.jpg', label: '03 · 모근재생 · HAIR', rot: -3.8, tx: -22, ty: 8, wing: [-82, 16, 260, -28] },
+        { src: 'life_4b_chuna_recovery.jpg', label: '04 · 척추 추나 · SPINE', rot: 3.1, tx: 20, ty: -6, wing: [82, 20, 260, 28] },
+        { src: 'life_5b_gongjindan_vitality.jpg', label: '05 · 황제공진단 · VITALITY', rot: -2.0, tx: -10, ty: 5, wing: [-64, -36, 300, -22] },
+        { src: 'life_5c_graceful_elder.jpg', label: '06 · 백세 활력 · LONGEVITY', rot: 1.4, tx: 10, ty: -4, wing: [64, 34, 300, 22] }
+      ];
+
+      let timers = [];
+      let expanded = false;
+      let plateEls = [];
+      let heroEl = null;
+
+      function clearTimers() {
+        timers.forEach((id) => clearTimeout(id));
+        timers = [];
+      }
+
+      function buildAndPlay() {
+        clearTimers();
+        expanded = false;
+        document.body.classList.remove('lockup-visible', 'stage-expanded');
+        world.innerHTML = '';
+        plateEls = [];
+
+        PLATES.forEach((p, idx) => {
+          const el = document.createElement('div');
+          el.className = 'folio-plate';
+          el.style.zIndex = String(5 + idx);
+          el.innerHTML = `<img src="${p.src}" alt="${p.label}"><span class="folio-plate-label">${p.label}</span>`;
+          world.appendChild(el);
+          plateEls.push({ el, data: p });
+        });
+
+        heroEl = document.createElement('div');
+        heroEl.className = 'folio-plate is-hero';
+        heroEl.innerHTML = `<img src="${heroSrc}" alt="바른한의원 대전본점"><div class="hero-scrim"></div><span class="folio-plate-label">00 · BAREUN DAEJEON SANCTUARY</span>`;
+        world.appendChild(heroEl);
+
+        // Accelerated Obys/Aristide Contact-Sheet Cadence (0.10s -> 1.45s)
+        const delays = [90, 310, 520, 730, 940, 1140];
+        plateEls.forEach(({ el, data }, i) => {
+          timers.push(setTimeout(() => {
+            ticker.textContent = data.label;
+            el.classList.add('entered');
+            el.style.transform = `translate3d(${data.tx}px, ${data.ty}px, ${i * 18}px) scale(${0.86 + i * 0.022}) rotateZ(${data.rot}deg)`;
+          }, delays[i]));
+        });
+
+        // Final Hero Sanctuary Plate locks dead-center + Monumental Lockup rises
+        timers.push(setTimeout(() => {
+          ticker.textContent = 'PROLOGUE · 바른한의원 대전본점';
+          heroEl.classList.add('entered');
+          heroEl.style.transform = 'translate3d(0, 0, 140px) scale(1.04) rotateZ(0deg)';
+          document.body.classList.add('lockup-visible');
+        }, 1420));
+
+        // Automatic Aristide 3D Wing-Explode & Elastic Camera Plunge
+        timers.push(setTimeout(() => {
+          triggerPlunge();
+        }, 2850));
+      }
+
+      function triggerPlunge() {
+        if (expanded) return;
+        expanded = true;
+        clearTimers();
+        document.body.classList.add('stage-expanded');
+        ticker.textContent = '00 / 08 · PROLOGUE OPEN';
+
+        // Fan all 6 life-cycle plates outward into 3D perspective wings
+        plateEls.forEach(({ el, data }) => {
+          const [wx, wy, wz, ry] = data.wing;
+          el.classList.add('wing-out');
+          el.style.transform = `translate3d(${wx}vw, ${wy}vh, ${wz}px) rotateY(${ry}deg) rotateZ(${data.rot * 2.2}deg) scale(1.12)`;
+        });
+
+        // Plunge Hero Sanctuary Plate to 100vw x 100vh full-bleed cinema!
+        if (heroEl) {
+          heroEl.classList.add('entered', 'plunge-full');
+        }
+      }
+
+      // Live Aristide Mouse-Velocity 3D Tilt & Parallax Physics
+      let m = { x: 0.5, y: 0.5 }, sm = { x: 0.5, y: 0.5 };
+      window.addEventListener('mousemove', (e) => {
+        m.x = e.clientX / Math.max(1, window.innerWidth);
+        m.y = e.clientY / Math.max(1, window.innerHeight);
+      }, { passive: true });
+
+      let last = performance.now();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.max(0.001, Math.min(0.05, (now - last) * 0.001));
+        last = now;
+        const a = 1 - Math.exp(-5.8 * dt);
+        sm.x += (m.x - sm.x) * a;
+        sm.y += (m.y - sm.y) * a;
+        if (!expanded) {
+          const rx = (0.5 - sm.y) * 9.5;
+          const ry = (sm.x - 0.5) * 11.5;
+          world.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        } else {
+          world.style.transform = 'none';
+          if (heroEl) {
+            const img = heroEl.querySelector('img');
+            if (img) {
+              const px = (0.5 - sm.x) * 18;
+              const py = (0.5 - sm.y) * 12;
+              img.style.transform = `scale(1.035) translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+            }
+          }
+        }
+      }
+      requestAnimationFrame(loop);
+
+      document.getElementById('deck-stage').addEventListener('click', triggerPlunge);
+      window.addEventListener('wheel', triggerPlunge, { passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'r' || e.key === 'R') buildAndPlay();
+        if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') triggerPlunge();
+        if (e.key === '1') location.href = 'intro-sample-1.html';
+        if (e.key === '3') location.href = 'intro-sample-3.html';
+      });
+      document.getElementById('btn-replay').addEventListener('click', (e) => { e.stopPropagation(); buildAndPlay(); });
+      document.querySelectorAll('.dock-btn.is-img').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.dock-btn.is-img').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          heroSrc = btn.dataset.img;
+          if (heroEl) {
+            const img = heroEl.querySelector('img');
+            if (img) img.src = heroSrc;
+          }
+        });
+      });
+
+      buildAndPlay();
+    })();
+  </script>
+</body>
+</html>

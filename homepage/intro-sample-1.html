@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample 01 · Lusion × Active Theory — 수묵 유체 광학 리빌 | 바른한의원 대전본점</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Serif+KR:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --ink: #0E1210;
+      --hanji: #F4EFE6;
+      --gold: #D6BA82;
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Pretendard', -apple-system, sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    html, body {
+      width: 100%; height: 100%; overflow: hidden;
+      background: #0D110F; color: var(--hanji);
+      font-family: var(--font-sans);
+      user-select: none;
+    }
+
+    #gl-stage {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      display: block; z-index: 1; cursor: pointer;
+    }
+
+    /* Post-reveal Editorial Header (glides in cleanly once liquid portal opens) */
+    .story-chrome-top {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+      height: 68px; padding: 0 clamp(20px, 3.6vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(180deg, rgba(14, 18, 16, 0.56) 0%, rgba(14, 18, 16, 0) 100%);
+      opacity: 0; transform: translate3d(0, -12px, 0);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    body.story-opened .story-chrome-top { opacity: 1; transform: translate3d(0, 0, 0); pointer-events: auto; }
+    .brand-mark {
+      display: flex; align-items: center; gap: 11px;
+      font-family: var(--font-serif); font-size: 16px; font-weight: 500;
+      letter-spacing: 0.04em; color: #FAF7F1;
+    }
+    .brand-mark i {
+      width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg); display: block;
+    }
+    .nav-whisper {
+      display: flex; gap: 24px; font-family: var(--font-sans); font-size: 12.5px;
+      color: rgba(250, 247, 241, 0.84); letter-spacing: 0.04em;
+    }
+
+    /* Monumental Opening Typography Overlay (Synced with WebGL Ink Portal) */
+    .intro-typo-layer {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 32px; text-align: center; pointer-events: none;
+      perspective: 1100px;
+    }
+
+    .coord-top {
+      position: fixed; top: clamp(22px, 3.2vh, 36px); left: clamp(24px, 4vw, 52px); right: clamp(24px, 4vw, 52px);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em;
+      color: rgba(214, 186, 130, 0.72);
+      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.portal-breaking .coord-top { opacity: 0; transform: translate3d(0, -14px, 0); }
+
+    .hero-title-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s cubic-bezier(0.76, 0, 0.24, 1), filter 0.75s ease;
+    }
+    body.portal-breaking .hero-title-wrap {
+      opacity: 0;
+      transform: translate3d(0, 0, 120px) scale(1.12);
+      filter: blur(10px);
+    }
+
+    .title-kicker {
+      font-family: var(--font-display); font-style: italic; font-size: clamp(14px, 1.35vw, 19px);
+      letter-spacing: 0.14em; color: rgba(214, 186, 130, 0.88);
+      opacity: 0; transform: translate3d(0, 16px, 0);
+      animation: lusionRise 0.95s 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .title-line-mask {
+      overflow: hidden; padding: 0.08em 0.12em; margin: -0.06em 0;
+    }
+    .title-line {
+      display: block;
+      font-family: var(--font-serif); font-weight: 400;
+      font-size: clamp(30px, 4.35vw, 62px); line-height: 1.26; letter-spacing: -0.025em;
+      color: #FAF7F1;
+      transform-origin: center bottom;
+      opacity: 0; transform: translate3d(0, 110%, -40px) rotateX(-38deg);
+      animation: lusionPitchRise 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .title-line.line-1 { animation-delay: 0.22s; }
+    .title-line.line-2 { animation-delay: 0.36s; color: #E7D2A3; font-weight: 300; }
+
+    .title-sub {
+      margin-top: 14px;
+      font-family: var(--font-sans); font-size: clamp(12.5px, 1.08vw, 14.5px);
+      font-weight: 400; letter-spacing: 0.08em; color: rgba(244, 239, 230, 0.68);
+      opacity: 0; transform: translate3d(0, 14px, 0);
+      animation: lusionRise 0.9s 0.54s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .fluid-hint {
+      position: fixed; bottom: 88px; left: 0; right: 0; text-align: center;
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.26em;
+      color: rgba(244, 239, 230, 0.52);
+      opacity: 0; animation: lusionRise 0.8s 0.72s ease forwards;
+      transition: opacity 0.45s ease;
+    }
+    body.portal-breaking .fluid-hint { opacity: 0 !important; }
+
+    /* Post-Opening Scene 0 Prologue Overlay */
+    .prologue-caption {
+      position: fixed; left: clamp(24px, 5.5vw, 76px); bottom: 108px; z-index: 15;
+      max-width: 560px; pointer-events: none;
+      opacity: 0; transform: translate3d(0, 26px, 0);
+      transition: opacity 1.05s 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 1.05s 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body.story-opened .prologue-caption { opacity: 1; transform: translate3d(0, 0, 0); }
+    .prologue-tag {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.24em;
+      color: #E7D2A3; margin-bottom: 12px; display: block;
+    }
+    .prologue-h1 {
+      font-family: var(--font-serif); font-size: clamp(26px, 3vw, 44px);
+      font-weight: 400; line-height: 1.35; letter-spacing: -0.025em;
+      color: #FAF7F1; text-shadow: 0 8px 34px rgba(10, 12, 11, 0.55);
+      margin-bottom: 12px;
+    }
+    .prologue-desc {
+      font-size: 14px; line-height: 1.7; color: rgba(250, 247, 241, 0.84);
+      text-shadow: 0 4px 18px rgba(10, 12, 11, 0.65);
+    }
+
+    @keyframes lusionPitchRise {
+      0% { opacity: 0; transform: translate3d(0, 110%, -40px) rotateX(-38deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+    }
+    @keyframes lusionRise {
+      0% { opacity: 0; transform: translate3d(0, 16px, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Director's Sample Switcher Dock (Only for Prototype Review) */
+    .director-dock {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); z-index: 90;
+      display: flex; align-items: center; gap: 6px; padding: 6px 8px;
+      background: rgba(14, 18, 16, 0.88); border: 1px solid rgba(214, 186, 130, 0.28);
+      border-radius: 999px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+      font-family: var(--font-sans); font-size: 11.5px; white-space: nowrap;
+      max-width: 96vw; overflow-x: auto;
+    }
+    .dock-link, .dock-btn {
+      appearance: none; border: none; text-decoration: none; cursor: pointer;
+      padding: 7px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      color: rgba(250, 247, 241, 0.72); background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .dock-link:hover, .dock-btn:hover { color: #FAF7F1; background: rgba(255, 255, 255, 0.08); }
+    .dock-link.active { background: #F4EFE6; color: #141916; }
+    .dock-sep { width: 1px; height: 16px; background: rgba(214, 186, 130, 0.22); margin: 0 2px; }
+    .dock-btn.is-gold { color: #E7D2A3; border: 1px solid rgba(214, 186, 130, 0.34); }
+    .dock-btn.is-img.selected { background: rgba(214, 186, 130, 0.22); color: #F4EFE6; }
+  </style>
+</head>
+<body>
+  <canvas id="gl-stage"></canvas>
+
+  <header class="story-chrome-top">
+    <div class="brand-mark"><i></i><span>바른한의원 대전본점</span></div>
+    <nav class="nav-whisper">
+      <span>추나·척추</span><span>소아성장</span><span>탈모·모근</span><span>식욕ZERO</span><span>황제공진단</span><span>010-5631-1275</span>
+    </nav>
+  </header>
+
+  <div class="intro-typo-layer" id="intro-typo">
+    <div class="coord-top">
+      <span>SAMPLE 01 · LUSION × ACTIVE THEORY</span>
+      <span>36.3547° N · 127.4492° E · DAEJEON</span>
+    </div>
+    <div class="hero-title-wrap" id="hero-title-wrap">
+      <span class="title-kicker">Prologue · Korean Medicine Sanctuary</span>
+      <div class="title-line-mask"><span class="title-line line-1">바른한의원 대전본점</span></div>
+      <div class="title-line-mask"><span class="title-line line-2">스토리를 시작합니다</span></div>
+      <p class="title-sub">아이의 성장부터 백세 활력까지 · 내 가족에게 처방한 치료의 기록</p>
+    </div>
+    <div class="fluid-hint">MOVE CURSOR TO BEND INK · CLICK OR SCROLL TO ENTER</div>
+  </div>
+
+  <section class="prologue-caption">
+    <span class="prologue-tag">PROLOGUE · BAREUN DAEJEON MAIN</span>
+    <h1 class="prologue-h1">온 가족의 생애를 지키는<br>단 하나의 바른 진료</h1>
+    <p class="prologue-desc">초음파·체열·자율신경 9대 과학 정밀검진과 식약처 GMP 원내 직탕으로, 안정위 대표원장이 처음부터 끝까지 1:1로 함께합니다.</p>
+  </section>
+
+  <div class="director-dock" role="toolbar" aria-label="모션 샘플 전환">
+    <a class="dock-link active" href="intro-sample-1.html">01 수묵 유체 (Lusion)</a>
+    <a class="dock-link" href="intro-sample-2.html">02 3D 라이프사이클 (Aristide)</a>
+    <a class="dock-link" href="intro-sample-3.html">03 광학 프리즘 창살 (Cartier)</a>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn is-img selected" data-img="director_editorial_sanctuary.jpg">진료실</button>
+    <button type="button" class="dock-btn is-img" data-img="bareun_editorial_herbs.jpg">약재정물</button>
+    <button type="button" class="dock-btn is-img" data-img="card_1_director.jpg">대표원장</button>
+    <span class="dock-sep"></span>
+    <button type="button" class="dock-btn is-gold" id="btn-replay">↻ 다시 재생 (R)</button>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('gl-stage');
+      const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance' });
+      if (!gl) return;
+
+      const VS = `
+        attribute vec2 aPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = aPos * 0.5 + 0.5;
+          gl_Position = vec4(aPos, 0.0, 1.0);
+        }
+      `;
+
+      const FS = `
+        precision highp float;
+        varying vec2 vUv;
+        uniform sampler2D uTex;
+        uniform vec2 uRes;
+        uniform vec2 uTexSize;
+        uniform vec2 uMouse;
+        uniform vec2 uMouseVel;
+        uniform float uTime;
+        uniform float uReveal; // 0.0 = living sumi-ink & gold-leaf fluid, 1.0 = full sunlit sanctuary
+
+        // Fast organic value noise + domain-warped FBM (Lusion-style silky ink physics)
+        float hash(vec2 p) {
+          p = fract(p * vec2(123.34, 456.21));
+          p += dot(p, p + 45.32);
+          return fract(p.x * p.y);
+        }
+        float noise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          f = f * f * (3.0 - 2.0 * f);
+          float a = hash(i);
+          float b = hash(i + vec2(1.0, 0.0));
+          float c = hash(i + vec2(0.0, 1.0));
+          float d = hash(i + vec2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+        float fbm(vec2 p) {
+          float v = 0.0;
+          float amp = 0.5;
+          mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+          for (int i = 0; i < 5; i++) {
+            v += amp * noise(p);
+            p = rot * p * 2.02 + vec2(1.7, 9.2);
+            amp *= 0.5;
+          }
+          return v;
+        }
+
+        vec2 coverUv(vec2 uv) {
+          float sa = uRes.x / max(uRes.y, 1.0);
+          float ta = uTexSize.x / max(uTexSize.y, 1.0);
+          vec2 s = vec2(1.0);
+          if (sa > ta) s.y = ta / sa; else s.x = sa / ta;
+          s /= 1.04;
+          return (uv - 0.5) * s + 0.5;
+        }
+
+        void main() {
+          float aspect = uRes.x / max(uRes.y, 1.0);
+          vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
+          vec2 m = (uMouse - 0.5) * vec2(aspect, 1.0);
+          float mDist = length(p - m);
+          float cursorWave = exp(-mDist * 3.8);
+
+          // Domain-warped organic ink coordinates reacting physically to mouse gravity
+          vec2 q = p * 2.1 - (p - m) * cursorWave * 0.24 - uMouseVel * cursorWave * 0.65;
+          float n1 = fbm(q + vec2(uTime * 0.12, -uTime * 0.09));
+          float n2 = fbm(q * 1.45 + vec2(n1 * 1.85, uTime * 0.14));
+          float inkPattern = fbm(q * 1.15 + vec2(n2 * 2.2 - uTime * 0.08, n1 * 1.6));
+
+          // 1. Living Sumi-Ink & Kintsugi Gold-Leaf Silk Surface
+          vec3 deepSumi = vec3(0.055, 0.075, 0.065);
+          vec3 forestInk = vec3(0.115, 0.185, 0.148);
+          vec3 warmMist = vec3(0.24, 0.23, 0.19);
+          vec3 inkCol = mix(deepSumi, forestInk, smoothstep(0.24, 0.72, inkPattern));
+          inkCol = mix(inkCol, warmMist, smoothstep(0.58, 0.92, n2) * 0.35);
+
+          // Delicate brushed antique-gold mineral veins flowing inside the ink
+          float vein = exp(-pow(abs(inkPattern - 0.54) / 0.012, 2.0));
+          float veinSoft = exp(-pow(abs(inkPattern - 0.54) / 0.055, 2.0));
+          vec3 goldLeaf = vec3(0.86, 0.74, 0.49);
+          inkCol += goldLeaf * (vein * 0.34 + veinSoft * 0.09 + cursorWave * 0.11);
+
+          // 2. Organic Watercolor / Liquid-Glass Portal Breakthrough Mask
+          float radial = length(p * vec2(0.84, 1.05));
+          float organicEdge = (inkPattern - 0.5) * 0.34 + (n2 - 0.5) * 0.16;
+          float portalRadius = mix(-0.28, 1.38, uReveal);
+          float portalMask = 1.0 - smoothstep(portalRadius - 0.11, portalRadius + 0.09, radial + organicEdge);
+
+          // Edge liquid-gold meniscus & dark ink diffusion halo along the melting portal boundary
+          float rimBand = exp(-pow((radial + organicEdge - portalRadius) / 0.036, 2.0)) * sin(uReveal * 3.14159265);
+          float inkHalo = exp(-pow((radial + organicEdge - (portalRadius + 0.05)) / 0.075, 2.0)) * sin(uReveal * 3.14159265);
+
+          // 3. Optical Refracted Sanctuary Photograph (Zoom-Settle + Chromatic Liquid Dispersion!)
+          vec2 imgUv = coverUv(vec2(vUv.x, 1.0 - vUv.y));
+          float introZoom = mix(1.22, 1.0, smoothstep(0.0, 1.0, uReveal));
+          float breath = 1.0 + sin(uTime * 0.55) * 0.006;
+          vec2 parallax = (uMouse - 0.5) * vec2(0.016, -0.012);
+          imgUv = (imgUv - 0.5) / (introZoom * breath) + 0.5 - parallax;
+
+          // Liquid glass refraction + subtle RGB chromatic split right at the breaking wavefront & cursor!
+          float refractAmp = (rimBand * 0.055) + (cursorWave * 0.007 * (1.0 - 0.45 * uReveal));
+          vec2 disp = vec2(n1 - 0.5, n2 - 0.5) * refractAmp;
+          float ca = rimBand * 0.012 + length(uMouseVel) * cursorWave * 0.018;
+          vec2 dir = normalize(p + vec2(0.0001));
+
+          vec3 photo;
+          photo.r = texture2D(uTex, clamp(imgUv + disp + dir * ca, 0.002, 0.998)).r;
+          photo.g = texture2D(uTex, clamp(imgUv + disp, 0.002, 0.998)).g;
+          photo.b = texture2D(uTex, clamp(imgUv + disp - dir * ca, 0.002, 0.998)).b;
+
+          // Editorial warm grading + bottom-left scrim for crisp prologue legibility
+          float scrim = smoothstep(0.55, 0.0, vUv.y) * smoothstep(0.75, 0.05, vUv.x) * 0.44 * uReveal;
+          photo *= vec3(1.03, 1.01, 0.98) * (1.0 - scrim);
+
+          vec3 col = mix(inkCol, photo, portalMask);
+          col *= (1.0 - inkHalo * 0.35);
+          col += goldLeaf * rimBand * 0.72;
+
+          // Fine 35mm analog grain
+          float grain = (hash(vUv * uRes + fract(uTime * 13.0)) - 0.5) * 0.014;
+          gl_FragColor = vec4(clamp(col + grain, 0.0, 1.0), 1.0);
+        }
+      `;
+
+      function compile(type, src) {
+        const sh = gl.createShader(type);
+        gl.shaderSource(sh, src);
+        gl.compileShader(sh);
+        return sh;
+      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
+      gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, 'aPos');
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+      const uTex = gl.getUniformLocation(prog, 'uTex');
+      const uRes = gl.getUniformLocation(prog, 'uRes');
+      const uTexSize = gl.getUniformLocation(prog, 'uTexSize');
+      const uMouse = gl.getUniformLocation(prog, 'uMouse');
+      const uMouseVel = gl.getUniformLocation(prog, 'uMouseVel');
+      const uTime = gl.getUniformLocation(prog, 'uTime');
+      const uReveal = gl.getUniformLocation(prog, 'uReveal');
+
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([24, 30, 26, 255]));
+
+      let texW = 16, texH = 9;
+      function loadHero(src) {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => {
+          texW = img.naturalWidth || 16;
+          texH = img.naturalHeight || 9;
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        };
+        img.src = src;
+      }
+      loadHero('director_editorial_sanctuary.jpg');
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      let mouse = { x: 0.5, y: 0.5 }, smoothM = { x: 0.5, y: 0.5 }, prevM = { x: 0.5, y: 0.5 };
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX / Math.max(1, window.innerWidth);
+        mouse.y = 1.0 - (e.clientY / Math.max(1, window.innerHeight));
+      }, { passive: true });
+
+      const HOLD_MS = 2050;
+      const BREAK_MS = 1450;
+      let startTime = performance.now();
+      let breakStart = null;
+      let opened = false;
+
+      function triggerBreak() {
+        if (breakStart !== null) return;
+        breakStart = performance.now();
+        document.body.classList.add('portal-breaking');
+      }
+
+      function replay() {
+        startTime = performance.now();
+        breakStart = null;
+        opened = false;
+        document.body.classList.remove('portal-breaking', 'story-opened');
+        const typo = document.getElementById('intro-typo');
+        const clone = typo.cloneNode(true);
+        typo.parentNode.replaceChild(clone, typo);
+      }
+
+      canvas.addEventListener('click', triggerBreak);
+      window.addEventListener('wheel', triggerBreak, { passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'r' || e.key === 'R') replay();
+        if (e.key === ' ' || e.key === 'Enter' || e.key === 'Escape') triggerBreak();
+        if (e.key === '2') location.href = 'intro-sample-2.html';
+        if (e.key === '3') location.href = 'intro-sample-3.html';
+      });
+      document.getElementById('btn-replay').addEventListener('click', (e) => { e.stopPropagation(); replay(); });
+      document.querySelectorAll('.dock-btn.is-img').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.dock-btn.is-img').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          loadHero(btn.dataset.img);
+        });
+      });
+
+      let last = performance.now();
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const dt = Math.max(0.001, Math.min(0.05, (now - last) * 0.001));
+        last = now;
+
+        const a = 1 - Math.exp(-6.5 * dt);
+        smoothM.x += (mouse.x - smoothM.x) * a;
+        smoothM.y += (mouse.y - smoothM.y) * a;
+        const vx = Math.max(-1, Math.min(1, (smoothM.x - prevM.x) * 24));
+        const vy = Math.max(-1, Math.min(1, (smoothM.y - prevM.y) * 24));
+        prevM.x = smoothM.x; prevM.y = smoothM.y;
+
+        if (breakStart === null && (now - startTime) >= HOLD_MS) {
+          triggerBreak();
+        }
+
+        let reveal = 0.0;
+        if (breakStart !== null) {
+          const p = Math.min(1, (now - breakStart) / BREAK_MS);
+          // Custom luxury quintic-out curve
+          reveal = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          if (p >= 0.72 && !opened) {
+            opened = true;
+            document.body.classList.add('story-opened');
+          }
+        }
+
+        gl.uniform1i(uTex, 0);
+        gl.uniform2f(uRes, canvas.width, canvas.height);
+        gl.uniform2f(uTexSize, texW, texH);
+        gl.uniform2f(uMouse, smoothM.x, smoothM.y);
+        gl.uniform2f(uMouseVel, vx, vy);
+        gl.uniform1f(uTime, now * 0.001);
+        gl.uniform1f(uReveal, reveal);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
