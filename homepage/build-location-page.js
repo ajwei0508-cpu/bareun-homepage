@@ -93,8 +93,8 @@ function syncClinicTemplateConfigJs(info) {
         desc: '식약처 인증 규격 한약재만을 엄선하며 원내 10단계 정수·저온 무균 탕전 시스템에서 직접 달입니다.'
       },
       {
-        badge: 'CERTIFIED 03 · 간·신장 안전성 입증',
-        value: '99.4%',
+        badge: 'CERTIFIED 03 · 간 기능 사전·사후 점검',
+        value: 'AST/ALT',
         title: '복용 전·후 간 기능(AST/ALT) 안전 유지',
         desc: '혈액 생화학 지표 추적 관찰을 통해 어린아이부터 어르신까지 장기 복용 안전성을 데이터로 증명합니다.'
       },

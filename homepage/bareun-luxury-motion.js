@@ -416,7 +416,7 @@
       num: '04',
       code: 'MOIRÉ TOPOGRAPHY',
       title: '모아레 등고선 체형측정',
-      metric: '±0.5° 대칭 계측',
+      metric: '등고선 비대칭 계측',
       desc: '등·어깨·골반의 미세한 높낮이와 척추 측만·회전 편차를 빛의 등고선 지도로 시각화합니다.',
       badge: '척추·골반·턱관절',
       svg:
@@ -1147,13 +1147,13 @@
           '<div class="blm-hud-card' + hlClass('diti') + '" data-blm-exam="diti">' +
             '<div class="blm-hud-card-top">' +
               '<span class="blm-hud-code">01 · DITI THERMAL</span>' +
-              '<span class="blm-hud-badge">방사선 0 · 비접촉</span>' +
+              '<span class="blm-hud-badge">방사선 0 · 열분포 예시</span>' +
             '</div>' +
-            '<div class="blm-diti-stage" data-blm-diti-stage role="button" tabindex="0" aria-label="적외선 체열진단 전후 시뮬레이션 전환">' +
+            '<div class="blm-diti-stage" data-blm-diti-stage role="button" tabindex="0" aria-label="적외선 체열진단 열분포 이해 예시 전환">' +
               '<div class="blm-diti-readout">' +
-                '<span class="blm-diti-state" data-blm-diti-state>상열하한 · 순환 정체</span>' +
-                '<span class="blm-diti-temp" data-blm-diti-temp>상부 36.8°C · 말초 31.4°C</span>' +
-                '<button type="button" class="blm-diti-toggle" data-blm-diti-btn>수승화강 균형 보기 ↻</button>' +
+                '<span class="blm-diti-state" data-blm-diti-state>상열하한 · 순환 정체 (이해 예시)</span>' +
+                '<span class="blm-diti-temp" data-blm-diti-temp>예시 편차: 상부 36.8°C · 말초 31.4°C</span>' +
+                '<button type="button" class="blm-diti-toggle" data-blm-diti-btn>수승화강 균형 예시 ↻</button>' +
               '</div>' +
               '<svg class="blm-diti-silhouette" viewBox="0 0 48 88" fill="none" aria-hidden="true">' +
                 '<circle cx="24" cy="13" r="8" stroke="rgba(255,255,255,0.85)" stroke-width="1.6" fill="rgba(255,255,255,0.12)"/>' +
@@ -1164,11 +1164,11 @@
             '<p class="blm-hud-desc">보이지 않는 염증·신경통·수족냉증·두피열의 미세 온도 편차를 실시간 열화상으로 시각화합니다.</p>' +
           '</div>' +
 
-          /* Card 02: Live HRV Waveform */
+          /* Card 02: Illustrative HRV Waveform */
           '<div class="blm-hud-card' + hlClass('hrv') + '" data-blm-exam="hrv">' +
             '<div class="blm-hud-card-top">' +
               '<span class="blm-hud-code">02 · AUTONOMIC HRV</span>' +
-              '<span class="blm-hud-badge">LIVE PULSE</span>' +
+              '<span class="blm-hud-badge">맥파 원리 모형</span>' +
             '</div>' +
             '<div class="blm-hrv-stage">' +
               '<svg class="blm-hrv-svg" viewBox="0 0 240 56" fill="none" aria-hidden="true">' +
@@ -1211,7 +1211,7 @@
           '<div class="blm-trust-cell"><span class="blm-trust-val" data-blm-count="15" data-blm-suffix="년+">15년+</span><span class="blm-trust-lbl">안정위 대표원장 임상</span></div>' +
           '<div class="blm-trust-cell"><span class="blm-trust-val" data-blm-count="9" data-blm-suffix="대">9대</span><span class="blm-trust-lbl">원내 과학 정밀검진</span></div>' +
           '<div class="blm-trust-cell"><span class="blm-trust-val" data-blm-count="320" data-blm-suffix="종">320종</span><span class="blm-trust-lbl">식약처 GMP 원내 직탕</span></div>' +
-          '<div class="blm-trust-cell"><span class="blm-trust-val" data-blm-count="119" data-blm-suffix="편">119편</span><span class="blm-trust-lbl">대표원장 검수 건강글</span></div>' +
+          '<div class="blm-trust-cell"><span class="blm-trust-val" data-blm-count="' + liveVerifiedPostCount + '" data-blm-suffix="편" data-blm-live-posts="1">' + liveVerifiedPostCount + '편</span><span class="blm-trust-lbl">대표원장 검수 건강글</span></div>' +
         '</div>' +
       '</div>'
     );
@@ -1228,9 +1228,9 @@
         var st = stage.querySelector('[data-blm-diti-state]');
         var tp = stage.querySelector('[data-blm-diti-temp]');
         var bt = stage.querySelector('[data-blm-diti-btn]');
-        if (st) st.textContent = balanced ? '수승화강 · 순환 균형 목표' : '상열하한 · 순환 정체';
-        if (tp) tp.textContent = balanced ? '상부 36.3°C · 말초 35.1°C' : '상부 36.8°C · 말초 31.4°C';
-        if (bt) bt.textContent = balanced ? '정체 상태 다시 보기 ↻' : '수승화강 균형 보기 ↻';
+        if (st) st.textContent = balanced ? '수승화강 · 순환 균형 (이해 예시)' : '상열하한 · 순환 정체 (이해 예시)';
+        if (tp) tp.textContent = balanced ? '예시 균형: 상부 36.3°C · 말초 35.1°C' : '예시 편차: 상부 36.8°C · 말초 31.4°C';
+        if (bt) bt.textContent = balanced ? '정체 상태 예시 보기 ↻' : '수승화강 균형 예시 ↻';
       }
       stage.addEventListener('click', toggleDiti);
       stage.addEventListener('keydown', function (e) {
@@ -1553,13 +1553,13 @@
       var widget = document.createElement('button');
       widget.type = 'button';
       widget.id = 'bareun-director-hud-widget';
-      widget.setAttribute('aria-label', '9대 과학 정밀검진 인터랙티브 생체 HUD 체험 열기');
+      widget.setAttribute('aria-label', '9대 과학 정밀검진 원리 안내 모형 열기');
       widget.innerHTML =
         '<div class="blm-dir-top">' +
-          '<span class="blm-dir-kicker">● LIVE BIO-DIAGNOSTIC HUD</span>' +
-          '<span class="blm-dir-open">9대 검진 체험 ↗</span>' +
+          '<span class="blm-dir-kicker">● 9-EXAM DIAGNOSTIC GUIDE</span>' +
+          '<span class="blm-dir-open">9대 검진 원리 보기 ↗</span>' +
         '</div>' +
-        '<div class="blm-dir-title">적외선 체열 · 자율신경 HRV · 무방사선 초음파 인터랙티브 보기</div>' +
+        '<div class="blm-dir-title">적외선 체열 · 자율신경 HRV · 무방사선 초음파 원리 도해 보기</div>' +
         '<svg class="blm-dir-wave" viewBox="0 0 260 28" fill="none" aria-hidden="true">' +
           '<path d="M0 16 H48 L56 4 L64 25 L72 12 L80 16 H148 L156 3 L164 26 L172 11 L180 16 H260" stroke="rgba(110,231,183,0.24)" stroke-width="1.4"/>' +
           '<path class="blm-hrv-wave" d="M0 16 H48 L56 4 L64 25 L72 12 L80 16 H148 L156 3 L164 26 L172 11 L180 16 H260" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
@@ -1582,10 +1582,10 @@
     if (faqCard && faqCard.parentNode && !document.getElementById('bareun-bio-hud-bento')) {
       var section = document.createElement('section');
       section.id = 'bareun-bio-hud-bento';
-      section.setAttribute('aria-label', '바른한의원 9대 정밀검진 인터랙티브 생체 HUD');
+      section.setAttribute('aria-label', '바른한의원 9대 정밀검진 원리 도해 안내');
       section.innerHTML =
-        '<span class="blm-inline-kicker">✦ 9-EXAM INTERACTIVE BIO-HUD · 대전 본점 과학 정밀검진</span>' +
-        '<h2 class="blm-inline-h2">안정위 대표원장 9대 정밀검진 라이브 체험</h2>' +
+        '<span class="blm-inline-kicker">✦ 9-EXAM DIAGNOSTIC GUIDE · 대전 본점 과학 정밀검진 원리</span>' +
+        '<h2 class="blm-inline-h2">안정위 대표원장 9대 정밀검진 원리 안내</h2>' +
         buildBioHudBentoHtml([]);
       faqCard.parentNode.insertBefore(section, faqCard);
       bindBioHudInteractions(section);
@@ -1649,6 +1649,28 @@
     }, { passive: true });
   }
 
+  var liveVerifiedPostCount = 127;
+
+  function syncLiveVerifiedPostCount() {
+    try {
+      var host = String((window.location && window.location.hostname) || '').toLowerCase();
+      var apiUrl = host.indexOf('bareunhaniwon.com') !== -1
+        ? '/wp-json/wp/v2/posts?per_page=1&_fields=id'
+        : 'https://www.bareunhaniwon.com/wp-json/wp/v2/posts?per_page=1&_fields=id';
+      if (typeof window.fetch !== 'function') return;
+      window.fetch(apiUrl, { method: 'GET', credentials: 'omit' }).then(function (res) {
+        if (!res || !res.ok || !res.headers) return;
+        var raw = Number(res.headers.get('X-WP-Total') || res.headers.get('x-wp-total') || 0);
+        if (!raw || !isFinite(raw) || raw < 72) return;
+        liveVerifiedPostCount = Math.round(raw);
+        document.querySelectorAll('[data-blm-live-posts]').forEach(function (el) {
+          el.setAttribute('data-blm-count', String(liveVerifiedPostCount));
+          el.textContent = String(liveVerifiedPostCount) + '편';
+        });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   // =========================================================================
   // BOOTSTRAP
   // =========================================================================
@@ -1661,6 +1683,7 @@
     mountDirectorBioHud(mode);
     setupBelowFoldReveal(mode);
     setupDesktopGentleWheel(mode);
+    syncLiveVerifiedPostCount();
 
     // Subtle desktop magnetic touch on primary detail launch CTA
     var launchCta = document.getElementById('project-details-launch-cta');
