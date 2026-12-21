@@ -193,7 +193,10 @@
       align-items: center;
     }
     @media (max-width: 1080px) {
-      .hero-grid { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid > *, .compare-vs-grid > *, .simulator-wrap > *, .pricing-grid > * { min-width: 0; max-width: 100%; }
+      .eyebrow-pill { max-width: 100%; white-space: normal; flex-wrap: wrap; }
+      html, body { overflow-x: clip; }
     }
     .hero-headline {
       font-size: clamp(30px, 3.8vw, 48px);
