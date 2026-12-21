@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>바른한의원 대전본점 · 하이엔드 의료 UX/UI 플래그십 샘플 3종 &amp; B2B 쇼룸</title>
+  <meta name="robots" content="noindex, nofollow">
+  <title>(주)바른컨설팅 · 한의원 홈페이지 기본 스킨 3종 쇼룸 (SKIN 01~03)</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230E1014'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23DC6A38'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +16,7 @@
       --surface: #15181F;
       --surface-hi: #1C202A;
       --ink: #F2F0EB;
-      --muted: #8E96A4;
+      --muted: #98A0AE;
       --line: rgba(242, 240, 235, 0.12);
       --accent: #DC6A38;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -35,7 +36,7 @@
     /* TOP B2B SHOWROOM COMMAND BAR */
     .hub-bar {
       position: sticky; top: 0; z-index: 500;
-      background: rgba(14, 16, 20, 0.92); backdrop-filter: blur(16px);
+      background: rgba(14, 16, 20, 0.94); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
       padding: 14px clamp(18px, 3vw, 44px);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
@@ -48,13 +49,13 @@
     .swap-label { font-size: 10px; letter-spacing: 0.14em; color: var(--muted); margin-right: 6px; }
     .swap-btn {
       padding: 7px 12px; font-size: 12px; border: 1px solid var(--line);
-      color: var(--muted); transition: all 0.25s var(--ease);
+      color: var(--muted); transition: all 0.25s var(--ease); display: inline-flex; align-items: center;
     }
     .swap-btn:hover { color: var(--ink); border-color: rgba(242,240,235,0.35); }
     .swap-btn.active { background: var(--ink); color: #0E1014; border-color: var(--ink); font-weight: 700; }
 
     /* INTRO HEADER */
-    .hero-band { padding: 48px 0 36px; border-bottom: 1px solid var(--line); }
+    .hero-band { padding: 44px 0 32px; border-bottom: 1px solid var(--line); }
     .hero-top { display: grid; grid-template-columns: 7fr 5fr; gap: 32px; align-items: end; }
     .hero-h1 {
       font-family: 'Noto Serif KR', serif; font-weight: 400;
@@ -62,7 +63,7 @@
     }
     .hero-lead { font-size: 14px; color: var(--muted); line-height: 1.76; }
 
-    /* 3 ARCHETYPE CARDS */
+    /* 3 SKIN CARDS */
     .cards-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
       padding: 32px 0;
@@ -77,8 +78,8 @@
 
     .swatches { display: flex; gap: 6px; margin-bottom: 14px; }
     .sw { width: 22px; height: 22px; border: 1px solid rgba(255,255,255,0.22); }
-    .card-no { font-size: 10.5px; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 6px; }
-    .card-ref { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 19px; color: #C5CBD6; margin-bottom: 6px; }
+    .card-no { font-size: 10.5px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 6px; }
+    .card-ref { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 17px; color: #C5CBD6; margin-bottom: 6px; }
     .card-name { font-family: 'Noto Serif KR', serif; font-size: 21px; font-weight: 600; margin-bottom: 10px; }
     .card-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
     .card-feats {
@@ -130,6 +131,18 @@
     table.cmp th { color: var(--accent); font-size: 11px; letter-spacing: 0.14em; font-weight: 600; }
     table.cmp td:first-child { color: var(--muted); font-weight: 600; width: 180px; }
 
+    .archive-note {
+      margin-top: 28px;
+      padding: 20px 22px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
     @media (max-width: 1024px) {
       .hero-top, .cards-grid { grid-template-columns: 1fr; }
     }
@@ -138,16 +151,19 @@
 <body>
   <header class="hub-bar">
     <div class="hub-title">
-      <strong>바른한의원 · 하이엔드 UX/UI 플래그십 쇼룸</strong>
-      <span class="mono">B2B SELLABLE TEMPLATE LAB</span>
+      <strong>(주)바른컨설팅 · 기본 스킨 3종 쇼룸</strong>
+      <span class="mono">B2B 3-SKIN SHOWROOM</span>
     </div>
-    <div class="b2b-swapper" role="group" aria-label="B2B 진료과목 실시간 치환">
-      <span class="swap-label mono">5초 B2B 과목 치환:</span>
-      <button type="button" class="swap-btn active" data-spec="hanbang">한의원 · 바른본점</button>
-      <button type="button" class="swap-btn" data-spec="derma">피부과 · 리프팅</button>
-      <button type="button" class="swap-btn" data-spec="dental">치과 · 임플란트</button>
-      <button type="button" class="swap-btn" data-spec="ortho">척추·관절 정형외과</button>
-      <button type="button" class="swap-btn" data-spec="plastic">성형외과 · 윤곽</button>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
+      <div class="b2b-swapper" role="group" aria-label="B2B 진료과목 실시간 치환">
+        <span class="swap-label mono">5초 B2B 과목 치환:</span>
+        <button type="button" class="swap-btn active" data-spec="hanbang">한의원 · 바른본점</button>
+        <button type="button" class="swap-btn" data-spec="derma">피부과 · 리프팅</button>
+        <button type="button" class="swap-btn" data-spec="dental">치과 · 임플란트</button>
+        <button type="button" class="swap-btn" data-spec="ortho">척추·관절 정형외과</button>
+        <button type="button" class="swap-btn" data-spec="plastic">성형외과 · 윤곽</button>
+      </div>
+      <a href="b2b-landing.html" class="swap-btn" style="border-color:var(--accent);color:var(--ink);font-weight:700;">B2B 제작 안내·가격표 →</a>
     </div>
   </header>
 
@@ -155,66 +171,65 @@
     <section class="hero-band">
       <div class="hero-top">
         <div>
-          <div class="mono" style="font-size:11px;letter-spacing:0.18em;color:var(--accent);">WORLD VISUAL ARTISTS × AWWWARDS SOTY MOTION ARCHITECTURE</div>
-          <h1 class="hero-h1">무난한 베이지·알약 UI를 완전히 폐기한<br>판매용 하이엔드 의료 UX/UI 샘플 3종</h1>
+          <div class="mono" style="font-size:11px;letter-spacing:0.18em;color:var(--accent);">(주)바른컨설팅 · 기본 99만 / 고급 149만 정찰제 공통 제공</div>
+          <h1 class="hero-h1">검색 노출·신뢰·내원 전환을 갖춘<br>한의원 표준 기본 스킨 3종</h1>
         </div>
         <p class="hero-lead">
-          <strong>“장난감은 시선을 구걸하고, 정밀 기기는 호기심에 응답한다.”</strong><br>
-          환자에게는 손끝으로 탐험하는 <strong>재미와 의학적 신뢰</strong>를, 원장님(B2B 구매자)에게는 <strong>화려하지만 결코 가볍지 않은 박물관급 세련됨</strong>을 증명하는 3가지 완전히 상반된 디자인 시스템입니다. 상단 <strong>5초 B2B 과목 치환</strong>을 눌러 타 진료과목 변환도 즉시 시험해 보세요.
+          복잡한 옵션 대신 <strong>기본(에센셜 99만)·고급(시그니처 149만, VAT 포함)</strong> 어느 단계에서든 아래 3종 스킨 중 1종을 바로 선택하실 수 있습니다. <strong>한의원 환자 신뢰도와 SEO·GEO·AEO 크롤링</strong>에 맞춘 <strong>밝은 고대비 SSR 스킨</strong>이 기본 추천값입니다.
         </p>
       </div>
     </section>
 
     <section class="cards-grid">
-      <article class="sample-card active" data-sample="uxui-sample-1.html" data-label="SAMPLE 01 · Celadon & Vermilion Gallery">
+      <article class="sample-card active" data-sample="uxui-sample-hybrid.html" data-label="SKIN 01 · 백자 × 쪽빛 하이브리드 (추천 기본값)">
         <div>
           <div class="swatches">
-            <span class="sw" style="background:#F4F5F7" title="Glacial Alabaster"></span>
-            <span class="sw" style="background:#11141A" title="Sumi Iron-Black"></span>
-            <span class="sw" style="background:#C83728" title="Joseon Vermilion Seal"></span>
-            <span class="sw" style="background:#245966" title="Goryeo Mineral Teal"></span>
+            <span class="sw" style="background:#ECECE7" title="Raw Limestone Plaster"></span>
+            <span class="sw" style="background:#F7F7F3" title="Warm Ivory Paper"></span>
+            <span class="sw" style="background:#142347" title="Kim Whanki Cosmic Indigo"></span>
+            <span class="sw" style="background:#B83022" title="Joseon Vermilion Seal"></span>
           </div>
-          <div class="card-no mono">SAMPLE 01 · HIGH-KEY MUSEUM</div>
-          <div class="card-ref">이우환 × 올라퍼 엘리아슨 × Studio Freight · Aristide</div>
-          <h2 class="card-name">청자 · 낙관주홍 미술관</h2>
-          <p class="card-desc">흔한 노란 베이지 대신 차가운 백자 알라바스터 여백 위에 조선 낙관 주홍과 고려 비색 청자를 절제해 배치한 리움 미술관급 하이키 갤러리입니다.</p>
+          <div class="card-no mono">SKIN 01 · ⭐ 추천 기본값 · LIGHT EDITORIAL SSR</div>
+          <div class="card-ref">Sample 01 (청자·백자) × Sample 03 (김환기 쪽빛)</div>
+          <h2 class="card-name">백자 × 쪽빛 하이브리드</h2>
+          <p class="card-desc">높은 가독성의 밝은 백자 여백 위에 김환기 쪽빛 실사 아카이브와 낙관 주홍을 결합한 SEO·GEO·내원 전환 최우선 플래그십 스킨입니다.</p>
           <div class="card-feats">
-            <span>01 · 히어로 라이카 광학 루페(시진·체열·초음파 투시)</span>
-            <span>02 · 회전 가능한 9대 정밀검진 스위스 크로노그래프</span>
-            <span>03 · 내 증상 맞춤 진료실 + 원장 낙관 인장 찍기 체험</span>
+            <span>01 · JS 없이 100% 읽히는 정적 SSR 구조 + 11대 직결 링크</span>
+            <span>02 · 네이버 플레이스 실사 8종 · 실제 9종 검진 장비 완비</span>
+            <span>03 · 상단 5초 상호·원장 치환 + 전화·카톡·네이버 3채널 고정</span>
           </div>
         </div>
         <div class="card-actions">
-          <button type="button" class="btn-sm primary" data-load="uxui-sample-1.html">아래에서 라이브 체험</button>
-          <a class="btn-sm" data-full="uxui-sample-1.html" href="uxui-sample-1.html" target="_blank">전체화면 ↗</a>
+          <button type="button" class="btn-sm primary" data-load="uxui-sample-hybrid.html">아래에서 라이브 체험</button>
+          <a class="btn-sm" data-full="uxui-sample-hybrid.html" href="uxui-sample-hybrid.html" target="_blank">전체화면 ↗</a>
         </div>
       </article>
 
-      <article class="sample-card" data-sample="uxui-sample-2.html" data-label="SAMPLE 02 · Obsidian Diagnostic Observatory">
+      <article class="sample-card" data-sample="story-3d.html" data-label="SKIN 02 · 바른한의원 실운영 3D 플래그십">
         <div>
           <div class="swatches">
-            <span class="sw" style="background:#0C0E12" title="Volcanic Obsidian"></span>
-            <span class="sw" style="background:#F1EFEA" title="Museum Bone White"></span>
-            <span class="sw" style="background:#DC6A38" title="DITI Thermal Copper"></span>
-            <span class="sw" style="background:#6FA9C9" title="Doppler Ice-Blue"></span>
+            <span class="sw" style="background:#F4F1EA" title="Hanji Warm Cream"></span>
+            <span class="sw" style="background:#0B2418" title="Deep Pine Green"></span>
+            <span class="sw" style="background:#C5A059" title="Champagne Brass"></span>
+            <span class="sw" style="background:#2D5A43" title="Clinic Forest"></span>
           </div>
-          <div class="card-no mono">SAMPLE 02 · OPTICAL DARKROOM</div>
-          <div class="card-ref">제임스 터렐 × 아니쉬 카푸어 × Lusion · Leica · Polestar</div>
-          <h2 class="card-name">옵시디언 정밀진단 관측소</h2>
-          <p class="card-desc">유치한 네온·골드를 배제하고 실제 적외선 체열 코퍼와 초음파 도플러 블루만 추출한 스위스 광학 암실입니다. 과학 진단력을 압도적 권위로 시각화합니다.</p>
+          <div class="card-no mono">SKIN 02 · LIVE CLINIC REFERENCE</div>
+          <div class="card-ref">바른한의원 대전본점 실서버 가동 원본 구조</div>
+          <h2 class="card-name">실운영 3D 플래그십</h2>
+          <p class="card-desc">실제 바른한의원 대전본점에서 운영 중인 스토리보드·3D 인체모형·체크포인트·비급여 수가표 통합 원본 아키텍처입니다.</p>
           <div class="card-feats">
-            <span>01 · 히어로 3-스펙트럼(시진·체열·초음파) 커서 투시경</span>
-            <span>02 · 길게 눌러 체험하는 양손 진맥·HRV 오실로스코프</span>
-            <span>03 · 7대 클리닉 필름스트립 + 해부학 원리 드래그 와이프</span>
+            <span>01 · 실제 환자 유입·구글/챗GPT 노출 검증 구조</span>
+            <span>02 · 고급(월 9.9만) 구독 시 3D 인체모형 포털 연동</span>
+            <span>03 · 질환 카드·체크포인트·Q&amp;A 전환 퍼널 완비</span>
           </div>
         </div>
         <div class="card-actions">
-          <button type="button" class="btn-sm primary" data-load="uxui-sample-2.html">아래에서 라이브 체험</button>
-          <a class="btn-sm" data-full="uxui-sample-2.html" href="uxui-sample-2.html" target="_blank">전체화면 ↗</a>
+          <button type="button" class="btn-sm primary" data-load="story-3d.html">아래에서 라이브 체험</button>
+          <a class="btn-sm" data-full="story-3d.html" href="story-3d.html" target="_blank">전체화면 ↗</a>
         </div>
       </article>
 
-      <article class="sample-card" data-sample="uxui-sample-3.html" data-label="SAMPLE 03 · Whanki Monumental Monograph">
+      <article class="sample-card" data-sample="uxui-sample-3.html" data-label="SKIN 03 · 김환기 쪽빛 모노그래프">
         <div>
           <div class="swatches">
             <span class="sw" style="background:#ECECE7" title="Raw Limestone Plaster"></span>
@@ -222,14 +237,14 @@
             <span class="sw" style="background:#1B3B8A" title="Royal Mineral Cobalt"></span>
             <span class="sw" style="background:#7A2835" title="Roasted Jujube Oxblood"></span>
           </div>
-          <div class="card-no mono">SAMPLE 03 · ARCHITECTURAL MONOGRAPH</div>
-          <div class="card-ref">김환기 × 도널드 저드 × 데이비드 호크니 × Obys · Hermès</div>
+          <div class="card-no mono">SKIN 03 · ARCHITECTURAL MONOGRAPH</div>
+          <div class="card-ref">김환기 × 도널드 저드 × 데이비드 호크니</div>
           <h2 class="card-name">김환기 쪽빛 모노그래프</h2>
-          <p class="card-desc">한국적 미학을 MoMA 현대미술 수준으로 격상한 석회 플라스터·쪽빛 우주·숙지황 버건디 색면 아키텍처입니다. 원장님의 인간적 서사와 품격을 극대화합니다.</p>
+          <p class="card-desc">석회 플라스터·쪽빛 우주·숙지황 버건디 색면으로 원장님의 인간적 서사와 품격을 강조하는 에디토리얼 모노그래프 스킨입니다.</p>
           <div class="card-feats">
-            <span>01 · 손으로 잡아 넘기는 호크니 물리 사진 7장 아카이브 덱</span>
-            <span>02 · 김환기 쪽빛 7단 슬라이딩 모던 한의학 약장</span>
-            <span>03 · 240개 쪽빛 점화 생성 캔버스 생애주기 스크러버</span>
+            <span>01 · 손으로 넘기는 사진 7장 아카이브 덱</span>
+            <span>02 · 김환기 쪽빛 7단 슬라이딩 모던 약장</span>
+            <span>03 · 가족·소아성장·난임·원장 팬덤 중심 개원 추천</span>
           </div>
         </div>
         <div class="card-actions">
@@ -244,68 +259,73 @@
       <div class="stage-toolbar">
         <div style="display:flex;align-items:center;gap:12px;">
           <span class="mono" style="font-size:11px;color:var(--accent);">LIVE INTERACTIVE PREVIEW</span>
-          <strong id="stage-label" style="font-size:13.5px;">SAMPLE 01 · Celadon &amp; Vermilion Gallery</strong>
+          <strong id="stage-label" style="font-size:13.5px;">SKIN 01 · 백자 × 쪽빛 하이브리드 (추천 기본값)</strong>
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
           <div class="viewport-toggle mono">
             <button type="button" class="vp-btn active" data-vp="desktop">DESKTOP 100%</button>
             <button type="button" class="vp-btn" data-vp="mobile">MOBILE 390px</button>
           </div>
-          <a id="stage-open-full" href="uxui-sample-1.html" target="_blank" class="btn-sm" style="padding:0 14px;height:32px;flex:none;">새 탭 전체화면 ↗</a>
+          <a id="stage-open-full" href="uxui-sample-hybrid.html" target="_blank" class="btn-sm" style="padding:0 14px;height:32px;flex:none;">새 탭 전체화면 ↗</a>
         </div>
       </div>
       <div class="iframe-wrap" id="iframe-wrap">
-        <iframe id="live-frame" src="uxui-sample-1.html" title="라이브 UX/UI 샘플 미리보기"></iframe>
+        <iframe id="live-frame" src="uxui-sample-hybrid.html" title="라이브 기본 스킨 3종 미리보기"></iframe>
       </div>
     </section>
 
     <!-- STRATEGIC B2B COMPARISON MATRIX -->
     <section class="matrix-sec">
-      <h2 class="serif" style="font-size:22px;font-weight:400;margin-bottom:18px;">3대 하이엔드 템플릿 B2B 판매 포지셔닝 비교</h2>
+      <h2 class="serif" style="font-size:22px;font-weight:400;margin-bottom:18px;">기본 스킨 3종 비교 (전 단계 기본 선택 가능)</h2>
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
       <table class="cmp" style="min-width:680px;">
         <thead>
           <tr>
             <th class="mono">DIMENSION</th>
-            <th class="mono">01 · CELADON &amp; VERMILION</th>
-            <th class="mono">02 · OBSIDIAN OBSERVATORY</th>
-            <th class="mono">03 · WHANKI MONOGRAPH</th>
+            <th class="mono">SKIN 01 · 백자 × 쪽빛 하이브리드</th>
+            <th class="mono">SKIN 02 · 실운영 3D 플래그십</th>
+            <th class="mono">SKIN 03 · 김환기 모노그래프</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>핵심 무드 · 색채</td>
-            <td>차가운 백자 알라바스터 + 낙관 주홍 + 비색 청자</td>
-            <td>화산암 옵시디언 + 체열 코퍼 + 초음파 도플러 블루</td>
-            <td>석회 플라스터 + 김환기 쪽빛 감청 + 숙지황 버건디</td>
+            <td>백자 여백 + 쪽빛 감청 실사 + 낙관 주홍 (최고 가독성)</td>
+            <td>한지 크림 + 딥 그린 + 샴페인 브라스</td>
+            <td>석회 플라스터 + 쪽빛 감청 + 숙지황 버건디</td>
           </tr>
           <tr>
-            <td>네비게이션 철학</td>
-            <td>1px 전시 인덱스 레일 + 윗첨자 카운트 (알약 0%)</td>
-            <td>라이카 뷰파인더 텔레메트리 바 + 실시간 스크롤 심도</td>
-            <td>스위스 6분할 에디토리얼 마스트헤드 + 풀하이트 예약 블록</td>
+            <td>SEO · GEO · AEO 강점</td>
+            <td>정적 SSR 100% · 11대 직결 링크 · 실사 8종 · FAQ 마크업</td>
+            <td>바른한의원 대전본점 실서버 검증 퍼널 그대로 적용</td>
+            <td>서사 중심 모노그래프 (브랜드 인지·팬덤 강화)</td>
           </tr>
           <tr>
-            <td>환자 체류 재미 포인트</td>
-            <td>광학 루페 투시 · 9대 크로노그래프 회전 · 원장 낙관 인장 찍기</td>
-            <td>3-스펙트럼 커서 투시 · 길게 누르는 HRV 맥파 · 해부학 드래그 와이프</td>
-            <td>잡아 던지는 7장 물리 사진덱 · 쪽빛 슬라이딩 약장 · 240점 점화 스크러버</td>
-          </tr>
-          <tr>
-            <td>최적 B2B 구매 원장군</td>
-            <td>프리미엄 한의원 · 청담 피부과 · 안과 · 심미 치과</td>
-            <td>척추/추나/정형외과 · 초음파 특화 · 탈모 · 비뇨기과</td>
-            <td>가족/소아성장 · 난임/여성 · 원장 팬덤 중심 플래그십 의원</td>
+            <td>추천 진료 원장군</td>
+            <td>대부분의 한의원 (성장·추나·탈모·다이어트 균형)</td>
+            <td>3D 인체모형·스토리보드·체크포인트 중심 운영 원장</td>
+            <td>소아성장·난임·여성·프리미엄 단독 의원</td>
           </tr>
         </tbody>
       </table>
+      </div>
+
+      <div class="archive-note">
+        <div style="font-size:13px;color:var(--muted);line-height:1.65;">
+          <strong style="color:var(--ink);">연구 아카이브 (피부과·리프팅·정밀암실 확장 데모)</strong><br>
+          한의원 환자층의 신뢰도와 고대비 가독성 기준으로 <strong>밝은 3종 스킨</strong>을 표준으로 확정했습니다. 별도 연구용 원형 시안도 아래에서 열어 보실 수 있습니다.
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="uxui-sample-1.html" target="_blank" class="swap-btn">원형 연구 01 (청자·백자) ↗</a>
+          <a href="uxui-sample-2.html" target="_blank" class="swap-btn">원형 연구 02 (옵시디언 암실) ↗</a>
+        </div>
       </div>
     </section>
   </main>
 
   <script>
     (function () {
-      let currentSample = 'uxui-sample-1.html';
+      let currentSample = 'uxui-sample-hybrid.html';
       let currentSpecialty = 'hanbang';
       const frame = document.getElementById('live-frame');
       const wrap = document.getElementById('iframe-wrap');
@@ -336,10 +356,10 @@
         });
       });
 
-      document.querySelectorAll('.swap-btn').forEach(btn => {
+      document.querySelectorAll('.swap-btn[data-spec]').forEach(btn => {
         btn.addEventListener('click', () => {
           currentSpecialty = btn.dataset.spec;
-          document.querySelectorAll('.swap-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.swap-btn[data-spec]').forEach(b => b.classList.toggle('active', b === btn));
           syncLinks();
           try {
             frame.contentWindow.postMessage({ type: 'BAREUN_SET_SPECIALTY', specialty: currentSpecialty }, '*');

@@ -16,39 +16,39 @@
       address: '대전광역시 대덕구 비래동로7번길 1, 2층 (대전IC 3분 · 무료주차)',
       phone: '010-5631-1275',
       bizNo: '211-91-10479',
-      hours: '평일 09:00–19:00 · 토·공휴일 09:00–14:00 (점심없이 진료)',
+      hours: '평일 09:00–19:00 (점심 13:00–14:00) · 토·공휴일 09:00–14:00 (점심 없음) · 일요일 휴진',
       heroKicker: 'BAREUN DAEJEON · INTEGRATIVE KOREAN MEDICINE',
       heroTitle1: '내 가족에게 처방한',
       heroTitle2: '치료만 합니다',
-      heroSub: '초음파·적외선 체열·자율신경(HRV) 9대 과학 정밀검진과 안정위 대표원장 1:1 진맥으로 원인을 투명하게 확인하고, 식약처 인증 GMP 청정 약재를 원내에서 직접 달입니다.',
-      loupeTags: ['양손 촌관척 맥진', '무방사선 0.0 mSv 초음파', '15년 1:1 단독진료'],
+      heroSub: '무방사선 초음파·적외선 체열·두피 확대경·자율신경(HRV) 등 9대 검진 장비와 안정위 대표원장 1:1 진맥으로 원인을 투명하게 확인하고, 식약처 인증 GMP 청정 약재를 원내에서 직접 달입니다.',
+      loupeTags: ['양손 촌관척 맥진', '무방사선 초음파 성장판', '16년차 1:1 단독진료'],
       sealText: '안정위 인',
       sealSub: '바른한의원 대표원장 검수',
       stats: [
-        { k: 'DIAGNOSTIC PROTOCOL', v: '09', u: '대 과학 정밀검진' },
-        { k: 'CLINICAL HERITAGE', v: '15+', u: '년 단독 1:1 진료' },
-        { k: 'HERBAL SAFETY', v: '320', u: '종 농약·중금속 검수 GMP' },
-        { k: 'PATIENT REVIEWS', v: '1,784', u: '건 네이버 플레이스 기록' }
+        { k: 'DIAGNOSTIC PROTOCOL', v: '09', u: '종 과학 검진 장비' },
+        { k: 'CLINICAL HERITAGE', v: '16년차', u: '한의사 1:1 단독 진료' },
+        { k: 'HEALTH ARCHIVE', v: '127편+', u: '검수 건강 칼럼 발행' },
+        { k: 'NAVER PLACE', v: '1,784건', u: '리뷰 (방문자 804건)' }
       ],
       exams: [
-        { id: '01', code: 'SONO · 0.0mSv', name: '정밀 초음파 진단', metric: 'DEPTH 12–48mm · 12MHz', desc: '방사선 노출 없이 근막·관절·하복부·소아 성장판 개방도를 실시간 영상으로 판독합니다.', img: 'director_exam_card1_ultrasound.jpg', mode: 'sono' },
-        { id: '02', code: 'DITI · 0.05°C', name: '적외선 체열진단', metric: 'DELTA-T 0.05°C RESOLUTION', desc: '상열하한·두피열·수족냉증·신경통 부위의 미세 체표 온도 불균형을 시각화합니다.', img: 'director_exam_card2_thermography.jpg', mode: 'diti' },
-        { id: '03', code: 'ENT · HD OPTIC', name: '이비인후 내시경', metric: 'OPTICAL 4K MUCOSA', desc: '비염·구강호흡·만성 코막힘의 점막 부종과 비강 기도를 직접 확인합니다.', img: 'director_exam_card3_ent_endoscope.jpg', mode: 'ent' },
-        { id: '04', code: 'SASANG · 4-AXIS', name: '사상체질 정밀분석', metric: 'LUNG · SPLEEN · LIVER · KIDNEY', desc: '장부 대소와 한열 편차를 정량 평가하여 체질에 맞는 약재 배합 비율을 설계합니다.', img: 'director_exam_card4_sasang_constitution.jpg', mode: 'sasang' },
-        { id: '05', code: 'INBODY · SEG', name: '체성분 정밀계측', metric: 'MUSCLE / VISCERAL FAT', desc: '근손실 없는 건강한 체지방 감량과 소아·청소년 골격근 발달 균형을 추적합니다.', img: 'director_exam_card5_bodyfat_inbody.jpg', mode: 'inbody' },
-        { id: '06', code: 'HRV · AUTONOMIC', name: '자율신경 변이도', metric: 'SDNN · LF/HF BALANCE', desc: '교감·부교감신경 균형과 만성피로·스트레스 누적 지표를 실시간 맥파로 계측합니다.', img: 'director_exam_card6_autonomic_hrv.jpg', mode: 'hrv' },
-        { id: '07', code: 'BIO · SAFETY', name: '간·당 대사 지표', metric: 'AST · ALT · GLUCOSE', desc: '한약 복용 전·후 간 기능과 혈당 대사 안전 구간을 객관적 수치로 검증합니다.', img: 'director_exam_card7_endocrine_liver_glucose.jpg', mode: 'bio' },
-        { id: '08', code: 'APG · VASCULAR', name: '말초혈관 순환검사', metric: 'PULSE WAVE VELOCITY', desc: '모세혈관 탄성도와 말초 혈류 순환 상태를 평가해 어혈·냉증 치료 기준을 세웁니다.', img: 'director_exam_card8_vascular_toxin.jpg', mode: 'apg' },
-        { id: '09', code: 'GROWTH · 0.0mSv', name: '소아 성장판 평가', metric: 'EPIPHYSEAL CALIPER', desc: '무방사선 초음파로 성장판 여력을 확인하고 수면·비염·식욕까지 통합 관리합니다.', img: 'director_exam_growth_clean.jpg', mode: 'growth' }
+        { id: '01', code: 'SONO · PHILIPS', name: '무방사선 진단 초음파 (Philips)', metric: '실시간 근막·성장판 판독', desc: '방사선 노출 없이 근막·관절·하복부·소아 성장판 상태를 실시간 초음파 영상으로 확인합니다.', img: 'director_exam_card1_ultrasound.jpg', mode: 'sono' },
+        { id: '02', code: 'DITI · THERMAL', name: '적외선 체열진단 (DITI)', metric: '체표 열분포 시각화', desc: '상열하한·두피열·수족냉증·신경통 부위의 좌우 체표 온도 분포 차이를 시각적으로 확인합니다.', img: 'director_exam_card2_thermography.jpg', mode: 'diti' },
+        { id: '03', code: 'SCALP · MICROSCOPE', name: '두피 확대경 검사 (고배율 현미경)', metric: '모낭·두피열·각질 정밀 관찰', desc: '고배율 두피 확대경으로 모공 막힘, 두피 충혈, 연모화 진행 정도를 환자분과 함께 직접 확인합니다.', img: 'hairloss_hub_4type_overview.jpg', mode: 'ent' },
+        { id: '04', code: 'MOIRÉ · CONTOUR', name: '모아레 등고선 체형측정', metric: '등고선 비대칭 계측', desc: '등고선 패턴으로 어깨·척추·골반의 좌우 높이 차이와 자세 비대칭을 정량적으로 점검합니다.', img: 'director_exam_card4_sasang_constitution.jpg', mode: 'sasang' },
+        { id: '05', code: 'INBODY · SEG', name: '인바디 체성분 분석', metric: '근육량 / 체지방 / 내장지방', desc: '근손실을 줄이는 체지방 감량과 소아·청소년 골격근 발달 균형을 단계별로 추적합니다.', img: 'director_exam_card5_bodyfat_inbody.jpg', mode: 'inbody' },
+        { id: '06', code: 'HRV · AUTONOMIC', name: '자율신경 변이도 (HRV)', metric: '교감·부교감 균형 점검', desc: '만성피로·불면·스트레스 누적 상태를 자율신경 변이도 맥파 분석으로 객관화합니다.', img: 'director_exam_card6_autonomic_hrv.jpg', mode: 'hrv' },
+        { id: '07', code: 'ENT · ENDOSCOPE', name: '이비인후 비강 내시경', metric: '비강 점막·기도 관찰', desc: '비염·구강호흡·만성 코막힘의 점막 부종과 비강 통기 상태를 내시경 화면으로 확인합니다.', img: 'director_exam_card3_ent_endoscope.jpg', mode: 'bio' },
+        { id: '08', code: 'BIO · AST/ALT', name: '원내 간·당 대사 안전 점검 (AST/ALT)', metric: '복용 전·후 안전 기준', desc: '한약 복용 전·후 간 기능(AST/ALT)과 혈당 대사 지표를 원내에서 투명하게 점검합니다.', img: 'director_exam_card7_endocrine_liver_glucose.jpg', mode: 'apg' },
+        { id: '09', code: 'APG · VASCULAR', name: '혈관노화도 · 말초순환 (APG)', metric: '말초혈류 탄성 평가', desc: '모세혈관 탄성도와 말초 혈류 순환 상태를 평가해 수족냉증·어혈 치료 계획을 수립합니다.', img: 'director_exam_card8_vascular_toxin.jpg', mode: 'growth' }
       ],
       clinics: [
-        { id: '01', slug: 'director.html', tag: 'FOUNDER · 1:1 PULSE', name: '대표원장 · 통합진맥', sub: '양손 촌관척 맥진 × 9대 과학 검진', desc: '단순 문진이 아닌 객관적 영상·혈류 데이터와 대표원장 1:1 진맥을 결합해 병의 뿌리를 먼저 밝힙니다.', img: 'card_1_director.jpg', seq: 'ba_director_after.jpg', exams: ['01', '02', '04', '06', '07'], note: '15년 단독 진료 · 공장형 위임 진료 0%', cta: '대표원장 진료철학 보기' },
-        { id: '02', slug: 'chuna.html', tag: 'SPINE · HEALTH INS.', name: '바른 추나 · 척추교정', sub: '경추·요추·골반 3차원 정렬 수기', desc: '허리·목 디스크, 거북목, 골반 틀어짐을 대표원장이 직접 수기 추나요법(건강보험 연 20회)과 약침으로 교정합니다.', img: 'card_2_chuna.jpg', seq: 'bareun_seq_04_pain_chuna_9joints.jpg', exams: ['01', '02', '08'], note: '건강보험 추나 급여 · 자동차보험 전액 적용', cta: '바른 추나 클리닉 보기' },
-        { id: '03', slug: 'growth.html', tag: 'PEDIATRIC · 0.0mSv', name: '소아·청소년 키성장', sub: '무방사선 성장판 × 비염·수면 통합관리', desc: '실제 원장 아들에게 먼저 처방한 동일한 GMP 기준으로 성장판·비염·구강호흡·편식을 함께 바로잡습니다.', img: 'life_1d_growth_clinic.jpg', seq: 'bareun_seq_01_womb_spine.jpg', exams: ['01', '03', '05', '09'], note: '원장 자녀 직접 처방 · 무방사선 초음파 평가', cta: '소아 키성장 클리닉 보기' },
-        { id: '04', slug: 'diet-zero.html', tag: 'METABOLIC · ZERO', name: '식욕ZERO 다이어트', sub: '근손실 줄이는 대사·부종 체질 감량', desc: '굶기만 하는 요요 다이어트가 아닌 시상하부 식욕 안정과 심부 열대사 활성화를 통해 체지방 중심으로 감량합니다.', img: 'diet_minimal_card7_custom_herb_pulse.jpg', seq: 'bareun_seq_02_fat_dissolve.jpg', exams: ['04', '05', '06', '07'], note: 'InBody 단계별 추적 · 간/대사 안전 확인', cta: '식욕ZERO 다이어트 보기' },
-        { id: '05', slug: 'hairloss.html', tag: 'FOLLICLE · 4 TYPES', name: '4대 유형 탈모·모근', sub: '남성·원형·여성·지루성 두피열 청열', desc: '두피에 몰린 상열을 식히는 수승화강 처방과 경추 추나 혈류 개선, 정밀 발모 약침으로 모근 환경을 회복합니다.', img: 'hairloss_hub_4type_overview.jpg', seq: 'bareun_seq_03_scalp_cooling.jpg', exams: ['02', '04', '06', '08'], note: '적외선 두피열 분석 · 4대 유형별 맞춤 설계', cta: '4대 탈모 클리닉 보기' },
-        { id: '06', slug: 'gongjindan.html', tag: 'CITES · AUTHENTIC', name: '황제공진단 · 만성피로', sub: '식약처 CITES 정품 사향 원내 직접 제환', desc: '번아웃·만성피로·수험생·부모님 기력 저하에 식약처 인증 정품 사향과 원용 분골 녹용을 원내에서 직접 제환합니다.', img: 'bareun_real_kyungokgo.jpg', seq: 'bareun_seq_05_gongjindan_aura.jpg', exams: ['04', '06', '07', '08'], note: '식약처 CITES 수입필증 · 원내 직접 제환', cta: '황제공진단 안내 보기' },
-        { id: '07', slug: 'prostate.html', tag: 'MEN · PRIVATE 1:1', name: '전립선 · 남성활력', sub: '새벽 야간뇨·잔뇨감·골반울혈 비수술 회복', desc: '하복부 체열·초음파 평가와 골반 교정 추나, 온양 약침·맞춤 한약으로 프라이빗한 1:1 배뇨 회복을 돕습니다.', img: 'card_7_prostate.jpg', seq: 'prostate_minimal_card7_pulse_custom_herb.jpg', exams: ['01', '02', '06', '08'], note: '1:1 프라이빗 단독 진료실 · 비수술 배뇨 개선', cta: '전립선 클리닉 보기' }
+        { id: '01', slug: 'director.html', tag: 'FOUNDER · 1:1 PULSE', name: '대표원장 · 통합진맥', sub: '양손 촌관척 맥진 × 9대 검진 장비', desc: '단순 문진이 아닌 객관적 검진 자료와 안정위 대표원장 1:1 진맥을 결합해 병의 뿌리를 먼저 밝힙니다.', img: 'card_1_director.jpg', seq: 'ba_director_after.jpg', exams: ['01', '02', '04', '06', '08'], note: '16년차 대표원장 단독 진료 · 위임 진료 없음', cta: '대표원장 진료철학 보기' },
+        { id: '02', slug: 'chuna.html', tag: 'SPINE · HEALTH INS.', name: '바른 추나 · 척추교정', sub: '경추·요추·골반 3차원 정렬 수기', desc: '허리·목 디스크, 거북목, 골반 틀어짐을 대표원장이 직접 수기 추나요법(건강보험 연 20회)과 약침으로 교정합니다.', img: 'card_2_chuna.jpg', seq: 'bareun_seq_04_pain_chuna_9joints.jpg', exams: ['01', '02', '04', '09'], note: '건강보험 추나 급여 · 자동차보험 적용', cta: '바른 추나 클리닉 보기' },
+        { id: '03', slug: 'growth.html', tag: 'PEDIATRIC · GROWTH', name: '소아·청소년 키성장', sub: '무방사선 성장판 초음파 × 비염·수면', desc: '실제 두 아이 아빠인 원장님이 내 가족 기준으로 성장판·비염·구강호흡·편식을 함께 살핍니다.', img: 'life_1d_growth_clinic.jpg', seq: 'bareun_seq_01_womb_spine.jpg', exams: ['01', '05', '07'], note: '두 아이 아빠 원장 · 무방사선 초음파 검사', cta: '소아 키성장 클리닉 보기' },
+        { id: '04', slug: 'diet-zero.html', tag: 'METABOLIC · ZERO', name: '식욕ZERO 다이어트', sub: '근손실 줄이는 대사·부종 체질 감량', desc: '굶기만 하는 감량이 아닌 식욕 안정과 심부 열대사 활성화를 통해 체지방 중심으로 감량합니다.', img: 'diet_minimal_card7_custom_herb_pulse.jpg', seq: 'bareun_seq_02_fat_dissolve.jpg', exams: ['05', '06', '08', '09'], note: '인바디 단계별 추적 · AST/ALT 안전 점검', cta: '식욕ZERO 다이어트 보기' },
+        { id: '05', slug: 'hairloss.html', tag: 'FOLLICLE · 4 TYPES', name: '4대 유형 탈모·두피 확대경 검사', sub: '남성·원형·여성·지루성 두피열 청열', desc: '고배율 두피 확대경 검사와 적외선 체열진단으로 두피열과 모근 상태를 확인하고 4대 유형별 치료를 설계합니다.', img: 'hairloss_hub_4type_overview.jpg', seq: 'bareun_seq_03_scalp_cooling.jpg', exams: ['02', '03', '06', '09'], note: '두피 확대경 검사 가능 · 4대 유형별 맞춤 설계', cta: '4대 탈모 클리닉 보기' },
+        { id: '06', slug: 'gongjindan.html', tag: 'CITES · AUTHENTIC', name: '황제공진단 · 만성피로', sub: '식약처 CITES 정품 사향 원내 직접 제환', desc: '번아웃·만성피로·수험생·부모님 기력 저하에 식약처 인증 정품 사향과 녹용을 원내에서 직접 제환합니다.', img: 'bareun_real_kyungokgo.jpg', seq: 'bareun_seq_05_gongjindan_aura.jpg', exams: ['06', '08', '09'], note: '식약처 CITES 수입필증 · 원내 직접 제환', cta: '황제공진단 안내 보기' },
+        { id: '07', slug: 'prostate.html', tag: 'MEN · PRIVATE 1:1', name: '전립선 · 남성활력', sub: '새벽 야간뇨·잔뇨감·골반울혈 비수술 회복', desc: '하복부 체열·초음파 평가와 골반 교정 추나, 온양 약침·맞춤 한약으로 프라이빗한 1:1 배뇨 회복을 돕습니다.', img: 'card_7_prostate.jpg', seq: 'prostate_minimal_card7_pulse_custom_herb.jpg', exams: ['01', '02', '06', '09'], note: '1:1 프라이빗 단독 진료 · 비수술 배뇨 개선', cta: '전립선 클리닉 보기' }
       ]
     },
     derma: {
@@ -71,10 +71,10 @@
       sealText: '전문의 인',
       sealSub: '피부과 전문의 정밀 처방',
       stats: [
-        { k: 'IMAGING DIAGNOSTICS', v: '09', u: '단계 3D 피부·근막 정밀분석' },
-        { k: 'CLINICAL HERITAGE', v: '15+', u: '년 전문의 단독 책임시술' },
-        { k: 'GENUINE TIPS', v: '100', u: '% 정품 팁 실시간 개봉 인증' },
-        { k: 'VERIFIED VISITS', v: '1,784', u: '건 누적 시술 만족 기록' }
+        { k: 'IMAGING DIAGNOSTICS', v: '09', u: '단계 피부·근막 분석 (데모)' },
+        { k: 'CLINICAL PROTOCOL', v: '1:1', u: '전문의 책임 시술 구성' },
+        { k: 'GENUINE TIPS', v: '정품', u: '팁 개봉 확인 절차 안내' },
+        { k: 'VERIFIED VISITS', v: '예시', u: '실측 후기 연동 영역' }
       ],
       exams: [
         { id: '01', code: 'SMAS · 12MHz', name: '초음파 근막 심도계측', metric: 'DEPTH 1.5–4.5mm · LIVE', desc: '개인의 피부 두께와 SMAS 근막 깊이를 실시간 초음파로 확인해 샷 깊이를 정밀 설계합니다.', img: 'director_exam_card1_ultrasound.jpg', mode: 'sono' },
@@ -117,10 +117,10 @@
       sealText: '원장 검수',
       sealSub: '디지털 보철 책임진료',
       stats: [
-        { k: 'DIGITAL SCAN', v: '09', u: '단계 3D 교합·골질 정밀진단' },
-        { k: 'CLINICAL HERITAGE', v: '15+', u: '년 자연치아 보존 책임진료' },
-        { k: 'STERILIZATION', v: '100', u: '% 1인 1기구 멸균 프로토콜' },
-        { k: 'VERIFIED REVIEWS', v: '1,784', u: '건 누적 환자 만족 기록' }
+        { k: 'DIGITAL SCAN', v: '09', u: '단계 구강·교합 분석 (데모)' },
+        { k: 'CLINICAL PROTOCOL', v: '1:1', u: '자연치아 보존 중심 설계' },
+        { k: 'STERILIZATION', v: '1인', u: '1기구 멸균 프로토콜 안내' },
+        { k: 'VERIFIED REVIEWS', v: '예시', u: '실측 후기 연동 영역' }
       ],
       exams: [
         { id: '01', code: 'CBCT · 3D', name: '저선량 3D CT 골질분석', metric: 'VOXEL 0.08mm · NERVE MAP', desc: '잇몸뼈 밀도와 하치조 신경관 경로를 3차원으로 파악해 안전한 식립 각도를 설계합니다.', img: 'director_exam_card1_ultrasound.jpg', mode: 'sono' },
@@ -163,10 +163,10 @@
       sealText: '전문의 인',
       sealSub: '척추·관절 비수술 센터',
       stats: [
-        { k: 'DIAGNOSTIC SUITE', v: '09', u: '종 근골격·신경 정밀검진' },
-        { k: 'CLINICAL HERITAGE', v: '15+', u: '년 비수술 척추·관절 진료' },
-        { k: 'PRECISION GUIDE', v: '0.0', u: 'mSv 실시간 초음파 가이드' },
-        { k: 'PATIENT RECORDS', v: '1,784', u: '건 누적 회복 리뷰' }
+        { k: 'DIAGNOSTIC SUITE', v: '09', u: '종 근골격·신경 검진 (데모)' },
+        { k: 'CLINICAL PROTOCOL', v: '1:1', u: '비수술 척추·관절 진료' },
+        { k: 'PRECISION GUIDE', v: '실시간', u: '초음파 유도 시술 구성' },
+        { k: 'PATIENT RECORDS', v: '예시', u: '실측 리뷰 연동 영역' }
       ],
       exams: [
         { id: '01', code: 'MSK · 12MHz', name: '고해상도 근골격 초음파', metric: 'TENDON · LIGAMENT · NERVE', desc: 'MRI로 놓치기 쉬운 움직이는 관절·힘줄 파열과 신경 포착 부위를 실시간 동적 영상으로 확인합니다.', img: 'director_exam_card1_ultrasound.jpg', mode: 'sono' },
@@ -209,10 +209,10 @@
       sealText: '집도의 인',
       sealSub: '성형외과 전문의 1:1 집도',
       stats: [
-        { k: '3D PROPORTION', v: '09', u: '단계 안면 골격·연부 계측' },
-        { k: 'CLINICAL HERITAGE', v: '15+', u: '년 대리수술 0% 책임집도' },
-        { k: 'SAFETY PROTOCOL', v: '100', u: '% 마취전문의 상주·CCTV 안심' },
-        { k: 'VERIFIED STORIES', v: '1,784', u: '건 누적 시술 후기 기록' }
+        { k: '3D PROPORTION', v: '09', u: '단계 윤곽 계측 (데모)' },
+        { k: 'CLINICAL PROTOCOL', v: '1:1', u: '전문의 책임 집도 구성' },
+        { k: 'SAFETY PROTOCOL', v: '상시', u: '안전 모니터링 안내 영역' },
+        { k: 'VERIFIED STORIES', v: '예시', u: '실측 후기 연동 영역' }
       ],
       exams: [
         { id: '01', code: 'SONO · VESSEL', name: '초음파 혈관·연부조직 매핑', metric: 'SAFE PLANE DEPTH MAP', desc: '안면 주요 혈관 주행과 피하지방·근막 두께를 사전 초음파로 확인해 안전한 박리층을 확보합니다.', img: 'director_exam_card1_ultrasound.jpg', mode: 'sono' },
