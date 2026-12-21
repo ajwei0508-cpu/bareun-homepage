@@ -34,3 +34,5 @@ homepage/health-seo-report-state.json
 homepage/health-seo-report-latest.md
 homepage/qna-watcher-state.json
 homepage/korean-patient-history.json
+b2b-provisioning/dist/
+homepage/b2b-inquiries.json

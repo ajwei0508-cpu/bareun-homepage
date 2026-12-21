@@ -711,7 +711,7 @@
       <button type="button" class="btn-outline" id="btnAdminInquiries" style="display:none;" onclick="openAdminInquiriesModal()">
         📋 분양 신청 접수내역
       </button>
-      <a href="/index.html" target="_blank" class="btn-outline">↗ 실구동 레퍼런스 홈</a>
+      <a href="index.html" target="_blank" class="btn-outline">↗ 실구동 레퍼런스 홈</a>
       <a href="#apply-section" class="btn-gold">🚀 무료 AI 시안 &amp; 분양 신청</a>
     </div>
   </header>
@@ -921,13 +921,13 @@
       <p class="sec-desc">특히 진료실 아이패드에서 환자의 비급여 치료(추나·약침·한약) 동의율을 폭발시키는 <strong>3D 타임랩스 티칭 뷰어</strong>의 하단 슬라이더를 직접 밀어보세요.</p>
 
       <div class="engine-tabs">
-        <button type="button" class="engine-tab active" onclick="switchShowcaseUrl('/chairside-3d.html', this)">🏆 [킬러무기] 비급여 동의용 3D 타임랩스 뷰어</button>
-        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('/chuna.html', this)">📑 Sample A 추나·척추교정 상세</button>
-        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('/director.html', this)">👨‍⚕️ Sample A 대표원장·9대검진 상세</button>
-        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('/growth.html', this)">🌱 Sample A 소아성장·성조숙증 상세</button>
-        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('/index.html', this)">🏛️ 메인 3D 시네마 쇼룸</button>
-        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('/body-explorer.html', this)">🦴 3D 인체모형 의학백과</button>
-        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('/detail-pages-editor.html?page=chuna.html', this)">🎨 11대 페이지 커스텀 스튜디오</button>
+        <button type="button" class="engine-tab active" onclick="switchShowcaseUrl('chairside-3d.html', this)">🏆 [킬러무기] 비급여 동의용 3D 타임랩스 뷰어</button>
+        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('chuna.html', this)">📑 Sample A 추나·척추교정 상세</button>
+        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('director.html', this)">👨‍⚕️ Sample A 대표원장·9대검진 상세</button>
+        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('growth.html', this)">🌱 Sample A 소아성장·성조숙증 상세</button>
+        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('index.html', this)">🏛️ 메인 3D 시네마 쇼룸</button>
+        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('body-explorer.html', this)">🦴 3D 인체모형 의학백과</button>
+        <button type="button" class="engine-tab" onclick="switchShowcaseUrl('detail-pages-editor.html?page=chuna.html', this)">🎨 11대 페이지 커스텀 스튜디오</button>
       </div>
 
       <div class="engine-frame-box">
@@ -935,12 +935,12 @@
           <div style="display:flex; align-items:center; gap:8px;">
             <button type="button" class="btn-outline" id="demoVpDesktop" style="padding:5px 12px; font-size:12px; background:rgba(212,175,55,0.2);" onclick="setShowcaseViewport('desktop')">🖥️ 데스크톱 / 아이패드 가로</button>
             <button type="button" class="btn-outline" id="demoVpMobile" style="padding:5px 12px; font-size:12px;" onclick="setShowcaseViewport('mobile')">📱 모바일 390px</button>
-            <span id="showcaseCurrentPath" style="font-size:12.5px; color:var(--gold-light); margin-left:6px;">현재 체험 중: /chairside-3d.html</span>
+            <span id="showcaseCurrentPath" style="font-size:12.5px; color:var(--gold-light); margin-left:6px;">현재 체험 중: chairside-3d.html</span>
           </div>
-          <a id="showcaseOpenNewTab" href="/chairside-3d.html" target="_blank" class="btn-outline" style="padding:5px 12px; font-size:12px;">↗ 전체화면 새 탭으로 열기</a>
+          <a id="showcaseOpenNewTab" href="chairside-3d.html" target="_blank" class="btn-outline" style="padding:5px 12px; font-size:12px;">↗ 전체화면 새 탭으로 열기</a>
         </div>
         <div class="engine-stage" id="showcaseStage">
-          <iframe id="showcaseIframe" src="/chairside-3d.html?clinic=%EA%B2%BD%ED%9D%AC%EB%B0%94%EB%A5%B8%ED%95%9C%EC%9D%98%EC%9B%90%20%EA%B0%95%EB%82%A8%EB%B3%B8%EC%A0%90" title="실구동 엔진 라이브 데모"></iframe>
+          <iframe id="showcaseIframe" src="chairside-3d.html?clinic=%EA%B2%BD%ED%9D%AC%EB%B0%94%EB%A5%B8%ED%95%9C%EC%9D%98%EC%9B%90%20%EA%B0%95%EB%82%A8%EB%B3%B8%EC%A0%90" title="실구동 엔진 라이브 데모"></iframe>
         </div>
       </div>
     </div>
@@ -1266,9 +1266,9 @@
       document.querySelectorAll('.engine-tab').forEach(b => b.classList.remove('active'));
       if (btnEl) btnEl.classList.add('active');
       let finalUrl = url;
-      if (url.indexOf('/chairside-3d.html') === 0) {
+      if (url.indexOf('chairside-3d.html') === 0 || url.indexOf('/chairside-3d.html') === 0) {
         const simName = (document.getElementById('simClinicName')?.value || '').trim();
-        if (simName) finalUrl = '/chairside-3d.html?clinic=' + encodeURIComponent(simName);
+        if (simName) finalUrl = 'chairside-3d.html?clinic=' + encodeURIComponent(simName);
       }
       document.getElementById('showcaseIframe').src = finalUrl;
       document.getElementById('showcaseCurrentPath').textContent = '현재 체험 중: ' + finalUrl;

@@ -17,6 +17,12 @@
    - **기본 스킨 3종 & 5초 타 과목 치환 쇼룸**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-samples.html`
    - **SKIN 01 백자×쪽빛 하이브리드 (5초 상호 치환 예시)**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-sample-hybrid.html?clinic=경희바른한의원&doc=김한의`
    - **48시간 분양 피치 페이지**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/sales-pitch.html`
+   - **원장님 맞춤 링크·카톡 문구 일괄 생성기**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-outreach-maker.html` (로컬: `http://localhost:3000/b2b-outreach-maker.html`)
+
+### 48시간 원클릭 신규 한의원 납품 CLI (Stage 2)
+- 설정 템플릿: `b2b-provisioning/client-intake-template.json`
+- 자동 빌더: `node b2b-provisioning/provision-clinic.js --config=b2b-provisioning/<slug>.json --out=b2b-provisioning/dist/<slug>`
+- 표준 절차서: `b2b-provisioning/README_48H_SOP.md`
 
 > **안심 포인트**: 4개 페이지 모두 `<meta name="robots" content="noindex, nofollow">`가 적용되어 있어 구글·네이버 검색 결과에 노출되지 않고, 원장님께 링크를 보낼 때만 프라이빗 쇼룸으로 작동합니다.
 
