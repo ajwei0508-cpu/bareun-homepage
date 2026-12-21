@@ -1,8 +1,32 @@
 # 📋 [3d진료] 바른한의원 풀스크린 3D 인체모형(우측 『진료 살펴보기』 대표 건강 글 제목·구조·본문·레이아웃·색감 전체 메뉴 일괄 적용 스튜디오 + 4대 계통 실시간 모션) — 작업 인수인계서 (HANDOFF_LATEST)
 
-> **최종 업데이트**: **2026-12-17 v9.40** (**판매용 하이엔드 의료 UX/UI 풀페이지 샘플 3종 + 5초 타 과목 B2B 라이브 치환 쇼룸 제작 완료 · 홈페이지 원장 얼굴 18장 10번 마스터마케팅 동일인물·흰색가운·명품넥타이 일괄 교체 & 임신테스트기 1장면 원복 · 카페24 실서버 배포 완료**)
+> **최종 업데이트**: **2026-12-22 v9.41** (**`(주)바른컨설팅` B2B 세일즈 배포·영업 패키지 1·2단계 완결**: 모바일 390px 가로 넘침 완치 · 본점 SEO/OG 메타 완전 격리 · 48시간 원클릭 신규 한의원 납품 CLI(`b2b-provisioning/`) · 원장님 맞춤 링크·카톡 문구 일괄 생성기(`b2b-outreach-maker.html`) · `B2B_SALES_PITCH_KIT.md` · `.nojekyll` · 독립 GitHub Pages B2B URL 연동 · 본점 `www.bareunhaniwon.com` 및 동결 파일 10종 무변경)
 > **작성자**: 하이엔드 홈페이지 총괄 디렉터 **아트 (Art)**
-> **최신 Git 커밋**: `origin/main` 동기화 완료 (로컬 `p0-verify --mode=local` 31/31 PASS · 실서버 `26/26 HTTP 200` · 동결 파일 10종 무변경)
+> **최신 Git 커밋**: `origin/main` (`7ff545d` · `dbc746d` · `909b455` · `8099beb`)
+
+---
+
+## 🚀 최신 완료 내역 (2026-12-22 v9.41 · `(주)바른컨설팅` B2B 세일즈 패키지)
+
+1. **B2B 마스터 페이지 · 쇼룸 모바일(390px) 결함 완치 & 본점 SEO 완전 격리 (`7ff545d`, `dbc746d`)**:
+   - `b2b-landing.html`, `wordpress-b2b-landing.html`, `sales-pitch.html` 모바일 390px 가로 넘침 0px 완치.
+   - `b2b-landing.html` 본점 검증 메타(`naver/google-site-verification`, `bareunhaniwon.com/b2b/` canonical) 제거 및 `og:site_name`을 **`(주)바른컨설팅 · 바른 메디웹`**으로 통일 (`noindex, nofollow` 격리).
+   - `sales-pitch.html` 루트 절대경로 7건을 전부 상대경로로 수정하여 GitHub Pages 하위 경로 호환 완료 (전 8개 B2B HTML `ROOT_REL: []`, `MISSING: []`).
+2. **48시간 원클릭 신규 한의원 납품 키트 & 아웃리치 생성기 (`909b455`)**:
+   - `b2b-provisioning/client-intake-template.json` — 신규 원장님 15분 체크리스트 JSON 템플릿
+   - `b2b-provisioning/provision-clinic.js` — JSON 1개로 단독 정적 `index.html`(`index, follow` + `MedicalClinic` JSON-LD · `.wl-bar` 제거) + 카페24 워드프레스 붙여넣기용 `wordpress-client-home.html` + `DEPLOY_CHECKLIST.md` 자동 생성 및 원본 누출 0건 검증(`Leaks : 0 (CLEAN)`)
+   - `b2b-provisioning/README_48H_SOP.md` — 0~6h / 6~24h / 24~48h 표준 납품 절차서
+   - `homepage/b2b-outreach-maker.html` — 단일/일괄 원장님 맞춤 SKIN 01 URL 및 타겟 버전별(A/B/C/D) 카톡·문자 문구 생성기 (PC/모바일 가로 넘침 0px, 콘솔 에러 0건)
+   - `B2B_SALES_PITCH_KIT.md` — 2-티어 정찰제(기본 99만 / 고급 149만, VAT 포함), 카톡/문자 카피 4종, 반론 5대 대응 Q&A
+3. **독립 GitHub Pages 호스팅 준비 (`8099beb`)**:
+   - `.nojekyll` 추가 및 `has_pages: True` 확인 완료.
+   - 대상 URL:
+     - `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-landing.html`
+     - `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-samples.html`
+     - `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-sample-hybrid.html`
+     - `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-outreach-maker.html`
+     - `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/sales-pitch.html`
+   - **안전 격리**: 본점 실운영 `www.bareunhaniwon.com` 및 동결 파일 10종 0% 무변경, CORS preflight(`OPTIONS 200`, `Access-Control-Allow-Origin: https://ajwei0508-cpu.github.io`) 통과.
 
 ---
 
