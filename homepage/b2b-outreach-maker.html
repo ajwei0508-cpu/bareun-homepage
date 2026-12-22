@@ -172,7 +172,7 @@
         <div>
           <div class="field-row">
             <div class="field">
-              <label for="sClinic">한의원 · 병원 상호</label>
+              <label for="sClinic">한의원 상호</label>
               <input id="sClinic" type="text" value="경희수한의원" placeholder="예: 경희수한의원">
             </div>
             <div class="field">
@@ -187,17 +187,13 @@
                 <option value="A">A · 개원·리뉴얼 5초 체험 훅</option>
                 <option value="B">B · AI 검색(챗GPT·제미나이) 노출</option>
                 <option value="C">C · 한의사 지인·동기 단톡방 (광고티 0%)</option>
-                <option value="D">D · 타 진료과목(피부·치과·정형·성형)</option>
               </select>
             </div>
             <div class="field">
-              <label for="sSpec">프리셋 과목</label>
-              <select id="sSpec">
-                <option value="hanbang">한의원 (기본)</option>
-                <option value="derma">피부과 · 리프팅</option>
-                <option value="dental">치과 · 임플란트</option>
-                <option value="ortho">척추·관절 정형외과</option>
-                <option value="plastic">성형외과 · 윤곽</option>
+              <label for="sDest">한의원 안내 링크 선택</label>
+              <select id="sDest">
+                <option value="keynote">12장 키노트 브리핑 (b2b-keynote.html · 추천)</option>
+                <option value="landing">스크롤 상세페이지 (b2b-landing.html)</option>
               </select>
             </div>
           </div>
@@ -210,10 +206,11 @@
             </div>
           </div>
           <div class="out-box" style="margin-bottom:0;">
-            <div class="out-label mono">B2B MASTER LANDING URL</div>
+            <div class="out-label mono" id="outLandingLabel">B2B KEYNOTE BRIEFING URL</div>
             <div class="out-url mono" id="outLandingUrl"></div>
             <div class="btn-row">
-              <button type="button" class="btn" id="copyLandingBtn">정찰제 안내 링크 복사</button>
+              <button type="button" class="btn" id="copyLandingBtn">안내 링크 복사</button>
+              <a class="btn" id="openLandingBtn" target="_blank" rel="noopener">안내 페이지 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -273,7 +270,7 @@
       const sClinic = document.getElementById('sClinic');
       const sDoc = document.getElementById('sDoc');
       const sVersion = document.getElementById('sVersion');
-      const sSpec = document.getElementById('sSpec');
+      const sDest = document.getElementById('sDest');
 
       function normBase() {
         let v = baseEl.value.trim() || GH_BASE;
@@ -281,39 +278,31 @@
         return v;
       }
 
-      function makePersonalUrl(clinic, doc, spec) {
+      function makePersonalUrl(clinic, doc) {
         const u = new URL(normBase() + 'uxui-sample-hybrid.html');
         if (clinic) u.searchParams.set('clinic', clinic);
         if (doc) u.searchParams.set('doc', doc);
-        if (spec && spec !== 'hanbang') u.searchParams.set('specialty', spec);
         return u.toString();
       }
 
-      function makeLandingUrl() {
-        return normBase() + 'b2b-landing.html';
+      function makeGuideUrl(dest) {
+        return normBase() + (dest === 'landing' ? 'b2b-landing.html' : 'b2b-keynote.html');
       }
 
-      function makeShowroomUrl() {
-        return normBase() + 'uxui-samples.html';
-      }
-
-      function buildMessage(clinic, doc, ver, spec) {
+      function buildMessage(clinic, doc, ver, dest) {
         const c = clinic || '원장님 한의원';
         const d = doc ? `${doc} 원장님` : '원장님';
-        const pUrl = makePersonalUrl(clinic, doc, spec);
-        const lUrl = makeLandingUrl();
-        const sUrl = makeShowroomUrl();
+        const pUrl = makePersonalUrl(clinic, doc);
+        const gUrl = makeGuideUrl(dest);
+        const gLabel = dest === 'landing' ? '정찰제 안내(기본 99만 / 고급 149만, VAT 포함)' : '12장 키노트 브리핑(기본 99만 / 고급 149만, VAT 포함)';
 
         if (ver === 'B') {
-          return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n요즘 환자분들이 네이버뿐 아니라 챗GPT·구글 AI 브리핑에 직접 병원 추천을 물어보고 내원하는 비율이 빠르게 늘고 있습니다.\n\n실제 바른한의원 대전본점에서 232일간 실증한 SEO·GEO·AEO 구조에 ${c} 상호를 미리 적용한 시안을 만들어 보았습니다.\n\n▶ ${c} 맞춤 시안 미리보기:\n${pUrl}\n\n▶ 정찰제(기본 99만 / 고급 149만, VAT 포함) & 3종 스킨:\n${lUrl}`;
+          return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n요즘 환자분들이 네이버뿐 아니라 챗GPT·구글 AI 브리핑에 직접 한의원 추천을 물어보고 내원하는 비율이 빠르게 늘고 있습니다.\n\n실제 바른한의원 대전본점에서 232일간 실증한 SEO·GEO·AEO 구조에 ${c} 상호를 미리 적용한 시안을 만들어 보았습니다.\n\n▶ ${c} 맞춤 시안 미리보기:\n${pUrl}\n\n▶ ${gLabel}:\n${gUrl}`;
         }
         if (ver === 'C') {
-          return `${d}, 이번에 한의원 홈페이지 싹 갈아엎으면서 다른 원장님들도 똑같이 쓰실 수 있게 (주)바른컨설팅으로 정찰제 시스템화해 봤습니다.\n\n도메인·카페24는 100% 원장님 명의이고, 외주(980만~2,000만) 대비 기본 99만 / 고급 149만(VAT 포함)으로 맞췄습니다.\n\n아래 링크에 ${c} 상호 미리 넣어뒀으니 편하게 한번 구경해 보세요!\n${pUrl}\n\n전체 비교 & 견적 안내:\n${lUrl}`;
+          return `${d}, 이번에 한의원 홈페이지 싹 갈아엎으면서 다른 원장님들도 똑같이 쓰실 수 있게 (주)바른컨설팅으로 정찰제 시스템화해 봤습니다.\n\n도메인·카페24는 100% 원장님 명의이고, 외주(980만~2,000만) 대비 기본 99만 / 고급 149만(VAT 포함)으로 맞췄습니다.\n\n아래 링크에 ${c} 상호 미리 넣어뒀으니 편하게 한번 구경해 보세요!\n${pUrl}\n\n${gLabel}:\n${gUrl}`;
         }
-        if (ver === 'D') {
-          return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n화려하지만 가볍지 않은, 환자가 구경하는 재미와 의학적 신뢰를 동시에 느끼는 프리미엄 병의원 전용 웹 시스템을 소개드립니다.\n\n아래 쇼룸 상단에서 [피부과·치과·정형외과·성형외과] 버튼을 누르시면 5초 만에 과목이 변환됩니다.\n\n▶ ${c} 5초 과목 치환 시안:\n${pUrl}\n\n▶ 3종 통합 쇼룸:\n${sUrl}`;
-        }
-        return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n외주 견적 1,000만 원대 부담을 줄이고, 대전 16년차 대표원장이 232일간 실제 환자 유입으로 검증한 하이엔드 한의원 홈페이지 시스템입니다.\n\n${c} 상호와 원장님 성함을 미리 적용한 화면을 바로 열어 보실 수 있게 준비했습니다.\n\n▶ ${c} 5초 맞춤 미리보기:\n${pUrl}\n\n▶ 정찰제 안내(기본 99만 / 고급 149만, VAT 포함):\n${lUrl}\n\n▶ 실제 가동 레퍼런스:\nhttps://www.bareunhaniwon.com/`;
+        return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n외주 견적 1,000만 원대 부담을 줄이고, 대전 16년차 대표원장이 232일간 실제 환자 유입으로 검증한 한의원 전문 하이엔드 홈페이지 시스템입니다.\n\n${c} 상호와 원장님 성함을 미리 적용한 화면을 바로 열어 보실 수 있게 준비했습니다.\n\n▶ ${c} 5초 맞춤 미리보기:\n${pUrl}\n\n▶ ${gLabel}:\n${gUrl}\n\n▶ 실제 가동 레퍼런스:\nhttps://www.bareunhaniwon.com/`;
       }
 
       function copyText(text, btn) {
@@ -336,13 +325,15 @@
         const c = sClinic.value.trim();
         const d = sDoc.value.trim();
         const v = sVersion.value;
-        const sp = sSpec.value;
-        const pUrl = makePersonalUrl(c, d, sp);
-        const lUrl = makeLandingUrl();
-        const msg = buildMessage(c, d, v, sp);
+        const dest = sDest.value;
+        const pUrl = makePersonalUrl(c, d);
+        const gUrl = makeGuideUrl(dest);
+        const msg = buildMessage(c, d, v, dest);
         document.getElementById('outPersonalUrl').textContent = pUrl;
         document.getElementById('openPersonalBtn').href = pUrl;
-        document.getElementById('outLandingUrl').textContent = lUrl;
+        document.getElementById('outLandingLabel').textContent = dest === 'landing' ? 'B2B MASTER LANDING URL' : 'B2B KEYNOTE BRIEFING URL';
+        document.getElementById('outLandingUrl').textContent = gUrl;
+        document.getElementById('openLandingBtn').href = gUrl;
         document.getElementById('outMsg').value = msg;
         document.getElementById('smsDirectBtn').href = 'sms:?body=' + encodeURIComponent(msg);
       }
@@ -354,7 +345,7 @@
           renderSingle();
         });
       });
-      [baseEl, sClinic, sDoc, sVersion, sSpec].forEach(el => {
+      [baseEl, sClinic, sDoc, sVersion, sDest].forEach(el => {
         el.addEventListener('input', renderSingle);
         el.addEventListener('change', renderSingle);
       });
@@ -379,15 +370,15 @@
           .filter(Boolean);
         const body = document.getElementById('bulkBody');
         const v = sVersion.value;
-        const sp = sSpec.value;
+        const dest = sDest.value;
         body.innerHTML = '';
         lines.forEach(line => {
           const parts = line.split(/[,/\t]/).map(s => s.trim());
           const clinic = parts[0] || '';
           const doc = parts[1] || '';
           if (!clinic) return;
-          const url = makePersonalUrl(clinic, doc, sp);
-          const msg = buildMessage(clinic, doc, v, sp);
+          const url = makePersonalUrl(clinic, doc);
+          const msg = buildMessage(clinic, doc, v, dest);
           const tr = document.createElement('tr');
           tr.innerHTML = `
             <td><strong>${escapeHtml(clinic)}</strong></td>

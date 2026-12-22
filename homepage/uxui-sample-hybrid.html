@@ -1205,7 +1205,7 @@
       function applyClinicText(name, doc, phone) {
         const safeName = name || '바른한의원';
         const safeDoc = doc || '안정위 대표원장';
-        const sealChars = safeName.replace(/한의원|치과의원|피부과의원|정형외과|성형외과|의원|\s+/g, '').slice(0, 2) || '바른';
+        const sealChars = safeName.replace(/한의원|본점|지점|\s+/g, '').slice(0, 2) || '바른';
 
         document.getElementById('jsBrandName').textContent = safeName;
         document.getElementById('jsSeal').textContent = sealChars;

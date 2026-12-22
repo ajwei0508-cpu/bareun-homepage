@@ -155,14 +155,7 @@
       <span class="mono">B2B 3-SKIN SHOWROOM</span>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;">
-      <div class="b2b-swapper" role="group" aria-label="B2B 진료과목 실시간 치환">
-        <span class="swap-label mono">5초 B2B 과목 치환:</span>
-        <button type="button" class="swap-btn active" data-spec="hanbang">한의원 · 바른본점</button>
-        <button type="button" class="swap-btn" data-spec="derma">피부과 · 리프팅</button>
-        <button type="button" class="swap-btn" data-spec="dental">치과 · 임플란트</button>
-        <button type="button" class="swap-btn" data-spec="ortho">척추·관절 정형외과</button>
-        <button type="button" class="swap-btn" data-spec="plastic">성형외과 · 윤곽</button>
-      </div>
+      <a href="b2b-keynote.html" class="swap-btn" style="border-color:var(--accent);background:var(--accent);color:#fff;font-weight:700;">🎬 12장 키노트 브리핑</a>
       <a href="b2b-landing.html" class="swap-btn" style="border-color:var(--accent);color:var(--ink);font-weight:700;">B2B 제작 안내·가격표 →</a>
     </div>
   </header>
@@ -312,7 +305,7 @@
 
       <div class="archive-note">
         <div style="font-size:13px;color:var(--muted);line-height:1.65;">
-          <strong style="color:var(--ink);">연구 아카이브 (피부과·리프팅·정밀암실 확장 데모)</strong><br>
+          <strong style="color:var(--ink);">한의원 디자인 연구 아카이브 (원형 시안 01·02)</strong><br>
           한의원 환자층의 신뢰도와 고대비 가독성 기준으로 <strong>밝은 3종 스킨</strong>을 표준으로 확정했습니다. 별도 연구용 원형 시안도 아래에서 열어 보실 수 있습니다.
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -326,25 +319,21 @@
   <script>
     (function () {
       let currentSample = 'uxui-sample-hybrid.html';
-      let currentSpecialty = 'hanbang';
       const frame = document.getElementById('live-frame');
       const wrap = document.getElementById('iframe-wrap');
       const stageLabel = document.getElementById('stage-label');
       const openFull = document.getElementById('stage-open-full');
 
-      function buildUrl(sample, spec) {
-        return spec === 'hanbang' ? sample : `${sample}?specialty=${spec}`;
-      }
       function syncLinks() {
         document.querySelectorAll('[data-full]').forEach(a => {
-          a.href = buildUrl(a.dataset.full, currentSpecialty);
+          a.href = a.dataset.full;
         });
-        openFull.href = buildUrl(currentSample, currentSpecialty);
+        openFull.href = currentSample;
       }
       function loadSample(sample, label) {
         currentSample = sample;
         if (label) stageLabel.textContent = label;
-        frame.src = buildUrl(sample, currentSpecialty);
+        frame.src = sample;
         document.querySelectorAll('.sample-card').forEach(c => c.classList.toggle('active', c.dataset.sample === sample));
         syncLinks();
       }
@@ -353,19 +342,6 @@
         card.addEventListener('click', (e) => {
           if (e.target.closest('a')) return;
           loadSample(card.dataset.sample, card.dataset.label);
-        });
-      });
-
-      document.querySelectorAll('.swap-btn[data-spec]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          currentSpecialty = btn.dataset.spec;
-          document.querySelectorAll('.swap-btn[data-spec]').forEach(b => b.classList.toggle('active', b === btn));
-          syncLinks();
-          try {
-            frame.contentWindow.postMessage({ type: 'BAREUN_SET_SPECIALTY', specialty: currentSpecialty }, '*');
-          } catch (_) {
-            frame.src = buildUrl(currentSample, currentSpecialty);
-          }
         });
       });
 
