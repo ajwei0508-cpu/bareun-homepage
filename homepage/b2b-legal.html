@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230B2418'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%233FAE78'/%3E%3C/svg%3E">
+  <title>(주)바른컨설팅 · 바른 메디웹 | 표준 전자계약서 · 이용약관 · 환불규정 · 개인정보처리방침</title>
+  <meta name="description" content="주식회사 바른컨설팅(바른 메디웹) B2B 홈페이지 구축 및 구독 서비스 표준 전자계약서, 이용약관, 환불/해지 규정 및 연 결제 환불금 계산기, 개인정보처리방침 안내.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --bg: #F3F6F4;
+      --card: #FFFFFF;
+      --ink: #0B2418;
+      --ink-soft: #31443A;
+      --muted: #5C6F65;
+      --line: rgba(11, 36, 24, 0.14);
+      --green: #1F5A3F;
+      --green-soft: #E8F2EC;
+      --gold: #C59B38;
+      --red: #B4412F;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      line-height: 1.72;
+      word-break: keep-all;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 36, 24, 0.96);
+      color: #FDFBF7;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .topbar-inner {
+      max-width: 1040px; margin: 0 auto;
+      padding: 12px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14.5px; }
+    .brand i { width: 9px; height: 9px; border-radius: 50%; background: #8FE0B0; display: inline-block; }
+    .top-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .top-btn {
+      padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.28); color: #FDFBF7; background: rgba(255,255,255,0.06);
+      cursor: pointer;
+    }
+    .top-btn:hover { background: rgba(255,255,255,0.16); }
+    .top-btn.accent { background: #3FAE78; border-color: #3FAE78; color: #0B2418; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 18px 64px; }
+    .hero {
+      margin-bottom: 20px;
+    }
+    .kicker {
+      display: inline-block; font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em;
+      color: var(--green); background: var(--green-soft); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(22px, 3vw, 32px); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .lead { font-size: 14px; color: var(--ink-soft); }
+
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0;
+    }
+    .tab-btn {
+      padding: 10px 16px; border-radius: 10px; font-size: 13.5px; font-weight: 700;
+      border: 1px solid var(--line); background: var(--card); color: var(--ink-soft);
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--green); color: var(--green); }
+    .tab-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: clamp(20px, 3.5vw, 40px);
+      box-shadow: 0 12px 32px rgba(11, 36, 24, 0.06);
+    }
+    .panel.active { display: block; }
+
+    .notice {
+      background: #FFF9EC;
+      border: 1px solid #EAD39C;
+      color: #5C4312;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .fill-box {
+      background: var(--green-soft);
+      border: 1px solid #B9D7C6;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+    .fill-box h3 { font-size: 14.5px; margin-bottom: 12px; color: var(--ink); }
+    .fill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .fill-field label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 4px; }
+    .fill-field input, .fill-field select {
+      width: 100%; padding: 9px 11px; border-radius: 8px;
+      border: 1px solid #B9D7C6; background: #FFFFFF; font-size: 13.5px;
+    }
+
+    .doc-title {
+      text-align: center;
+      font-size: clamp(19px, 2.4vw, 24px);
+      font-weight: 900;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .doc h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 22px 0 8px;
+      padding-left: 10px;
+      border-left: 3px solid var(--green);
+    }
+    .doc p, .doc li {
+      font-size: 13.8px;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+    .doc ul, .doc ol { padding-left: 20px; margin-bottom: 10px; }
+
+    .tbl-wrap { overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 13px; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--green-soft); color: var(--ink); font-weight: 800; }
+    tr:last-child td { border-bottom: none; }
+
+    .sig-box {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .sig-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      background: #FAFCFB;
+      font-size: 13px;
+    }
+    .sig-card strong { display: block; font-size: 14px; margin-bottom: 8px; color: var(--ink); }
+    .sig-line { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); text-align: right; color: var(--muted); }
+
+    .calc-card {
+      background: var(--green-soft);
+      border: 1px solid #B9D7C6;
+      border-radius: 14px;
+      padding: 20px;
+      margin: 18px 0 24px;
+    }
+    .calc-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0 16px;
+    }
+    .calc-row label { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 6px; }
+    .calc-row select, .calc-row input[type="range"] { width: 100%; }
+    .calc-out {
+      background: #FFFFFF; border: 1px solid #B9D7C6; border-radius: 12px; padding: 16px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: center;
+    }
+    .calc-out small { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .calc-out strong { font-size: 18px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .calc-out strong.hl { color: var(--green); }
+    .calc-note { margin-top: 10px; font-size: 12.5px; color: var(--ink-soft); }
+
+    .print-bar {
+      margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;
+    }
+    .btn {
+      padding: 11px 18px; border-radius: 10px; font-size: 13.5px; font-weight: 800;
+      border: 1px solid var(--ink); cursor: pointer; background: var(--ink); color: #FFFFFF;
+    }
+    .btn.sub { background: #FFFFFF; color: var(--ink); }
+
+    footer {
+      margin-top: 32px; text-align: center; font-size: 12.5px; color: var(--muted); line-height: 1.8;
+    }
+
+    @media (max-width: 760px) {
+      .fill-grid, .sig-box, .calc-row, .calc-out { grid-template-columns: 1fr; }
+      .tab-btn { flex: 1 1 46%; text-align: center; padding: 9px 8px; font-size: 12.5px; }
+    }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .topbar, .hero, .tabs, .fill-box, .notice, .print-bar, footer { display: none !important; }
+      .wrap { max-width: 100%; padding: 0; }
+      .panel { display: none !important; box-shadow: none; border: none; padding: 0; }
+      #panel-contract { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="b2b-landing.html"><i></i>(주)바른컨설팅 · 바른 메디웹 법무 센터</a>
+      <div class="top-links">
+        <a class="top-btn" href="b2b-landing.html">← B2B 안내로 돌아가기</a>
+        <a class="top-btn" href="uxui-samples.html">스킨 3종 쇼룸</a>
+        <button type="button" class="top-btn accent" id="btnPrintTop">계약서 인쇄 / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">B2B LEGAL &amp; POLICY · 스텝페이 PG 심사 대응</span>
+      <h1>표준 전자계약서 · 이용약관 · 환불규정 · 개인정보처리방침</h1>
+      <p class="lead">도입 원장님과 <b>주식회사 바른컨설팅</b>이 투명하게 계약을 체결할 수 있는 표준 문서입니다. 계약서 탭에서 한의원 정보를 입력하고 바로 <b>PDF 저장/인쇄</b>해 모두싸인 등 전자서명에 올리실 수 있습니다.</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="법무 문서 선택">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="contract">1. 표준 전자계약서</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="terms">2. 서비스 이용약관</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="refund">3. 환불 · 해지 규정</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="privacy">4. 개인정보처리방침</button>
+    </div>
+
+    <!-- PANEL 1: CONTRACT -->
+    <section class="panel active doc" id="panel-contract" role="tabpanel">
+      <div class="notice">
+        <b>사전 안내:</b> 본 문서는 B2B 실무 표준 초안입니다. 실제 전자서명 체결 전 대괄호 <code>[ ... ]</code>로 표시된 법인 정보(대표자·등기 주소·공식 이메일·통신판매업 신고번호)를 채워 사용하시기 바랍니다.
+      </div>
+
+      <div class="fill-box">
+        <h3>✍️ 계약서 자동 채우기 (입력 즉시 본문 반영 · 인쇄/PDF 시 이 입력창은 자동 숨김)</h3>
+        <div class="fill-grid">
+          <div class="fill-field"><label for="cClinic">갑 · 한의원 상호명</label><input id="cClinic" placeholder="예: 경희바른한의원 강남본점"></div>
+          <div class="fill-field"><label for="cDoc">갑 · 대표원장 성함</label><input id="cDoc" placeholder="예: 김한의"></div>
+          <div class="fill-field"><label for="cBiz">갑 · 사업자등록번호</label><input id="cBiz" placeholder="예: 123-45-67890"></div>
+          <div class="fill-field"><label for="cPhone">갑 · 연락처</label><input id="cPhone" placeholder="예: 010-0000-0000"></div>
+          <div class="fill-field">
+            <label for="cPlan">선택 플랜</label>
+            <select id="cPlan">
+              <option value="basic_m">기본 · 에센셜 (구축 99만 / 월 4.9만)</option>
+              <option value="basic_y">기본 · 에센셜 (구축 99만 / 연 49만 · 2개월 무료)</option>
+              <option value="adv_m">고급 · 시그니처 (구축 149만 / 월 9.9만)</option>
+              <option value="adv_y" selected>고급 · 시그니처 (구축 149만 / 연 99만 · 2개월 무료)</option>
+            </select>
+          </div>
+          <div class="fill-field"><label for="cDate">계약 체결일</label><input id="cDate" type="date"></div>
+        </div>
+      </div>
+
+      <div class="doc-title">한의원 홈페이지 구축 및 구독 서비스 표준 계약서</div>
+      <p>도입 의료기관 <b id="outClinic">[한의원명 입력]</b>(이하 “갑”)과 <b>주식회사 바른컨설팅</b>(이하 “을”)은 “을”이 제공하는 한의원 전용 홈페이지 구축 및 구독형 운영·자동화 서비스(이하 “본 서비스”)와 관련하여 다음과 같이 계약을 체결한다.</p>
+
+      <h2>제1조 (목적 및 분리 계약 원칙)</h2>
+      <p>1. 본 계약은 “을”의 1회성 홈페이지 구축 용역과 월간/연간 계속적 구독 운영 서비스의 권리·의무 및 정산 기준을 정한다.</p>
+      <p>2. <b>구축비(1회성 제작 용역)</b>와 <b>구독료(계속적 운영 서비스)</b>는 별도로 구분되는 분리 항목이다.</p>
+
+      <h2>제2조 (패키지 및 정찰 요금 · 부가가치세 포함)</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>구분</th><th>기본 · 에센셜</th><th>고급 · 시그니처</th></tr></thead>
+          <tbody>
+            <tr><td>1회 구축비 (VAT 포함)</td><td><b>990,000원</b> (기본 + 3과목)</td><td><b>1,490,000원</b> (기본 + 6과목)</td></tr>
+            <tr><td>월 구독 (무약정 · VAT 포함)</td><td>월 49,000원</td><td>월 99,000원</td></tr>
+            <tr><td>연 구독 (2개월 무료 · VAT 포함)</td><td>연 490,000원</td><td>연 990,000원</td></tr>
+            <tr><td>구독 포함 내용</td><td>스킨 3종 중 택1 · 셀프 스튜디오 · 유지관리 · 주 1회(월 4편) 칼럼</td><td>좌동 + 신규 스킨 무료 교체 · 3D 인체모형/체어사이드 뷰어 · 주 2회(월 8~9편) 칼럼 · 추가 페이지 무제한 무료 · 상세 통계 · AI 문구 윤문</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>선택 1회 옵션(VAT 포함): AI 화보 15컷 300,000원 / 기존 콘텐츠 이관 200,000원 / 기본 과목 단건 추가 150,000원 / 기본→고급 전환 차액 500,000원. 계좌이체 결제 건은 전자세금계산서를 발행하며, 신용카드 결제 건은 부가가치세법상 카드 매출전표가 적격증빙이므로 세금계산서를 중복 발행하지 않는다.</p>
+
+      <h2>제3조 (도메인 · 호스팅 명의 및 소유권)</h2>
+      <p>1. 도메인과 카페24 웹호스팅은 <b>100% “갑” 본인 명의로 개설</b>하며, 실비는 “갑”이 직접 부담한다.</p>
+      <p>2. “갑”이 제공한 자료 및 “갑”의 카페24 계정에 납품된 기본 홈페이지의 소유권은 “갑”에게 귀속된다.</p>
+
+      <h2>제4조 (납품 및 검수)</h2>
+      <p>필수 온보딩 자료와 구축비 확인 후 영업일 기준 48시간 이내(별도 합의 시 연장 가능) 초안을 제공하며, “갑”은 수령 후 영업일 5일 이내 수정 요청을 1회 일괄 전달한다.</p>
+
+      <h2>제5조 (정기결제 · 연 결제 · 미납 처리)</h2>
+      <p>월 구독은 신용·체크카드 자동결제(무약정), 연 구독(2개월 무료)은 카드 일시불 또는 계좌이체(세금계산서 발행)를 원칙으로 한다. 자동결제 실패 시 D+1 안내 및 자동 재결제를 시도하며, D+10 미결제 지속 시 구독 전용 기능만 일시중지(<code>PAUSED</code>)한다(기본 홈페이지는 정상 유지).</p>
+
+      <h2>제6조 (해지 및 환불 규정)</h2>
+      <ol>
+        <li><b>구축비</b>: 제작 착수 전 100% 전액 환불 / 착수 후 기투입 공정 차감 정산 / 납품·검수 완료 후 환불 대상 제외.</li>
+        <li><b>월 구독</b>: 약정·위약금 0원. 다음 결제일 전 해지 시 당월 종료일까지 이용 후 청구 중단.</li>
+        <li><b>연 구독 중도 해지</b>: 2개월 무료 혜택 소멸 후 기이용 개월 수를 월 정가로 차감 정산(<code>환불액 = 연 결제액 − [이용 개월 × 월 정가]</code>). 0원 미만일 경우 환불액은 0원이며 추가 청구 없음(10개월 이후 남은 무료 2개월분은 만료일까지 이용).</li>
+        <li><b>해지 후 상태</b>: 기본 홈페이지는 “갑”의 카페24에 100% 유지되며, 셀프 스튜디오·3D 모션/체어사이드 뷰어·주간 자동 칼럼·상세 통계·AI 문구 윤문·신규 스킨 무료 교체만 중단된다.</li>
+      </ol>
+
+      <h2>제7조 (상권 독점권 미운영)</h2>
+      <p>“을”은 특정 지역·반경에 대한 상권 독점권을 운영하거나 보장하지 않는다.</p>
+
+      <h2>제8조 (의료법 제56조 및 게시 책임)</h2>
+      <p>“을”은 금지어·전문용어 3단계 자동 필터를 제공하나, 홈페이지 및 칼럼에 최종 게시되는 모든 의료 정보·수가표·문구·사진의 적법성 확인 및 <b>의료법 제56조 관련 최종 게시·심의 책임은 “갑”에게 귀속</b>된다.</p>
+
+      <h2>제9조 (성과 비보장 및 면책)</h2>
+      <p>“을”은 검색엔진 및 생성형 AI의 추천 순위, 방문자 수, 매출을 보장하지 않으며, 외부 플랫폼 장애·정책 변경으로 인한 일시 제한에 대해 고의/중과실이 없는 한 책임을 지지 않는다.</p>
+
+      <h2>제10조 (지식재산권 · 관할법원)</h2>
+      <p>코어 엔진·3D 뷰어·스튜디오·템플릿 소스코드의 지식재산권은 “을”에게 있으며 “갑”의 제3자 재판매·재배포를 금한다. 분쟁 시 관할법원은 <b>대전지방법원</b>으로 한다.</p>
+
+      <div style="margin-top:16px;padding:12px 14px;background:#F4F8F5;border:1px solid var(--line);border-radius:10px;font-size:13px;">
+        <b>[신청 요약]</b> 계약일: <span id="outDate">2026년 __월 __일</span> · 선택 플랜: <b id="outPlan">고급 · 시그니처 (구축 149만 / 연 99만 · 2개월 무료)</b>
+      </div>
+
+      <div class="sig-box">
+        <div class="sig-card">
+          <strong>갑 (도입 의료기관)</strong>
+          상호: <span id="outClinic2">[한의원명 입력]</span><br>
+          사업자등록번호: <span id="outBiz">[사업자번호 입력]</span><br>
+          대표원장: <span id="outDoc">[원장님 성함]</span> · 연락처: <span id="outPhone">[연락처 입력]</span>
+          <div class="sig-line">대표원장 서명 / 직인 (인)</div>
+        </div>
+        <div class="sig-card">
+          <strong>을 (공급 법인)</strong>
+          상호: 주식회사 바른컨설팅<br>
+          사업자등록번호: 393-81-03418<br>
+          대표자: [대표자 성명 입력] · 연락처: 010-5631-1275<br>
+          주소: [법인등기부등본 주소 입력] · 이메일: [공식 이메일 입력]<br>
+          통신판매업신고: [신고번호 발급 후 기재]
+          <div class="sig-line">주식회사 바른컨설팅 대표이사 (인)</div>
+        </div>
+      </div>
+
+      <div class="print-bar">
+        <button type="button" class="btn" id="btnPrintDoc">🖨️ 계약서 인쇄 / PDF 저장</button>
+      </div>
+    </section>
+
+    <!-- PANEL 2: TERMS -->
+    <section class="panel doc" id="panel-terms" role="tabpanel">
+      <div class="doc-title">바른 메디웹 B2B 서비스 이용약관</div>
+      <h2>제1조 (적용 범위)</h2>
+      <p>본 약관은 주식회사 바른컨설팅(이하 “회사”)이 제공하는 한의원·병의원 대상 홈페이지 구축 및 구독형 운영 서비스(이하 “서비스”)를 이용하는 사업자 회원(이하 “고객”)과 회사 간의 권리·의무를 규정합니다.</p>
+      <h2>제2조 (서비스 제공 및 변경)</h2>
+      <p>회사는 계약된 플랜에 따라 홈페이지 초기 구축, 노코드 셀프 스튜디오, 3D 인체모형/체어사이드 뷰어, 의료법 금지어 필터 적용 건강 칼럼 자동 발행 기능을 제공합니다. 기능 개선 및 검색엔진·의료법 정책 변화에 따라 서비스 구조가 업데이트될 수 있습니다.</p>
+      <h2>제3조 (계정 및 결제 의무)</h2>
+      <p>고객은 정확한 사업자 정보 및 결제 수단을 등록해야 하며, 도메인·카페24 호스팅 실비는 고객 명의 계정에서 직접 납부합니다. 타인에게 계정을 양도하거나 코어 소스코드를 복제·재판매할 수 없습니다.</p>
+      <h2>제4조 (의료광고 준수 의무)</h2>
+      <p>고객은 의료법 제45조(비급여 진료비용 고지) 및 제56조(의료광고 제한) 준수 책임을 부담하며, 자동 생성 원고를 포함해 최종 게시물에 대한 의료인 검수를 거쳐야 합니다.</p>
+      <h2>제5조 (서비스 중지 및 계약 해지)</h2>
+      <p>결제 실패가 10일 이상 지속되거나 약관 위반(불법 의료광고 강행, 무단 재배포 등)이 확인될 경우 회사는 구독 전용 기능을 일시중지할 수 있습니다. 해지 시 환불 기준은 “환불·해지 규정”에 따릅니다.</p>
+      <h2>제6조 (분쟁 해결)</h2>
+      <p>서비스 이용과 관련한 분쟁은 성실히 협의하며, 소송이 필요한 경우 대전지방법원을 관할법원으로 합니다.</p>
+    </section>
+
+    <!-- PANEL 3: REFUND -->
+    <section class="panel doc" id="panel-refund" role="tabpanel">
+      <div class="doc-title">청약철회 · 해지 · 환불 규정</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>항목</th><th>기준 시점</th><th>환불 · 처리 기준</th></tr></thead>
+          <tbody>
+            <tr><td>1회 구축비 (99만 / 149만)</td><td>착수 전</td><td><b>100% 전액 환불</b></td></tr>
+            <tr><td>1회 구축비 (99만 / 149만)</td><td>착수 후 ~ 납품 전</td><td>기투입 공정(세팅·이식·작업분) 차감 후 잔액 환불</td></tr>
+            <tr><td>1회 구축비 (99만 / 149만)</td><td>납품·검수 완료 후</td><td>기완료된 1회성 용역으로 환불 불가</td></tr>
+            <tr><td>월 구독 (4.9만 / 9.9만)</td><td>다음 결제일 전 해지</td><td><b>위약금 0원</b> · 당월 만료일까지 이용 후 자동 종료</td></tr>
+            <tr><td>연 구독 (49만 / 99만)</td><td>중도 해지</td><td><code>연 결제액 − (이용 개월 수 × 월 정가)</code> 정산 환불 (0원 미만 시 0원 · 10개월 이후 남은 무료 2개월 이용)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="calc-card">
+        <h3 style="font-size:15.5px;margin-bottom:4px;">🧮 연 결제 중도 해지 환불금 계산기</h3>
+        <p style="font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;">공식: <code>환불액 = 연 결제 실지급액 − (기이용 개월 × 월 정가)</code> · 추가 청구 없음</p>
+        <div class="calc-row">
+          <div>
+            <label for="rPlan">연 구독 플랜</label>
+            <select id="rPlan">
+              <option value="adv" selected>고급 · 시그니처 (연 990,000원 / 월 정가 99,000원)</option>
+              <option value="basic">기본 · 에센셜 (연 490,000원 / 월 정가 49,000원)</option>
+            </select>
+          </div>
+          <div>
+            <label for="rMonths">기이용 개월 수: <b id="rMonthsTxt">3개월</b></label>
+            <input type="range" id="rMonths" min="1" max="12" value="3">
+          </div>
+        </div>
+        <div class="calc-out">
+          <div><small>연 결제액</small><strong id="oPaid">990,000원</strong></div>
+          <div><small>월 정가 차감액</small><strong id="oUsed">297,000원</strong></div>
+          <div><small>예상 환불액</small><strong class="hl" id="oRefund">693,000원</strong></div>
+        </div>
+        <p class="calc-note" id="oNote">3개월 이용 후 해지 시 693,000원이 환불됩니다 (카드 부분취소 또는 마이너스 수정세금계산서 처리).</p>
+      </div>
+
+      <h2>환불 처리 절차 및 소유권</h2>
+      <ul>
+        <li><b>신용카드 결제 건</b>: 해지 접수 후 영업일 기준 3~5일 이내 카드 부분취소/전체취소 접수 (카드사 반영 시점 상이).</li>
+        <li><b>계좌이체·세금계산서 건</b>: 마이너스(-) 수정전자세금계산서 발행 후 영업일 기준 5일 이내 지정 법인/사업자 계좌 입금.</li>
+        <li><b>해지 후 자산 유지</b>: 기본 홈페이지는 원장님 명의 카페24에 100% 그대로 유지되며, 구독 전용 기능(셀프 스튜디오·3D·주간 자동 칼럼 등)만 중단됩니다.</li>
+      </ul>
+    </section>
+
+    <!-- PANEL 4: PRIVACY -->
+    <section class="panel doc" id="panel-privacy" role="tabpanel">
+      <div class="doc-title">개인정보처리방침</div>
+      <h2>1. 수집하는 개인정보 항목</h2>
+      <p>주식회사 바른컨설팅은 B2B 상담 신청, 계약 체결 및 구독 정산을 위해 최소한의 정보를 수집합니다: 한의원 상호명, 대표원장 성함, 휴대전화번호, 사업자등록번호, 세금계산서 수신 이메일, 신청 플랜·스킨 정보.</p>
+      <h2>2. 개인정보의 수집 및 이용 목적</h2>
+      <ul>
+        <li>도입 상담, 견적 안내, 표준 계약 체결 및 본인 확인</li>
+        <li>홈페이지 구축·유지관리 및 정기결제/세금계산서 발행 처리</li>
+        <li>결제 실패·업데이트·장애 공지 및 고객 문의 대응</li>
+      </ul>
+      <h2>3. 보유 및 이용 기간</h2>
+      <p>수집 목적 달성 시 지체 없이 파기하되, 관련 법령(전자상거래법·국세기본법)에 따라 계약·청약철회 기록 5년, 대금결제 및 재화 공급 기록 5년, 소비자 불만/분쟁처리 기록 3년간 안전하게 보관합니다.</p>
+      <h2>4. 제3자 제공 및 처리 위탁</h2>
+      <p>정기결제 처리 및 세금계산서 발행을 위해 필요한 범위 내에서 PG사(스텝페이 및 연동 PG)에 업무를 위탁할 수 있으며, 법령에 근거한 경우 외에는 제3자에게 무단 제공하지 않습니다.</p>
+      <h2>5. 개인정보 보호 문의처</h2>
+      <p><b>주식회사 바른컨설팅</b> · 사업자등록번호: 393-81-03418 · 대표 연락처: <a href="tel:01056311275" style="color:var(--green);font-weight:700;">010-5631-1275</a> · 이메일: [공식 이메일 입력]</p>
+    </section>
+
+    <footer>
+      <b>주식회사 바른컨설팅 · 바른 메디웹</b> · 사업자등록번호: 393-81-03418 · 대표 연락처: 010-5631-1275<br>
+      대표자: [대표자 성명 입력] · 주소: [법인등기부등본 주소 입력] · 이메일: [공식 이메일 입력] · 통신판매업신고: [신고번호 발급 후 기재]<br>
+      ※ 본 페이지는 검색엔진 비노출(<code>noindex, nofollow</code>) B2B 법무·약관 안내 전용 페이지입니다.
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+      function setTab(key) {
+        tabs.forEach(t => {
+          const on = t.dataset.tab === key;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + key));
+      }
+      tabs.forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+
+      const hash = (location.hash || '').replace('#', '');
+      if (['contract', 'terms', 'refund', 'privacy'].includes(hash)) setTab(hash);
+
+      // Contract live auto-fill
+      const PLAN_LABELS = {
+        basic_m: '기본 · 에센셜 (구축 99만 / 월 4.9만 · 무약정)',
+        basic_y: '기본 · 에센셜 (구축 99만 / 연 49만 · 2개월 무료)',
+        adv_m: '고급 · 시그니처 (구축 149만 / 월 9.9만 · 무약정)',
+        adv_y: '고급 · 시그니처 (구축 149만 / 연 99만 · 2개월 무료)'
+      };
+      const cClinic = document.getElementById('cClinic');
+      const cDoc = document.getElementById('cDoc');
+      const cBiz = document.getElementById('cBiz');
+      const cPhone = document.getElementById('cPhone');
+      const cPlan = document.getElementById('cPlan');
+      const cDate = document.getElementById('cDate');
+
+      const today = new Date();
+      cDate.value = today.toISOString().slice(0, 10);
+
+      function syncContract() {
+        const cn = cClinic.value.trim() || '[한의원명 입력]';
+        document.getElementById('outClinic').textContent = cn;
+        document.getElementById('outClinic2').textContent = cn;
+        document.getElementById('outDoc').textContent = cDoc.value.trim() || '[원장님 성함]';
+        document.getElementById('outBiz').textContent = cBiz.value.trim() || '[사업자번호 입력]';
+        document.getElementById('outPhone').textContent = cPhone.value.trim() || '[연락처 입력]';
+        document.getElementById('outPlan').textContent = PLAN_LABELS[cPlan.value] || PLAN_LABELS.adv_y;
+        if (cDate.value) {
+          const [y, m, d] = cDate.value.split('-');
+          document.getElementById('outDate').textContent = `${y}년 ${Number(m)}월 ${Number(d)}일`;
+        }
+      }
+      [cClinic, cDoc, cBiz, cPhone, cPlan, cDate].forEach(el => el.addEventListener('input', syncContract));
+      syncContract();
+
+      function doPrint() {
+        setTab('contract');
+        setTimeout(() => window.print(), 80);
+      }
+      document.getElementById('btnPrintTop').addEventListener('click', doPrint);
+      document.getElementById('btnPrintDoc').addEventListener('click', doPrint);
+
+      // Annual refund calculator
+      const rPlan = document.getElementById('rPlan');
+      const rMonths = document.getElementById('rMonths');
+      const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+      function syncRefund() {
+        const isAdv = rPlan.value === 'adv';
+        const paid = isAdv ? 990000 : 490000;
+        const monthly = isAdv ? 99000 : 49000;
+        const m = Number(rMonths.value);
+        const used = Math.min(paid, m * monthly);
+        const refund = Math.max(0, paid - m * monthly);
+        document.getElementById('rMonthsTxt').textContent = m + '개월';
+        document.getElementById('oPaid').textContent = won(paid);
+        document.getElementById('oUsed').textContent = won(used);
+        document.getElementById('oRefund').textContent = won(refund);
+        document.getElementById('oNote').textContent = refund > 0
+          ? `${m}개월 이용 후 해지 시 ${won(refund)}이 환불됩니다 (카드 부분취소 또는 마이너스 수정세금계산서 처리).`
+          : `${m}개월 이용 시 월 정가 합계가 연 결제액을 초과/충족하므로 환불액은 0원이며, 추가 청구 없이 연 만료일까지 이용 가능합니다.`;
+      }
+      rPlan.addEventListener('change', syncRefund);
+      rMonths.addEventListener('input', syncRefund);
+      syncRefund();
+    })();
+  </script>
+</body>
+</html>
