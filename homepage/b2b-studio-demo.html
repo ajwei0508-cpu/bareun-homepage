@@ -210,12 +210,48 @@
 
     /* Left Inspector Panel */
     .inspector {
+      position: relative;
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: 20px;
       box-shadow: var(--shadow);
       overflow: hidden;
       min-width: 0;
+    }
+    .sim-lock-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 12px; background: #F1F3F6; border-bottom: 1px solid var(--line);
+      font-size: 11.5px; font-weight: 800; color: var(--indigo);
+    }
+    .sim-lock-btns { display: flex; gap: 4px; flex-wrap: wrap; }
+    .sim-st-btn {
+      border: 1px solid rgba(20,35,71,0.22); background: #FFFFFF; color: var(--ink);
+      font-size: 11px; font-weight: 800; padding: 4px 8px; border-radius: 999px; cursor: pointer;
+    }
+    .sim-st-btn.active[data-sim-st="ACTIVE"] { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+    .sim-st-btn.active[data-sim-st="PAUSED"] { background: #C2701F; border-color: #C2701F; color: #FFFFFF; }
+    .sim-st-btn.active[data-sim-st="CANCELLED"] { background: var(--vermilion); border-color: var(--vermilion); color: #FFFFFF; }
+    .inspector-body-wrap { position: relative; }
+    .lock-overlay {
+      display: none;
+      position: absolute; inset: 0; z-index: 30;
+      background: rgba(20, 35, 71, 0.90);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      padding: 28px 22px;
+      flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .lock-overlay.open { display: flex; }
+    .lock-pill {
+      font-size: 11.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+      background: var(--vermilion); color: #FFFFFF; margin-bottom: 12px;
+    }
+    .lock-overlay.paused .lock-pill { background: #C2701F; }
+    .lock-overlay h3 { font-size: 18px; font-weight: 900; line-height: 1.38; margin-bottom: 10px; }
+    .lock-overlay p { font-size: 13px; color: #DCE7F8; line-height: 1.65; max-width: 360px; margin-bottom: 16px; }
+    .lock-unlock-btn {
+      padding: 9px 16px; border-radius: 999px; border: 0;
+      background: #4ED290; color: #0D2118; font-size: 12.5px; font-weight: 900; cursor: pointer;
     }
     .tabs {
       display: flex;
@@ -768,6 +804,21 @@
   <main class="workspace">
     <!-- LEFT: NO-CODE INSPECTOR -->
     <section class="inspector" aria-label="셀프 스튜디오 편집 도구">
+      <div class="sim-lock-bar">
+        <span>구독 상태 잠금 시뮬레이션</span>
+        <div class="sim-lock-btns" role="group" aria-label="구독 상태 시뮬레이션">
+          <button type="button" class="sim-st-btn active" data-sim-st="ACTIVE">구독 유지</button>
+          <button type="button" class="sim-st-btn" data-sim-st="PAUSED">미납 중지</button>
+          <button type="button" class="sim-st-btn" data-sim-st="CANCELLED">구독 해지</button>
+        </div>
+      </div>
+      <div class="inspector-body-wrap" id="inspectorBody">
+      <div class="lock-overlay" id="studioLockOverlay" role="alert">
+        <span class="lock-pill" id="lockPillText">구독 해지(CANCELLED)</span>
+        <h3 id="lockHeading">셀프 수정 서비스 사용이 중단되었습니다</h3>
+        <p id="lockDesc">구독이 해지되어 셀프 수정 스튜디오·주간 건강글·스레드 자동화가 잠겼습니다. 우측 <b>기본 홈페이지는 원장님 카페24에서 100% 정상 운영</b>됩니다.</p>
+        <button type="button" class="lock-unlock-btn" id="btnRestoreActive">구독 유지(ACTIVE) 상태로 다시 체험하기</button>
+      </div>
       <div class="tabs" role="tablist">
         <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="p-info">① 기본정보</button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-color">② 색감·스킨</button>
@@ -929,9 +980,11 @@
 
         <div class="mini-box">
           <h4><span class="badge-inline em">구독 기본 제공</span>스레드(Threads) 자동화 프로그램</h4>
-          <p style="margin-bottom:6px;">매주 발행되는 건강 칼럼과 한의원 진료 철학을 스레드용 짧은 공감형 원고로 변환·예약 발행하도록 기본 지원합니다. (공식 API·플랫폼 정책 준수 / 구독 해지 시 중단)</p>
+          <p style="margin-bottom:7px;">매주 발행되는 건강 칼럼과 한의원 진료 철학을 스레드용 짧은 공감형 원고로 변환·예약 발행하도록 기본 지원합니다. (공식 API·플랫폼 정책 준수 / 구독 해지 시 중단)</p>
+          <a href="b2b-threads-onboarding.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--indigo);text-decoration:underline;margin-bottom:7px;">🧵 10분 스레드 계정 연결 가이드 보기 ↗</a>
           <p style="padding-top:6px;border-top:1px dashed var(--line);"><span class="badge-inline am">유료 공개 예정</span><strong>네이버 블로그 · 인스타그램 · 틱톡 · 유튜브</strong> 자동화 프로그램은 별도 유료 애드온으로 추후 공개 예정입니다.</p>
         </div>
+      </div>
       </div>
     </section>
 
@@ -1445,6 +1498,36 @@
         document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === 'indigo'));
         syncBasic(); syncColors(); syncHours(); renderCardChips(); loadCardToForm(); renderFees(); checkLaw();
       });
+
+      // Subscription lock simulator (mirrors b2b-control-plane / license-gate.js behavior)
+      const lockOverlay = document.getElementById('studioLockOverlay');
+      const lockPillText = document.getElementById('lockPillText');
+      const lockHeading = document.getElementById('lockHeading');
+      const lockDesc = document.getElementById('lockDesc');
+      const inspectorBody = document.getElementById('inspectorBody');
+      function setSimStatus(st) {
+        document.querySelectorAll('.sim-st-btn').forEach(b => b.classList.toggle('active', b.dataset.simSt === st));
+        const locked = st !== 'ACTIVE';
+        inspectorBody.querySelectorAll('input, textarea, select, button').forEach(el => {
+          if (el.id === 'btnRestoreActive') return;
+          el.disabled = locked;
+        });
+        lockOverlay.classList.toggle('open', locked);
+        lockOverlay.classList.toggle('paused', st === 'PAUSED');
+        if (st === 'PAUSED') {
+          lockPillText.textContent = '결제 미납 일시중지 (PAUSED)';
+          lockHeading.textContent = '셀프 수정 서비스가 일시중지되었습니다';
+          lockDesc.innerHTML = '미납 상태(D+10)로 스튜디오 편집·주간 건강글·스레드 자동화가 잠겼습니다. 우측 <b>기본 홈페이지는 원장님 카페24에서 100% 정상 운영</b>됩니다.';
+        } else {
+          lockPillText.textContent = '구독 해지 (CANCELLED)';
+          lockHeading.textContent = '셀프 수정 서비스 사용이 중단되었습니다';
+          lockDesc.innerHTML = '구독 해지 시 셀프 수정 스튜디오·주간 건강글·스레드 자동화·신규 기본 템플릿 업데이트가 중단됩니다. 우측 <b>기본 홈페이지는 원장님 카페24에 100% 영구 유지</b>됩니다.';
+        }
+      }
+      document.querySelectorAll('.sim-st-btn').forEach(btn => {
+        btn.addEventListener('click', () => setSimStatus(btn.dataset.simSt));
+      });
+      document.getElementById('btnRestoreActive').addEventListener('click', () => setSimStatus('ACTIVE'));
 
       // Initial render
       syncBasic();

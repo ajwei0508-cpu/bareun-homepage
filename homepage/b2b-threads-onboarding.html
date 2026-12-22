@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23142347'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%234ED290'/%3E%3C/svg%3E">
+  <title>스레드(Threads) 10분 계정 연결 가이드 | (주)바른컨설팅 · 바른 메디웹</title>
+  <meta name="description" content="한의원 원장님을 위한 공식 Meta Threads 계정 10분 연결 안내 페이지입니다. 비밀번호 전달 없이 OAuth 권한 동의와 AES-256-GCM 암호화 저장으로 안전하게 연동합니다.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --stone: #ECECE7;
+      --paper: #F7F7F3;
+      --white: #FFFFFF;
+      --indigo: #142347;
+      --indigo-soft: #EBF0F8;
+      --emerald: #146C43;
+      --emerald-soft: #E7F4ED;
+      --vermilion: #B83022;
+      --vermilion-soft: #FDF0EE;
+      --amber: #8A5200;
+      --amber-soft: #FFF7E6;
+      --ink: #17202E;
+      --muted: #525E70;
+      --line: rgba(20, 35, 71, 0.14);
+      --shadow: 0 14px 36px rgba(20, 35, 71, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--stone);
+      color: var(--ink);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: var(--indigo); color: #FFFFFF;
+      padding: 11px 18px; border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .topbar-in {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14.5px; }
+    .brand i { width: 10px; height: 10px; border-radius: 3px; background: #4ED290; display: inline-block; }
+    .top-links { display: flex; gap: 7px; flex-wrap: wrap; }
+    .top-btn {
+      font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.06); color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .top-btn.em { background: #4ED290; border-color: #4ED290; color: #0D2118; font-weight: 800; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 18px 50px; }
+
+    .hero {
+      background: var(--white); border: 1px solid var(--line); border-radius: 22px;
+      padding: 28px 26px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .kicker {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      padding: 4px 10px; border-radius: 999px; background: var(--emerald-soft); color: var(--emerald);
+      margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; color: var(--indigo); line-height: 1.3; margin-bottom: 10px; }
+    .hero p { font-size: 14.5px; color: var(--muted); max-width: 780px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .pill {
+      font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+      background: var(--indigo-soft); color: var(--indigo);
+    }
+    .pill.safe { background: var(--emerald-soft); color: var(--emerald); }
+    .pill.warn { background: var(--vermilion-soft); color: var(--vermilion); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 18px; align-items: start; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 20px;
+      padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px;
+    }
+    .card h2 { font-size: 17px; font-weight: 900; color: var(--indigo); margin-bottom: 12px; }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
+      background: var(--white); border: 1px solid var(--line); border-radius: 12px;
+      font-size: 13.5px; font-weight: 700; margin-bottom: 8px; cursor: pointer;
+    }
+    .chk-item input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--emerald); flex: none; }
+    .chk-item span small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
+
+    .step {
+      background: var(--white); border: 1px solid var(--line); border-left: 4px solid var(--indigo);
+      border-radius: 14px; padding: 14px 16px; margin-bottom: 10px;
+    }
+    .step.green { border-left-color: var(--emerald); }
+    .step-no { font-size: 11px; font-weight: 900; color: var(--emerald); letter-spacing: 0.06em; margin-bottom: 3px; }
+    .step h3 { font-size: 14.5px; font-weight: 900; color: var(--indigo); margin-bottom: 4px; }
+    .step p { font-size: 13px; color: var(--muted); line-height: 1.58; }
+
+    .widget {
+      background: var(--white); border: 1.5px solid var(--indigo); border-radius: 20px;
+      padding: 22px; box-shadow: var(--shadow);
+    }
+    .widget h2 { font-size: 17px; font-weight: 900; color: var(--indigo); margin-bottom: 6px; }
+    .widget-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .field { margin-bottom: 11px; }
+    .field label { display: block; font-size: 12px; font-weight: 800; color: var(--indigo); margin-bottom: 4px; }
+    .field input {
+      width: 100%; padding: 9px 11px; border-radius: 10px;
+      border: 1px solid rgba(20,35,71,0.22); background: var(--paper); font-size: 13.5px; color: var(--ink);
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--indigo);
+      background: var(--indigo); color: #FFFFFF; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn.em { background: var(--emerald); border-color: var(--emerald); }
+    .btn.ghost { background: var(--white); color: var(--indigo); }
+    .status-box {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: 12.5px; line-height: 1.6;
+      background: var(--amber-soft); border: 1px solid rgba(138,82,0,0.25); color: #5C3700;
+    }
+    .status-box.ok { background: var(--emerald-soft); border-color: rgba(20,108,67,0.28); color: #13472F; }
+    .status-box.err { background: var(--vermilion-soft); border-color: rgba(184,48,34,0.28); color: #7C1E14; }
+
+    .roadmap-note {
+      background: var(--white); border: 1px dashed rgba(20,35,71,0.26); border-radius: 16px;
+      padding: 16px 18px; font-size: 13px; color: var(--muted); line-height: 1.65;
+    }
+    .roadmap-note strong { color: var(--indigo); }
+
+    footer {
+      text-align: center; padding: 18px 18px 34px; font-size: 12px; color: var(--muted); line-height: 1.8;
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 20px 18px; }
+      .card, .widget { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="b2b-landing.html"><i></i>(주)바른컨설팅 · 스레드 10분 연결 가이드</a>
+      <div class="top-links">
+        <a class="top-btn" href="b2b-studio-demo.html">🎛️ 스튜디오 체험</a>
+        <a class="top-btn" href="b2b-keynote.html">키노트</a>
+        <a class="top-btn em" href="b2b-landing.html#apply">도입 상담 →</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">THREADS OFFICIAL API · 구독자 공통 기본 제공</span>
+      <h1>비밀번호 전달 없이 10분 만에 끝내는<br>한의원 스레드(Threads) 계정 연결 안내</h1>
+      <p>기본(월 4.9만)·고급(월 9.9만) 구독 원장님께 기본 제공되는 <strong>스레드 자동화 프로그램</strong> 연결 절차서입니다. Meta 공식 OAuth 권한 동의를 사용하므로 계정 비밀번호를 저희에게 알려 주실 필요가 전혀 없습니다.</p>
+      <div class="pill-row">
+        <span class="pill safe">✓ 비밀번호 수집 0%</span>
+        <span class="pill safe">✓ AES-256-GCM 암호화 저장</span>
+        <span class="pill">60일 장기 토큰 · 7일 주기 자동 연장</span>
+        <span class="pill warn">구독 해지 시 자동화 즉시 중단</span>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <!-- LEFT: 10-MINUTE GUIDE -->
+      <div>
+        <section class="card">
+          <h2>사전 준비 3가지 체크</h2>
+          <label class="chk-item">
+            <input type="checkbox" class="prep-chk">
+            <span>인스타그램 계정과 연동된 공개 스레드(@아이디) 보유<small>비공개 계정은 게시물 자동 노출·통계 조회가 제한됩니다.</small></span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="prep-chk">
+            <span>스마트폰 스레드 앱 또는 PC 브라우저 로그인 상태<small>권한 동의 화면에서 직접 본인 확인을 진행합니다.</small></span>
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" class="prep-chk">
+            <span>(주)바른컨설팅에서 발급받은 슬러그 · 스튜디오 키 준비<small>계약 체결 및 컨트롤 서버 등록 시 1회 안전하게 전달됩니다.</small></span>
+          </label>
+          <div id="prepStatus" style="font-size:12px;font-weight:800;color:var(--muted);margin-top:6px;">체크 완료: 0 / 3</div>
+        </section>
+
+        <section class="card">
+          <h2>4단계 공식 연결 절차 (약 10분 소요)</h2>
+          <div class="step">
+            <div class="step-no">STEP 01 · 초기 도입 고객(테스터 초대)</div>
+            <h3>스레드 앱에서 초대 수락하기</h3>
+            <p>Meta 앱 심사 완료 전(초기 1~10호)에는 저희가 원장님 <code>@아이디</code>를 Threads 테스터로 초대합니다. 스레드 앱 <b>설정 → 계정 → 웹사이트 권한 → 초대 수락</b>을 눌러 주세요. <i>(정식 승인 이후 신규 고객은 바로 STEP 02로 진행)</i></p>
+          </div>
+          <div class="step green">
+            <div class="step-no">STEP 02 · 공식 OAuth 권한 동의</div>
+            <h3>비밀번호 대신 Meta 공식 동의 창에서 승인</h3>
+            <p>오른쪽 연결 도구에서 <b>[공식 Meta 연결 링크 열기]</b>를 누르면 <code>threads.net</code> 공식 동의 창이 열립니다. <code>threads_basic</code>, <code>threads_content_publish</code> 권한을 승인하시면 자동으로 복귀합니다.</p>
+          </div>
+          <div class="step">
+            <div class="step-no">STEP 03 · 암호화 저장 &amp; 자동 연장</div>
+            <h3>60일 장기 토큰 자동 관리</h3>
+            <p>발급된 장기 토큰은 <b>AES-256-GCM</b>으로 암호화 저장되며, 7일마다 자동 연장됩니다. 만료 10일 전 이상이 감지되면 원장님께 재연결 안내를 드립니다.</p>
+          </div>
+          <div class="step">
+            <div class="step-no">STEP 04 · 구독 연동 &amp; 안전 원칙</div>
+            <h3>주간 건강글 연계 발행 · 해지 시 즉시 중단</h3>
+            <p>홈페이지에 발행된 건강글과 진료 철학이 의료법 금지어 필터를 거쳐 스레드 원고로 연계됩니다. <b>최종 게시 책임은 구매 의료기관 개설자에게 귀속</b>되며, <b>구독이 일시중지(PAUSED)·해지(CANCELLED)되면 스레드 자동화 및 셀프 수정 서비스는 즉시 중단</b>됩니다.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: LIVE CONTROL PLANE CONNECTOR -->
+      <div>
+        <section class="widget">
+          <h2>실서버 연결 상태 확인 · 계정 연결</h2>
+          <p class="widget-sub">컨트롤 서버 주소를 입력하면 실제 <code>b2b-control-plane</code> API와 연동됩니다. 비워 두면 안내 모드로만 표시됩니다.</p>
+
+          <div class="field">
+            <label for="apiBase">컨트롤 서버 주소 (선택 · 실연동 시 입력)</label>
+            <input id="apiBase" type="text" placeholder="예: https://control.example.com">
+          </div>
+          <div class="field">
+            <label for="inSlug">한의원 슬러그 (slug)</label>
+            <input id="inSlug" type="text" placeholder="예: demo-khsu">
+          </div>
+          <div class="field">
+            <label for="inKey">발급받은 스튜디오 키 (studioKey)</label>
+            <input id="inKey" type="password" placeholder="bm_studio_...">
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn ghost" id="btnCheckStatus">연결 상태 조회</button>
+            <button type="button" class="btn em" id="btnConnectOAuth">공식 Meta 연결 링크 열기 ↗</button>
+          </div>
+
+          <div class="status-box" id="statusBox">
+            <b>[컨트롤 서버 주소 미입력 — 안내 모드]</b><br>
+            실제 계정 연결 상태는 도입 계약 후 발급되는 컨트롤 서버 주소·슬러그·스튜디오 키를 입력해야 조회됩니다.
+          </div>
+
+          <div id="manualTokenBox" style="margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);">
+            <div class="field">
+              <label for="inManualToken">초기 테스터용 토큰 직접 등록 (선택 · 서버 실연동 시)</label>
+              <input id="inManualToken" type="password" placeholder="Meta 개발자 대시보드에서 발급된 토큰">
+            </div>
+            <button type="button" class="btn" id="btnSaveToken">암호화 저장 · 연결 검증</button>
+          </div>
+        </section>
+
+        <div class="roadmap-note" style="margin-top:16px;">
+          <strong>📢 타 4개 채널 자동화 로드맵</strong><br>
+          현재 <b>스레드(Threads) 자동화 프로그램</b>만 기본·고급 구독 기간 중 공통 기본 제공됩니다.<br>
+          <b>네이버 블로그 · 인스타그램 · 틱톡 · 유튜브 자동화</b>는 별도 유료 애드온으로 추후 공개 예정입니다.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <b>(주)바른컨설팅 · 바른 메디웹</b> · 문의 010-5631-1275 · 검색엔진 비노출(<code>noindex, nofollow</code>) 안내 페이지<br>
+    <a href="b2b-legal.html#contract" style="text-decoration:underline;font-weight:700;">표준 전자계약서</a> ·
+    <a href="b2b-legal.html#terms" style="text-decoration:underline;font-weight:700;">이용약관</a> ·
+    <a href="b2b-legal.html#refund" style="text-decoration:underline;font-weight:700;">환불·해지 규정</a><br>
+    외부 플랫폼(Meta/Threads)의 API 정책 변경·권한 회수·계정 제한은 표준계약서 제9조에 따르며, 의료법 제56조 최종 게시 책임은 구매 의료기관 개설자에게 귀속됩니다.
+  </footer>
+
+  <script>
+    (function () {
+      const chks = Array.from(document.querySelectorAll('.prep-chk'));
+      const prepStatus = document.getElementById('prepStatus');
+      function syncPrep() {
+        const done = chks.filter(c => c.checked).length;
+        prepStatus.textContent = `체크 완료: ${done} / ${chks.length}` + (done === chks.length ? ' — 연결 준비가 끝났습니다!' : '');
+        prepStatus.style.color = done === chks.length ? '#146C43' : '#525E70';
+      }
+      chks.forEach(c => c.addEventListener('change', syncPrep));
+
+      const apiBase = document.getElementById('apiBase');
+      const inSlug = document.getElementById('inSlug');
+      const inKey = document.getElementById('inKey');
+      const inManualToken = document.getElementById('inManualToken');
+      const statusBox = document.getElementById('statusBox');
+
+      function setBox(mode, html) {
+        statusBox.className = 'status-box' + (mode ? ' ' + mode : '');
+        statusBox.innerHTML = html;
+      }
+      function baseUrl() {
+        return apiBase.value.trim().replace(/\/+$/, '');
+      }
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+
+      document.getElementById('btnCheckStatus').addEventListener('click', async () => {
+        const base = baseUrl();
+        const slug = inSlug.value.trim();
+        if (!base) {
+          setBox('', '<b>[컨트롤 서버 주소 미입력 — 안내 모드]</b><br>컨트롤 서버 주소를 입력하면 실제 구독 상태 및 스레드 연결 여부를 조회합니다.');
+          return;
+        }
+        if (!slug) {
+          setBox('err', '한의원 슬러그(<code>slug</code>)를 입력해 주세요.');
+          return;
+        }
+        try {
+          const res = await fetch(`${base}/api/b2b/threads/status?slug=${encodeURIComponent(slug)}`);
+          const data = await res.json();
+          if (!res.ok) {
+            setBox('err', `<b>조회 실패 (${res.status})</b><br>${esc(data.message || data.code)}`);
+            return;
+          }
+          const lines = [
+            `<b>슬러그:</b> ${esc(data.slug)} · <b>구독 상태:</b> ${esc(data.subscriptionStatus)}`,
+            `<b>자동화 허용:</b> ${data.automationAllowed ? '허용 (ACTIVE)' : '차단됨 (구독 일시중지/해지)'}`,
+            `<b>스레드 연결:</b> ${data.connected ? `@${esc(data.username)} (잔여 ${esc(data.daysLeft)}일)` : '미연결'}`,
+            `<b>OAuth 앱 설정:</b> ${data.oauthConfigured ? '구성됨' : '미설정 (초기 테스터 토큰 모드 사용)'}`
+          ];
+          setBox(data.automationAllowed ? 'ok' : 'err', lines.join('<br>'));
+        } catch (err) {
+          setBox('err', `<b>네트워크 연결 실패</b><br>${esc(err.message)}`);
+        }
+      });
+
+      document.getElementById('btnConnectOAuth').addEventListener('click', async () => {
+        const base = baseUrl();
+        const slug = inSlug.value.trim();
+        const key = inKey.value.trim();
+        if (!base || !slug || !key) {
+          setBox('', '<b>[입력 필요]</b> 실서버 주소, 슬러그, 발급받은 스튜디오 키를 모두 입력해 주세요.');
+          return;
+        }
+        try {
+          const res = await fetch(`${base}/api/b2b/threads/connect-url?slug=${encodeURIComponent(slug)}`, {
+            headers: { 'X-Studio-Key': key }
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setBox('err', `<b>연결 차단 (${res.status})</b><br>${esc(data.message || data.code)}`);
+            return;
+          }
+          if (data.oauthConfigured && data.authorizeUrl) {
+            setBox('ok', '<b>공식 Meta 권한 동의 창을 엽니다.</b><br>승인이 완료되면 60일 장기 토큰이 자동 암호화 저장됩니다.');
+            window.open(data.authorizeUrl, '_blank', 'noopener');
+          } else {
+            setBox('', `<b>[OAuth 미설정 — 초기 테스터 모드]</b><br>${esc(data.message || '아래 테스터 토큰 등록 칸을 이용해 주세요.')}`);
+          }
+        } catch (err) {
+          setBox('err', `<b>요청 실패</b><br>${esc(err.message)}`);
+        }
+      });
+
+      document.getElementById('btnSaveToken').addEventListener('click', async () => {
+        const base = baseUrl();
+        const slug = inSlug.value.trim();
+        const key = inKey.value.trim();
+        const rawToken = inManualToken.value.trim();
+        if (!base || !slug || !key || !rawToken) {
+          setBox('', '<b>[입력 필요]</b> 컨트롤 서버 주소, 슬러그, 스튜디오 키, 토큰을 모두 입력해 주세요.');
+          return;
+        }
+        try {
+          const res = await fetch(`${base}/api/b2b/threads/token`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ slug, studioKey: key, rawToken })
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setBox('err', `<b>저장 차단 (${res.status})</b><br>${esc(data.message || data.code)}`);
+            return;
+          }
+          inManualToken.value = '';
+          setBox('ok', `<b>✅ @${esc(data.threads.username)} 연결 및 암호화 저장 완료</b><br>만료 예정일: ${esc(String(data.threads.expiresAt).slice(0, 10))} (7일 주기 자동 연장)`);
+        } catch (err) {
+          setBox('err', `<b>요청 실패</b><br>${esc(err.message)}`);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

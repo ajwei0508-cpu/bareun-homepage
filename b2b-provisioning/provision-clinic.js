@@ -387,14 +387,38 @@ function buildMainIndex(cfg, activeClinics, assetBase) {
 
 function buildLicenseGateScript() {
   return `/**
- * (주)바른컨설팅 · 바른 메디웹 구독 권한 스위치 (StepPay 웹훅 서버 연동 준비 완료)
+ * (주)바른컨설팅 · 바른 메디웹 구독 권한 스위치 v2.1 (b2b-control-plane 실연동 대응)
  * - 기본 홈페이지 HTML은 구독 상태와 무관하게 100% 정상 작동합니다.
- * - 구독 전용 위젯([data-sub-feature])만 licenseApiUrl이 설정된 경우 상태를 조회합니다.
+ * - 구독 전용 위젯([data-sub-feature])만 licenseApiUrl이 설정된 경우 상태를 조회하여 잠금 제어합니다.
  * - licenseApiUrl이 null인 동안은 임의 'ACTIVE' 가짜 응답 없이 'unconfigured'로 정직하게 표기합니다.
  */
 (function () {
   var manifestUrl = 'subscription-manifest.json';
   window.BAREUN_SUB_STATUS = 'unconfigured';
+  window.BAREUN_SUB_FEATURES = {};
+
+  function applyLock(el, status, supportContact) {
+    el.setAttribute('data-sub-locked', 'true');
+    el.querySelectorAll('input, textarea, select, button').forEach(function (ctrl) {
+      ctrl.disabled = true;
+    });
+    if (el.querySelector('.bareun-sub-lock-overlay')) return;
+    if (getComputedStyle(el).position === 'static') {
+      el.style.position = 'relative';
+    }
+    var overlay = document.createElement('div');
+    overlay.className = 'bareun-sub-lock-overlay';
+    overlay.setAttribute('role', 'alert');
+    overlay.style.cssText = 'position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(20,35,71,0.88);color:#FFFFFF;border-radius:16px;backdrop-filter:blur(4px);';
+    var label = status === 'PAUSED' ? '구독 일시중지(PAUSED)' : '구독 해지(CANCELLED)';
+    overlay.innerHTML =
+      '<div style="font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#B83022;color:#FFFFFF;margin-bottom:10px;">' + label + '</div>' +
+      '<strong style="font-size:16px;line-height:1.4;margin-bottom:8px;">셀프 수정 및 구독 전용 서비스 사용이 중단되었습니다</strong>' +
+      '<p style="font-size:13px;line-height:1.6;color:#E2E8F5;max-width:340px;margin:0 0 12px;">납품된 기본 홈페이지는 원장님 카페24에서 100% 정상 유지됩니다. 재구독 시 즉시 잠금이 해제됩니다.</p>' +
+      '<span style="font-size:12px;color:#8FE0B0;font-weight:700;">문의: ' + supportContact + '</span>';
+    el.appendChild(overlay);
+  }
+
   fetch(manifestUrl)
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (m) {
@@ -402,13 +426,28 @@ function buildLicenseGateScript() {
         window.BAREUN_SUB_STATUS = 'unconfigured';
         return;
       }
-      return fetch(m.licenseApiUrl + '?slug=' + encodeURIComponent(m.slug))
-        .then(function (r) { return r.ok ? r.json() : { status: 'unknown' }; })
+      var sep = m.licenseApiUrl.indexOf('?') === -1 ? '?' : '&';
+      var supportContact = m.supportContact || '(주)바른컨설팅 고객지원';
+      return fetch(m.licenseApiUrl + sep + 'slug=' + encodeURIComponent(m.slug))
+        .then(function (r) { return r.ok ? r.json() : { status: 'unknown', features: {} }; })
         .then(function (d) {
-          window.BAREUN_SUB_STATUS = d.status || 'unknown';
-          if (d.status === 'PAUSED' || d.status === 'CANCELLED') {
+          var status = d.status || 'unknown';
+          var features = d.features || {};
+          window.BAREUN_SUB_STATUS = status;
+          window.BAREUN_SUB_FEATURES = features;
+          try {
+            window.dispatchEvent(new CustomEvent('bareun:license', { detail: d }));
+          } catch (_) {}
+          if (status === 'PAUSED' || status === 'CANCELLED') {
             document.querySelectorAll('[data-sub-feature]').forEach(function (el) {
-              el.setAttribute('data-sub-locked', 'true');
+              applyLock(el, status, supportContact);
+            });
+          } else {
+            document.querySelectorAll('[data-sub-feature]').forEach(function (el) {
+              var fk = el.getAttribute('data-sub-feature');
+              if (fk && features[fk] === false) {
+                el.setAttribute('data-sub-locked', 'true');
+              }
             });
           }
         });
@@ -491,10 +530,22 @@ function main() {
     specialtySlugs: activeClinics.map(c => c.slug),
     licenseApiUrl: cfg.licenseApiUrl || null,
     billingProvider: 'steppay_pending',
+    supportContact: '(주)바른컨설팅 · 010-5631-1275',
     subscriptionFeatures: cfg.tier === 'signature_149'
-      ? ['studio', 'weekly_column_2x', '3d_portal', 'chairside_3d', 'unlimited_pages', 'master_stats', 'ai_polish']
-      : ['studio', 'weekly_column_1x'],
-    note: '기본 홈페이지 HTML은 해지 후에도 원장님 카페24에 100% 유지되며 구독 전용 기능만 제어됩니다.'
+      ? ['studio', 'weekly_column_2x', 'threads_auto', 'free_template_updates', '3d_portal', 'chairside_3d', 'unlimited_pages', 'master_stats', 'ai_polish']
+      : ['studio', 'weekly_column_1x', 'threads_auto', 'free_template_updates'],
+    threadsOnboarding: {
+      guideUrl: 'b2b-threads-onboarding.html',
+      scopes: [
+        'threads_basic',
+        'threads_content_publish',
+        'threads_read_replies',
+        'threads_manage_replies',
+        'threads_manage_mentions',
+        'threads_manage_insights'
+      ]
+    },
+    note: '기본 홈페이지 HTML은 해지 후에도 원장님 카페24에 100% 유지되며, 해지 시 셀프 수정 스튜디오·스레드 자동화 등 구독 전용 기능만 잠깁니다.'
   };
   fs.writeFileSync(path.join(outDir, 'subscription-manifest.json'), JSON.stringify(manifest, null, 2), 'utf8');
   fs.writeFileSync(path.join(outDir, 'license-gate.js'), buildLicenseGateScript(), 'utf8');
@@ -524,6 +575,12 @@ function main() {
     `- [ ] 전화 / 카톡 / 네이버 예약 3채널 실클릭 테스트`,
     `- [ ] 네이버 서치어드바이저 · 구글 서치콘솔 등록 및 \`sitemap.xml\` 제출`,
     `- [ ] \`(주)바른컨설팅\` 증빙 발행(계좌: 전자세금계산서 / 카드: 매출전표) 및 스튜디오 사용법 인계`,
+    ``,
+    `## 4. 구독 잠금 제어 & 스레드(Threads) 온보딩`,
+    `- [ ] 컨트롤 서버에 한의원 테넌트 등록: \`node b2b-control-plane/cli.js register --config=b2b-provisioning/${slug}.json\``,
+    `- [ ] 발급된 \`studioKey\` 1회 안전 전달 및 \`licenseApiUrl\` 실서버 주소 연결 확인`,
+    `- [ ] 원장님 스레드(Threads) 10분 계정 연결 완료 (\`homepage/b2b-threads-onboarding.html\` · \`b2b-control-plane/THREADS_ONBOARDING_SOP.md\`)`,
+    `- [ ] 해지 잠금 리허설 확인: \`PAUSED\` / \`CANCELLED\` 전환 시 스튜디오·스레드 HTTP 403 차단 여부 점검`,
     ``
   ].join('\n');
   fs.writeFileSync(path.join(outDir, 'DEPLOY_CHECKLIST.md'), checklist, 'utf8');

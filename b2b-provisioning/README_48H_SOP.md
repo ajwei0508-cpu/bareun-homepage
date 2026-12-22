@@ -37,3 +37,16 @@ node b2b-provisioning/provision-clinic.js \
 2. `robots.txt`, `sitemap.xml` 업로드 후 네이버 서치어드바이저·구글 서치콘솔 제출.
 3. PC(`1440px`) / 모바일(`390px`) 가로 넘침 0px, 전화/카톡/네이버 예약 3채널 실클릭, 비급여 고지표 최종 확인.
 4. `(주)바른컨설팅` 증빙 발행(계좌: 전자세금계산서 / 카드: 매출전표) 및 원장님께 스튜디오 사용법 인계.
+
+## Phase 4. 구독 잠금 제어 & Threads 10분 온보딩
+1. **컨트롤 서버 테넌트 등록** (`studioKey` 1회 발급):
+   ```bash
+   node b2b-control-plane/cli.js register --config=b2b-provisioning/<slug>.json
+   ```
+2. **구독 상태 변경(잠금/해제)** — `PAUSED` / `CANCELLED` 시 셀프 수정 스튜디오 및 스레드 자동화 즉시 차단(기본 홈페이지는 원장님 카페24에 100% 유지):
+   ```bash
+   node b2b-control-plane/cli.js set-status --slug=<slug> --status=PAUSED --reason="미납 일시중지"
+   node b2b-control-plane/cli.js check-gate --slug=<slug> --feature=studio
+   ```
+3. **스레드(Threads) 계정 연결**: 원장님께 `homepage/b2b-threads-onboarding.html` 링크 전달 (운영자 절차서: `b2b-control-plane/THREADS_ONBOARDING_SOP.md`).
+4. **결제 자동화(보류)**: 통신판매업 신고 완료 후 스텝페이(StepPay) 웹훅을 `set-status` API에 연결합니다.

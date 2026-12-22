@@ -16,6 +16,7 @@
    - **B2B 마스터 안내·견적·체험 페이지**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-landing.html`
    - **12장 키노트 브리핑 데크 (프레젠테이션용)**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-keynote.html`
    - **단독 셀프 수정 스튜디오 체험판**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-studio-demo.html`
+   - **스레드(Threads) 10분 계정 연결 가이드**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-threads-onboarding.html`
    - **한의원 기본 스킨 3종 쇼룸**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-samples.html`
    - **SKIN 01 백자×쪽빛 하이브리드 (5초 상호 치환 예시)**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-sample-hybrid.html?clinic=경희바른한의원&doc=김한의`
    - **48시간 분양 피치 페이지**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/sales-pitch.html`
@@ -25,6 +26,7 @@
 - 설정 템플릿: `b2b-provisioning/client-intake-template.json`
 - 자동 빌더: `node b2b-provisioning/provision-clinic.js --config=b2b-provisioning/<slug>.json --out=b2b-provisioning/dist/<slug>`
 - 표준 절차서: `b2b-provisioning/README_48H_SOP.md`
+- **구독 잠금 & Threads 컨트롤 플레인**: `node b2b-control-plane/cli.js register|set-status|list|check-gate` (SOP: `b2b-control-plane/THREADS_ONBOARDING_SOP.md`)
 
 > **안심 포인트**: 4개 페이지 모두 `<meta name="robots" content="noindex, nofollow">`가 적용되어 있어 구글·네이버 검색 결과에 노출되지 않고, 원장님께 링크를 보낼 때만 프라이빗 쇼룸으로 작동합니다.
 
