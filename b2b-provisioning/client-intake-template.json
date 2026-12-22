@@ -10,15 +10,42 @@
   "phone": "02-555-1234",
   "address": "서울특별시 강남구 테헤란로 123, 3층 (역삼역 2분 · 무료주차)",
   "parkingShort": "역삼역 2분 · 무료주차",
+  "naverMapQuery": "서울특별시 강남구 테헤란로 123 경희수한의원",
   "hoursWeekday": "09:30–19:00 (점심 13:00–14:00)",
   "hoursSat": "09:30–14:00 (점심없이 진료)",
   "closedDay": "매주 일요일",
   "domain": "https://www.khsu-haniwon.com",
   "kakaoUrl": "https://pf.kakao.com/_demo/chat",
   "naverPlaceUrl": "https://m.place.naver.com/hospital/00000000/home",
-  "tier": "essential_99",
+  "tier": "signature_149",
   "skin": "skin01_hybrid",
-  "coreClinicsCount": 6,
+  "selectedClinics": [
+    "chuna",
+    "growth",
+    "diet-zero",
+    "hairloss",
+    "gongjindan",
+    "prostate"
+  ],
+  "extraClinics": [],
+  "focusAreas": "추나요법 · 소아 성장 · 체질 다이어트 · 탈모·두피 · 공진단·만성피로 · 남성 배뇨 건강",
+  "directorPhilosophy": "검사 장비로 객관적 상태를 먼저 확인하고, 환자분과 충분히 대화한 뒤 꼭 필요한 치료만 정직하게 안내합니다.",
+  "directorCredentials": [
+    "경희대학교 한의과대학 졸업",
+    "대한한의사협회 정회원",
+    "척추신경추나의학회 정회원",
+    "한방비만학회 정회원"
+  ],
+  "kpiStats": [
+    { "k": "CLINICAL CARE", "v": "14년차", "u": "대표원장 1:1 직접 진료" },
+    { "k": "DIAGNOSTIC SUITE", "v": "09종", "u": "초음파·체열·체성분 등" },
+    { "k": "FOCUS CLINICS", "v": "06개", "u": "맞춤 중점 클리닉 운영" },
+    { "k": "APPOINTMENT", "v": "1:1", "u": "사전 예약 · 대기 최소화" }
+  ],
+  "images": {
+    "directorProfile": "",
+    "gallery": []
+  },
   "assetBaseUrl": "https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/",
   "heroKicker": "KHSU GANGNAM · INTEGRATIVE KOREAN MEDICINE",
   "heroTitle1": "내 가족에게 처방하는",
@@ -27,10 +54,11 @@
   "seoDescription": "경희수한의원 강남본점 — 김민수 대표원장(14년차) 1:1 직접 진료. 무방사선 초음파·적외선 체열·자율신경(HRV) 검진 기반 추나·성장·다이어트·탈모·공진단 통합 한의원.",
   "fees": [
     { "item": "추나요법 (건강보험 급여 기준)", "price": "연 20회 급여 적용" },
-    { "item": "맞춤 치료 한약 (1개월 기준)", "price": "380,000원 ~ 550,000원" },
-    { "item": "소아·청소년 성장 한약 (1개월)", "price": "350,000원 ~ 480,000원" },
-    { "item": "체질 다이어트 프로그램 (1개월)", "price": "220,000원 ~ 390,000원" },
-    { "item": "원내 제환 사향 공진단 (10환)", "price": "550,000원 (정품 필증 동봉)" },
-    { "item": "정제 약침 · 초음파 유도 약침", "price": "30,000원 ~ 80,000원" }
-  ]
+    { "item": "맞춤 치료 한약 (1개월 기준)", "price": "원내 고지표 확인" },
+    { "item": "소아·청소년 성장 한약 (1개월)", "price": "원내 고지표 확인" },
+    { "item": "체질 다이어트 프로그램 (1개월)", "price": "원내 고지표 확인" },
+    { "item": "원내 제환 사향 공진단 (10환)", "price": "원내 고지표 확인" },
+    { "item": "정제 약침 · 초음파 유도 약침", "price": "원내 고지표 확인" }
+  ],
+  "licenseApiUrl": null
 }
