@@ -13,12 +13,12 @@
 2. **Build and deployment → Source**: `Deploy from a branch`
 3. **Branch**: `main` / `/ (root)` 선택 → **Save**
 4. 약 1~2분 뒤 아래 독립 B2B 세일즈 URL이 전 세계 어디서나(스마트폰 카톡 포함) 바로 열립니다:
-   - **B2B 마스터 안내·견적·체험 페이지**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-landing.html`
-   - **단독 셀프 수정 스튜디오 체험판**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-studio-demo.html`
-   - **스레드(Threads) 10분 계정 연결 가이드**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-threads-onboarding.html`
-   - **한의원 기본 스킨 3종 쇼룸**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-samples.html`
-   - **SKIN 01 백자×쪽빛 하이브리드 (본원 사진 0% 중립 화이트라벨 체험)**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-sample-hybrid.html?clinic=경희수한의원&doc=김민수` *(다른 상호 입력 시 본원 얼굴·간판 8장·리뷰 수치가 자동 제거되며 원장님 사진 1초 업로드 슬롯으로 전환)*
-   - **원장님 맞춤 링크·카톡 문구 일괄 생성기**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-outreach-maker.html` (로컬: `http://localhost:3000/b2b-outreach-maker.html`)
+   - **[핵심 공개 1] B2B 4메뉴 마스터 안내·견적·신청 페이지**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-landing.html`
+   - **[핵심 공개 2] 60초 5막 스토리 체험 데모 (단일 통합 데모)**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-studio-demo.html`
+   - *(내부 영업 도구)* **원장님 맞춤 링크·카톡 문구 일괄 생성기**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-outreach-maker.html` (로컬: `http://localhost:3000/b2b-outreach-maker.html`)
+   - *(계약 후 / 참고 링크)* **스레드(Threads) 10분 계정 연결 가이드**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-threads-onboarding.html`
+   - *(계약 후 / 참고 링크)* **한의원 기본 스킨 3종 쇼룸**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-samples.html`
+   - *(계약 후 / 참고 링크)* **SKIN 01 백자×쪽빛 하이브리드 (본원 사진 0% 중립 화이트라벨 체험)**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-sample-hybrid.html?clinic=경희수한의원&doc=김민수` *(다른 상호 입력 시 본원 얼굴·간판 8장·리뷰 수치가 자동 제거되며 원장님 사진 1초 업로드 슬롯으로 전환)*
 
 ### 48시간 원클릭 신규 한의원 납품 CLI (Stage 2)
 - 설정 템플릿: `b2b-provisioning/client-intake-template.json`
