@@ -1729,5 +1729,5 @@ server.listen(PORT, () => {
   console.log(`   - 3D Body Explorer:  http://localhost:${PORT}/body-explorer.html`);
   console.log(`   - 3D Menu Table Builder Studio: http://localhost:${PORT}/clinic-menu-editor.html`);
   console.log(`   - 11 Detail Pages Custom Studio: http://localhost:${PORT}/detail-pages-editor.html`);
-  console.log(`   - B2B Doctor Sales Landing Page: http://localhost:${PORT}/sales-pitch.html`);
+  console.log(`   - B2B Master Landing Page:       http://localhost:${PORT}/b2b-landing.html`);
 });
