@@ -14,12 +14,10 @@
 3. **Branch**: `main` / `/ (root)` 선택 → **Save**
 4. 약 1~2분 뒤 아래 독립 B2B 세일즈 URL이 전 세계 어디서나(스마트폰 카톡 포함) 바로 열립니다:
    - **B2B 마스터 안내·견적·체험 페이지**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-landing.html`
-   - **12장 키노트 브리핑 데크 (프레젠테이션용)**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-keynote.html`
    - **단독 셀프 수정 스튜디오 체험판**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-studio-demo.html`
    - **스레드(Threads) 10분 계정 연결 가이드**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-threads-onboarding.html`
    - **한의원 기본 스킨 3종 쇼룸**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-samples.html`
    - **SKIN 01 백자×쪽빛 하이브리드 (본원 사진 0% 중립 화이트라벨 체험)**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/uxui-sample-hybrid.html?clinic=경희수한의원&doc=김민수` *(다른 상호 입력 시 본원 얼굴·간판 8장·리뷰 수치가 자동 제거되며 원장님 사진 1초 업로드 슬롯으로 전환)*
-   - **48시간 분양 피치 페이지**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/sales-pitch.html`
    - **원장님 맞춤 링크·카톡 문구 일괄 생성기**: `https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-outreach-maker.html` (로컬: `http://localhost:3000/b2b-outreach-maker.html`)
 
 ### 48시간 원클릭 신규 한의원 납품 CLI (Stage 2)

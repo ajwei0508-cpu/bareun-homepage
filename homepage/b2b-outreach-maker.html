@@ -149,9 +149,8 @@
         <span class="mono">OUTREACH V2 · 한의원 전문</span>
       </div>
       <nav class="top-links">
-        <a class="top-link" href="b2b-keynote.html">12장 키노트</a>
-        <a class="top-link" href="b2b-studio-demo.html">스튜디오 체험</a>
         <a class="top-link" href="b2b-landing.html">B2B 마스터 안내</a>
+        <a class="top-link" href="b2b-studio-demo.html">스튜디오 체험</a>
         <a class="top-link" href="uxui-samples.html">3종 스킨 쇼룸</a>
       </nav>
     </div>
@@ -161,9 +160,9 @@
     <section class="hero">
       <div class="eyebrow mono">B2B OUTREACH V2 · NO FAKE CLINIC PHOTOS</div>
       <h1>한의원 원장님 1차 아웃리치 · AI 진단 ·<br>2차 VIP 클로징 문구 생성기</h1>
-      <p class="lead">남의 사진에 이름만 바꾼 어색한 시안 대신, <strong>12장 키노트 실증 · 우리 동네 AI 검색 진단 · 셀프 스튜디오 체험 · 2차 동의 후 AI 화보 1컷</strong>으로 신뢰감 있게 제안하세요.</p>
+      <p class="lead">남의 사진에 이름만 바꾼 어색한 시안 대신, <strong>B2B 마스터 실증 안내 · 우리 동네 AI 검색 진단 · 셀프 스튜디오 체험 · 2차 동의 후 AI 화보 1컷</strong>으로 신뢰감 있게 제안하세요.</p>
       <div class="strategy-strip">
-        <div class="st-chip"><b>STEP 1 · 1차 콜드/지인 발송</b>본원 실증 키노트 + 지역 AI 검색 진단 훅으로 거부감 없이 열람 유도</div>
+        <div class="st-chip"><b>STEP 1 · 1차 콜드/지인 발송</b>본원 실증 마스터 안내 + 지역 AI 검색 진단 훅으로 거부감 없이 열람 유도</div>
         <div class="st-chip"><b>STEP 2 · 중립 미리보기 (선택)</b>첨부 시 본원 얼굴·간판 8장 자동 제거 → 원장님 사진 1초 올려보기</div>
         <div class="st-chip"><b>STEP 3 · 2차 VIP 클로징</b>관심 회신 시 동의하에 셀카 1장 수령 → AI 화보 1컷 무료 제작 제안</div>
       </div>
@@ -214,7 +213,7 @@
             <div class="field">
               <label for="sVersion">발송 전략 버전</label>
               <select id="sVersion">
-                <option value="A">A · 1차 콜드/개원 — 12장 키노트 + 본원 실증 (추천)</option>
+                <option value="A">A · 1차 콜드/개원 — B2B 마스터 안내 + 본원 실증 (추천)</option>
                 <option value="B">B · AI 검색 진단 훅 — 챗GPT·제미나이 지역 노출 점검</option>
                 <option value="C">C · 한의사 지인·동기 단톡방 (광고티 0%)</option>
                 <option value="D">D · 2차 VIP 클로징 — 동의 후 AI 화보 1컷 무료 제안</option>
@@ -223,9 +222,8 @@
             <div class="field">
               <label for="sDest">기본 안내 링크</label>
               <select id="sDest">
-                <option value="keynote">12장 키노트 브리핑 (b2b-keynote.html · 추천)</option>
+                <option value="landing">B2B 마스터 안내 (b2b-landing.html · 추천)</option>
                 <option value="studio">셀프 스튜디오 체험 (b2b-studio-demo.html)</option>
-                <option value="landing">스크롤 상세페이지 (b2b-landing.html)</option>
               </select>
             </div>
           </div>
@@ -239,7 +237,7 @@
           </label>
 
           <div class="out-box">
-            <div class="out-label mono" id="outLandingLabel">B2B KEYNOTE BRIEFING URL</div>
+            <div class="out-label mono" id="outLandingLabel">B2B MASTER LANDING URL</div>
             <div class="out-url mono" id="outLandingUrl"></div>
             <div class="btn-row">
               <button type="button" class="btn primary" id="copyLandingBtn">안내 링크 복사</button>
@@ -330,15 +328,13 @@
       }
 
       function makeGuideUrl(dest) {
-        if (dest === 'landing') return normBase() + 'b2b-landing.html';
         if (dest === 'studio') return normBase() + 'b2b-studio-demo.html';
-        return normBase() + 'b2b-keynote.html';
+        return normBase() + 'b2b-landing.html';
       }
 
       function guideLabel(dest) {
-        if (dest === 'landing') return '정찰제 상세 안내(기본 99만 / 고급 149만, VAT 포함)';
         if (dest === 'studio') return '셀프 수정 스튜디오 체험판(결제 전 체험)';
-        return '12장 키노트 브리핑(기본 99만 / 고급 149만, VAT 포함)';
+        return '정찰제 상세 안내(기본 99만 / 고급 149만, VAT 포함)';
       }
 
       function buildMessage(clinic, doc, region, keyword, ver, dest, includeWl) {
@@ -362,7 +358,7 @@
         if (ver === 'D') {
           return `${d}, 관심 가져 주셔서 감사합니다! (주)바른컨설팅입니다.\n\n남의 병원 사진이 들어간 시안은 의미가 없다고 생각합니다. 원장님 스마트폰 셀카 1장만 동의하에 보내주시면, 5분 안에 원장님 얼굴이 자연스럽게 들어간 ${c} 메인 시안 1컷을 무료로 제작해 보내드리겠습니다.\n*(초상권 안심 · 사전 동의 없이는 절대 합성/활용하지 않습니다)*\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 본 계약 시 원장님 얼굴 고정 AI 화보 15컷(+30만 원) 확장 가능${wlBlock}`;
         }
-        return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n외주 견적 1,000만 원대 부담을 줄이고, 대전 16년차 대표원장이 232일간 실제 환자 유입으로 검증한 한의원 전문 홈페이지 시스템입니다.\n\n남의 사진에 이름만 바꾼 어색한 시안 대신, 실제 실증 화면과 12장 키노트 브리핑으로 먼저 확인해 보세요.\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 실제 가동 레퍼런스(바른한의원 대전본점):\nhttps://www.bareunhaniwon.com/${wlBlock}`;
+        return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n외주 견적 1,000만 원대 부담을 줄이고, 대전 16년차 대표원장이 232일간 실제 환자 유입으로 검증한 한의원 전문 홈페이지 시스템입니다.\n\n남의 사진에 이름만 바꾼 어색한 시안 대신, 실제 AI 검색 1위 증거와 작동 샘플을 먼저 확인해 보세요.\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 실제 가동 레퍼런스(바른한의원 대전본점):\nhttps://www.bareunhaniwon.com/${wlBlock}`;
       }
 
       function copyText(text, btn) {
@@ -392,11 +388,9 @@
         const gUrl = makeGuideUrl(dest);
         const msg = buildMessage(c, d, r, kw, v, dest, incWl);
 
-        document.getElementById('outLandingLabel').textContent = dest === 'landing'
-          ? 'B2B MASTER LANDING URL'
-          : dest === 'studio'
-            ? 'SELF STUDIO DEMO URL'
-            : 'B2B KEYNOTE BRIEFING URL';
+        document.getElementById('outLandingLabel').textContent = dest === 'studio'
+          ? 'SELF STUDIO DEMO URL'
+          : 'B2B MASTER LANDING URL';
         document.getElementById('outLandingUrl').textContent = gUrl;
         document.getElementById('openLandingBtn').href = gUrl;
         document.getElementById('outPersonalUrl').textContent = pUrl;
