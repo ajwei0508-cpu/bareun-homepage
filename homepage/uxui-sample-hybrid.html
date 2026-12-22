@@ -706,6 +706,46 @@
       .cta-btn { width: 100%; }
       .kpi-cell { padding: 16px 14px; }
     }
+    /* WHITE-LABEL NEUTRAL MODE (0% 본원 사진 · 1초 로컬 업로드) */
+    .wl-emblem-card {
+      width: 100%; height: 100%; min-height: 360px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 32px 24px;
+      background: linear-gradient(155deg, #142347 0%, #1F355E 58%, #245966 100%);
+      color: #FFFFFF;
+    }
+    .wl-emblem-kicker {
+      font-size: 11px; letter-spacing: 0.16em; color: #DCE7F8;
+      padding: 4px 10px; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; margin-bottom: 14px;
+    }
+    .wl-emblem-title { font-family: 'Noto Serif KR', serif; font-size: clamp(24px, 3vw, 34px); font-weight: 700; margin-bottom: 6px; }
+    .wl-emblem-doc { font-size: 15px; color: #E2E8F5; margin-bottom: 20px; }
+    .wl-upload-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; cursor: pointer;
+      background: #FFFFFF; color: #142347; font-size: 13px; font-weight: 800;
+      border: 0; box-shadow: 0 10px 24px rgba(0,0,0,0.22);
+    }
+    .wl-upload-btn:hover { background: #EBF0F8; }
+    .wl-upload-note { font-size: 11.5px; color: rgba(255,255,255,0.74); margin-top: 10px; }
+    .wl-gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .wl-gal-slot {
+      border: 1.5px dashed rgba(255,255,255,0.34); border-radius: 14px;
+      background: rgba(255,255,255,0.06); color: #FFFFFF;
+      min-height: 220px; padding: 20px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px;
+      background-size: cover; background-position: center; position: relative; overflow: hidden;
+    }
+    .wl-gal-slot strong { font-size: 15px; }
+    .wl-gal-slot span { font-size: 12px; color: rgba(255,255,255,0.78); }
+    .wl-gal-slot.has-photo::after {
+      content: "사진 변경하기"; position: absolute; right: 10px; bottom: 10px;
+      background: rgba(20,35,71,0.82); color: #fff; font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .wl-gal-slot.has-photo strong, .wl-gal-slot.has-photo span, .wl-gal-slot.has-photo .wl-slot-ic { display: none; }
+    @media (max-width: 780px) { .wl-gal-grid { grid-template-columns: 1fr; } }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
     }
@@ -725,6 +765,7 @@
         <input class="wl-input" id="wlDoc" type="text" placeholder="대표원장 성함" aria-label="대표원장 성함">
         <button class="wl-btn primary" type="submit">5초 상호 적용</button>
         <button class="wl-btn" type="button" id="wlCopy">링크 복사</button>
+        <button class="wl-btn" type="button" id="wlResetRef" hidden>↺ 본원 실사</button>
         <a class="wl-btn" href="uxui-samples.html">쇼룸 ←</a>
       </form>
     </div>
@@ -1202,6 +1243,199 @@
       if (customClinic) wlClinic.value = customClinic;
       if (customDoc) wlDoc.value = customDoc;
 
+      let wlApplied = false;
+
+      function isWhiteLabelTarget(name, doc) {
+        const n = String(name || '').trim();
+        const d = String(doc || '').trim();
+        const hasOtherName = Boolean(n && n !== '바른한의원' && n !== '바른한의원 대전본점');
+        const hasOtherDoc = Boolean(d && !d.includes('안정위'));
+        return hasOtherName || hasOtherDoc;
+      }
+
+      function applyWhiteLabelNeutralMode(safeName, safeDoc, phone) {
+        const docLabel = safeDoc.includes('원장') ? safeDoc : `${safeDoc} 대표원장`;
+        const phoneDisplay = phone || '[원장님 한의원 대표번호]';
+        const addrDisplay = '[원장님 한의원 도로명 주소 · 주차 안내 영역]';
+        const bizDisplay = '[사업자등록번호 연동 영역]';
+        const sealChars = safeName.replace(/한의원|본점|지점|\s+/g, '').slice(0, 2) || '한의';
+
+        const resetBtn = document.getElementById('wlResetRef');
+        if (resetBtn) resetBtn.hidden = false;
+
+        // Brand & Hero copy (zero Bareun references)
+        document.getElementById('jsSeal').textContent = sealChars;
+        document.getElementById('jsBrandName').textContent = safeName;
+        document.getElementById('jsBrandSub').textContent = 'KOREAN MEDICINE';
+        document.getElementById('jsHeroKicker').textContent = `${safeName} · INTEGRATIVE KOREAN MEDICINE`;
+        document.getElementById('jsHeroSub').textContent =
+          `무방사선 초음파·적외선 체열·두피 확대경 검사·자율신경(HRV) 등 보유 검진 장비와 ${docLabel}의 1:1 진맥으로 원인을 투명하게 확인하고, 식약처 인증 GMP 청정 약재를 정성껏 처방합니다.`;
+        document.getElementById('jsHeroTags').innerHTML = [
+          '대표원장 1:1 직접 진료',
+          '보유 검진 장비 맞춤 표기',
+          '의료법 제56조 기준 준수'
+        ].map(t => `<span class="htag">${t}</span>`).join('');
+        document.getElementById('jsDirectorCaption').textContent = `${docLabel} · 1:1 직접 진료`;
+        const capMono = document.querySelector('.hero-caption .mono');
+        if (capMono) capMono.textContent = 'WHITE-LABEL PREVIEW';
+
+        // Replace Hero portrait (NEVER show Bareun director face!)
+        const heroBox = document.querySelector('.hero-img-box');
+        if (heroBox) {
+          heroBox.innerHTML = '';
+          const card = document.createElement('div');
+          card.className = 'wl-emblem-card';
+          const kicker = document.createElement('div');
+          kicker.className = 'wl-emblem-kicker mono';
+          kicker.textContent = 'WHITE-LABEL PREVIEW · 본원 사진 0%';
+          const title = document.createElement('div');
+          title.className = 'wl-emblem-title';
+          title.textContent = safeName;
+          const docEl = document.createElement('div');
+          docEl.className = 'wl-emblem-doc';
+          docEl.textContent = docLabel;
+          const lbl = document.createElement('label');
+          lbl.className = 'wl-upload-btn';
+          lbl.textContent = '📷 원장님 프로필 사진 1초 올려보기';
+          const fileInp = document.createElement('input');
+          fileInp.type = 'file';
+          fileInp.accept = 'image/*';
+          fileInp.hidden = true;
+          fileInp.addEventListener('change', (ev) => {
+            const f = ev.target.files && ev.target.files[0];
+            if (!f) return;
+            const rd = new FileReader();
+            rd.onload = (rev) => {
+              const dataUrl = rev.target.result;
+              heroBox.innerHTML = '';
+              const img = document.createElement('img');
+              img.src = dataUrl;
+              img.alt = `${safeName} ${docLabel} 프로필 사진`;
+              img.style.cssText = 'width:100%;height:100%;object-fit:cover;object-position:top center;';
+              heroBox.appendChild(img);
+              const firstCardImg = document.querySelector('#jsClinicGrid .clinic-card:first-child img');
+              if (firstCardImg) firstCardImg.src = dataUrl;
+            };
+            rd.readAsDataURL(f);
+          });
+          lbl.appendChild(fileInp);
+          const note = document.createElement('div');
+          note.className = 'wl-upload-note';
+          note.textContent = '선택하신 사진은 브라우저에만 임시 표시되며 서버로 전송되지 않습니다.';
+          card.append(kicker, title, docEl, lbl, note);
+          heroBox.appendChild(card);
+        }
+
+        // Replace KPI Ledger with honest white-label integration slots
+        document.getElementById('jsKpiGrid').innerHTML = [
+          { k: 'CLINICAL CARE', v: '1:1', u: `${docLabel} 직접 진료` },
+          { k: 'DIAGNOSTIC SUITE', v: '09종', u: '원내 보유 장비 맞춤 연동' },
+          { k: 'HEALTH ARCHIVE', v: '주 1~2회', u: '의료법 검수 칼럼 발행' },
+          { k: 'NAVER PLACE', v: '실연동', u: '원장님 플레이스 연결 영역' }
+        ].map(s => `<div class="kpi-cell"><div class="kpi-k mono">${s.k}</div><div class="kpi-v">${s.v}</div><div class="kpi-u">${s.u}</div></div>`).join('');
+
+        // Clean personal Bareun references inside Clinic Cards
+        const firstCard = document.querySelector('#jsClinicGrid .clinic-card:nth-child(1)');
+        if (firstCard) {
+          const fcImg = firstCard.querySelector('img');
+          if (fcImg) { fcImg.src = 'director_exam_card1_ultrasound.jpg'; fcImg.alt = `${safeName} 1:1 통합진맥`; }
+          const fcDesc = firstCard.querySelector('.clinic-desc');
+          if (fcDesc) fcDesc.textContent = `${docLabel}의 객관적 검진 자료와 1:1 진맥을 결합해 병의 뿌리를 먼저 밝히고 꼭 필요한 치료만 정직하게 안내합니다.`;
+          const fcFoot = firstCard.querySelector('.clinic-foot span');
+          if (fcFoot) fcFoot.textContent = '대표원장 1:1 진료';
+        }
+        const chunaCard = document.querySelector('#jsClinicGrid .clinic-card:nth-child(2) .clinic-name');
+        if (chunaCard) chunaCard.textContent = '맞춤 추나 · 척추교정';
+        const growthDesc = document.querySelector('#jsClinicGrid .clinic-card:nth-child(3) .clinic-desc');
+        if (growthDesc) growthDesc.textContent = '방사능 걱정 없는 초음파 성장판 검사와 식욕부진·면역·비염·성조숙증을 가족의 마음으로 함께 돌봅니다.';
+
+        // Replace ALL 8 Bareun real photos gallery with 3 interactive client upload slots
+        const galSec = document.getElementById('gallery');
+        if (galSec) {
+          const ey = galSec.querySelector('.sec-eyebrow');
+          if (ey) ey.textContent = 'YOUR CLINIC PHOTOS · 본원 사진 0% 중립 미리보기';
+          const h2 = galSec.querySelector('.sec-title');
+          if (h2) h2.innerHTML = `${safeName}의 실제 공간 사진을<br>직접 올려 미리 보세요`;
+          const desc = galSec.querySelector('.sec-desc');
+          if (desc) desc.textContent = '타 한의원(본원) 간판·상장·프로필 사진 혼동을 막기 위해 모두 비웠습니다. 아래 카드를 눌러 원장님 사진을 올리시면 바로 확인됩니다(서버 미저장).';
+          const grid = galSec.querySelector('.gallery-grid');
+          if (grid) {
+            grid.className = 'wl-gal-grid';
+            const slots = [
+              { title: '01 · 한의원 외관 · 간판', sub: '클릭해 원장님 한의원 외관 사진 올리기' },
+              { title: '02 · 대표원장 · 진료실', sub: '클릭해 진료실·상담 공간 사진 올리기' },
+              { title: '03 · 원내 공간 · 탕전실', sub: '클릭해 대기실·장비·약재 사진 올리기' }
+            ];
+            grid.innerHTML = '';
+            slots.forEach(s => {
+              const lbl = document.createElement('label');
+              lbl.className = 'wl-gal-slot';
+              lbl.innerHTML = `<div class="wl-slot-ic" style="font-size:28px;">📷</div><strong>${s.title}</strong><span>${s.sub}</span>`;
+              const inp = document.createElement('input');
+              inp.type = 'file';
+              inp.accept = 'image/*';
+              inp.hidden = true;
+              inp.addEventListener('change', (ev) => {
+                const f = ev.target.files && ev.target.files[0];
+                if (!f) return;
+                const rd = new FileReader();
+                rd.onload = (rev) => {
+                  lbl.style.backgroundImage = `url('${rev.target.result}')`;
+                  lbl.classList.add('has-photo');
+                };
+                rd.readAsDataURL(f);
+              });
+              lbl.appendChild(inp);
+              grid.appendChild(lbl);
+            });
+          }
+        }
+
+        // Remove "바른 " prefixes on specialty index cards
+        document.querySelectorAll('.spec-name').forEach(el => {
+          el.textContent = el.textContent.replace(/^바른\s+/, '');
+        });
+
+        // Trust box, FAQ & Footer sanitized
+        document.getElementById('jsTrustDirector').textContent = docLabel;
+        document.getElementById('jsTrustAddr').textContent = addrDisplay;
+        document.getElementById('jsFooterBrand').textContent = safeName;
+        document.getElementById('jsFooterDoc').textContent = docLabel;
+        document.getElementById('jsFooterAddr').textContent = addrDisplay;
+        const trustSection = document.getElementById('trust');
+        if (trustSection) {
+          trustSection.innerHTML = trustSection.innerHTML
+            .split('211-91-10479').join(bizDisplay)
+            .split('16년차').join('1:1')
+            .split('바른한의원 대전본점').join(safeName);
+        }
+        const faqSection = document.getElementById('faq');
+        if (faqSection) {
+          faqSection.innerHTML = faqSection.innerHTML
+            .split('바른한의원 대전본점은').join(`${safeName}은`)
+            .split('010-5631-1275').join(phoneDisplay);
+        }
+        const footSection = document.querySelector('.site-footer');
+        if (footSection) {
+          footSection.innerHTML = footSection.innerHTML
+            .split('211-91-10479').join(bizDisplay)
+            .split('대전광역시 대덕구 비래동로7번길 1, 2층 (대전IC 3분 · 무료주차)').join(addrDisplay);
+        }
+
+        if (!phone) {
+          ['jsHeaderPhone', 'jsHeroPhone', 'jsTrustPhone', 'jsFooterPhone', 'jsStickyPhone'].forEach(id => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.href = '#trust';
+            if (id === 'jsHeaderPhone') el.textContent = '예약·전화 안내';
+            else if (id === 'jsHeroPhone') el.textContent = '📞 대표번호 연동 영역';
+            else if (id === 'jsStickyPhone') el.textContent = '📞 전화';
+            else el.textContent = phoneDisplay;
+          });
+        }
+        wlApplied = true;
+      }
+
       function applyClinicText(name, doc, phone) {
         const safeName = name || '바른한의원';
         const safeDoc = doc || '안정위 대표원장';
@@ -1213,6 +1447,10 @@
         document.getElementById('jsTrustDirector').textContent = safeDoc.includes('원장') ? safeDoc : `${safeDoc} 대표원장`;
         document.getElementById('jsFooterBrand').textContent = safeName;
         document.getElementById('jsFooterDoc').textContent = safeDoc;
+
+        if (isWhiteLabelTarget(safeName, safeDoc)) {
+          applyWhiteLabelNeutralMode(safeName, safeDoc, phone);
+        }
 
         if (phone) {
           const tel = 'tel:' + phone.replace(/[^0-9+]/g, '');
@@ -1226,6 +1464,13 @@
             else el.textContent = phone;
           });
         }
+      }
+
+      const wlResetBtn = document.getElementById('wlResetRef');
+      if (wlResetBtn) {
+        wlResetBtn.addEventListener('click', () => {
+          window.location.href = window.location.pathname;
+        });
       }
 
       function applyPreset(p) {

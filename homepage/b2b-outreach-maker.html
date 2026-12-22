@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>(주)바른컨설팅 · 원장님 맞춤 B2B 아웃리치 링크·문구 생성기</title>
+  <title>(주)바른컨설팅 · 한의원 B2B 1차 아웃리치 · AI 진단 · 2차 VIP 클로징 생성기</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230E1014'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23DC6A38'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,6 @@
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; color: inherit; }
     .mono { font-family: 'IBM Plex Mono', monospace; font-variant-numeric: tabular-nums; }
-    .serif { font-family: 'Noto Serif KR', Georgia, serif; }
     .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 40px); }
 
     .topbar {
@@ -53,14 +52,22 @@
     }
     .top-link:hover { color: var(--ink); border-color: var(--ink); }
 
-    .hero { padding: 40px 0 28px; border-bottom: 1px solid var(--line); }
+    .hero { padding: 38px 0 26px; border-bottom: 1px solid var(--line); }
     .eyebrow { font-size: 11px; letter-spacing: 0.16em; color: var(--accent); margin-bottom: 10px; }
-    h1 { font-family: 'Noto Serif KR', serif; font-size: clamp(24px, 3vw, 38px); font-weight: 400; line-height: 1.3; margin-bottom: 10px; }
-    .lead { font-size: 14px; color: var(--muted); max-width: 720px; }
+    h1 { font-family: 'Noto Serif KR', serif; font-size: clamp(23px, 3vw, 36px); font-weight: 400; line-height: 1.32; margin-bottom: 10px; }
+    .lead { font-size: 14px; color: var(--muted); max-width: 780px; }
+    .lead strong { color: var(--ink); }
+    .strategy-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px;
+    }
+    .st-chip {
+      background: var(--surface); border: 1px solid var(--line); padding: 11px 13px; font-size: 12px; color: var(--muted);
+    }
+    .st-chip b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 2px; }
 
     .panel {
       background: var(--surface); border: 1px solid var(--line);
-      padding: clamp(18px, 2.5vw, 28px); margin-top: 24px;
+      padding: clamp(18px, 2.5vw, 28px); margin-top: 22px;
     }
     .panel-title {
       font-family: 'Noto Serif KR', serif; font-size: 19px; font-weight: 600;
@@ -80,8 +87,8 @@
     }
 
     .grid-2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 22px; align-items: start; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 11px; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; }
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 5px; }
     .field input, .field select, .field textarea {
       width: 100%; background: var(--bg); border: 1px solid var(--line);
       padding: 10px 12px; font-size: 13.5px; color: var(--ink);
@@ -89,17 +96,24 @@
     .field input:focus, .field select:focus, .field textarea:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
     .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
+    .chk-box {
+      display: flex; align-items: flex-start; gap: 9px;
+      background: #10141B; border: 1px dashed rgba(242, 240, 235, 0.25);
+      padding: 10px 12px; margin-bottom: 14px; font-size: 12.5px; cursor: pointer; color: #D8E0EE;
+    }
+    .chk-box input { width: 16px; height: 16px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+    .chk-box small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+
     .out-box {
-      background: #090B0F; border: 1px solid var(--line); padding: 14px; margin-bottom: 14px;
+      background: #090B0F; border: 1px solid var(--line); padding: 14px; margin-bottom: 12px;
     }
     .out-label { font-size: 10.5px; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 6px; }
     .out-url {
-      font-size: 12px; color: #D8E0EE; word-break: break-all; margin-bottom: 10px;
-      line-height: 1.5;
+      font-size: 12px; color: #D8E0EE; word-break: break-all; margin-bottom: 10px; line-height: 1.5;
     }
     .out-msg {
-      width: 100%; min-height: 210px; background: #090B0F; border: 1px solid var(--line);
-      padding: 12px; font-size: 13px; line-height: 1.68; color: var(--ink); resize: vertical;
+      width: 100%; min-height: 295px; background: #090B0F; border: 1px solid var(--line);
+      padding: 13px; font-size: 13px; line-height: 1.72; color: var(--ink); resize: vertical;
     }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .btn {
@@ -114,7 +128,7 @@
     .btn.copied { background: var(--ok); border-color: var(--ok); color: #091B12; }
 
     .table-wrap { overflow-x: auto; margin-top: 16px; border: 1px solid var(--line); }
-    table { width: 100%; min-width: 680px; border-collapse: collapse; font-size: 12.5px; }
+    table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
     th { background: var(--surface-hi); font-size: 10.5px; letter-spacing: 0.12em; color: var(--accent); }
     td.actions { white-space: nowrap; }
@@ -123,7 +137,7 @@
     footer { padding: 36px 0 56px; font-size: 12px; color: var(--muted); text-align: center; }
 
     @media (max-width: 900px) {
-      .grid-2, .field-row { grid-template-columns: 1fr; }
+      .grid-2, .field-row, .strategy-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -132,21 +146,27 @@
     <div class="topbar-in">
       <div class="brand">
         <strong>(주)바른컨설팅</strong>
-        <span class="mono">OUTREACH LINK MAKER</span>
+        <span class="mono">OUTREACH V2 · 한의원 전문</span>
       </div>
       <nav class="top-links">
+        <a class="top-link" href="b2b-keynote.html">12장 키노트</a>
+        <a class="top-link" href="b2b-studio-demo.html">스튜디오 체험</a>
         <a class="top-link" href="b2b-landing.html">B2B 마스터 안내</a>
         <a class="top-link" href="uxui-samples.html">3종 스킨 쇼룸</a>
-        <a class="top-link" href="sales-pitch.html">48시간 분양 피치</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow mono">STAGE 2 · PERSONALIZED B2B OUTREACH GENERATOR</div>
-      <h1>원장님 상호가 이미 들어간<br>맞춤 카톡·문자 발송 링크 생성기</h1>
-      <p class="lead">지인·동기 원장님께 일반 홍보 URL 대신 <strong>그 원장님 한의원 상호가 이미 적용된 SKIN 01 링크</strong>를 보내세요. 클릭률과 상담 회신율이 극적으로 올라갑니다.</p>
+      <div class="eyebrow mono">B2B OUTREACH V2 · NO FAKE CLINIC PHOTOS</div>
+      <h1>한의원 원장님 1차 아웃리치 · AI 진단 ·<br>2차 VIP 클로징 문구 생성기</h1>
+      <p class="lead">남의 사진에 이름만 바꾼 어색한 시안 대신, <strong>12장 키노트 실증 · 우리 동네 AI 검색 진단 · 셀프 스튜디오 체험 · 2차 동의 후 AI 화보 1컷</strong>으로 신뢰감 있게 제안하세요.</p>
+      <div class="strategy-strip">
+        <div class="st-chip"><b>STEP 1 · 1차 콜드/지인 발송</b>본원 실증 키노트 + 지역 AI 검색 진단 훅으로 거부감 없이 열람 유도</div>
+        <div class="st-chip"><b>STEP 2 · 중립 미리보기 (선택)</b>첨부 시 본원 얼굴·간판 8장 자동 제거 → 원장님 사진 1초 올려보기</div>
+        <div class="st-chip"><b>STEP 3 · 2차 VIP 클로징</b>관심 회신 시 동의하에 셀카 1장 수령 → AI 화보 1컷 무료 제작 제안</div>
+      </div>
     </section>
 
     <!-- BASE HOST -->
@@ -165,7 +185,7 @@
     <!-- SINGLE GENERATOR -->
     <section class="panel">
       <div class="panel-title">
-        <span>02 · 단일 원장님 맞춤 링크 · 카톡 문구 생성</span>
+        <span>02 · 단일 원장님 문구 · 링크 생성</span>
         <span class="panel-k mono">SINGLE DOCTOR</span>
       </div>
       <div class="grid-2">
@@ -182,36 +202,56 @@
           </div>
           <div class="field-row">
             <div class="field">
-              <label for="sVersion">발송 타겟 버전</label>
+              <label for="sRegion">원장님 지역 (AI 검색 진단용)</label>
+              <input id="sRegion" type="text" value="서울 강남구" placeholder="예: 대전 서구 둔산동">
+            </div>
+            <div class="field">
+              <label for="sKeyword">핵심 진료 키워드</label>
+              <input id="sKeyword" type="text" value="성장클리닉·추나" placeholder="예: 추나·탈모·다이어트">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="sVersion">발송 전략 버전</label>
               <select id="sVersion">
-                <option value="A">A · 개원·리뉴얼 5초 체험 훅</option>
-                <option value="B">B · AI 검색(챗GPT·제미나이) 노출</option>
+                <option value="A">A · 1차 콜드/개원 — 12장 키노트 + 본원 실증 (추천)</option>
+                <option value="B">B · AI 검색 진단 훅 — 챗GPT·제미나이 지역 노출 점검</option>
                 <option value="C">C · 한의사 지인·동기 단톡방 (광고티 0%)</option>
+                <option value="D">D · 2차 VIP 클로징 — 동의 후 AI 화보 1컷 무료 제안</option>
               </select>
             </div>
             <div class="field">
-              <label for="sDest">한의원 안내 링크 선택</label>
+              <label for="sDest">기본 안내 링크</label>
               <select id="sDest">
                 <option value="keynote">12장 키노트 브리핑 (b2b-keynote.html · 추천)</option>
+                <option value="studio">셀프 스튜디오 체험 (b2b-studio-demo.html)</option>
                 <option value="landing">스크롤 상세페이지 (b2b-landing.html)</option>
-                <option value="studio">셀프 스튜디오 체험 페이지 (b2b-studio-demo.html)</option>
               </select>
             </div>
           </div>
+
+          <label class="chk-box">
+            <input id="sIncludeWl" type="checkbox">
+            <span>
+              <strong>중립 화이트라벨 미리보기 링크 함께 첨부</strong>
+              <small>체크 해제 권장(1차 발송). 첨부 시에도 본원 얼굴·간판 8장이 자동 제거된 중립 업로드 모드로 열립니다.</small>
+            </span>
+          </label>
+
           <div class="out-box">
-            <div class="out-label mono">PERSONALIZED SKIN 01 URL</div>
-            <div class="out-url mono" id="outPersonalUrl"></div>
-            <div class="btn-row">
-              <button type="button" class="btn primary" id="copyPersonalBtn">맞춤 링크 복사</button>
-              <a class="btn" id="openPersonalBtn" target="_blank" rel="noopener">미리보기 열기 ↗</a>
-            </div>
-          </div>
-          <div class="out-box" style="margin-bottom:0;">
             <div class="out-label mono" id="outLandingLabel">B2B KEYNOTE BRIEFING URL</div>
             <div class="out-url mono" id="outLandingUrl"></div>
             <div class="btn-row">
-              <button type="button" class="btn" id="copyLandingBtn">안내 링크 복사</button>
+              <button type="button" class="btn primary" id="copyLandingBtn">안내 링크 복사</button>
               <a class="btn" id="openLandingBtn" target="_blank" rel="noopener">안내 페이지 열기 ↗</a>
+            </div>
+          </div>
+          <div class="out-box" style="margin-bottom:0;">
+            <div class="out-label mono">NEUTRAL WHITE-LABEL URL · 본원 사진 0%</div>
+            <div class="out-url mono" id="outPersonalUrl"></div>
+            <div class="btn-row">
+              <button type="button" class="btn" id="copyPersonalBtn">중립 미리보기 복사</button>
+              <a class="btn" id="openPersonalBtn" target="_blank" rel="noopener">중립 시안 열기 ↗</a>
             </div>
           </div>
         </div>
@@ -232,24 +272,24 @@
     <!-- BULK GENERATOR -->
     <section class="panel">
       <div class="panel-title">
-        <span>03 · 원장님 10명+ 일괄 맞춤 링크 생성기</span>
+        <span>03 · 원장님 일괄 맞춤 문구 생성기</span>
         <span class="panel-k mono">BATCH GENERATOR</span>
       </div>
       <div class="field">
-        <label for="bulkInput">한 줄에 하나씩 <strong>상호, 원장성함</strong> 형식으로 입력하세요</label>
-        <textarea id="bulkInput" rows="5">경희수한의원, 김민수
-청담맑은한의원, 이서연
-대전바른척한의원, 박준호
-송도키움한의원, 최지혜</textarea>
+        <label for="bulkInput">한 줄에 하나씩 <strong>상호, 원장성함, 지역(선택), 키워드(선택)</strong> 형식으로 입력하세요</label>
+        <textarea id="bulkInput" rows="5">경희수한의원, 김민수, 서울 강남구, 성장클리닉·추나
+청담맑은한의원, 이서연, 서울 서초구, 다이어트·피부미용
+대전바른척한의원, 박준호, 대전 서구, 추나·교통사고
+송도키움한의원, 최지혜, 인천 송도, 소아성장·비염</textarea>
       </div>
-      <button type="button" class="btn primary" id="bulkRunBtn">일괄 링크 생성하기</button>
+      <button type="button" class="btn primary" id="bulkRunBtn">일괄 문구 생성하기</button>
       <div class="table-wrap" id="bulkWrap" style="display:none;">
         <table>
           <thead>
             <tr>
-              <th>상호</th>
+              <th>상호 · 지역</th>
               <th>원장님</th>
-              <th>개인화 미리보기 링크</th>
+              <th>기본 발송 링크</th>
               <th>원클릭 액션</th>
             </tr>
           </thead>
@@ -270,8 +310,11 @@
       const baseEl = document.getElementById('baseUrl');
       const sClinic = document.getElementById('sClinic');
       const sDoc = document.getElementById('sDoc');
+      const sRegion = document.getElementById('sRegion');
+      const sKeyword = document.getElementById('sKeyword');
       const sVersion = document.getElementById('sVersion');
       const sDest = document.getElementById('sDest');
+      const sIncludeWl = document.getElementById('sIncludeWl');
 
       function normBase() {
         let v = baseEl.value.trim() || GH_BASE;
@@ -292,24 +335,34 @@
         return normBase() + 'b2b-keynote.html';
       }
 
-      function buildMessage(clinic, doc, ver, dest) {
+      function guideLabel(dest) {
+        if (dest === 'landing') return '정찰제 상세 안내(기본 99만 / 고급 149만, VAT 포함)';
+        if (dest === 'studio') return '셀프 수정 스튜디오 체험판(결제 전 체험)';
+        return '12장 키노트 브리핑(기본 99만 / 고급 149만, VAT 포함)';
+      }
+
+      function buildMessage(clinic, doc, region, keyword, ver, dest, includeWl) {
         const c = clinic || '원장님 한의원';
         const d = doc ? `${doc} 원장님` : '원장님';
-        const pUrl = makePersonalUrl(clinic, doc);
+        const r = region || '원장님 지역';
+        const kw = keyword || '추나·성장클리닉';
         const gUrl = makeGuideUrl(dest);
-        const gLabel = dest === 'landing'
-          ? '정찰제 안내(기본 99만 / 고급 149만, VAT 포함)'
-          : dest === 'studio'
-            ? '셀프 수정 스튜디오 직접 체험판(결제 전 체험)'
-            : '12장 키노트 브리핑(기본 99만 / 고급 149만, VAT 포함)';
+        const gLbl = guideLabel(dest);
+        const pUrl = makePersonalUrl(clinic, doc);
+        const wlBlock = includeWl
+          ? `\n\n▶ ${c} 중립 미리보기 (본원 사진 0% · 사진 1초 올려보기):\n${pUrl}`
+          : '';
 
         if (ver === 'B') {
-          return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n요즘 환자분들이 네이버뿐 아니라 챗GPT·구글 AI 브리핑에 직접 한의원 추천을 물어보고 내원하는 비율이 빠르게 늘고 있습니다.\n\n실제 바른한의원 대전본점에서 232일간 실증한 SEO·GEO·AEO 구조에 ${c} 상호를 미리 적용한 시안을 만들어 보았습니다.\n\n▶ ${c} 맞춤 시안 미리보기:\n${pUrl}\n\n▶ ${gLabel}:\n${gUrl}`;
+          return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n요즘 환자분들이 "${r} ${kw} 한의원"을 네이버뿐 아니라 챗GPT·구글 제미나이에 직접 물어보고 내원하는 비율이 빠르게 늘고 있습니다.\n\n블로그·플레이스만으로는 AI가 병원 정보를 구조적으로 읽지 못해 추천에서 빠지기 쉽습니다. 실제 구글 제미나이·챗GPT 추천 실증 화면과 매주 1~2회 의료법 검수 칼럼·스레드 자동화 구조를 정리해 드립니다.\n\n▶ ${gLbl}:\n${gUrl}${wlBlock}`;
         }
         if (ver === 'C') {
-          return `${d}, 이번에 한의원 홈페이지 싹 갈아엎으면서 다른 원장님들도 똑같이 쓰실 수 있게 (주)바른컨설팅으로 정찰제 시스템화해 봤습니다.\n\n도메인·카페24는 100% 원장님 명의이고, 외주(980만~2,000만) 대비 기본 99만 / 고급 149만(VAT 포함)으로 맞췄습니다.\n\n아래 링크에 ${c} 상호 미리 넣어뒀으니 편하게 한번 구경해 보세요!\n${pUrl}\n\n${gLabel}:\n${gUrl}`;
+          return `${d}, 이번에 우리 한의원 홈페이지 갈아엎으면서 다른 원장님들도 똑같이 쓰실 수 있게 (주)바른컨설팅으로 정찰제 시스템화해 봤습니다.\n\n도메인·카페24는 100% 원장님 명의이고, 구독 유지 시 셀프 스튜디오·주간 건강글·스레드 자동화·향후 기본 템플릿 무료 제공까지 다 넣었습니다.\n\n남의 사진에 이름만 바꾼 시안 대신 실제 운영 화면으로 편하게 구경해 보세요!\n\n▶ ${gLbl}:\n${gUrl}${wlBlock}`;
         }
-        return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n외주 견적 1,000만 원대 부담을 줄이고, 대전 16년차 대표원장이 232일간 실제 환자 유입으로 검증한 한의원 전문 하이엔드 홈페이지 시스템입니다.\n\n${c} 상호와 원장님 성함을 미리 적용한 화면을 바로 열어 보실 수 있게 준비했습니다.\n\n▶ ${c} 5초 맞춤 미리보기:\n${pUrl}\n\n▶ ${gLabel}:\n${gUrl}\n\n▶ 실제 가동 레퍼런스:\nhttps://www.bareunhaniwon.com/`;
+        if (ver === 'D') {
+          return `${d}, 관심 가져 주셔서 감사합니다! (주)바른컨설팅입니다.\n\n남의 병원 사진이 들어간 시안은 의미가 없다고 생각합니다. 원장님 스마트폰 셀카 1장만 동의하에 보내주시면, 5분 안에 원장님 얼굴이 자연스럽게 들어간 ${c} 메인 시안 1컷을 무료로 제작해 보내드리겠습니다.\n*(초상권 안심 · 사전 동의 없이는 절대 합성/활용하지 않습니다)*\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 본 계약 시 원장님 얼굴 고정 AI 화보 15컷(+30만 원) 확장 가능${wlBlock}`;
+        }
+        return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n외주 견적 1,000만 원대 부담을 줄이고, 대전 16년차 대표원장이 232일간 실제 환자 유입으로 검증한 한의원 전문 홈페이지 시스템입니다.\n\n남의 사진에 이름만 바꾼 어색한 시안 대신, 실제 실증 화면과 12장 키노트 브리핑으로 먼저 확인해 보세요.\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 실제 가동 레퍼런스(바른한의원 대전본점):\nhttps://www.bareunhaniwon.com/${wlBlock}`;
       }
 
       function copyText(text, btn) {
@@ -320,9 +373,7 @@
           setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1600);
         };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(done).catch(() => {
-            window.prompt('아래 내용을 복사하세요:', text);
-          });
+          navigator.clipboard.writeText(text).then(done).catch(() => window.prompt('아래 내용을 복사하세요:', text));
         } else {
           window.prompt('아래 내용을 복사하세요:', text);
         }
@@ -331,13 +382,16 @@
       function renderSingle() {
         const c = sClinic.value.trim();
         const d = sDoc.value.trim();
+        const r = sRegion.value.trim();
+        const kw = sKeyword.value.trim();
         const v = sVersion.value;
         const dest = sDest.value;
+        const incWl = Boolean(sIncludeWl.checked);
+
         const pUrl = makePersonalUrl(c, d);
         const gUrl = makeGuideUrl(dest);
-        const msg = buildMessage(c, d, v, dest);
-        document.getElementById('outPersonalUrl').textContent = pUrl;
-        document.getElementById('openPersonalBtn').href = pUrl;
+        const msg = buildMessage(c, d, r, kw, v, dest, incWl);
+
         document.getElementById('outLandingLabel').textContent = dest === 'landing'
           ? 'B2B MASTER LANDING URL'
           : dest === 'studio'
@@ -345,6 +399,8 @@
             : 'B2B KEYNOTE BRIEFING URL';
         document.getElementById('outLandingUrl').textContent = gUrl;
         document.getElementById('openLandingBtn').href = gUrl;
+        document.getElementById('outPersonalUrl').textContent = pUrl;
+        document.getElementById('openPersonalBtn').href = pUrl;
         document.getElementById('outMsg').value = msg;
         document.getElementById('smsDirectBtn').href = 'sms:?body=' + encodeURIComponent(msg);
       }
@@ -356,15 +412,15 @@
           renderSingle();
         });
       });
-      [baseEl, sClinic, sDoc, sVersion, sDest].forEach(el => {
+      [baseEl, sClinic, sDoc, sRegion, sKeyword, sVersion, sDest, sIncludeWl].forEach(el => {
         el.addEventListener('input', renderSingle);
         el.addEventListener('change', renderSingle);
       });
-      document.getElementById('copyPersonalBtn').addEventListener('click', function () {
-        copyText(document.getElementById('outPersonalUrl').textContent, this);
-      });
       document.getElementById('copyLandingBtn').addEventListener('click', function () {
         copyText(document.getElementById('outLandingUrl').textContent, this);
+      });
+      document.getElementById('copyPersonalBtn').addEventListener('click', function () {
+        copyText(document.getElementById('outPersonalUrl').textContent, this);
       });
       document.getElementById('copyMsgBtn').addEventListener('click', function () {
         copyText(document.getElementById('outMsg').value, this);
@@ -382,19 +438,23 @@
         const body = document.getElementById('bulkBody');
         const v = sVersion.value;
         const dest = sDest.value;
+        const incWl = Boolean(sIncludeWl.checked);
+        const defaultUrl = incWl ? null : makeGuideUrl(dest);
         body.innerHTML = '';
         lines.forEach(line => {
           const parts = line.split(/[,/\t]/).map(s => s.trim());
           const clinic = parts[0] || '';
           const doc = parts[1] || '';
+          const region = parts[2] || sRegion.value.trim();
+          const kw = parts[3] || sKeyword.value.trim();
           if (!clinic) return;
-          const url = makePersonalUrl(clinic, doc);
-          const msg = buildMessage(clinic, doc, v, dest);
+          const url = defaultUrl || makePersonalUrl(clinic, doc);
+          const msg = buildMessage(clinic, doc, region, kw, v, dest, incWl);
           const tr = document.createElement('tr');
           tr.innerHTML = `
-            <td><strong>${escapeHtml(clinic)}</strong></td>
+            <td><strong>${escapeHtml(clinic)}</strong><br><span style="font-size:11.5px;color:#98A0AE;">${escapeHtml(region || '-')} · ${escapeHtml(kw || '-')}</span></td>
             <td>${escapeHtml(doc || '-')}</td>
-            <td class="mono" style="font-size:11.5px;color:#C5CBD6;max-width:360px;word-break:break-all;">${escapeHtml(url)}</td>
+            <td class="mono" style="font-size:11.5px;color:#C5CBD6;max-width:340px;word-break:break-all;">${escapeHtml(url)}</td>
             <td class="actions">
               <button type="button" class="btn copy-u">링크복사</button>
               <button type="button" class="btn primary copy-m">카톡문구</button>
