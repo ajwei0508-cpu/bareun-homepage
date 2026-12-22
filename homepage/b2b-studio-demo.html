@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23142347'/%3E%3Crect x='4' y='4' width='8' height='8' rx='2' fill='%23146C43'/%3E%3C/svg%3E">
+  <title>셀프 수정 스튜디오 체험판 | (주)바른컨설팅 · 바른 메디웹</title>
+  <meta name="description" content="코딩 없이 한의원 상호·색감·진료시간·질환 카드·사진·비급여 수가표·AI 의료법 문구 다듬기·주간 건강 칼럼·스레드 자동화를 직접 체험해 보는 단독 스튜디오 데모입니다.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --stone: #ECECE7;
+      --paper: #F7F7F3;
+      --white: #FFFFFF;
+      --indigo: #142347;
+      --indigo-soft: #EBF0F8;
+      --emerald: #146C43;
+      --emerald-soft: #E7F4ED;
+      --vermilion: #B83022;
+      --vermilion-soft: #FDF0EE;
+      --amber: #8A5200;
+      --amber-soft: #FFF7E6;
+      --ink: #17202E;
+      --muted: #525E70;
+      --line: rgba(20, 35, 71, 0.14);
+      --shadow: 0 14px 36px rgba(20, 35, 71, 0.08);
+      /* Dynamic preview zone tokens */
+      --pv-banner-bg: #142347;
+      --pv-banner-fg: #FFFFFF;
+      --pv-header-bg: #FFFFFF;
+      --pv-header-fg: #142347;
+      --pv-body-bg: #F7F7F3;
+      --pv-body-fg: #17202E;
+      --pv-body-sub: #475467;
+      --pv-check-bg: #EBF0F8;
+      --pv-check-fg: #142347;
+      --pv-accent-bg: #146C43;
+      --pv-accent-fg: #FFFFFF;
+      --pv-eyebrow-fg: #146C43;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: var(--stone);
+      color: var(--ink);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    /* Top App Bar */
+    .app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 18px;
+    }
+    .app-bar-in {
+      max-width: 1420px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      background: #4ED290;
+      box-shadow: 0 0 0 3px rgba(78, 210, 144, 0.22);
+      flex: none;
+    }
+    .brand-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #DCE7F8;
+      letter-spacing: 0.04em;
+    }
+    .bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .vp-group {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .vp-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .vp-btn.active { background: #FFFFFF; color: var(--indigo); }
+    .bar-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .bar-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .bar-btn.primary {
+      background: #4ED290;
+      color: #0D2118;
+      border-color: #4ED290;
+      font-weight: 800;
+    }
+
+    /* Policy Ribbon */
+    .policy-ribbon {
+      background: var(--amber-soft);
+      border-bottom: 1px solid rgba(138, 82, 0, 0.22);
+      color: #5C3700;
+      font-size: 12.5px;
+      padding: 9px 18px;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .policy-ribbon strong { color: var(--vermilion); }
+
+    /* Hero Intro Strip */
+    .intro-strip {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 18px 18px 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .intro-strip h1 {
+      font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+      font-weight: 900;
+      color: var(--indigo);
+      letter-spacing: -0.025em;
+      line-height: 1.28;
+    }
+    .intro-strip p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      max-width: 760px;
+    }
+    .status-pills {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .sp {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--indigo);
+    }
+    .sp.em { background: var(--emerald-soft); border-color: rgba(20, 108, 67, 0.28); color: var(--emerald); }
+    .sp.red { background: var(--vermilion-soft); border-color: rgba(184, 48, 34, 0.26); color: var(--vermilion); }
+
+    /* Main Split Workspace */
+    .workspace {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 14px 18px 34px;
+      display: grid;
+      grid-template-columns: minmax(340px, 500px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Left Inspector Panel */
+    .inspector {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 5px;
+      padding: 10px 10px 8px;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      -webkit-overflow-scrolling: touch;
+    }
+    .tabs::-webkit-scrollbar { height: 4px; }
+    .tabs::-webkit-scrollbar-thumb { background: rgba(20, 35, 71, 0.18); border-radius: 999px; }
+    .tab-btn {
+      flex: none;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #FFFFFF;
+    }
+    .pane {
+      display: none;
+      padding: 16px;
+      max-height: calc(100vh - 210px);
+      overflow-y: auto;
+    }
+    .pane.active { display: block; }
+    .pane-tip {
+      background: var(--indigo-soft);
+      border-left: 3px solid var(--indigo);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #243554;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .pane-tip.warn {
+      background: var(--emerald-soft);
+      border-left-color: var(--emerald);
+      color: #13472F;
+    }
+    .field { margin-bottom: 11px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+    .field input[type="text"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(20, 35, 71, 0.2);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+    .field textarea { resize: vertical; line-height: 1.5; }
+    .field input:focus, .field textarea:focus {
+      outline: 2px solid rgba(20, 108, 67, 0.35);
+      border-color: var(--emerald);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--emerald); }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .preset-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1.5px solid var(--line);
+      background: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+    .preset-btn.active { border-color: var(--indigo); background: var(--indigo-soft); }
+    .dots { display: inline-flex; flex: none; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.18); }
+    .dot + .dot { margin-left: -4px; }
+
+    .zone-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .zone-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 9px 10px;
+    }
+    .zone-card span {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--indigo);
+      margin-bottom: 5px;
+    }
+    .zone-ctrl { display: flex; align-items: center; gap: 6px; }
+    .zone-ctrl input[type="color"] {
+      width: 30px; height: 28px; border: 1px solid var(--line); border-radius: 6px; padding: 0; background: none; cursor: pointer; flex: none;
+    }
+    .zone-ctrl input[type="text"] {
+      width: 100%; min-width: 0; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px;
+      font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+    }
+
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--emerald);
+      background: var(--white);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mini-btn.solid { background: var(--emerald); color: #FFFFFF; }
+    .mini-btn.indigo { background: var(--indigo); border-color: var(--indigo); color: #FFFFFF; }
+    .mini-btn.danger { border-color: rgba(184, 48, 34, 0.35); color: var(--vermilion); padding: 4px 9px; font-size: 11px; }
+
+    .card-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .card-chip {
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .card-chip.active { background: var(--emerald); border-color: var(--emerald); color: #FFFFFF; }
+    .card-chip.added { border-color: #C78200; background: var(--amber-soft); color: var(--amber); }
+    .card-chip.added.active { background: #C78200; color: #FFFFFF; }
+
+    .upload-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .thumb-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+    .thumb-btn {
+      width: 56px; height: 42px; border-radius: 8px; border: 2px solid transparent;
+      background-size: cover; background-position: center; cursor: pointer;
+    }
+    .thumb-btn.active { border-color: var(--indigo); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--indigo); }
+
+    .fee-edit-row {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+    .fee-edit-row input {
+      width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; font-size: 12.5px; background: var(--white);
+    }
+
+    .ai-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 8px; }
+    .ai-chip {
+      border: 1px solid var(--line); background: var(--white); color: var(--indigo);
+      font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .ai-chip:hover { border-color: var(--emerald); background: var(--emerald-soft); }
+    .law-status {
+      padding: 9px 11px; border-radius: 10px; font-size: 12px; margin: 8px 0;
+      background: var(--emerald-soft); border: 1px solid rgba(20, 108, 67, 0.25); color: #13472F;
+    }
+    .law-status.bad { background: var(--vermilion-soft); border-color: rgba(184, 48, 34, 0.28); color: #7C1E14; }
+    .law-status mark { background: #FBC7BF; color: #7C1E14; border-radius: 3px; padding: 0 2px; font-weight: 800; }
+    .ai-out {
+      margin-top: 10px; padding: 11px 12px; border-radius: 12px;
+      background: var(--white); border: 1.5px solid var(--emerald); font-size: 12.5px; line-height: 1.55;
+    }
+    .divider { border: 0; border-top: 1px dashed var(--line); margin: 14px 0; }
+
+    .mini-box {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .mini-box h4 { font-size: 13px; color: var(--indigo); margin-bottom: 5px; }
+    .badge-inline {
+      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px;
+      border-radius: 999px; margin-right: 5px; vertical-align: 1px;
+    }
+    .badge-inline.em { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-inline.am { background: var(--amber-soft); color: var(--amber); }
+
+    /* Right Live Preview Stage */
+    .preview-col {
+      position: sticky;
+      top: 66px;
+      min-width: 0;
+    }
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+    .browser-wrap {
+      display: flex;
+      justify-content: center;
+      background: #DCDCD5;
+      border-radius: 20px;
+      padding: 14px;
+      border: 1px solid var(--line);
+    }
+    .browser-frame {
+      width: 100%;
+      background: var(--pv-body-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(20, 35, 71, 0.16);
+      box-shadow: 0 22px 48px rgba(20, 35, 71, 0.16);
+      transition: width 0.22s ease;
+    }
+    .browser-wrap.mobile-mode .browser-frame {
+      width: 390px;
+      max-width: 100%;
+      border-radius: 26px;
+      border: 4px solid var(--indigo);
+    }
+    .chrome-dots {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 13px;
+      background: #E9E9E3;
+      border-bottom: 1px solid rgba(20, 35, 71, 0.1);
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .dots3 { display: flex; gap: 5px; }
+    .dots3 i { width: 8px; height: 8px; border-radius: 50%; background: #B8BEC8; display: block; }
+    .url-bar {
+      flex: 1;
+      text-align: center;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11px;
+      color: var(--indigo);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Simulated Clinic Site Inside Preview */
+    .pv-banner {
+      background: var(--pv-banner-bg);
+      color: var(--pv-banner-fg);
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 14px;
+      line-height: 1.4;
+    }
+    .pv-banner[hidden] { display: none; }
+    .pv-header {
+      background: var(--pv-header-bg);
+      color: var(--pv-header-fg);
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+    }
+    .pv-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .pv-seal {
+      width: 28px; height: 28px; border-radius: 5px;
+      background: var(--vermilion); color: #FFFFFF;
+      font-size: 10px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      flex: none;
+    }
+    .pv-brand strong {
+      font-size: 15px; font-weight: 900;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .pv-brand small {
+      display: block; font-size: 10.5px; opacity: 0.78; font-weight: 600;
+    }
+    .pv-hcta {
+      background: var(--pv-accent-bg);
+      color: var(--pv-accent-fg);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex: none;
+    }
+    .pv-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      background: var(--pv-body-bg);
+      color: var(--pv-body-fg);
+    }
+    .browser-wrap.mobile-mode .pv-card { grid-template-columns: 1fr; }
+    .pv-left { padding: 20px 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .pv-eye {
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.06em;
+      color: var(--pv-eyebrow-fg); margin-bottom: 4px;
+    }
+    .pv-left h2 { font-size: 21px; font-weight: 900; line-height: 1.28; margin-bottom: 3px; }
+    .pv-sub { font-size: 11.5px; font-style: italic; color: var(--pv-body-sub); opacity: 0.85; margin-bottom: 10px; }
+    .pv-desc { font-size: 12.8px; color: var(--pv-body-sub); line-height: 1.58; margin-bottom: 12px; }
+    .pv-ck { display: grid; gap: 6px; margin-bottom: 14px; }
+    .pv-ck div {
+      display: flex; align-items: flex-start; gap: 7px;
+      background: var(--pv-check-bg); color: var(--pv-check-fg);
+      border: 1px solid rgba(128, 128, 128, 0.16);
+      border-radius: 9px; padding: 7px 10px;
+      font-size: 11.8px; font-weight: 700; line-height: 1.4; cursor: pointer;
+    }
+    .pv-ck div::before {
+      content: ""; width: 12px; height: 12px; border-radius: 3px;
+      border: 1.5px solid var(--pv-accent-bg); background: #FFFFFF;
+      margin-top: 2px; flex: none;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 9px; color: #fff; font-weight: 900;
+    }
+    .pv-ck div.checked::before {
+      content: "✓"; background: var(--pv-accent-bg); color: var(--pv-accent-fg);
+    }
+    .pv-cta {
+      background: var(--pv-accent-bg);
+      color: var(--pv-accent-fg);
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 11px 14px;
+      border-radius: 999px;
+    }
+    .pv-right {
+      position: relative;
+      min-height: 290px;
+      background-size: cover;
+      background-position: center top;
+    }
+    .pv-cap {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 18px 13px 12px;
+      background: linear-gradient(180deg, transparent, rgba(12, 20, 32, 0.88));
+      color: #FFFFFF;
+      font-size: 11.8px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .pv-lower {
+      padding: 14px 18px 16px;
+      border-top: 1px solid rgba(128, 128, 128, 0.16);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      background: var(--pv-body-bg);
+      color: var(--pv-body-fg);
+    }
+    .browser-wrap.mobile-mode .pv-lower { grid-template-columns: 1fr; }
+    .pv-info-box {
+      background: var(--pv-check-bg);
+      color: var(--pv-check-fg);
+      border: 1px solid rgba(128, 128, 128, 0.14);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 11.5px;
+    }
+    .pv-info-box h5 {
+      font-size: 12px; font-weight: 900; color: var(--pv-eyebrow-fg); margin-bottom: 6px;
+    }
+    .pv-tbl { width: 100%; border-collapse: collapse; }
+    .pv-tbl td { padding: 4px 2px; border-bottom: 1px solid rgba(128, 128, 128, 0.15); vertical-align: top; }
+    .pv-tbl tr:last-child td { border-bottom: 0; }
+    .pv-tbl td:last-child { text-align: right; font-weight: 800; white-space: nowrap; }
+
+    .pv-footer {
+      padding: 11px 18px;
+      background: rgba(20, 35, 71, 0.05);
+      border-top: 1px solid rgba(128, 128, 128, 0.16);
+      font-size: 11px;
+      color: var(--pv-body-sub);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Bottom Action Strip */
+    .bottom-cta {
+      max-width: 1420px;
+      margin: 0 auto 28px;
+      padding: 0 18px;
+    }
+    .bottom-cta-in {
+      background: var(--indigo);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .bottom-cta h3 { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+    .bottom-cta p { font-size: 13px; color: rgba(255, 255, 255, 0.8); }
+    .cta-btns { display: flex; gap: 9px; flex-wrap: wrap; }
+    .cta-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.34); color: #FFFFFF;
+    }
+    .cta-link.em { background: #4ED290; color: #0D2118; border-color: #4ED290; }
+
+    footer.site-ft {
+      text-align: center;
+      padding: 14px 18px 34px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+      .preview-col { position: static; }
+      .pane { max-height: none; }
+      .browser-wrap { padding: 10px; }
+      .pv-card { grid-template-columns: 1fr; }
+      .pv-lower { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .app-bar { padding: 9px 12px; }
+      .intro-strip { padding: 14px 12px 6px; }
+      .workspace { padding: 10px 12px 24px; }
+      .bottom-cta { padding: 0 12px; }
+      .preset-grid, .zone-grid { grid-template-columns: 1fr; }
+      .fee-edit-row { grid-template-columns: 1fr 1fr auto; }
+      .pv-right { min-height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-bar">
+    <div class="app-bar-in">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <span>(주)바른컨설팅 · 셀프 스튜디오 체험판</span>
+        <span class="brand-tag">NO-CODE DEMO</span>
+      </div>
+      <div class="bar-actions">
+        <div class="vp-group" role="group" aria-label="미리보기 화면 크기">
+          <button type="button" class="vp-btn active" data-vp="desktop">🖥️ PC</button>
+          <button type="button" class="vp-btn" data-vp="mobile">📱 모바일 390px</button>
+        </div>
+        <button type="button" class="bar-btn" id="btnResetAll">↺ 초기화</button>
+        <a class="bar-btn" href="uxui-samples.html">스킨 3종</a>
+        <a class="bar-btn" href="b2b-keynote.html">키노트</a>
+        <a class="bar-btn primary" href="b2b-landing.html#apply">도입 상담 →</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="policy-ribbon">
+    결제 전 무제한 체험 가능 · 실제 반영은 구독 유지 기간에 제공되며 <strong>구독 해지 시 셀프 수정 서비스는 사용이 불가</strong>합니다 (납품된 기본 홈페이지는 원장님 명의 카페24에 100% 영구 유지).
+  </div>
+
+  <div class="intro-strip">
+    <div>
+      <h1>코딩 없이 직접 바꾸는 한의원 셀프 수정 스튜디오</h1>
+      <p>왼쪽 탭에서 상호·색감·진료시간·질환 카드·사진·비급여 수가표·AI 의료법 문구를 바꾸면 오른쪽 미리보기 화면에 즉시 반영됩니다. 체험 변경 내용은 브라우저에만 임시 표시됩니다.</p>
+    </div>
+    <div class="status-pills">
+      <span class="sp em">✓ 구독자 공통: 향후 기본 템플릿 무료</span>
+      <span class="sp em">✓ 구독자 공통: 스레드 자동화 제공</span>
+      <span class="sp red">해지 시 셀프 수정 서비스 중단</span>
+    </div>
+  </div>
+
+  <main class="workspace">
+    <!-- LEFT: NO-CODE INSPECTOR -->
+    <section class="inspector" aria-label="셀프 스튜디오 편집 도구">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="p-info">① 기본정보</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-color">② 색감·스킨</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-hours">③ 시간·공지</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-card">④ 질환카드·사진</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-fee">⑤ 비급여 수가표</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-ai">⑥ AI윤문·칼럼·스레드</button>
+      </div>
+
+      <!-- TAB 1: CLINIC BASIC INFO -->
+      <div class="pane active" id="p-info" role="tabpanel">
+        <div class="pane-tip">우리 한의원 상호와 대표원장 성함을 입력해 보세요. 상단 헤더, 직인, 주소, 푸터, 예약 버튼이 1초 만에 바뀝니다. (URL에 <code>?clinic=OO한의원&amp;doc=김OO</code> 전달 가능)</div>
+        <div class="field">
+          <label for="inClinic">한의원 상호명</label>
+          <input id="inClinic" type="text" value="경희바른한의원">
+        </div>
+        <div class="field">
+          <label for="inDoc">대표원장 성함</label>
+          <input id="inDoc" type="text" value="김한의 대표원장">
+        </div>
+        <div class="field">
+          <label for="inPhone">대표 상담번호</label>
+          <input id="inPhone" type="text" value="010-5631-1275">
+        </div>
+        <div class="field">
+          <label for="inAddr">오시는 길 주소</label>
+          <input id="inAddr" type="text" value="대전광역시 대덕구 비래동로7번길 1, 2층">
+        </div>
+        <div class="mini-box">
+          <h4>📦 소유권 vs 구독 서비스 안내</h4>
+          <p><span class="badge-inline em">영구 유지</span>도메인 · 카페24 호스팅 · 납품된 기본 홈페이지</p>
+          <p style="margin-top:4px;"><span class="badge-inline am">구독 중 제공</span>셀프 수정 스튜디오 · 주간 건강 칼럼 · 스레드 자동화 · 향후 업데이트 기본 템플릿 무료 제공 · 3D 뷰어(고급) → <strong>해지 시 사용 불가</strong></p>
+        </div>
+      </div>
+
+      <!-- TAB 2: COLORS & TEMPLATES -->
+      <div class="pane" id="p-color" role="tabpanel">
+        <div class="pane-tip warn"><b>향후 업데이트된 기본 템플릿 무료 제공</b> — 기본(월 4.9만)·고급(월 9.9만) 구독을 유지하시는 원장님께 앞으로 출시되는 기본 템플릿을 추가 제작비 0원으로 무료 제공합니다.</div>
+        <label style="display:block;font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:6px;">추천 배색 프리셋 (원클릭 적용)</label>
+        <div class="preset-grid">
+          <button type="button" class="preset-btn active" data-preset="indigo">
+            <span class="dots"><i class="dot" style="background:#142347"></i><i class="dot" style="background:#F7F7F3"></i><i class="dot" style="background:#146C43"></i></span>
+            백자 · 쪽빛
+          </button>
+          <button type="button" class="preset-btn" data-preset="hanji">
+            <span class="dots"><i class="dot" style="background:#0B2418"></i><i class="dot" style="background:#FAF7F0"></i><i class="dot" style="background:#2D5A43"></i></span>
+            한지 · 딥그린
+          </button>
+          <button type="button" class="preset-btn" data-preset="navy">
+            <span class="dots"><i class="dot" style="background:#0C1B33"></i><i class="dot" style="background:#FFFFFF"></i><i class="dot" style="background:#1B365D"></i></span>
+            로열 네이비
+          </button>
+          <button type="button" class="preset-btn" data-preset="walnut">
+            <span class="dots"><i class="dot" style="background:#261810"></i><i class="dot" style="background:#F7F2E9"></i><i class="dot" style="background:#6E472B"></i></span>
+            전통 웜브라운
+          </button>
+          <button type="button" class="preset-btn" data-preset="burgundy">
+            <span class="dots"><i class="dot" style="background:#2E0D15"></i><i class="dot" style="background:#FDF9FA"></i><i class="dot" style="background:#7A283B"></i></span>
+            노블 버건디
+          </button>
+          <button type="button" class="preset-btn" data-preset="sage">
+            <span class="dots"><i class="dot" style="background:#1A3329"></i><i class="dot" style="background:#F4F8F5"></i><i class="dot" style="background:#2E5E4A"></i></span>
+            소프트 세이지
+          </button>
+        </div>
+
+        <label style="display:block;font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:6px;">5구역 개별 색상 지정 (글자 명도 자동 보정)</label>
+        <div class="zone-grid">
+          <div class="zone-card"><span>① 공지 배너</span><div class="zone-ctrl"><input type="color" id="zcBanner" value="#142347"><input type="text" id="zhBanner" value="#142347" maxlength="7"></div></div>
+          <div class="zone-card"><span>② 상단 헤더</span><div class="zone-ctrl"><input type="color" id="zcHeader" value="#FFFFFF"><input type="text" id="zhHeader" value="#FFFFFF" maxlength="7"></div></div>
+          <div class="zone-card"><span>③ 본문 바탕</span><div class="zone-ctrl"><input type="color" id="zcBody" value="#F7F7F3"><input type="text" id="zhBody" value="#F7F7F3" maxlength="7"></div></div>
+          <div class="zone-card"><span>④ 체크리스트</span><div class="zone-ctrl"><input type="color" id="zcCheck" value="#EBF0F8"><input type="text" id="zhCheck" value="#EBF0F8" maxlength="7"></div></div>
+          <div class="zone-card" style="grid-column:span 2;"><span>⑤ 상담 버튼 · 포인트</span><div class="zone-ctrl"><input type="color" id="zcAccent" value="#146C43"><input type="text" id="zhAccent" value="#146C43" maxlength="7"></div></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: HOURS & BANNER -->
+      <div class="pane" id="p-hours" role="tabpanel">
+        <div class="pane-tip">학회·명절 휴진이나 진료시간 변경을 업체에 요청하고 기다릴 필요 없이, 10초 만에 최상단 배너로 띄워 환자 헛걸음을 줄입니다.</div>
+        <label class="check-row"><input type="checkbox" id="inBannerOn" checked> 홈페이지 최상단 공지 배너 노출하기</label>
+        <div class="field">
+          <label for="inBanner">긴급 공지 · 휴진 배너 문구</label>
+          <input id="inBanner" type="text" value="학술대회 참석으로 11/20(목) 휴진합니다 · 11/21(금) 정상 진료">
+        </div>
+        <div class="field">
+          <label for="inWk">평일 진료시간</label>
+          <input id="inWk" type="text" value="09:00 ~ 19:00">
+        </div>
+        <div class="field">
+          <label for="inLunch">점심시간</label>
+          <input id="inLunch" type="text" value="13:00 ~ 14:00">
+        </div>
+        <div class="field">
+          <label for="inSat">토요일 · 공휴일</label>
+          <input id="inSat" type="text" value="09:00 ~ 14:00 (점심시간 없음)">
+        </div>
+      </div>
+
+      <!-- TAB 4: DISEASE CARDS & PHOTO UPLOAD -->
+      <div class="pane" id="p-card" role="tabpanel">
+        <div class="pane-tip">진료과목 카드 문구와 체크리스트를 고치고, PC·스마트폰 사진을 직접 올려 즉시 미리 보실 수 있습니다.</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:800;color:var(--indigo);">진료과목 카드 선택</span>
+          <button type="button" class="mini-btn" id="btnAddCard">＋ 새 질환 카드 추가 체험</button>
+        </div>
+        <div class="card-chips" id="cardChips"></div>
+        <div id="addCardNotice" style="display:none;font-size:12px;padding:8px 10px;border-radius:9px;background:var(--emerald-soft);color:var(--emerald);margin-bottom:10px;font-weight:700;"></div>
+
+        <div class="field"><label for="cTitle">카드 제목</label><input id="cTitle" type="text"></div>
+        <div class="field"><label for="cSub">영문 서브타이틀</label><input id="cSub" type="text"></div>
+        <div class="field"><label for="cDesc">진료 철학 소개 (2문장)</label><textarea id="cDesc" rows="3"></textarea></div>
+        <div class="field"><label>자가진단 체크리스트 (5문항)</label><div id="ckInputs" style="display:grid;gap:6px;"></div></div>
+        <div class="field"><label for="cCta">상담 유도 버튼 문구</label><input id="cCta" type="text"></div>
+        <div class="field"><label for="cCap">사진 하단 핵심 캡션</label><input id="cCap" type="text"></div>
+
+        <label style="display:block;font-size:12px;font-weight:800;color:var(--indigo);margin-bottom:5px;">대표 이미지 선택 또는 내 사진 업로드</label>
+        <label class="upload-label">
+          📷 내 컴퓨터·스마트폰 진료실 사진 올려보기
+          <input type="file" id="cFile" accept="image/*" style="display:none">
+        </label>
+        <div class="thumb-row" id="thumbRow"></div>
+      </div>
+
+      <!-- TAB 5: FEES -->
+      <div class="pane" id="p-fee" role="tabpanel">
+        <div class="pane-tip">의료법 제45조 비급여 진료비용 고지표를 구독 기간 동안 횟수 제한 없이 직접 추가·수정·삭제할 수 있습니다.</div>
+        <div id="feeList"></div>
+        <button type="button" class="mini-btn solid" id="btnAddFee" style="margin-top:6px;">＋ 비급여 항목 추가</button>
+      </div>
+
+      <!-- TAB 6: AI POLISH + WEEKLY POST + THREADS -->
+      <div class="pane" id="p-ai" role="tabpanel">
+        <div class="pane-tip">금지어(과장·단정 표현)를 감지할 뿐 아니라, 평범한 설명문도 환자가 안심하는 표현으로 다듬어 줍니다. <strong>(최종 게시 적법성 책임은 구매 의료기관 개설자 귀속)</strong></div>
+        <div class="ai-chips">
+          <button type="button" class="ai-chip" data-sample="이 한약을 드시면 100% 완치됩니다. 우리 한의원이 최고입니다.">① 금지어 포함 예시</button>
+          <button type="button" class="ai-chip" data-sample="허리 통증과 디스크를 추나요법과 약침으로 진료합니다.">② 평범한 통증 문구</button>
+          <button type="button" class="ai-chip" data-sample="소아 성장 클리닉을 운영하며 체질별 성장 한약을 처방합니다.">③ 소아 성장 문구</button>
+        </div>
+        <div class="field">
+          <label for="aiInput">다듬을 문구 입력</label>
+          <textarea id="aiInput" rows="3">이 한약을 드시면 100% 완치됩니다. 우리 한의원이 최고입니다.</textarea>
+        </div>
+        <div class="law-status" id="lawStatus"></div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="mini-btn indigo" id="btnAiPolish">✨ 고객 호감·합법 문구로 다듬기</button>
+          <button type="button" class="mini-btn" id="btnAiApply" style="display:none;">↗ 질환 카드에 바로 적용</button>
+        </div>
+        <div class="ai-out" id="aiOut" style="display:none;"></div>
+
+        <hr class="divider">
+
+        <div class="mini-box">
+          <h4><span class="badge-inline em">실제 발행 예시</span>매주 자동 발행되는 건강 칼럼</h4>
+          <p style="font-weight:800;color:var(--indigo);margin-bottom:3px;">무릎 붓기(물 참) 있을 때 냉찜질 vs 온찜질 구별 기준과 안전한 휴식법</p>
+          <p style="color:var(--muted);font-size:11.5px;margin-bottom:6px;">2026-11-10 발행 · 근거: <i>Annals of the Rheumatic Diseases</i></p>
+          <p style="margin-bottom:7px;">기본 구독 <strong>주 1회(월 4편)</strong> · 고급 구독 <strong>주 2회(월 8~9편)</strong>로 이와 같은 4단 구조(공감 도입 → 의학적 기준 → 오해 교정 → 자가 점검)의 건강글이 자동 작성·검수 후 발행됩니다.</p>
+          <a href="https://www.bareunhaniwon.com/health-note-spec11-knee-joint-2/" target="_blank" rel="noopener" style="color:var(--emerald);font-weight:800;text-decoration:underline;">실제 발행 원문 확인하기 ↗</a>
+        </div>
+
+        <div class="mini-box">
+          <h4><span class="badge-inline em">구독 기본 제공</span>스레드(Threads) 자동화 프로그램</h4>
+          <p style="margin-bottom:6px;">매주 발행되는 건강 칼럼과 한의원 진료 철학을 스레드용 짧은 공감형 원고로 변환·예약 발행하도록 기본 지원합니다. (공식 API·플랫폼 정책 준수 / 구독 해지 시 중단)</p>
+          <p style="padding-top:6px;border-top:1px dashed var(--line);"><span class="badge-inline am">유료 공개 예정</span><strong>네이버 블로그 · 인스타그램 · 틱톡 · 유튜브</strong> 자동화 프로그램은 별도 유료 애드온으로 추후 공개 예정입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE PREVIEW STAGE -->
+    <section class="preview-col" aria-label="실시간 홈페이지 미리보기">
+      <div class="stage-meta">
+        <span>● 실시간 라이브 미리보기 (입력 즉시 반영)</span>
+        <span>※ 체험판 변경 내용은 서버에 저장되지 않습니다</span>
+      </div>
+      <div class="browser-wrap" id="browserWrap">
+        <div class="browser-frame">
+          <div class="chrome-dots">
+            <div class="dots3"><i></i><i></i><i></i></div>
+            <div class="url-bar" id="pvUrlBar">https://원장님한의원도메인.com</div>
+            <span style="font-weight:800;color:var(--emerald);">SSL</span>
+          </div>
+
+          <div class="pv-banner" id="pvBanner"></div>
+          <div class="pv-header" id="pvHeader">
+            <div class="pv-brand">
+              <div class="pv-seal" id="pvSeal">경희</div>
+              <div style="min-width:0;">
+                <strong id="pvClinic">경희바른한의원</strong>
+                <small id="pvDoc">김한의 대표원장</small>
+              </div>
+            </div>
+            <span class="pv-hcta" id="pvPhoneBtn">📞 010-5631-1275</span>
+          </div>
+
+          <div class="pv-card">
+            <div class="pv-left">
+              <div>
+                <div class="pv-eye" id="pvEye"></div>
+                <h2 id="pvTitle"></h2>
+                <div class="pv-sub" id="pvSub"></div>
+                <p class="pv-desc" id="pvDesc"></p>
+                <div class="pv-ck" id="pvCk"></div>
+              </div>
+              <div class="pv-cta" id="pvCta"></div>
+            </div>
+            <div class="pv-right" id="pvImg"><div class="pv-cap" id="pvCap"></div></div>
+          </div>
+
+          <div class="pv-lower">
+            <div class="pv-info-box">
+              <h5>🕒 진료시간 안내</h5>
+              <table class="pv-tbl" id="pvHoursTbl"></table>
+            </div>
+            <div class="pv-info-box">
+              <h5>🧾 비급여 진료비용 안내 (의료법 제45조)</h5>
+              <table class="pv-tbl" id="pvFeeTbl"></table>
+            </div>
+          </div>
+
+          <div class="pv-footer">
+            <span id="pvFootClinic">경희바른한의원 · 김한의 대표원장</span>
+            <span id="pvFootAddr">대전광역시 대덕구 비래동로7번길 1, 2층</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="bottom-cta">
+    <div class="bottom-cta-in">
+      <div>
+        <h3>직접 써 보셨다면, 이제 원장님 한의원 이름으로 시작하세요</h3>
+        <p>기본 99만 원(월 4.9만) · 고급 149만 원(월 9.9만, VAT 포함) · 스레드 자동화 &amp; 향후 기본 템플릿 무료 제공 · 해지 시 셀프 수정 서비스 사용 불가(기본 홈페이지는 유지)</p>
+      </div>
+      <div class="cta-btns">
+        <a class="cta-link" href="tel:01056311275">📞 010-5631-1275</a>
+        <a class="cta-link em" href="b2b-landing.html#apply">도입 상담 신청하기 →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-ft">
+    <b>(주)바른컨설팅 · 바른 메디웹</b> · 셀프 스튜디오 체험 전용 페이지 (<code>noindex, nofollow</code> · 공식 한의원 SEO와 100% 분리)<br>
+    <a href="b2b-legal.html#contract" style="text-decoration:underline;font-weight:700;">표준 전자계약서</a> ·
+    <a href="b2b-legal.html#refund" style="text-decoration:underline;font-weight:700;">환불·해지 규정</a> ·
+    의료법 제56조 최종 게시 책임은 구매 의료기관 개설자에게 귀속됩니다.
+  </footer>
+
+  <script src="soften-ko.js"></script>
+  <script>
+    (function () {
+      const SAMPLE_IMGS = [
+        'chuna_minimal_card1_core_align_a.jpg',
+        'life_1d_growth_clinic.jpg',
+        'diet_minimal_card1_muscle_burn_a.jpg',
+        'card_5_hairloss.jpg',
+        'chuna_minimal_card3_pelvis_aligned_c.jpg'
+      ];
+      const PRESETS = {
+        indigo: { banner: '#142347', header: '#FFFFFF', body: '#F7F7F3', check: '#EBF0F8', accent: '#146C43' },
+        hanji: { banner: '#2D5A43', header: '#0B2418', body: '#FAF7F0', check: '#EBF4EF', accent: '#2D5A43' },
+        navy: { banner: '#1B365D', header: '#0C1B33', body: '#FFFFFF', check: '#EFF3F9', accent: '#1B365D' },
+        walnut: { banner: '#6E472B', header: '#261810', body: '#F7F2E9', check: '#EFE7D8', accent: '#6E472B' },
+        burgundy: { banner: '#7A283B', header: '#2E0D15', body: '#FDF9FA', check: '#F6EBEF', accent: '#7A283B' },
+        sage: { banner: '#2E5E4A', header: '#1A3329', body: '#F4F8F5', check: '#E6F0EA', accent: '#2E5E4A' }
+      };
+      const BASE_CARDS = {
+        chuna: {
+          label: '1. 추나·척추',
+          eye: 'CHUNA · 척추·골반 교정',
+          title: '바른 추나 · 척추교정',
+          sub: 'Evidence-Based Manual Chuna & Spinal Care',
+          desc: '진통제로 통증만 가리지 않고, 대표원장이 직접 수기 추나로 틀어진 척추·골반의 중심축을 바로잡습니다.',
+          ck: [
+            '진통제·주사를 맞아도 며칠 뒤 목·허리 통증이 다시 시작된다',
+            '거울을 보면 양쪽 어깨 높이가 다르고 바지·치마가 돌아간다',
+            '허리와 뒷목이 뻐근하고 엉덩이·다리·팔까지 저릿한 증상이 있다',
+            '컴퓨터·스마트폰 사용 후 뒷목이 굳고 두통과 눈 피로가 온다',
+            '수술 없이 건강보험 추나와 맞춤 약침으로 관리받고 싶다'
+          ],
+          cta: '내 체형에 맞는 교정 계획 상담하기',
+          cap: '수술 없이 틀어진 척추·골반 중심축을 바로잡는 수기 추나',
+          img: 0
+        },
+        growth: {
+          label: '2. 소아 성장',
+          eye: 'GROWTH · 소아 성장 클리닉',
+          title: '숨은 키를 깨우는 바른 성장',
+          sub: 'Growth Plate & Constitutional Care',
+          desc: '무방사선 초음파로 성장판 상태를 살피고, 수면·소화 흡수력·비염을 함께 점검해 건강한 성장을 돕습니다.',
+          ck: [
+            '반에서 키 번호가 늘 앞쪽이라 새 학기마다 마음이 쓰인다',
+            '밤새 뒤척이거나 입을 벌리고 자서 아침에 쉽게 못 일어난다',
+            '밥 먹는 시간이 길고 조금만 먹어도 배가 아프다고 한다',
+            '또래보다 2차 성징이 빨리 시작되는 것 같아 걱정된다',
+            '학원·학교 일정을 소화하면 쉽게 지치고 잔병치레가 잦다'
+          ],
+          cta: '우리 아이 성장 잠재력 상담하기',
+          cap: '무방사선 초음파 성장판 점검과 생활 습관 통합 성장 케어',
+          img: 1
+        },
+        diet: {
+          label: '3. 다이어트',
+          eye: 'METABOLIC · 체질 다이어트',
+          title: '굶지 않고 비우는 체질 다이어트',
+          sub: 'Healthy Metabolic Reset Program',
+          desc: '무작정 굶어 근육만 빠지는 감량이 아닌, 체성분 분석과 체질 처방으로 건강한 대사 균형을 되찾습니다.',
+          ck: [
+            '적게 먹어도 예전처럼 살이 잘 빠지지 않고 쉽게 되돌아온다',
+            '아침마다 얼굴·손발이 붓고 저녁이면 다리가 무겁다',
+            '퇴근 후 야식이나 단 음식을 참기가 유독 힘들다',
+            '다이어트를 시작하면 어지럽고 손발이 차가워진다',
+            '출산이나 나이 변화로 복부·하체 균형이 무너졌다'
+          ],
+          cta: '내 체질에 맞는 감량 상담하기',
+          cap: '일상 컨디션을 지키며 체지방 중심으로 비우는 맞춤 감량',
+          img: 2
+        }
+      };
+      const EXTRA_CARDS = [
+        {
+          key: 'women',
+          label: '4. 산후·여성 (✦추가)',
+          eye: 'WOMEN CARE · 산후·여성 클리닉',
+          title: '산후풍과 기혈을 돌보는 여성 보약',
+          sub: 'Postpartum Recovery & Balance',
+          desc: '출산 후 시린 관절과 깊은 피로를 시기에 맞춰 살피고, 체질에 맞는 따뜻한 회복 처방을 설계합니다.',
+          ck: [
+            '출산 후 손목·무릎·발목이 시리고 바람이 드는 느낌이 있다',
+            '조금만 움직여도 식은땀이 나고 체력이 회복되지 않는다',
+            '생리 주기가 불규칙하거나 아랫배가 늘 차갑고 불편하다',
+            '열감·불면·가슴 두근거림으로 일상이 쉽게 지친다',
+            '수유 중에도 안심하고 상담받을 수 있는 처방을 찾는다'
+          ],
+          cta: '여성·산후 1:1 맞춤 회복 상담하기',
+          cap: '엄마의 컨디션과 회복 속도를 세심히 살피는 여성 케어',
+          img: 4
+        },
+        {
+          key: 'rhinitis',
+          label: '5. 비염·호흡기 (✦추가)',
+          eye: 'ENT · 비염·호흡기 클리닉',
+          title: '코막힘과 수면을 함께 살피는 비염 케어',
+          sub: 'Nasal Mucosa & Immunity Care',
+          desc: '내시경으로 코점막 상태를 직접 확인하고, 건조하고 부은 호흡기 점막 회복과 생활 습관을 함께 안내합니다.',
+          ck: [
+            '환절기마다 맑은 콧물·재채기·코막힘이 길게 이어진다',
+            '밤마다 코가 막혀 입을 벌리고 자고 아침에 목이 따갑다',
+            '비염 약을 먹을 때만 잠시 괜찮고 끊으면 다시 답답하다',
+            '코막힘 때문에 아이의 수면과 학업 집중력이 떨어진다',
+            '잦은 감기와 코 뒤로 넘어가는 가래 불편이 반복된다'
+          ],
+          cta: '편안한 호흡을 위한 비염 상담하기',
+          cap: '점막 상태 확인과 수면·면역을 함께 살피는 비염 케어',
+          img: 1
+        }
+      ];
+      const DEFAULT_FEES = [
+        { name: '맞춤 치료 탕약 (15일분)', price: '200,000 ~ 350,000원' },
+        { name: '정제 약침 (1회 · 부위별)', price: '10,000 ~ 30,000원' },
+        { name: '소아 성장 한약 (1개월)', price: '350,000 ~ 550,000원' }
+      ];
+
+      let cards = JSON.parse(JSON.stringify(BASE_CARDS));
+      let activeCardKey = 'chuna';
+      let extraIdx = 0;
+      let customImgData = null;
+      let colors = Object.assign({}, PRESETS.indigo);
+      let fees = JSON.parse(JSON.stringify(DEFAULT_FEES));
+      let lastPolished = '';
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function isLight(hex) {
+        const h = String(hex || '#FFFFFF').replace('#', '');
+        if (h.length !== 6) return true;
+        const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+        return (r * 299 + g * 587 + b * 114) / 1000 >= 150;
+      }
+
+      // Apply URL query overrides (?clinic=&doc=)
+      try {
+        const qp = new URLSearchParams(location.search);
+        if (qp.get('clinic')) document.getElementById('inClinic').value = qp.get('clinic').trim();
+        if (qp.get('doc')) {
+          const d = qp.get('doc').trim();
+          document.getElementById('inDoc').value = d.includes('원장') ? d : d + ' 대표원장';
+        }
+      } catch (_) {}
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === btn.dataset.tab));
+        });
+      });
+
+      // Viewport toggle
+      const browserWrap = document.getElementById('browserWrap');
+      document.querySelectorAll('.vp-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.vp-btn').forEach(b => b.classList.toggle('active', b === btn));
+          browserWrap.classList.toggle('mobile-mode', btn.dataset.vp === 'mobile');
+        });
+      });
+
+      // Basic info sync
+      function syncBasic() {
+        const c = document.getElementById('inClinic').value.trim() || '바른한의원';
+        const d = document.getElementById('inDoc').value.trim() || '대표원장';
+        const p = document.getElementById('inPhone').value.trim() || '010-5631-1275';
+        const a = document.getElementById('inAddr').value.trim() || '주소 입력';
+        const seal = c.replace(/한의원|본점|지점|\s+/g, '').slice(0, 2) || '한의';
+        document.getElementById('pvClinic').textContent = c;
+        document.getElementById('pvDoc').textContent = d;
+        document.getElementById('pvSeal').textContent = seal;
+        document.getElementById('pvPhoneBtn').textContent = '📞 ' + p;
+        document.getElementById('pvFootClinic').textContent = c + ' · ' + d;
+        document.getElementById('pvFootAddr').textContent = a;
+        document.getElementById('pvUrlBar').textContent = 'https://' + (c.replace(/\s+/g, '') || 'clinic') + '.kr';
+      }
+      ['inClinic', 'inDoc', 'inPhone', 'inAddr'].forEach(id => document.getElementById(id).addEventListener('input', syncBasic));
+
+      // Color system
+      const ZONES = [
+        { k: 'banner', c: 'zcBanner', h: 'zhBanner' },
+        { k: 'header', c: 'zcHeader', h: 'zhHeader' },
+        { k: 'body', c: 'zcBody', h: 'zhBody' },
+        { k: 'check', c: 'zcCheck', h: 'zhCheck' },
+        { k: 'accent', c: 'zcAccent', h: 'zhAccent' }
+      ];
+      function syncColors() {
+        const root = document.documentElement.style;
+        root.setProperty('--pv-banner-bg', colors.banner);
+        root.setProperty('--pv-banner-fg', isLight(colors.banner) ? '#142347' : '#FFFFFF');
+        root.setProperty('--pv-header-bg', colors.header);
+        root.setProperty('--pv-header-fg', isLight(colors.header) ? '#142347' : '#FFFFFF');
+        root.setProperty('--pv-body-bg', colors.body);
+        root.setProperty('--pv-body-fg', isLight(colors.body) ? '#17202E' : '#F4F5F7');
+        root.setProperty('--pv-body-sub', isLight(colors.body) ? '#475467' : 'rgba(244,245,247,0.78)');
+        root.setProperty('--pv-check-bg', colors.check);
+        root.setProperty('--pv-check-fg', isLight(colors.check) ? '#142347' : '#F4F5F7');
+        root.setProperty('--pv-accent-bg', colors.accent);
+        root.setProperty('--pv-accent-fg', isLight(colors.accent) ? '#142347' : '#FFFFFF');
+        root.setProperty('--pv-eyebrow-fg', isLight(colors.body) ? colors.accent : '#8FE0B0');
+        ZONES.forEach(z => {
+          document.getElementById(z.c).value = colors[z.k];
+          document.getElementById(z.h).value = colors[z.k].toUpperCase();
+        });
+      }
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === btn));
+          colors = Object.assign({}, PRESETS[btn.dataset.preset]);
+          syncColors();
+        });
+      });
+      ZONES.forEach(z => {
+        document.getElementById(z.c).addEventListener('input', e => {
+          colors[z.k] = e.target.value;
+          document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+          syncColors();
+        });
+        document.getElementById(z.h).addEventListener('input', e => {
+          const v = e.target.value.trim();
+          if (/^#?[0-9a-f]{6}$/i.test(v)) {
+            colors[z.k] = v.startsWith('#') ? v : '#' + v;
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            syncColors();
+          }
+        });
+      });
+
+      // Hours & banner
+      function syncHours() {
+        const on = document.getElementById('inBannerOn').checked;
+        const txt = document.getElementById('inBanner').value.trim();
+        const bn = document.getElementById('pvBanner');
+        bn.hidden = !(on && txt);
+        bn.textContent = '📢 ' + txt;
+        document.getElementById('pvHoursTbl').innerHTML =
+          `<tr><td>평일</td><td>${esc(document.getElementById('inWk').value)}</td></tr>` +
+          `<tr><td>점심시간</td><td>${esc(document.getElementById('inLunch').value)}</td></tr>` +
+          `<tr><td>토·공휴일</td><td>${esc(document.getElementById('inSat').value)}</td></tr>`;
+      }
+      ['inBanner', 'inWk', 'inLunch', 'inSat'].forEach(id => document.getElementById(id).addEventListener('input', syncHours));
+      document.getElementById('inBannerOn').addEventListener('change', syncHours);
+
+      // Cards & images
+      const thumbRow = document.getElementById('thumbRow');
+      const ckInputsWrap = document.getElementById('ckInputs');
+      const ckInputs = [];
+      for (let i = 0; i < 5; i++) {
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.setAttribute('aria-label', '자가진단 문항 ' + (i + 1));
+        inp.addEventListener('input', () => { cards[activeCardKey].ck[i] = inp.value; renderCard(); });
+        ckInputsWrap.appendChild(inp);
+        ckInputs.push(inp);
+      }
+      SAMPLE_IMGS.forEach((src, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'thumb-btn';
+        b.style.backgroundImage = `url('${src}')`;
+        b.setAttribute('aria-label', '샘플 이미지 ' + (i + 1));
+        b.addEventListener('click', () => {
+          customImgData = null;
+          cards[activeCardKey].img = i;
+          renderCard();
+        });
+        thumbRow.appendChild(b);
+      });
+
+      function renderCardChips() {
+        const box = document.getElementById('cardChips');
+        box.innerHTML = '';
+        Object.keys(cards).forEach(k => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'card-chip' + (k === activeCardKey ? ' active' : '') + (cards[k].added ? ' added' : '');
+          btn.textContent = cards[k].label;
+          btn.addEventListener('click', () => { activeCardKey = k; customImgData = null; loadCardToForm(); renderCardChips(); });
+          box.appendChild(btn);
+        });
+      }
+      function loadCardToForm() {
+        const c = cards[activeCardKey];
+        document.getElementById('cTitle').value = c.title;
+        document.getElementById('cSub').value = c.sub;
+        document.getElementById('cDesc').value = c.desc;
+        document.getElementById('cCta').value = c.cta;
+        document.getElementById('cCap').value = c.cap;
+        ckInputs.forEach((inp, i) => { inp.value = c.ck[i] || ''; });
+        renderCard();
+      }
+      function renderCard() {
+        const c = cards[activeCardKey];
+        document.getElementById('pvEye').textContent = c.eye;
+        document.getElementById('pvTitle').textContent = c.title;
+        document.getElementById('pvSub').textContent = c.sub;
+        document.getElementById('pvDesc').textContent = c.desc;
+        document.getElementById('pvCta').textContent = c.cta;
+        document.getElementById('pvCap').textContent = c.cap;
+        const bg = customImgData || SAMPLE_IMGS[c.img] || SAMPLE_IMGS[0];
+        document.getElementById('pvImg').style.backgroundImage = `url('${bg}')`;
+        Array.from(thumbRow.children).forEach((el, i) => el.classList.toggle('active', !customImgData && i === c.img));
+        const ckWrap = document.getElementById('pvCk');
+        ckWrap.innerHTML = c.ck.filter(Boolean).map((txt, idx) => `<div class="${idx === 0 ? 'checked' : ''}">${esc(txt)}</div>`).join('');
+        Array.from(ckWrap.children).forEach(el => el.addEventListener('click', () => el.classList.toggle('checked')));
+      }
+      [['cTitle', 'title'], ['cSub', 'sub'], ['cDesc', 'desc'], ['cCta', 'cta'], ['cCap', 'cap']].forEach(([id, prop]) => {
+        document.getElementById(id).addEventListener('input', e => { cards[activeCardKey][prop] = e.target.value; renderCard(); });
+      });
+      document.getElementById('cFile').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = ev => { customImgData = ev.target.result; renderCard(); };
+        rd.readAsDataURL(f);
+      });
+      document.getElementById('btnAddCard').addEventListener('click', () => {
+        const note = document.getElementById('addCardNotice');
+        note.style.display = 'block';
+        if (extraIdx < EXTRA_CARDS.length) {
+          const item = EXTRA_CARDS[extraIdx++];
+          cards[item.key] = Object.assign({ added: true }, JSON.parse(JSON.stringify(item)));
+          activeCardKey = item.key;
+          customImgData = null;
+          renderCardChips();
+          loadCardToForm();
+          note.textContent = `✓ [${item.label}] 카드가 추가되었습니다. 고급(시그니처) 구독 유지 시 페이지 증설비 0원으로 무제한 추가 가능합니다.`;
+        } else {
+          note.textContent = '✓ 체험용 추가 카드 2종을 모두 열어 보셨습니다. 실제 고급 스튜디오에서는 개수 제한 없이 추가할 수 있습니다.';
+        }
+      });
+
+      // Fees CRUD
+      function renderFees() {
+        const list = document.getElementById('feeList');
+        list.innerHTML = '';
+        fees.forEach((f, idx) => {
+          const row = document.createElement('div');
+          row.className = 'fee-edit-row';
+          row.innerHTML = `<input type="text" value="${esc(f.name)}" aria-label="항목명"><input type="text" value="${esc(f.price)}" aria-label="금액"><button type="button" class="mini-btn danger">삭제</button>`;
+          const ins = row.querySelectorAll('input');
+          ins[0].addEventListener('input', () => { fees[idx].name = ins[0].value; renderFeePreview(); });
+          ins[1].addEventListener('input', () => { fees[idx].price = ins[1].value; renderFeePreview(); });
+          row.querySelector('button').addEventListener('click', () => { fees.splice(idx, 1); renderFees(); });
+          list.appendChild(row);
+        });
+        renderFeePreview();
+      }
+      function renderFeePreview() {
+        document.getElementById('pvFeeTbl').innerHTML = fees.length
+          ? fees.map(f => `<tr><td>${esc(f.name)}</td><td>${esc(f.price)}</td></tr>`).join('')
+          : '<tr><td colspan="2" style="text-align:center;opacity:.65;">항목을 추가해 주세요.</td></tr>';
+      }
+      document.getElementById('btnAddFee').addEventListener('click', () => {
+        if (fees.length >= 8) return;
+        fees.push({ name: '원내 조제 공진단 (10환)', price: '450,000원' });
+        renderFees();
+      });
+
+      // AI Medical Law Polish (uses soften-ko.js)
+      const BAD_RE = /(완치|100\s?%|백\s?%|최고|최상|최강|제일|1등|1위|유일|최초|보장|특효|기적|무조건|절대|무통|부작용\s?(?:없|0%)|할인|이벤트)/g;
+      const aiInput = document.getElementById('aiInput');
+      const lawStatus = document.getElementById('lawStatus');
+      const aiOut = document.getElementById('aiOut');
+      const btnAiApply = document.getElementById('btnAiApply');
+
+      function checkLaw() {
+        const t = aiInput.value;
+        const hits = t.match(BAD_RE);
+        if (hits && hits.length) {
+          lawStatus.className = 'law-status bad';
+          lawStatus.innerHTML = `⚠️ 의료법 제56조 주의 표현 <b>${hits.length}개</b> 감지:<br>${esc(t).replace(BAD_RE, '<mark>$1</mark>')}`;
+        } else {
+          lawStatus.className = 'law-status';
+          lawStatus.innerHTML = '✅ 금지어가 없습니다. 버튼을 누르면 환자가 더 편안하게 읽을 수 있는 문장으로 윤문합니다.';
+        }
+      }
+      aiInput.addEventListener('input', checkLaw);
+      document.querySelectorAll('.ai-chip').forEach(ch => {
+        ch.addEventListener('click', () => {
+          aiInput.value = ch.dataset.sample;
+          checkLaw();
+          aiOut.style.display = 'none';
+          btnAiApply.style.display = 'none';
+        });
+      });
+      document.getElementById('btnAiPolish').addEventListener('click', () => {
+        const raw = aiInput.value.trim();
+        if (!raw) return;
+        const res = typeof window.softenKo === 'function'
+          ? window.softenKo(raw)
+          : { text: raw, lawHits: 0, note: 'soften-ko 엔진 로드 대기 중' };
+        lastPolished = res.text;
+        aiOut.style.display = 'block';
+        btnAiApply.style.display = 'inline-flex';
+        aiOut.innerHTML = `<b>✨ 순화·윤문 결과</b><p style="margin-top:5px;color:#142347;font-weight:700;">${esc(res.text)}</p>` +
+          (res.note ? `<p style="margin-top:5px;font-size:11.5px;color:#525E70;">💡 ${esc(res.note)}</p>` : '');
+      });
+      btnAiApply.addEventListener('click', () => {
+        if (!lastPolished) return;
+        cards[activeCardKey].desc = lastPolished;
+        document.getElementById('cDesc').value = lastPolished;
+        renderCard();
+        document.querySelector('.tab-btn[data-tab="p-card"]').click();
+      });
+
+      // Reset all
+      document.getElementById('btnResetAll').addEventListener('click', () => {
+        document.getElementById('inClinic').value = '경희바른한의원';
+        document.getElementById('inDoc').value = '김한의 대표원장';
+        document.getElementById('inPhone').value = '010-5631-1275';
+        document.getElementById('inAddr').value = '대전광역시 대덕구 비래동로7번길 1, 2층';
+        document.getElementById('inBanner').value = '학술대회 참석으로 11/20(목) 휴진합니다 · 11/21(금) 정상 진료';
+        document.getElementById('inBannerOn').checked = true;
+        document.getElementById('inWk').value = '09:00 ~ 19:00';
+        document.getElementById('inLunch').value = '13:00 ~ 14:00';
+        document.getElementById('inSat').value = '09:00 ~ 14:00 (점심시간 없음)';
+        cards = JSON.parse(JSON.stringify(BASE_CARDS));
+        activeCardKey = 'chuna';
+        extraIdx = 0;
+        customImgData = null;
+        document.getElementById('addCardNotice').style.display = 'none';
+        colors = Object.assign({}, PRESETS.indigo);
+        fees = JSON.parse(JSON.stringify(DEFAULT_FEES));
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === 'indigo'));
+        syncBasic(); syncColors(); syncHours(); renderCardChips(); loadCardToForm(); renderFees(); checkLaw();
+      });
+
+      // Initial render
+      syncBasic();
+      syncColors();
+      syncHours();
+      renderCardChips();
+      loadCardToForm();
+      renderFees();
+      checkLaw();
+    })();
+  </script>
+</body>
+</html>

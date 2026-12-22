@@ -194,6 +194,7 @@
               <select id="sDest">
                 <option value="keynote">12장 키노트 브리핑 (b2b-keynote.html · 추천)</option>
                 <option value="landing">스크롤 상세페이지 (b2b-landing.html)</option>
+                <option value="studio">셀프 스튜디오 체험 페이지 (b2b-studio-demo.html)</option>
               </select>
             </div>
           </div>
@@ -286,7 +287,9 @@
       }
 
       function makeGuideUrl(dest) {
-        return normBase() + (dest === 'landing' ? 'b2b-landing.html' : 'b2b-keynote.html');
+        if (dest === 'landing') return normBase() + 'b2b-landing.html';
+        if (dest === 'studio') return normBase() + 'b2b-studio-demo.html';
+        return normBase() + 'b2b-keynote.html';
       }
 
       function buildMessage(clinic, doc, ver, dest) {
@@ -294,7 +297,11 @@
         const d = doc ? `${doc} 원장님` : '원장님';
         const pUrl = makePersonalUrl(clinic, doc);
         const gUrl = makeGuideUrl(dest);
-        const gLabel = dest === 'landing' ? '정찰제 안내(기본 99만 / 고급 149만, VAT 포함)' : '12장 키노트 브리핑(기본 99만 / 고급 149만, VAT 포함)';
+        const gLabel = dest === 'landing'
+          ? '정찰제 안내(기본 99만 / 고급 149만, VAT 포함)'
+          : dest === 'studio'
+            ? '셀프 수정 스튜디오 직접 체험판(결제 전 체험)'
+            : '12장 키노트 브리핑(기본 99만 / 고급 149만, VAT 포함)';
 
         if (ver === 'B') {
           return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n요즘 환자분들이 네이버뿐 아니라 챗GPT·구글 AI 브리핑에 직접 한의원 추천을 물어보고 내원하는 비율이 빠르게 늘고 있습니다.\n\n실제 바른한의원 대전본점에서 232일간 실증한 SEO·GEO·AEO 구조에 ${c} 상호를 미리 적용한 시안을 만들어 보았습니다.\n\n▶ ${c} 맞춤 시안 미리보기:\n${pUrl}\n\n▶ ${gLabel}:\n${gUrl}`;
@@ -331,7 +338,11 @@
         const msg = buildMessage(c, d, v, dest);
         document.getElementById('outPersonalUrl').textContent = pUrl;
         document.getElementById('openPersonalBtn').href = pUrl;
-        document.getElementById('outLandingLabel').textContent = dest === 'landing' ? 'B2B MASTER LANDING URL' : 'B2B KEYNOTE BRIEFING URL';
+        document.getElementById('outLandingLabel').textContent = dest === 'landing'
+          ? 'B2B MASTER LANDING URL'
+          : dest === 'studio'
+            ? 'SELF STUDIO DEMO URL'
+            : 'B2B KEYNOTE BRIEFING URL';
         document.getElementById('outLandingUrl').textContent = gUrl;
         document.getElementById('openLandingBtn').href = gUrl;
         document.getElementById('outMsg').value = msg;
