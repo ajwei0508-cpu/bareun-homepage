@@ -149,6 +149,7 @@
         <span class="mono">OUTREACH V2 · 한의원 전문</span>
       </div>
       <nav class="top-links">
+        <a class="top-link" href="b2b-cafe-post-studio.html">☕ 카페 게시글 스튜디오</a>
         <a class="top-link" href="b2b-landing.html">B2B 마스터 안내</a>
         <a class="top-link" href="b2b-studio-demo.html">60초 스토리 데모</a>
       </nav>
@@ -216,6 +217,8 @@
                 <option value="B">B · AI 검색 진단 훅 — 챗GPT·제미나이 지역 노출 점검</option>
                 <option value="C">C · 한의사 지인·동기 단톡방 (광고티 0%)</option>
                 <option value="D">D · 2차 VIP 클로징 — 동의 후 AI 화보 1컷 무료 제안</option>
+                <option value="E">E · AI 검색 1분 진단 티저 (판매 멘트 0% · 회신율 최상)</option>
+                <option value="F">F · D+3 팔로업 — 무료 AI 시안 1컷 + 창립 5호점 안내</option>
               </select>
             </div>
             <div class="field">
@@ -326,9 +329,17 @@
         return u.toString();
       }
 
-      function makeGuideUrl(dest) {
-        if (dest === 'studio') return normBase() + 'b2b-studio-demo.html';
-        return normBase() + 'b2b-landing.html';
+      function makeGuideUrl(dest, clinic, doc) {
+        if (dest === 'studio') {
+          const u = new URL(normBase() + 'b2b-studio-demo.html');
+          u.searchParams.set('src', 'outreach');
+          if (clinic) u.searchParams.set('clinic', clinic);
+          if (doc) u.searchParams.set('doc', doc);
+          return u.toString();
+        }
+        const u = new URL(normBase() + 'b2b-landing.html');
+        u.searchParams.set('src', 'outreach');
+        return u.toString();
       }
 
       function guideLabel(dest) {
@@ -341,7 +352,7 @@
         const d = doc ? `${doc} 원장님` : '원장님';
         const r = region || '원장님 지역';
         const kw = keyword || '추나·성장클리닉';
-        const gUrl = makeGuideUrl(dest);
+        const gUrl = makeGuideUrl(dest, clinic, doc);
         const gLbl = guideLabel(dest);
         const pUrl = makePersonalUrl(clinic, doc);
         const wlBlock = includeWl
@@ -356,6 +367,12 @@
         }
         if (ver === 'D') {
           return `${d}, 관심 가져 주셔서 감사합니다! (주)바른컨설팅입니다.\n\n남의 병원 사진이 들어간 시안은 의미가 없다고 생각합니다. 원장님 스마트폰 셀카 1장만 동의하에 보내주시면, 5분 안에 원장님 얼굴이 자연스럽게 들어간 ${c} 메인 시안 1컷을 무료로 제작해 보내드리겠습니다.\n*(초상권 안심 · 사전 동의 없이는 절대 합성/활용하지 않습니다)*\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 본 계약 시 원장님 얼굴 고정 AI 화보 15컷(+30만 원) 확장 가능${wlBlock}`;
+        }
+        if (ver === 'E') {
+          return `${d}, 안녕하세요. 바른한의원 대전본점 안정위입니다.\n\n방금 챗GPT·제미나이에 "${r} ${kw} 한의원"을 검색해 보니, 옆 동네 일부 한의원은 추천 목록에 뜨는데 ${c}은 빠져 있더라고요.\n\n영업 링크 아니고요, 혹시 필요하시면 1장짜리 캡처 진단표 편하게 보내드릴까요?`;
+        }
+        if (ver === 'F') {
+          return `${d}, 지난번 안내드린 내용 잘 보셨나요? 진료 바쁘실 텐데 부담 드려 죄송합니다.\n\n혹시 원장님 스마트폰 셀카 1장만 동의하에 보내주시면 ${c} 간판과 원장님 얼굴이 들어간 메인 시안 1컷을 무료로 먼저 보여드리겠습니다. 창립 5호점 한정 특전(AI 화보 15컷 또는 기존 글 이관 무료)도 아직 남아 있어 편하실 때 말씀 주세요!\n\n▶ ${gLbl}:\n${gUrl}${wlBlock}`;
         }
         return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n외주 견적 1,000만 원대 부담을 줄이고, 대전 16년차 대표원장이 232일간 실제 환자 유입으로 검증한 한의원 전문 홈페이지 시스템입니다.\n\n남의 사진에 이름만 바꾼 어색한 시안 대신, 실제 AI 검색 1위 증거와 작동 샘플을 먼저 확인해 보세요.\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 실제 가동 레퍼런스(바른한의원 대전본점):\nhttps://www.bareunhaniwon.com/${wlBlock}`;
       }
@@ -384,7 +401,7 @@
         const incWl = Boolean(sIncludeWl.checked);
 
         const pUrl = makePersonalUrl(c, d);
-        const gUrl = makeGuideUrl(dest);
+        const gUrl = makeGuideUrl(dest, c, d);
         const msg = buildMessage(c, d, r, kw, v, dest, incWl);
 
         document.getElementById('outLandingLabel').textContent = dest === 'studio'
@@ -432,7 +449,7 @@
         const v = sVersion.value;
         const dest = sDest.value;
         const incWl = Boolean(sIncludeWl.checked);
-        const defaultUrl = incWl ? null : makeGuideUrl(dest);
+        const defaultUrl = null;
         body.innerHTML = '';
         lines.forEach(line => {
           const parts = line.split(/[,/\t]/).map(s => s.trim());
@@ -441,7 +458,7 @@
           const region = parts[2] || sRegion.value.trim();
           const kw = parts[3] || sKeyword.value.trim();
           if (!clinic) return;
-          const url = defaultUrl || makePersonalUrl(clinic, doc);
+          const url = incWl ? makePersonalUrl(clinic, doc) : makeGuideUrl(dest, clinic, doc);
           const msg = buildMessage(clinic, doc, region, kw, v, dest, incWl);
           const tr = document.createElement('tr');
           tr.innerHTML = `

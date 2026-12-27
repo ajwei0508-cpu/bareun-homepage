@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230B2418'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23FCD34D'/%3E%3C/svg%3E">
+  <title>한의사 카페 게시글 · 댓글 · 쪽지 세일즈 스튜디오 | (주)바른컨설팅</title>
+  <meta name="description" content="한의사 전용 카페 2-트랙(트랙 A 4부작 실증 연재 / 트랙 B 공식 제휴 오퍼), 댓글 공개 답글 3종 변형, 개인화 쪽지, 매운맛 7대 방어 매크로 및 증거 이미지 6종 보물창고.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    :root {
+      --forest: #0B2418;
+      --forest-2: #133826;
+      --hanji: #F6F4ED;
+      --white: #FFFFFF;
+      --mint: #8FE0B0;
+      --emerald: #2D5A43;
+      --emerald-soft: #E8F4ED;
+      --gold: #FCD34D;
+      --gold-soft: #FFF8E6;
+      --red: #B4412F;
+      --red-soft: #FDF0EE;
+      --ink: #0F1F17;
+      --muted: #4C5F54;
+      --line: rgba(11, 36, 24, 0.14);
+      --shadow: 0 14px 36px rgba(11, 36, 24, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--hanji);
+      color: var(--ink);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11, 36, 24, 0.96); backdrop-filter: blur(10px);
+      color: #FFFFFF; border-bottom: 1px solid rgba(143, 224, 176, 0.25);
+      padding: 11px 16px;
+    }
+    .topbar-in {
+      max-width: 1180px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 900; }
+    .brand i { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); display: inline-block; }
+    .brand span {
+      font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: rgba(143, 224, 176, 0.16); color: var(--mint); border: 1px solid rgba(143, 224, 176, 0.35);
+    }
+    .top-links { display: flex; gap: 7px; flex-wrap: wrap; }
+    .top-link {
+      font-size: 12px; font-weight: 800; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28); color: #FFFFFF; white-space: nowrap;
+    }
+    .top-link:hover { background: rgba(255, 255, 255, 0.14); }
+    .top-link.em { background: var(--mint); border-color: var(--mint); color: var(--forest); }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 48px; }
+    .hero {
+      background: linear-gradient(145deg, var(--forest), #184730);
+      color: #FDFBF7; border-radius: 22px; padding: 26px 28px;
+      margin-bottom: 18px; border: 1.5px solid rgba(252, 211, 77, 0.35);
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: 0.06em;
+      padding: 4px 11px; border-radius: 999px; background: rgba(252, 211, 77, 0.18);
+      color: var(--gold); border: 1px solid rgba(252, 211, 77, 0.45); margin-bottom: 10px;
+    }
+    .hero h1 { font-size: clamp(1.4rem, 2.8vw, 2rem); font-weight: 900; line-height: 1.32; margin-bottom: 8px; }
+    .hero p { font-size: 13.8px; color: rgba(253, 251, 247, 0.85); max-width: 820px; }
+
+    .panel {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 18px; padding: 20px; margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .panel-title {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+      font-size: 14.5px; font-weight: 900; color: var(--forest);
+    }
+    .host-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .host-btn {
+      border: 1.5px solid var(--line); background: #FAF9F5; color: var(--forest);
+      font-size: 12px; font-weight: 800; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .host-btn.active { background: var(--forest); border-color: var(--forest); color: var(--mint); }
+    .host-input {
+      flex: 1; min-width: 220px; padding: 9px 12px; border-radius: 10px;
+      border: 1.5px solid var(--line); font-family: ui-monospace, Consolas, monospace; font-size: 12.5px;
+    }
+
+    /* Main 4 tabs */
+    .main-tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mtab {
+      flex: none; border: 1.5px solid var(--line); background: var(--white);
+      color: var(--forest); font-size: 13px; font-weight: 900;
+      padding: 10px 16px; border-radius: 13px; cursor: pointer; white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .mtab.active { background: var(--forest); border-color: var(--forest); color: var(--gold); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    .ep-chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .ep-btn {
+      border: 1.5px solid var(--line); background: #FAF9F5; color: var(--ink);
+      border-radius: 12px; padding: 10px 12px; text-align: left; cursor: pointer;
+      font-size: 12.2px; font-weight: 800; line-height: 1.38;
+    }
+    .ep-btn small { display: block; color: var(--muted); font-size: 10.8px; margin-bottom: 2px; font-weight: 700; }
+    .ep-btn.active { border-color: var(--forest); background: var(--emerald-soft); color: var(--forest); }
+
+    .rule-note {
+      padding: 10px 13px; border-radius: 11px; margin-bottom: 13px;
+      background: var(--gold-soft); border: 1px solid rgba(217, 154, 24, 0.45);
+      color: #6B4200; font-size: 12.5px; font-weight: 700;
+    }
+    .rule-note.safe { background: var(--emerald-soft); border-color: rgba(45, 90, 67, 0.35); color: #133E29; }
+
+    .title-opts { display: grid; gap: 7px; margin-bottom: 12px; }
+    .title-opt {
+      display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px;
+      border-radius: 11px; border: 1.5px solid var(--line); background: #FCFBF8;
+      cursor: pointer; font-size: 13.5px; font-weight: 800; color: var(--forest);
+    }
+    .title-opt.active { border-color: var(--emerald); background: var(--emerald-soft); }
+    .title-opt input { margin-top: 4px; accent-color: var(--forest); }
+
+    .field-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 800; color: var(--forest); margin-bottom: 4px; }
+    .field input, .field select, textarea.copy-box {
+      width: 100%; min-width: 0; padding: 10px 12px; border-radius: 11px;
+      border: 1.5px solid rgba(11, 36, 24, 0.18); background: #FCFBF8;
+      color: var(--ink); font-size: 13.5px;
+    }
+    textarea.copy-box {
+      min-height: 310px; resize: vertical; line-height: 1.7;
+      font-size: 13.5px; background: #FFFFFF;
+    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 16px; border-radius: 999px; font-size: 12.8px; font-weight: 900;
+      border: 1.5px solid var(--forest); background: var(--white); color: var(--forest);
+      cursor: pointer; white-space: nowrap; transition: all 0.15s;
+    }
+    .btn.primary { background: var(--forest); color: var(--mint); }
+    .btn.gold { background: linear-gradient(135deg, #FDE68A, #F5B942); border-color: transparent; color: var(--forest); }
+    .btn.copied { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
+
+    .reply-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .reply-card {
+      border: 1px solid var(--line); border-radius: 13px; padding: 13px; background: #FAF9F5;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 9px;
+    }
+    .reply-card b { font-size: 11.5px; color: var(--emerald); }
+    .reply-card p { font-size: 12.6px; color: var(--ink); line-height: 1.55; }
+
+    .def-grid { display: grid; gap: 10px; }
+    .def-card {
+      border: 1.5px solid var(--line); border-radius: 14px; padding: 15px 16px; background: #FCFBF8;
+    }
+    .def-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .def-q { font-size: 14px; font-weight: 900; color: var(--red); }
+    .def-tag {
+      font-size: 11px; font-weight: 900; padding: 2px 9px; border-radius: 999px;
+      background: var(--red-soft); color: var(--red);
+    }
+    .def-a {
+      font-size: 13.2px; color: var(--ink); line-height: 1.65;
+      background: #FFFFFF; border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px;
+    }
+
+    /* Visual Asset Vault */
+    .asset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .asset-card {
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      background: #FCFBF8; display: flex; flex-direction: column;
+    }
+    .asset-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #0B2418; display: block; }
+    .asset-card.og img { aspect-ratio: 1200 / 630; }
+    .asset-meta { padding: 10px 11px; display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-between; }
+    .asset-meta strong { font-size: 12px; color: var(--forest); display: block; }
+    .asset-meta small { font-size: 10.8px; color: var(--muted); font-family: ui-monospace, Consolas, monospace; word-break: break-all; }
+
+    footer { text-align: center; padding: 18px 16px 36px; font-size: 12px; color: var(--muted); }
+
+    @media (max-width: 960px) {
+      .ep-chips, .asset-grid { grid-template-columns: repeat(2, 1fr); }
+      .reply-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero { padding: 20px 16px; }
+      .panel { padding: 16px 14px; }
+      .ep-chips, .field-grid, .asset-grid { grid-template-columns: 1fr; }
+      .host-input { min-width: 0; width: 100%; }
+      .btn { white-space: normal; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand"><i></i>(주)바른컨설팅 · 한의사 카페 세일즈 스튜디오 <span>INTERNAL TOOL</span></div>
+      <nav class="top-links">
+        <a class="top-link" href="b2b-landing.html">B2B 마스터 안내</a>
+        <a class="top-link em" href="b2b-studio-demo.html?src=cafe">60초 스토리 데모</a>
+        <a class="top-link" href="b2b-outreach-maker.html">1:1 문구 생성기</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">2-TRACK DOCTOR CAFE INBOUND ENGINE</span>
+      <h1>한의사 카페 게시글 · 댓글 · 쪽지 · 방어 매크로 스튜디오</h1>
+      <p><strong>트랙 A(정보·경영 게시판)</strong>는 가격·영업 링크를 100% 배제해 강퇴 위험을 0%로 만들고 댓글 알고리즘으로 상단 노출을 확보하며, <strong>트랙 B(공식 제휴/홍보 게시판)</strong>는 창립 5호점 특전과 60초 체험 링크(<code>?src=cafe</code>)로 바로 전환합니다.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>01 · 발송 기준 도메인 (UTM 자동 부착)</span></div>
+      <div class="host-row">
+        <button type="button" class="host-btn active" data-host="gh">GitHub Pages 기본 URL</button>
+        <button type="button" class="host-btn" data-host="corp">법인 커스텀 도메인 (예시)</button>
+        <button type="button" class="host-btn" data-host="cur">현재 접속 서버</button>
+        <input type="text" class="host-input" id="baseUrl" value="https://ajwei0508-cpu.github.io/bareun-homepage/homepage/" aria-label="기준 URL">
+      </div>
+    </section>
+
+    <nav class="main-tabs" role="tablist" aria-label="카페 스튜디오 메뉴">
+      <button type="button" class="mtab active" data-mtab="tab-track-a">✍️ 트랙 A · 4부작 실증 연재</button>
+      <button type="button" class="mtab" data-mtab="tab-track-b">📢 트랙 B · 공식 제휴 오퍼</button>
+      <button type="button" class="mtab" data-mtab="tab-dm">💬 댓글 답글 &amp; 개인화 쪽지</button>
+      <button type="button" class="mtab" data-mtab="tab-defense">🛡️ 매운맛 댓글 7대 방어</button>
+    </nav>
+
+    <!-- TAB 1: TRACK A -->
+    <section class="panel tab-pane active" id="tab-track-a">
+      <div class="ep-chips" id="epChips">
+        <button type="button" class="ep-btn active" data-ep="0"><small>1부 · 12/28(월) 21:10</small>챗GPT·제미나이 232일 실증</button>
+        <button type="button" class="ep-btn" data-ep="1"><small>2부 · 01/03(일) 16:00</small>실견적 979·2,046만 &amp; 0.2초 스튜디오</button>
+        <button type="button" class="ep-btn" data-ep="2"><small>3부 · 01/07(목) 13:10</small>의료법 제56조 검수 &amp; 주간 칼럼</button>
+        <button type="button" class="ep-btn" data-ep="3"><small>4부 · 01/12(화) 21:00</small>3D 체어사이드 &amp; 질문 총정리</button>
+      </div>
+      <div class="rule-note safe">✓ <b>강퇴 방지 클린 체크</b>: 트랙 A 본문에는 가격·전화번호·외부 영업 URL이 <b>0건</b> 포함되어 있습니다. 아래 댓글 트리거로 인기글 알고리즘을 활성화하고, 요청자께만 [댓글 답글 &amp; 쪽지] 탭으로 링크를 전달하세요.</div>
+      <div class="title-opts" id="trackATitles"></div>
+      <textarea class="copy-box" id="trackABody" aria-label="트랙 A 본문"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn gold" id="copyATitle">제목 복사</button>
+        <button type="button" class="btn primary" id="copyABody">본문 전체 복사</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRACK B -->
+    <section class="panel tab-pane" id="tab-track-b">
+      <div class="field-grid">
+        <div class="field">
+          <label for="f5Remain">창립 5호점 잔여 자리 (5자리 중)</label>
+          <select id="f5Remain">
+            <option value="5" selected>5자리 중 5자리 남음 (최초 오픈)</option>
+            <option value="4">5자리 중 4자리 남음</option>
+            <option value="3">5자리 중 3자리 남음</option>
+            <option value="2">5자리 중 2자리 남음</option>
+            <option value="1">5자리 중 1자리 남음 (마감 임박)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="promoTag">추적 태그 (post 파라미터)</label>
+          <input id="promoTag" type="text" value="promo">
+        </div>
+      </div>
+      <div class="rule-note">📌 공식 <b>홍보 / 업체 / 제휴 게시판</b> 전용입니다. 모든 링크에 <code>?src=cafe&amp;post=promo</code>가 자동 부착되어 상담 접수 시 카페 유입과 창립 5호점 특전 대상 여부가 자동 기록됩니다.</div>
+      <div class="field" style="margin-bottom:10px;">
+        <label for="trackBTitle">공식 홍보 글 제목</label>
+        <input id="trackBTitle" type="text" readonly>
+      </div>
+      <textarea class="copy-box" id="trackBBody" aria-label="트랙 B 본문"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn gold" id="copyBTitle">제목 복사</button>
+        <button type="button" class="btn primary" id="copyBBody">공식 오퍼 본문 복사</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: PUBLIC REPLY & PRIVATE DM -->
+    <section class="panel tab-pane" id="tab-dm">
+      <div class="field-grid">
+        <div class="field"><label for="dmNick">요청 원장님 닉네임/성함</label><input id="dmNick" type="text" placeholder="예: 김민수 원장님"></div>
+        <div class="field"><label for="dmClinic">한의원 상호 (선택 · 데모 간판 자동 장착)</label><input id="dmClinic" type="text" placeholder="예: 경희수한의원"></div>
+        <div class="field"><label for="dmRegion">지역 (선택)</label><input id="dmRegion" type="text" placeholder="예: 서울 강남구"></div>
+        <div class="field">
+          <label for="dmKeyword">요청 키워드 / 원글 회차</label>
+          <div style="display:flex;gap:6px;">
+            <select id="dmKeyword">
+              <option value="[체크리스트]">[체크리스트]</option>
+              <option value="[체험]">[체험]</option>
+              <option value="[의료법]">[의료법]</option>
+              <option value="[안내]">[안내]</option>
+            </select>
+            <select id="dmPost">
+              <option value="ep1">1부</option>
+              <option value="ep2">2부</option>
+              <option value="ep3">3부</option>
+              <option value="ep4">4부</option>
+              <option value="promo">제휴글</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-title" style="margin-top:8px;"><span>① 공개 댓글 답글 3종 변형 (복붙 스팸 티 제거)</span></div>
+      <div class="reply-grid" id="replyGrid"></div>
+
+      <div class="panel-title"><span>② 비공개 쪽지 원문 (개인화 60초 데모 링크 자동 생성)</span></div>
+      <textarea class="copy-box" id="dmBody" style="min-height:240px;" aria-label="비공개 쪽지 본문"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="copyDmBody">쪽지 원문 복사</button>
+        <a class="btn gold" id="openDmDemo" target="_blank" rel="noopener">개인화 데모 미리 열기 ↗</a>
+      </div>
+    </section>
+
+    <!-- TAB 4: 7 OBJECTION DEFENSE -->
+    <section class="panel tab-pane" id="tab-defense">
+      <div class="rule-note safe">💡 <b>대응 원칙</b>: 감정적 반박 금지 → <b>① 질문 인정(공감) → ② 투명한 팩트(숫자·구조) → ③ 선택권 존중</b>. 공격 댓글을 단 1명보다 댓글창을 지켜보는 90%의 침묵 원장님이 팬이 됩니다.</div>
+      <div class="def-grid" id="defGrid"></div>
+    </section>
+
+    <!-- VISUAL ASSET VAULT -->
+    <section class="panel" id="assetVault">
+      <div class="panel-title">
+        <span>🖼️ 카페 본문 삽입용 증거 이미지 6종 &amp; 전용 OG 썸네일 2종</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">클릭 한 번으로 다운로드 → 카페 글에 바로 첨부</span>
+      </div>
+      <div class="asset-grid" id="assetGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    (주)바른컨설팅 · 바른 메디웹 한의사 카페 내부 운영 스튜디오 (<code>noindex, nofollow</code> · 본점 SEO 100% 분리)
+  </footer>
+
+  <script>
+    (function () {
+      const GH_BASE = 'https://ajwei0508-cpu.github.io/bareun-homepage/homepage/';
+      const CORP_BASE = 'https://mediweb.bareunconsulting.kr/';
+      const CUR_BASE = window.location.href.replace(/[^/]*(\?.*)?$/, '');
+      const baseEl = document.getElementById('baseUrl');
+
+      const TRACK_A = [
+        {
+          titles: [
+            '요즘 환자분들 네이버 말고 챗GPT·제미나이한테 "○○동 한의원 추천" 물어보고 오시네요 (대전 본원 232일 테스트 기록)',
+            '웹에이전시 2곳에서 견적 979만·2,046만 원 받고 232일간 직접 만든 한의원 홈피 회고'
+          ],
+          body: `원장님들, 안녕하세요. 바른한의원 대전본점 안정위입니다.
+
+요즘 초진 환자분들께 "어떻게 알고 오셨어요?" 여쭤보면
+네이버 플레이스나 지인 소개 말고도 "챗GPT나 제미나이에 물어봤어요"라는 답변이 조금씩 나오지 않으신가요?
+
+저도 궁금해서 직접 제미나이·챗GPT에 저희 동네 진료 키워드를 쳐 보고,
+블로그·플레이스만 있을 때 왜 AI가 병원 정보를 제대로 못 읽는지 232일간 직접 테스트하며 구조를 다듬어 봤습니다.
+
+[📷 삽입 이미지 1: cafe-proof-01-ai-search.png]
+
+테스트해 보며 느낀 핵심은 의외로 단순했습니다.
+AI 검색엔진은 블로그 글의 감성보다 아래 3가지가 갖춰진 공식 사이트를 우선 인용합니다.
+
+1. 진료과목·비급여 기준이 HTML 텍스트로 깔끔하게 구조화된 페이지 (통이미지 X)
+2. 원장 실명 감수와 학술 근거가 담긴 꾸준한 건강 칼럼
+3. 질문형(Q&A) 구조 + 사이트맵·IndexNow 색인 신호
+
+당장 비용을 들이지 않으셔도 지금 쓰시는 홈페이지에서 이 3가지만 먼저 점검해 보셔도 큰 차이가 납니다.
+
+긴 글 읽어주셔서 감사합니다.
+제가 정리한 [AI 검색 자가점검 체크리스트]나 실제 적용된 화면 레퍼런스가 궁금하신 원장님 계시면
+댓글로 [체크리스트] 혹은 [지역명] 남겨주세요.
+진료 마감 후 저녁에 쪽지로 편하게 공유드리겠습니다. 오늘도 평안한 진료 되세요!`
+        },
+        {
+          titles: [
+            '동일 스펙으로 웹에이전시 2곳 실견적 받아보니 979만·2,046만 원… 페이지 1장 추가에 33만 원이더군요',
+            '금요일 저녁 긴급 휴진 공지 하나 올리려다 월요일까지 기다리던 기억, 직접 0.2초로 줄인 과정'
+          ],
+          body: `원장님들, 지난 1편에 생각보다 많은 댓글·쪽지 주셔서 감사했습니다.
+
+오늘은 많은 원장님들께서 가장 공감하시던 '외주 견적과 유지보수 현실' 팩트를 그대로 정리해 봅니다.
+올해 10월 말, 현재 제가 운영 중인 본원 홈페이지와 똑같은 구성으로
+서로 다른 웹에이전시 2곳에 실제 견적을 요청해 봤습니다.
+
+- A사 실견적: 979만 원 (VAT 포함 · 3D 330만 별도 · 페이지 1장 추가 시 33만 원)
+- B사 실견적: 2,046만 원 (VAT 포함 · 기획·디자인·코딩 30p)
+
+[📷 삽입 이미지 2: cafe-proof-02-real-quote.png]
+
+더 답답했던 건 금액보다 '운영 구조'였습니다.
+두 견적서 모두 월 칼럼 발행·의료법 검수·AI 색인 관리는 빠져 있었고,
+금요일 저녁에 내일 갑자기 휴진이 잡혀도 담당자 연락이 닿아야만 배너가 올라가는 구조였습니다.
+
+그래서 두 가지 원칙을 세워 직접 바꿨습니다.
+첫째, 도메인·카페24 호스팅은 무조건 100% 원장님 명의로 개설할 것 (업체 종속 원천 차단)
+둘째, 휴진 배너·진료시간·비급여 수가표·사진은 원장님 스마트폰에서 0.2초 만에 직접 고칠 것
+
+[📷 삽입 이미지 3: cafe-proof-03-studio-02s.png]
+
+원장님들도 혹시 현재 홈페이지 도메인 명의가 누구 앞으로 되어 있는지 꼭 한 번 확인해 보시길 권해드립니다.
+
+도메인 명의 확인법이나, 원장님 상호를 직접 넣고 60초 만에 수정 체험을 해볼 수 있는
+데모 링크가 필요하시면 댓글에 [체험] 남겨주세요. 저녁에 쪽지로 보내드리겠습니다.`
+        },
+        {
+          titles: [
+            '한의원 글 올릴 때마다 보건소 민원 걱정되시죠? 의료법 제56조 3단계 검수 + 주간 칼럼 127편 운영 후기',
+            '대행사 작가 글에서 금지어 걸리던 불안, 1초 자동 순화 필터로 해결한 기록'
+          ],
+          body: `원장님들, 홈페이지나 SNS에 글 올릴 때마다 가장 신경 쓰이는 게 결국 보건소 민원과 의료법 제56조죠.
+
+저도 개원의라 대행사 원고에서 '완치', '100%', '최고', '무통', '특효' 같은 표현이
+슬쩍 섞여 들어올 때마다 매번 직접 지우느라 진이 빠졌던 적이 많았습니다.
+
+그래서 발행 전에 3단계를 거치는 구조를 만들어 지금까지 127편 넘게 본원에 쌓아 두었습니다.
+
+1단계: 의료법 제56조 주의 표현·과장어 자동 감지 및 순화
+2단계: 어려운 한의학/의학 용어를 환자 눈높이 표현으로 윤문 + 개인차 고지 보강
+3단계: 기발행 주제와 중복되지 않는지 대조 후 사이트맵·IndexNow 통지
+
+[📷 삽입 이미지 4: cafe-proof-04-law-filter.png]
+
+그리고 이렇게 발행된 주간 건강 칼럼을 원장님이 밤마다 따로 편집하지 않아도
+스레드(Threads)에 어울리는 짧은 공감형 글로 자동 변환해 두니
+홈페이지(검색·신뢰)와 스레드(가벼운 접점)가 같이 굴러가더군요.
+
+[📷 삽입 이미지 5: cafe-proof-05-auto-threads.png]
+
+물론 AI 글이더라도 의료법상 최종 게시 책임은 개설자에게 있기 때문에
+원장님께서 원하실 때 사전 승인 후 게시하는 방식을 가장 권장드립니다.
+
+의료법 제56조 자가점검 금지어 리스트와,
+우리 병원 문구를 직접 넣어 순화 테스트해 볼 수 있는 체험 링크가 궁금하시면
+댓글에 [의료법] 남겨주세요. 쪽지로 정리해 보내드리겠습니다.`
+        },
+        {
+          titles: [
+            '초진 환자 비급여 설명할 때 말로만 10분 vs 아이패드 3D 해부 모형 30초 (1~3편 질문 총정리)',
+            '비급여 신환이 예약 직전에 이탈하는 진짜 이유와 1~3편 쪽지 최다 질문 5가지 답변'
+          ],
+          body: `원장님들, 1~3편 연재에 많은 관심 주셔서 감사합니다. 마지막 4편으로 마무리합니다.
+
+환자분이 50만~100만 원대 비급여 치료를 고민할 때는 딱 4단계를 거칩니다.
+① 발견(네이버·AI 검색) → ② 의심("믿을 만한가?") → ③ 확인(홈페이지·3D·수가표) → ④ 예약 결정
+
+여기서 가장 많이 이탈하는 구간이 바로 ③ 확인 단계입니다.
+말로 10분 설명할 내용을 홈페이지와 진료실 아이패드 3D 해부 모형으로 30초 만에 보여주면
+환자분의 표정과 신뢰도가 확실히 달라집니다.
+
+[📷 삽입 이미지 6: cafe-proof-06-3d-chairside.png]
+
+1~3편 쪽지로 가장 많이 물어보신 5가지도 투명하게 공개합니다.
+1. 상권 독점 여부 → 운영하지 않습니다 (독점 프리미엄 전가 방지 · 칼럼 선점이 핵심)
+2. 해지 시 홈페이지 → 도메인·카페24가 원장님 명의라 기본 홈페이지는 100% 영구 유지 (스튜디오·자동 칼럼·스레드·3D만 중단)
+3. 기존 사이트 글 이전 → 텍스트·직접 촬영 사진은 새 규격으로 이전 가능
+4. SNS 자동화 범위 → 현재 스레드(Threads)만 기본 포함, 타 4채널은 추후 별도 유료 애드온 공개 예정
+5. 세금계산서 → (주)바른컨설팅 법인 전자세금계산서 100% 발행
+
+정찰제 안내와 60초 체험 링크를 한곳에 정리해 두었습니다.
+필요하신 원장님은 댓글에 [안내] 남겨주시거나 공식 제휴 게시판 글을 확인해 주세요.
+그동안 읽어주셔서 진심으로 감사드립니다!`
+        }
+      ];
+
+      const DEFENSES = [
+        {
+          tag: '유형 1 · 홍보글 경계',
+          q: '“결국 본인 업체 홍보글 아닌가요? 정보글인 척 영업하시네.”',
+          a: '날카롭게 짚어주셨습니다 원장님. 맞습니다. 제 한의원 살리려고 232일간 만든 시스템을 동료 원장님들께도 정찰제로 공급하려고 법인((주)바른컨설팅)을 세웠습니다. 그래서 일반 게시판에는 영업 링크나 가격을 일절 배제하고, 직접 홈피 관리하실 때도 바로 쓰실 수 있는 실견적·AI 구조화 팩트만 먼저 공유드렸습니다. 불편하셨다면 죄송하며, 상세 조건은 제휴 게시판이나 요청 주신 분께만 따로 안내드리고 있습니다.'
+        },
+        {
+          tag: '유형 2 · 저가/공장형 의심',
+          q: '“99만·149만 원이면 싸구려 공장형 템플릿 아니에요? 다른 한의원이랑 똑같아 보이겠네요.”',
+          a: '충분히 그렇게 보실 수 있는 가격대입니다. 저도 외주 견적 979만·2,046만 원을 직접 받아보고 놀랐으니까요. 공장형 신규 제작이 아니라, 실제 환자가 매일 예약 중인 bareunhaniwon.com 코어 엔진을 표준화해 초기 개발비를 덜어낸 구조입니다. 기본 스킨 3종에 원장님 색감·사진·진료 철학·수가표가 들어가면 체감 인상이 완전히 달라집니다. 체험판에서 원장님 상호 넣어보시고 냉정하게 평가해 주시면 좋겠습니다.'
+        },
+        {
+          tag: '유형 3 · AI 저품질/민원',
+          q: '“AI가 쓴 칼럼 올리면 네이버 저품질이나 보건소 의료법 민원 맞는 거 아닌가요?”',
+          a: '가장 예민하고 중요한 부분입니다. 저도 현직 개원의라 민원 공포를 누구보다 잘 압니다. 첫째, 금지어(완치·100%·최고·무통 등)·과장표현·중복 주제를 3단계 필터로 거른 건강정보 구조만 발행하며 사전 승인 모드도 지원합니다. 둘째, 네이버 블로그가 아니라 원장님 독립 도메인(워드프레스)의 구조화 아티클이라 네이버 블로그 저품질 로직과 분리됩니다. 다만 의료법상 최종 게시 책임은 개설자께 있으므로 원장님 감수 프로세스를 권장합니다.'
+        },
+        {
+          tag: '유형 4 · 해지 인질 공포',
+          q: '“월 구독 해지하면 홈페이지 날아가거나 인질 잡히는 구조 아닌가요?”',
+          a: '저도 예전에 도메인 못 돌려받아 고생한 적이 있어서 그 구조를 아예 없앴습니다. 도메인과 카페24 호스팅을 처음부터 100% 원장님 명의로 개설합니다. 구독을 해지하셔도 납품된 기본 홈페이지는 원장님 카페24에 100% 그대로 유지됩니다. 다만 구독료로 돌아가는 셀프 수정 스튜디오·주간 칼럼·스레드 자동화·신규 템플릿 무료 배급·3D 기능만 중단됩니다. 이 조건까지 계약 전에 모두 공개합니다.'
+        },
+        {
+          tag: '유형 5 · 상권 비독점',
+          q: '“상권 독점 안 해주면 바로 옆 건물 한의원이 똑같이 써서 손해 보는 거 아닌가요?”',
+          a: '상권 독점권을 걸면 업체 입장에서는 수백~수천만 원 프리미엄을 받을 수 있어 좋습니다. 하지만 그 부담이 고스란히 원장님들께 전가되기 때문에 상권 독점권 제도는 운영하지 않기로 정했습니다. 그리고 AI 검색(GEO)은 디자인보다 ‘누가 먼저 그 지역에서 꾸준히 의료법 준수 칼럼을 쌓았는가’의 선점 싸움입니다. 먼저 시작해 50편, 100편 쌓아둔 한의원을 후발주자가 같은 스킨으로 따라잡기 어렵습니다.'
+        },
+        {
+          tag: '유형 6 · AI 1위 회의감',
+          q: '“제미나이·챗GPT에서 1위 나오는 거 일시적 우연이나 조작 아닌가요?”',
+          a: '아주 좋은 지적이십니다. AI 답변은 질문 위치·프롬프트·시점에 따라 매번 달라지기 때문에 저희도 ‘1위 영구 보장’ 같은 말은 절대 하지 않습니다. 공개한 화면은 특정 키워드에서 본원 공식 홈페이지의 칼럼과 진료 구조가 실제 출처로 인용된 팩트 캡처입니다. 원장님 스마트폰에서 지금 바로 검색해 보시고 왜 인용되는지 구조를 확인해 보시면 가장 정확합니다.'
+        },
+        {
+          tag: '유형 7 · 타 SNS 자동화',
+          q: '“블로그·인스타·유튜브도 다 자동으로 되나요? 스레드만 돼서 효과가 있나요?”',
+          a: '솔직히 정리해 드리면 현재 구독에 기본 포함된 SNS 자동화는 스레드(Threads) 하나입니다. 네이버 블로그·인스타·틱톡·유튜브 자동화는 플랫폼 정책 변동성과 고도화 비용 때문에 별도 유료 애드온으로 추후 공개 예정입니다. 지금은 홈페이지(신뢰 확인) + 주간 칼럼(구글/AI 검색) + 스레드(일상 접점) 3축을 월 4.9만~9.9만 원에 안정적으로 돌리는 데 집중하고 있습니다.'
+        }
+      ];
+
+      const ASSETS = [
+        { file: 'cafe-proof-01-ai-search.png', label: '1부 · AI 추천 실증 비교', og: false },
+        { file: 'cafe-proof-02-real-quote.png', label: '2부 · 실견적 vs 정찰제', og: false },
+        { file: 'cafe-proof-03-studio-02s.png', label: '2부 · 72시간 vs 0.2초', og: false },
+        { file: 'cafe-proof-04-law-filter.png', label: '3부 · 의료법 1초 윤문', og: false },
+        { file: 'cafe-proof-05-auto-threads.png', label: '3부 · 밤 10시 자동화', og: false },
+        { file: 'cafe-proof-06-3d-chairside.png', label: '4부 · 3D & 소유권', og: false },
+        { file: 'og-b2b-landing.jpg', label: 'OG · 마스터 안내 (1200×630)', og: true },
+        { file: 'og-b2b-demo.jpg', label: 'OG · 60초 데모 (1200×630)', og: true }
+      ];
+
+      let curEp = 0;
+      let curTitleIdx = 0;
+
+      function normBase() {
+        let v = baseEl.value.trim() || GH_BASE;
+        if (!v.endsWith('/')) v += '/';
+        return v;
+      }
+
+      function copyText(text, btn) {
+        const done = () => {
+          const orig = btn.textContent;
+          btn.classList.add('copied');
+          btn.textContent = '복사됨 ✓';
+          setTimeout(() => { btn.classList.remove('copied'); btn.textContent = orig; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(() => window.prompt('아래 내용을 복사하세요:', text));
+        } else {
+          window.prompt('아래 내용을 복사하세요:', text);
+        }
+      }
+
+      function renderTrackA() {
+        const ep = TRACK_A[curEp];
+        const tBox = document.getElementById('trackATitles');
+        tBox.innerHTML = '';
+        ep.titles.forEach((t, idx) => {
+          const lbl = document.createElement('label');
+          lbl.className = 'title-opt' + (idx === curTitleIdx ? ' active' : '');
+          lbl.innerHTML = `<input type="radio" name="aTitle" ${idx === curTitleIdx ? 'checked' : ''}><span><b>[제목 안 ${idx + 1}]</b> ${t}</span>`;
+          lbl.addEventListener('click', () => {
+            curTitleIdx = idx;
+            renderTrackA();
+          });
+          tBox.appendChild(lbl);
+        });
+        document.getElementById('trackABody').value = ep.body;
+      }
+
+      function renderTrackB() {
+        const remain = document.getElementById('f5Remain').value || '5';
+        const tag = (document.getElementById('promoTag').value || 'promo').trim();
+        const b = normBase();
+        const demoUrl = `${b}b2b-studio-demo.html?src=cafe&post=${encodeURIComponent(tag)}`;
+        const landUrl = `${b}b2b-landing.html?src=cafe&post=${encodeURIComponent(tag)}`;
+        document.getElementById('trackBTitle').value =
+          `[(주)바른컨설팅] 16년차 한의사가 232일간 직접 만든 한의원 홈페이지 · 기본 99만 / 고급 149만 정찰제 (창립 5호점 중 ${remain}자리 남음)`;
+        document.getElementById('trackBBody').value =
+`안녕하세요, 바른한의원 대전본점 대표원장 안정위입니다.
+1~4부 연재로 공유드린 시스템을 (주)바른컨설팅 정찰제로 투명하게 안내드립니다.
+
+■ 3초 정찰제 요약 (전 품목 VAT 포함 · 법인 전자세금계산서 100%)
+• 기본(에센셜): 구축 99만 원 / 월 4.9만 원 (기본+3과목 · 주 1회 자동 칼럼 · 스레드 자동화 · 향후 기본 템플릿 무료)
+• 고급(시그니처): 구축 149만 원 / 월 9.9만 원 (기본+6과목 · 3D 인체모형 · 무제한 0원 증설 · 주 2회 자동 칼럼 · 스레드 자동화)
+※ 도메인·카페24 호스팅 100% 원장님 명의 / 작업 착수 전 100% 전액 환불
+
+■ 1순위 체험: 남의 샘플 말고, 우리 한의원 간판 달고 60초만 고쳐보세요 (가입·결제 없음)
+▶ ${demoUrl}
+
+■ 실견적 비교(979·2,046만) · ROI 계산기 · 상세 조건 안내
+▶ ${landUrl}
+
+■ 실제 가동 중인 본원 서버
+▶ https://www.bareunhaniwon.com/
+
+■ 한의사 카페 원장님 창립 5호점 한정 특전 (현재 5자리 중 ${remain}자리 남음)
+① 원장님 얼굴 고정 AI 화보 15컷(30만) 또는 기존 글·사진 이관(20만) 무료 택 1
+② 우리 동네 챗GPT · 제미나이 AI 검색 노출 1:1 진단 리포트 무료
+③ 연 결제 선택 시 구독료 2개월 무료 (기본 연 49만 / 고급 연 99만)
+※ 참여 조건: 오픈 후 솔직한 후기 및 30일 AI 사례(동의 범위 내) 공유
+
+■ 불리한 조건까지 먼저 공개합니다
+- 상권 독점권 제도는 운영하지 않습니다. (프리미엄 전가 방지)
+- 구독 해지 시 기본 홈페이지는 원장님 카페24에 100% 영구 유지되나, 셀프 스튜디오·주간 칼럼·스레드·신규 템플릿·3D 기능은 중단됩니다.
+- 현재 스레드(Threads) 자동화 기본 포함, 네이버 블로그·인스타·틱톡·유튜브 자동화는 별도 유료 애드온으로 추후 공개 예정입니다.
+- 의료법 제56조 최종 게시 책임은 의료기관 개설자(원장님)에게 귀속됩니다.`;
+      }
+
+      function renderDm() {
+        const nick = (document.getElementById('dmNick').value || '').trim() || '원장님';
+        const clinic = (document.getElementById('dmClinic').value || '').trim();
+        const region = (document.getElementById('dmRegion').value || '').trim();
+        const kw = document.getElementById('dmKeyword').value;
+        const post = document.getElementById('dmPost').value;
+        const greet = nick.includes('원장') ? nick : `${nick} 원장님`;
+
+        const demoU = new URL(normBase() + 'b2b-studio-demo.html');
+        demoU.searchParams.set('src', 'cafe');
+        demoU.searchParams.set('post', post);
+        if (clinic) demoU.searchParams.set('clinic', clinic);
+        if (nick && nick !== '원장님') demoU.searchParams.set('doc', nick.replace(/\s*원장님?$/, ''));
+
+        const landU = new URL(normBase() + 'b2b-landing.html');
+        landU.searchParams.set('src', 'cafe');
+        landU.searchParams.set('post', post);
+
+        const replies = [
+          `${greet}, 관심 가져주셔서 감사합니다! 방금 쪽지로 요청하신 ${kw} 자료와 60초 체험 링크 보내드렸습니다. 진료 보시고 편하실 때 확인해 보세요 :)`,
+          `네 ${greet}, 쪽지함 확인 부탁드립니다! ${clinic ? clinic + ' ' : ''}이름 넣어서 직접 수정해 보실 수 있는 체험 링크 함께 넣어두었습니다.`,
+          `감사합니다 ${greet}! 쪽지로 ${region ? region + ' ' : ''}점검 포인트와 본원 실구동 레퍼런스 깔끔하게 정리해 드렸습니다. 궁금한 점은 편하게 회신 주세요!`
+        ];
+        const rg = document.getElementById('replyGrid');
+        rg.innerHTML = '';
+        replies.forEach((txt, i) => {
+          const div = document.createElement('div');
+          div.className = 'reply-card';
+          div.innerHTML = `<div><b>변형 ${i + 1}</b><p>${txt}</p></div><button type="button" class="btn">답글 복사</button>`;
+          div.querySelector('button').addEventListener('click', function () { copyText(txt, this); });
+          rg.appendChild(div);
+        });
+
+        const dmText =
+`${greet}, 안녕하세요. 바른한의원 대전본점 / (주)바른컨설팅 안정위입니다.
+카페에 ${kw} 댓글 남겨주셔서 감사드립니다. 요청하신 자료 정리해 보내드립니다.
+
+① 60초 내 한의원 간판 체험 데모 (가입/결제 없음 · 모바일 가능)
+${demoU.toString()}
+
+② 전체 실견적 비교 · 2단 정찰제 · 창립 5호점 특전 안내
+${landU.toString()}
+
+③ 실제 가동 중인 본원 서버 레퍼런스
+https://www.bareunhaniwon.com/
+
+보시고 궁금하신 점이나 ${region ? `[${region}] ` : '[우리 지역] '}AI 검색 노출 상태가 궁금하시면 편하게 회신이나 카톡(https://pf.kakao.com/_ykxcLK/chat) 주셔도 됩니다.
+부담 없이 구경만 하셔도 좋습니다! 오늘 진료 파이팅입니다.`;
+        document.getElementById('dmBody').value = dmText;
+        document.getElementById('openDmDemo').href = demoU.toString();
+      }
+
+      function renderDefenses() {
+        const g = document.getElementById('defGrid');
+        g.innerHTML = '';
+        DEFENSES.forEach(d => {
+          const card = document.createElement('div');
+          card.className = 'def-card';
+          card.innerHTML = `
+            <div class="def-head">
+              <span class="def-q">${d.q}</span>
+              <span class="def-tag">${d.tag}</span>
+            </div>
+            <div class="def-a">${d.a}</div>
+            <div class="btn-row"><button type="button" class="btn primary">품격 답변 복사</button></div>
+          `;
+          card.querySelector('button').addEventListener('click', function () { copyText(d.a, this); });
+          g.appendChild(card);
+        });
+      }
+
+      function renderAssets() {
+        const g = document.getElementById('assetGrid');
+        g.innerHTML = '';
+        ASSETS.forEach(a => {
+          const card = document.createElement('div');
+          card.className = 'asset-card' + (a.og ? ' og' : '');
+          card.innerHTML = `
+            <img src="b2b-assets/${a.file}" alt="${a.label}">
+            <div class="asset-meta">
+              <div><strong>${a.label}</strong><small>${a.file}</small></div>
+              <a class="btn" href="b2b-assets/${a.file}" download="${a.file}" style="padding:6px 10px;font-size:11.5px;">다운로드 ↓</a>
+            </div>
+          `;
+          g.appendChild(card);
+        });
+      }
+
+      // Bindings
+      document.querySelectorAll('.mtab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.mtab').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('active', p.id === btn.dataset.mtab));
+        });
+      });
+      document.querySelectorAll('.ep-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          curEp = Number(btn.dataset.ep) || 0;
+          curTitleIdx = 0;
+          document.querySelectorAll('.ep-btn').forEach(b => b.classList.toggle('active', b === btn));
+          renderTrackA();
+        });
+      });
+      document.querySelectorAll('.host-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.host-btn').forEach(b => b.classList.toggle('active', b === btn));
+          baseEl.value = btn.dataset.host === 'gh' ? GH_BASE : btn.dataset.host === 'corp' ? CORP_BASE : CUR_BASE;
+          renderTrackB(); renderDm();
+        });
+      });
+      [baseEl, document.getElementById('f5Remain'), document.getElementById('promoTag')].forEach(el => {
+        el.addEventListener('input', () => { renderTrackB(); renderDm(); });
+        el.addEventListener('change', () => { renderTrackB(); renderDm(); });
+      });
+      ['dmNick', 'dmClinic', 'dmRegion', 'dmKeyword', 'dmPost'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', renderDm);
+        el.addEventListener('change', renderDm);
+      });
+
+      document.getElementById('copyATitle').addEventListener('click', function () {
+        copyText(TRACK_A[curEp].titles[curTitleIdx], this);
+      });
+      document.getElementById('copyABody').addEventListener('click', function () {
+        copyText(document.getElementById('trackABody').value, this);
+      });
+      document.getElementById('copyBTitle').addEventListener('click', function () {
+        copyText(document.getElementById('trackBTitle').value, this);
+      });
+      document.getElementById('copyBBody').addEventListener('click', function () {
+        copyText(document.getElementById('trackBBody').value, this);
+      });
+      document.getElementById('copyDmBody').addEventListener('click', function () {
+        copyText(document.getElementById('dmBody').value, this);
+      });
+
+      // Boot
+      renderTrackA();
+      renderTrackB();
+      renderDm();
+      renderDefenses();
+      renderAssets();
+    })();
+  </script>
+</body>
+</html>

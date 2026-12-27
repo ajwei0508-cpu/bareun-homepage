@@ -12,6 +12,13 @@
   <meta property="og:site_name" content="(주)바른컨설팅 · 바른 메디웹">
   <meta property="og:title" content="60초 내 한의원 스토리 체험 데모 | (주)바른컨설팅">
   <meta property="og:description" content="남의 샘플이 아닌 우리 한의원 간판으로 직접 체험하는 5막 스토리텔링 셀프 스튜디오.">
+  <meta property="og:image" content="https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-assets/og-b2b-demo.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="60초 내 한의원 스토리 체험 데모 | (주)바른컨설팅">
+  <meta name="twitter:description" content="남의 샘플이 아닌 우리 한의원 간판으로 직접 체험하는 5막 스토리텔링 셀프 스튜디오.">
+  <meta name="twitter:image" content="https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-assets/og-b2b-demo.jpg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
@@ -1519,6 +1526,19 @@
       line-height: 1.75;
     }
 
+    .cafe-welcome {
+      display: none;
+      background: linear-gradient(135deg, #241D07, #3B2F0C);
+      border-bottom: 1px solid rgba(252, 211, 77, 0.45);
+      color: #FEF3C7;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.5;
+    }
+    .cafe-welcome.show { display: block; }
+
     @media (max-width: 1020px) {
       .workspace { grid-template-columns: 1fr; }
       .preview-col { position: static; }
@@ -1569,6 +1589,10 @@
       </div>
     </div>
   </header>
+
+  <div class="cafe-welcome" id="cafeWelcomeStrip" role="status">
+    🏛️ 한의사 카페에서 오신 원장님 환영합니다 · 아래에 <b>우리 한의원 상호</b>만 넣으시면 60초 체험 후 <b>창립 5호점 특전</b>까지 자동 연결됩니다.
+  </div>
 
   <!-- 5-ACT STORY STEPPER (Story Mode) -->
   <div class="stepper-wrap" id="actStepper">
@@ -2324,6 +2348,8 @@
         q.set('preset', activePreset);
         q.set('plan', selectedPlan.includes('기본') ? 'essential' : 'signature');
         q.set('from', 'demo');
+        if (cafeSrc) q.set('src', cafeSrc);
+        if (cafePost) q.set('post', cafePost);
 
         const qs = q.toString();
         document.getElementById('topApplyBtn').href = `b2b-landing.html?${qs}#apply`;
@@ -2805,6 +2831,7 @@
         const doc = getDocName();
         const presetLabel = (PRESETS[activePreset] && PRESETS[activePreset].label) || '맞춤 배색 커스텀';
         const cardsSummary = addedCardNames.length ? `기본 3과목 + ${addedCardNames.join(', ')}` : '기본 3과목';
+        const srcTag = cafeSrc ? `[유입: ${cafeSrc === 'cafe' ? '한의사 카페' : cafeSrc}${cafePost ? ' · ' + cafePost : ''}]` : '';
         const msg =
           `[(주)바른컨설팅 60초 데모 설계서 상담 신청]\n` +
           `한의원: ${clinic}\n` +
@@ -2813,6 +2840,7 @@
           `플랜: ${selectedPlan}\n` +
           `디자인 무드: ${presetLabel}\n` +
           `체험 클리닉: ${cardsSummary}` +
+          (srcTag ? `\n${srcTag}` : '') +
           (memo ? `\n메모: ${memo}` : '');
 
         const btn = document.getElementById('demoSubmitBtn');
@@ -2833,7 +2861,7 @@
                 directorName: doc,
                 phone,
                 colorPreset: presetLabel,
-                memo: memo || `체험 클리닉: ${cardsSummary}`
+                memo: [memo || `체험 클리닉: ${cardsSummary}`, srcTag].filter(Boolean).join(' / ')
               })
             });
           } else {
@@ -2933,6 +2961,28 @@
       });
 
       // Boot
+      let cafeSrc = '';
+      let cafePost = '';
+      try {
+        const initQp = new URLSearchParams(location.search);
+        if (initQp.get('src')) {
+          cafeSrc = initQp.get('src').trim();
+          sessionStorage.setItem('bareun_b2b_src', cafeSrc);
+        } else {
+          cafeSrc = sessionStorage.getItem('bareun_b2b_src') || '';
+        }
+        if (initQp.get('post')) {
+          cafePost = initQp.get('post').trim();
+          sessionStorage.setItem('bareun_b2b_post', cafePost);
+        } else {
+          cafePost = sessionStorage.getItem('bareun_b2b_post') || '';
+        }
+      } catch (_) {}
+      if (cafeSrc === 'cafe') {
+        const cw = document.getElementById('cafeWelcomeStrip');
+        if (cw) cw.classList.add('show');
+      }
+
       loadInitialBlueprint();
       syncBasic(false);
       syncColors();

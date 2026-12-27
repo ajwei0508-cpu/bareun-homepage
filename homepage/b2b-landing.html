@@ -3,6 +3,7 @@
 <head>
   <meta name="robots" content="noindex, nofollow">
   
+  
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230B2418'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%233FAE78'/%3E%3C/svg%3E">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,13 +14,13 @@
   <meta property="og:site_name" content="(주)바른컨설팅 · 바른 메디웹">
   <meta property="og:title" content="한의원 하이엔드 홈페이지 · 기본 99만 / 고급 149만 정찰제 | (주)바른컨설팅">
   <meta property="og:description" content="구글 제미나이·챗GPT 동시 1위 실제 증거와 60초 내 한의원 스토리 체험 데모. 도메인·카페24 100% 원장님 명의.">
-  <meta property="og:image" content="https://www.bareunhaniwon.com/wp-content/uploads/2026/10/og-bareun-1200x630-1.jpg">
+  <meta property="og:image" content="https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-assets/og-b2b-landing.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="한의원 하이엔드 홈페이지 · 기본 99만 / 고급 149만 정찰제 | (주)바른컨설팅">
   <meta name="twitter:description" content="구글 제미나이·챗GPT 동시 1위 실제 증거와 60초 내 한의원 스토리 체험 데모.">
-  <meta name="twitter:image" content="https://www.bareunhaniwon.com/wp-content/uploads/2026/10/og-bareun-1200x630-1.jpg">
+  <meta name="twitter:image" content="https://ajwei0508-cpu.github.io/bareun-homepage/homepage/b2b-assets/og-b2b-landing.jpg">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
@@ -337,6 +338,24 @@
     .sticky span b{color:var(--gold-hi)}
     .sticky .btns{display:flex;gap:7px}
 
+    /* Cafe welcome strip, Founding 5 banner, and billing toggle */
+    .cafe-welcome{display:none;background:linear-gradient(135deg,#241D07,#3B2F0C);border-bottom:1px solid rgba(252,211,77,.45);color:#FEF3C7;padding:10px 16px;font-size:13px;line-height:1.5}
+    .cafe-welcome.show{display:block}
+    .cafe-welcome-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .cafe-welcome a{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;background:var(--amber);color:#0B2418;font-size:12px;font-weight:900;white-space:nowrap}
+
+    .founding5-banner{max-width:960px;margin:20px auto 0;padding:18px 22px;border-radius:18px;background:linear-gradient(145deg,rgba(252,211,77,.16),rgba(143,224,176,.08));border:1.5px solid rgba(252,211,77,.65);color:#FDFBF7;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .founding5-banner .f5-kicker{display:inline-block;font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--amber);color:#0B2418;margin-bottom:6px}
+    .founding5-banner h3{font-size:clamp(1.02rem,2vw,1.22rem);font-weight:900;color:#fff !important;margin-bottom:4px}
+    .founding5-banner p{font-size:.87rem;color:rgba(253,251,247,.88);line-height:1.58}
+    .founding5-banner small{display:block;font-size:.78rem;color:rgba(253,251,247,.72);margin-top:4px}
+
+    .billing-toggle-wrap{display:flex;justify-content:center;margin:24px auto 0}
+    .billing-toggle{display:inline-flex;padding:5px;border-radius:999px;background:rgba(255,255,255,.1);border:1.5px solid rgba(143,224,176,.4);gap:4px;flex-wrap:wrap;justify-content:center}
+    .bt-btn{border:0;background:transparent;color:rgba(255,255,255,.84);font-size:13px;font-weight:800;padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .16s}
+    .bt-btn.active{background:linear-gradient(135deg,#FDE68A,#F5B942);color:#0B2418;font-weight:900;box-shadow:0 6px 18px rgba(245,185,66,.28)}
+    .bt-save-tag{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:#0B2418;color:#8FE0B0;font-size:10.5px;font-weight:900}
+
     @media(max-width:960px){
       .hero-kpi-grid,.flow-strip,.tour-trio{grid-template-columns:repeat(2,1fr)}
       .act-flow-strip{grid-template-columns:repeat(3,1fr)}
@@ -384,6 +403,13 @@
     <a class="btn btn-gold btn-sm" href="#apply">상담 신청하기</a>
   </div>
 </header>
+
+<div class="cafe-welcome" id="cafeWelcomeStrip" role="status">
+  <div class="cafe-welcome-in">
+    <span>🏛️ <b>한의사 카페</b>에서 오신 원장님, 반갑습니다. 바른한의원 대전본점 안정위 원장입니다. <b>창립 5호점 한정 특전(AI 화보 15컷 또는 기존 글 이관 무료)</b> 대상입니다.</span>
+    <a href="#plans">특전 확인 ↓</a>
+  </div>
+</div>
 
 <!-- BLOCK 1 · HERO & 4 KPI -->
 <section class="dark hero" id="top">
@@ -807,12 +833,29 @@
       <a href="#faq">계약 원칙 전문 ↓</a>
     </div>
 
+    <div class="founding5-banner rv" id="founding5Banner">
+      <div>
+        <span class="f5-kicker">FOUNDING 5 · 선착순 창립 파트너 한정 특전</span>
+        <h3>정찰제 가격은 그대로, <span style="color:var(--amber)">창립 5개 한의원</span>께만 가치 추가 혜택을 드립니다</h3>
+        <p>① <b>원장님 얼굴 고정 AI 화보 15컷(정가 30만 원)</b> 또는 <b>기존 홈페이지 글·사진 이관(정가 20만 원)</b> 중 택 1 무료<br>② <b>우리 동네 챗GPT · 제미나이 AI 검색 노출 1:1 진단 리포트</b> 무료 제공</p>
+        <small>※ 참여 조건: 오픈 후 솔직한 도입 후기 및 30일 AI 노출 케이스스터디(동의 범위 내) 공유</small>
+      </div>
+      <a class="btn btn-gold btn-sm" href="#apply">창립 파트너 상담 ↓</a>
+    </div>
+
+    <div class="billing-toggle-wrap rv">
+      <div class="billing-toggle" id="billingToggle" role="group" aria-label="결제 주기 선택">
+        <button type="button" class="bt-btn active" data-billing="monthly">월 결제</button>
+        <button type="button" class="bt-btn" data-billing="annual">연 결제 · 2개월 무료 <span class="bt-save-tag">-16.7% 추천</span></button>
+      </div>
+    </div>
+
     <div class="plans">
       <article class="plan rv">
         <h3>기본 · 에센셜 (Essential)</h3>
         <div class="who">신규 개원 · 핵심 진료로 깔끔하게 시작</div>
         <div class="price">990,000원 <small>(VAT 포함)</small></div>
-        <div class="sub-fee">월 구독 49,000원 (VAT 포함) · 연 결제 2개월 무료</div>
+        <div class="sub-fee" id="essSubFee">월 구독 49,000원 (VAT 포함) · 연 결제 2개월 무료</div>
         <ul>
           <li><b>기본페이지 완비</b> (메인 · 원장 소개 · 오시는길/비급여)</li>
           <li><b>진료과목 3페이지</b> 기본 구성</li>
@@ -830,7 +873,7 @@
         <h3>고급 · 시그니처 (Signature)</h3>
         <div class="who">비급여 특화 · 검색 노출과 3D 설득력으로 승부</div>
         <div class="price">1,490,000원 <small>(VAT 포함)</small></div>
-        <div class="sub-fee">월 구독 99,000원 (VAT 포함) · 연 결제 2개월 무료</div>
+        <div class="sub-fee" id="sigSubFee">월 구독 99,000원 (VAT 포함) · 연 결제 2개월 무료</div>
         <ul>
           <li><b>기본페이지 + 진료과목 6페이지</b> 기본 구성</li>
           <li>기본 스킨 3종 택 1 + <b>향후 기본 템플릿 무료 제공</b></li>
@@ -992,6 +1035,60 @@
 <script>
 (function(){
   var STORAGE_KEY = 'bareun_b2b_blueprint';
+  var billingCycle = 'monthly';
+  var cafeSrc = '';
+  var cafePost = '';
+  try {
+    var initQp = new URLSearchParams(location.search);
+    if (initQp.get('src')) {
+      cafeSrc = initQp.get('src').trim();
+      sessionStorage.setItem('bareun_b2b_src', cafeSrc);
+    } else {
+      cafeSrc = sessionStorage.getItem('bareun_b2b_src') || '';
+    }
+    if (initQp.get('post')) {
+      cafePost = initQp.get('post').trim();
+      sessionStorage.setItem('bareun_b2b_post', cafePost);
+    } else {
+      cafePost = sessionStorage.getItem('bareun_b2b_post') || '';
+    }
+  } catch(_){}
+
+  if (cafeSrc === 'cafe') {
+    var cw = document.getElementById('cafeWelcomeStrip');
+    if (cw) cw.classList.add('show');
+    ['heroDemoCta', 'stickyDemoBtn'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (!el) return;
+      var u = new URLSearchParams();
+      u.set('src', 'cafe');
+      if (cafePost) u.set('post', cafePost);
+      el.href = 'b2b-studio-demo.html?' + u.toString();
+    });
+  }
+
+  /* Billing Cycle Toggle (Monthly / Annual 2 months free) */
+  var btBtns = document.querySelectorAll('#billingToggle .bt-btn');
+  function applyBilling(cycle){
+    billingCycle = (cycle === 'annual') ? 'annual' : 'monthly';
+    btBtns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-billing') === billingCycle); });
+    var essEl = document.getElementById('essSubFee');
+    var sigEl = document.getElementById('sigSubFee');
+    if (essEl) {
+      essEl.textContent = billingCycle === 'annual'
+        ? '연 구독 490,000원 (월 환산 40,833원 · 98,000원 절약)'
+        : '월 구독 49,000원 (VAT 포함) · 연 결제 2개월 무료';
+    }
+    if (sigEl) {
+      sigEl.textContent = billingCycle === 'annual'
+        ? '연 구독 990,000원 (월 환산 82,500원 · 198,000원 절약)'
+        : '월 구독 99,000원 (VAT 포함) · 연 결제 2개월 무료';
+    }
+  }
+  btBtns.forEach(function(b){
+    b.addEventListener('click', function(){ applyBilling(b.getAttribute('data-billing')); });
+  });
+
   var PRESET_TO_SKIN = {
     indigo: 'SKIN 01 · 백자 × 쪽빛 하이브리드 (추천 기본값)',
     hanji: 'SKIN 02 · 실운영 3D 플래그십',
@@ -1048,6 +1145,8 @@
     var q = new URLSearchParams();
     if (c) q.set('clinic', c);
     if (d) q.set('doc', d);
+    if (cafeSrc) q.set('src', cafeSrc);
+    if (cafePost) q.set('post', cafePost);
     try {
       var prev = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
       if (c) prev.clinic = c;
@@ -1241,7 +1340,10 @@
           sk = document.getElementById('fSkin').value || '',
           memo = document.getElementById('fMemo').value.trim() || '';
       if (!c || !n || !p) { alert('한의원 이름, 원장님 성함, 연락처를 모두 입력해 주세요.'); return; }
-      var msg = '[(주)바른컨설팅 홈페이지 도입 상담]\n한의원: ' + c + '\n원장님: ' + n + '\n연락처: ' + p + '\n플랜: ' + pl + '\n스킨: ' + sk + (memo ? ('\n문의: ' + memo) : '');
+      var billingLabel = billingCycle === 'annual' ? '연 결제 (2개월 무료)' : '월 결제';
+      var srcTag = cafeSrc ? ('[유입: ' + (cafeSrc === 'cafe' ? '한의사 카페' : cafeSrc) + (cafePost ? (' · ' + cafePost) : '') + ']') : '';
+      var fullMemo = [memo, '결제주기: ' + billingLabel, srcTag].filter(Boolean).join(' / ');
+      var msg = '[(주)바른컨설팅 홈페이지 도입 상담]\n한의원: ' + c + '\n원장님: ' + n + '\n연락처: ' + p + '\n플랜: ' + pl + '\n결제주기: ' + billingLabel + '\n스킨: ' + sk + (srcTag ? ('\n' + srcTag) : '') + (memo ? ('\n문의: ' + memo) : '');
       var submitBtn = document.getElementById('applySubmitBtn');
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '접수 처리 중...'; }
       var saved = false;
@@ -1252,7 +1354,7 @@
           res = await fetch('/api/b2b-franchise-inquiry', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ packageTier: pl, requestType: 'B2B 마스터 상담 신청', clinicName: c, directorName: n, phone: p, colorPreset: sk, memo: memo })
+            body: JSON.stringify({ packageTier: pl, requestType: 'B2B 마스터 상담 신청', clinicName: c, directorName: n, phone: p, colorPreset: sk, memo: fullMemo })
           });
         } else {
           res = await fetch('https://www.bareunhaniwon.com/wp-json/bareun/v1/qna', {
