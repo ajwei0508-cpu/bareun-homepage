@@ -5,7 +5,7 @@ description: Orchestration guide and safety checklist for the Bareun Korean Medi
 
 # 바른한의원 홈페이지 & B2B 메디웹 전담팀 운영 가이드
 
-`D:\bareun-homepage` 작업 시 아래 4인 전문가 서브에이전트로 역할을 나누어 협업합니다.
+`D:\bareun-homepage` 작업 시 아래 5인 전문가 서브에이전트로 역할을 나누어 협업합니다.
 
 ## 1. 전담 에이전트 라우팅 표
 
@@ -15,6 +15,7 @@ description: Orchestration guide and safety checklist for the Bareun Korean Medi
 | 의료법 제45·56조 검수, 환자/원장 설득 카피, B2B 5막 데모·전환율 개선 | `bareun-medical-cro-director` | 금지어 순화, 응접실 설득, 소유효과·제로마찰 클로징 |
 | Three.js/WebGL 3D, WP 번들링, B2B 48h 납품 CLI, GitHub/카페24 배포 | `bareun-3d-deploy-engineer` | 본점/B2B 파이프라인 격리, 안전한 빌드·배포·자동 푸시 |
 | `p0-verify.js`(local/live) + Headless Edge PC/모바일 E2E 감사 | `bareun-qa-auditor` | 0 에러·0 깨진 이미지·0px 넘침·동결 파일 0건 검증 |
+| 건강글 자동 발행 감시, 9대 주제별 제미나이/구글 AI 검색 노출·대전 확장 진단 | `bareun-ai-seo-auditor` | 발행 중단·충전금 소진 감지, 주제별 AI 노출표, 외부 교차 신뢰 진단 |
 
 ## 2. 절대 보호 안전 수칙
 1. **10대 동결 파일 무변경**: `seo-master-config.js`, `geo-entity-dossier.js`, `auto-blog-engine.js`, `disease-blog-seed-data.js`, `body-3d-auto-notes-data.js`, `llms.txt`, `llms-full.txt`, `wp-published-posts-map.json`, `wp-plugin/bareun-member-private-qna/bareun-member-private-qna.php`, `deploy-cafe24.js`.

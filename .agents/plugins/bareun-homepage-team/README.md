@@ -3,11 +3,12 @@
 `D:\bareun-homepage` (바른한의원 대전본점 공식 홈페이지 & `(주)바른컨설팅` B2B 메디웹)를 전담하는 영구 Antigravity 플러그인입니다.
 
 ## 구성
-- **에이전트 4인 (`agents/`)**
+- **에이전트 5인 (`agents/`)**
   1. `bareun-art-motion-director` — 하이엔드 아트·색감·60fps 모션·모바일 390px 디렉터
   2. `bareun-medical-cro-director` — 의료법(제45·56조)·비급여 심리·B2B 설득/CRO 디렉터
   3. `bareun-3d-deploy-engineer` — 3D/WebGL·WP 번들·48h 납품 CLI·Git/카페24 배포 엔지니어
   4. `bareun-qa-auditor` — `p0-verify.js` 및 Headless Edge PC/모바일 E2E QA 감사관
+  5. `bareun-ai-seo-auditor` — 건강글 자동 발행 감시 · 9대 주제별 제미나이/구글 AI 검색 노출 감사관
 - **오케스트레이션 스킬 1종 (`skills/`)**
   - `bareun-homepage-ops` — 작업별 에이전트 라우팅 및 10대 동결 파일 보호 체크리스트
 
