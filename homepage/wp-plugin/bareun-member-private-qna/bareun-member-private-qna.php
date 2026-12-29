@@ -3565,39 +3565,40 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             return array('ok' => false, 'message' => '3단계 자가 검수 기준을 통과하지 못해 발행을 보류했습니다.' . $err_detail);
         }
 
-        // Generate 3 bespoke 16:9 images:
-        // Slot 1 (empathy)   -> Faceless lifestyle editorial photo
-        // Slot 2 (mechanism) -> 3D cashmere ivory + gold medical editorial illustration
-        // Slot 3 (routine)   -> Studio-registered Director Ahn Identity-Lock Clinic Editorial Photo!
+        // Generate bespoke 16:9 images (Option Y · Gen 1 Cost-Saving & Zero-AI-Tell Visual Engine):
+        // Slot 1 (empathy)   -> Economy HD 1K (gemini-3.1-flash-image, ~97 KRW) natural-daylight editorial photo (NO InBody/ultrasound hijack)
+        // Slot 2 (mechanism) -> Economy HD 1K (gemini-3.1-flash-image, ~97 KRW) warm ivory/gold 3D medical illustration (NO 3D-ban hijack)
+        // Slot 3 (routine)   -> Master Marketing 0-KRW Curated Real Director Portrait Vault (zero AI face tell, zero extra cost)
         $pid = $verified_candidate['partId'];
         $emp_url = '';
         $mec_url = '';
         $rou_url = '';
         if (class_exists('Bareun_Custom_Studio_Engine_V4')) {
             if ($verified_prompts['empathy'] !== '') {
-                $emp_url = Bareun_Custom_Studio_Engine_V4::generate_hn_slot_image_internal($verified_prompts['empathy'], $pid . '_emp', $api_key, false);
+                $emp_url = Bareun_Custom_Studio_Engine_V4::generate_hn_slot_image_internal($verified_prompts['empathy'], $pid . '_emp', $api_key, false, 'empathy');
             }
             if ($verified_prompts['mechanism'] !== '') {
-                $mec_url = Bareun_Custom_Studio_Engine_V4::generate_hn_slot_image_internal($verified_prompts['mechanism'], $pid . '_mec', $api_key, false);
-            }
-            if ($verified_prompts['routine'] !== '') {
-                $rou_url = Bareun_Custom_Studio_Engine_V4::generate_hn_slot_image_internal($verified_prompts['routine'], $pid . '_dir', $api_key, true);
+                $mec_url = Bareun_Custom_Studio_Engine_V4::generate_hn_slot_image_internal($verified_prompts['mechanism'], $pid . '_mec', $api_key, false, 'mechanism');
             }
         }
 
-        // Curated real clinic Director Ahn photos per body part (zero stranger-face fallback guarantee)
-        $director_real_fallbacks = array(
-            'knee'       => 'webp/director_exam_card1_ultrasound.webp',
-            'cervical'   => 'webp/detail_director_consult.webp',
-            'lumbar'     => 'webp/detail_director_consult.webp',
-            'gongjindan' => 'webp/detail_director_herbs.webp',
-            'syncope'    => 'webp/detail_director_pulse.webp',
-            'digest'     => 'webp/detail_director_pulse.webp',
-            'gut'        => 'webp/director_exam_card5_bodyfat_inbody.webp',
-            'uterus'     => 'webp/detail_director_pulse.webp',
-            'prostate'   => 'webp/card_1_director.webp'
+        // Master Marketing 0-KRW Curated Real Director Ahn Portrait Vault per body part (18 verified white-coat portraits, zero AI face tell)
+        $director_real_pools = array(
+            'knee'       => array('webp/director_exam_card1_ultrasound.webp', 'webp/life_1d_growth_clinic.webp', 'webp/director_hero_consult_clean.webp'),
+            'cervical'   => array('webp/detail_hair_story4_pulse_routine.webp', 'webp/detail_chuna_cervical.webp', 'webp/detail_hair_pharmacopuncture.webp', 'webp/detail_director_consult.webp'),
+            'lumbar'     => array('webp/card_2_chuna.webp', 'webp/chuna_minimal_card7_hand_palpation_herb.webp', 'webp/detail_director_consult.webp'),
+            'gongjindan' => array('webp/detail_director_herbs.webp', 'webp/director_hero_consult_clean.webp', 'webp/card_1_director.webp'),
+            'syncope'    => array('webp/detail_director_pulse.webp', 'webp/detail_director_story2_both_wrists_pulse.webp', 'webp/director_hero_consult_clean.webp'),
+            'digest'     => array('webp/detail_director_story2_clean.webp', 'webp/detail_director_pulse.webp', 'webp/detail_director_story4_clean.webp'),
+            'gut'        => array('webp/director_exam_card5_bodyfat_inbody.webp', 'webp/director_hero_consult_clean.webp', 'webp/detail_director_story2_clean.webp'),
+            'uterus'     => array('webp/detail_director_story2_both_wrists_pulse.webp', 'webp/detail_director_pulse.webp', 'webp/detail_director_story4_clean.webp'),
+            'prostate'   => array('webp/card_7_prostate.webp', 'webp/prostate_minimal_card7_pulse_custom_herb.webp', 'webp/card_1_director.webp')
         );
-        $dir_fallback = isset($director_real_fallbacks[$pid]) ? $director_real_fallbacks[$pid] : 'webp/detail_director_consult.webp';
+        $pool_for_part = isset($director_real_pools[$pid]) && is_array($director_real_pools[$pid])
+            ? $director_real_pools[$pid]
+            : array('webp/director_hero_consult_clean.webp', 'webp/card_1_director.webp');
+        $pool_seed_idx = abs((int) crc32((string) ($verified_candidate['id'] ?? '') . '|' . $pid . '|' . (string) ($verified_candidate['questionTitle'] ?? '')));
+        $dir_fallback  = $pool_for_part[$pool_seed_idx % count($pool_for_part)];
 
         $verified_candidate['empathyIllustImg'] = $emp_url !== '' ? $emp_url : ('webp/hn_' . $pid . '_20261111_empathy.webp');
         $verified_candidate['deepIllustImg']    = $mec_url !== '' ? $mec_url : ('hn_' . $pid . '_20261111_mechanism.jpg');
@@ -8753,16 +8754,22 @@ class Bareun_Custom_Studio_Engine_V4 {
         return null;
     }
 
-    private static function call_google_gemini_direct_php($gemini_key, $prompt_text, $ref_images) {
+    private static function call_google_gemini_direct_php($gemini_key, $prompt_text, $ref_images, $econ_1k = false) {
         if (self::$gemini_billing_blocked) {
             return null;
         }
-        $models = array(
-            array('id' => 'gemini-3-pro-image',     'label' => 'Google Gemini 3 Pro Image (아르곤 하이 정품 2K)', 'size' => true,  'argon' => true),
-            array('id' => 'gemini-nano-banana-2.1', 'label' => 'Google Gemini Nano Banana 2.1 (아르곤 하이 2K)',  'size' => true,  'argon' => true),
-            array('id' => 'gemini-3.1-flash-image', 'label' => 'Google Gemini 3.1 Flash Image (2K)',              'size' => true,  'argon' => false),
-            array('id' => 'gemini-2.5-flash-image', 'label' => 'Google Gemini 2.5 Flash Image',                   'size' => false, 'argon' => false)
-        );
+        $models = $econ_1k
+            ? array(
+                array('id' => 'gemini-3.1-flash-image', 'label' => 'Google Gemini 3.1 Flash Image (가성비 1K)', 'size' => '1K', 'argon' => false),
+                array('id' => 'gemini-2.5-flash-image', 'label' => 'Google Gemini 2.5 Flash Image',            'size' => '',   'argon' => false),
+                array('id' => 'gemini-3-pro-image',     'label' => 'Google Gemini 3 Pro Image (1K 폴백)',     'size' => '1K', 'argon' => true)
+            )
+            : array(
+                array('id' => 'gemini-3-pro-image',     'label' => 'Google Gemini 3 Pro Image (아르곤 하이 정품 2K)', 'size' => '2K', 'argon' => true),
+                array('id' => 'gemini-nano-banana-2.1', 'label' => 'Google Gemini Nano Banana 2.1 (아르곤 하이 2K)',  'size' => '2K', 'argon' => true),
+                array('id' => 'gemini-3.1-flash-image', 'label' => 'Google Gemini 3.1 Flash Image (2K)',              'size' => '2K', 'argon' => false),
+                array('id' => 'gemini-2.5-flash-image', 'label' => 'Google Gemini 2.5 Flash Image',                   'size' => '',   'argon' => false)
+            );
 
         $input_blocks = array();
         $slice_refs = array_slice((array)$ref_images, 0, 5);
@@ -8799,8 +8806,8 @@ class Bareun_Custom_Studio_Engine_V4 {
         );
 
         foreach ($models as $m) {
-            $resp_fmt = $m['size']
-                ? array('type' => 'image', 'aspect_ratio' => '16:9', 'image_size' => '2K')
+            $resp_fmt = !empty($m['size'])
+                ? array('type' => 'image', 'aspect_ratio' => '16:9', 'image_size' => (string) $m['size'])
                 : array('type' => 'image', 'aspect_ratio' => '16:9');
 
             $res = wp_remote_post('https://generativelanguage.googleapis.com/v1beta/interactions', array(
@@ -9241,7 +9248,7 @@ class Bareun_Custom_Studio_Engine_V4 {
      * Supports optional Studio-registered Director Ahn Identity-Lock multi-angle face sampling ($use_director_face = true)
      * using OPT_ANGLE_SAMPLES + /bareun-studio/director-angle-refs/ with strict Zero-Stranger-Face guard.
      */
-    public static function generate_hn_slot_image_internal($user_prompt, $prefix = 'hn_auto', $fallback_api_key = '', $use_director_face = false) {
+    public static function generate_hn_slot_image_internal($user_prompt, $prefix = 'hn_auto', $fallback_api_key = '', $use_director_face = false, $slot_kind = 'empathy') {
         $user_prompt = trim((string)$user_prompt);
         if ($user_prompt === '') {
             return '';
@@ -9271,6 +9278,7 @@ class Bareun_Custom_Studio_Engine_V4 {
             $dir_face_active = !empty($ref_images);
         }
 
+        $use_econ_1k = !$use_director_face;
         if ($dir_face_active) {
             $argon_prompt = self::build_argon_high_prompt_php(
                 $user_prompt . ' (16:9 가로 와이드 85mm 가슴 위 상반신 클로즈업 인물 실사 포트레이트, 상체와 얼굴이 카메라 정면 0°~15° 이내를 자연스럽게 향하고 얼굴이 화면 중심에 큼직하고 선명하게 잡히는 구도, 몸통을 옆으로 90° 돌리는 측면 포즈 절대 금지, 커스텀 스튜디오 등록 셀카와 성별·얼굴 골격·또렷한 눈매·눈썹·코·입매·안경테의 정확한 형태[각진 직사각/다각형 골드 프레임 vs 무안경 등 참조 사진 그대로, 동그란 원형 안경 변형 금지]가 100% 동일한 대표원장 1명 단독 출연, 순백색 단정한 한의사 가운[명찰·자수·로고 0%], 따뜻하고 정갈한 캐시미어 아이보리 톤 아웃포커싱 배경, 이미지 내 글자·숫자·워터마크 0%)',
@@ -9281,20 +9289,24 @@ class Bareun_Custom_Studio_Engine_V4 {
                 $preferred_angle_label,
                 false
             );
+        } elseif ($slot_kind === 'mechanism') {
+            // Pure 3D medical editorial illustration prompt — cleanly isolated from clinic-equipment/InBody/3D-ban boilerplate
+            $argon_prompt = "[Role: High-End Luxury Medical Editorial 3D Illustrator]\n"
+                . "Create a refined 16:9 landscape 3D medical editorial illustration strictly depicting ONLY the scene below.\n"
+                . "Scene Directive: " . $user_prompt . "\n"
+                . "Visual Style: Translucent frosted glass and porcelain anatomical silhouette on a seamless warm cashmere ivory (#FAF8F3) studio background with subtle champagne gold (#C5A059) luminous pathways, Aesop/Aman luxury health monograph aesthetic, soft diffused studio lighting.\n"
+                . "Strict Negative Rules: Do NOT draw hospital machines, ultrasound monitors, InBody analyzers, doctors, or clinic furniture unless explicitly requested above. STRICTLY ZERO text, ZERO Korean/English letters, ZERO numbers, ZERO arrows with labels, ZERO logos or watermarks.";
         } else {
-            $argon_prompt = self::build_argon_high_prompt_php(
-                $user_prompt . ' (16:9 가로 와이드 구도, 이미지 내 글자·숫자·로고·워터마크 0% 완전 배제, 따뜻한 캐시미어 아이보리 #FAF8F3 및 샴페인 골드 #C5A059 자연광 하이엔드 메디컬 에디토리얼 톤)',
-                '',
-                false,
-                false,
-                true,
-                '정면 (0°)',
-                false
-            );
+            // Pure Kinfolk/Aesop natural-daylight lifestyle editorial photo — zero AI plastic gloss, zero unrelated medical equipment
+            $argon_prompt = "[Role: Kinfolk & Aesop Natural-Light Editorial Lifestyle Photographer]\n"
+                . "Capture an authentic, candid 16:9 landscape natural-daylight photograph strictly depicting ONLY the everyday scene below.\n"
+                . "Scene Directive: " . $user_prompt . "\n"
+                . "Visual Style: Shot on 50mm f/2.0 lens with gentle window daylight, warm cashmere ivory (#FAF8F3) and organic wood/linen tones, subtle natural film grain, calm real-life atmosphere (never plastic AI skin or glossy CGI). Natural candid perspective without staged mugshot stare.\n"
+                . "Strict Negative Rules: Do NOT inject unrelated hospital equipment, ultrasound monitors, InBody machines, or clinic white coats unless explicitly requested above. Accurate 5-finger hand anatomy. STRICTLY ZERO text, ZERO letters, ZERO numbers, ZERO brand logos or watermarks.";
         }
 
         if ($ai_keys['geminiKey'] !== '') {
-            $g_out = self::call_google_gemini_direct_php($ai_keys['geminiKey'], $argon_prompt, $ref_images);
+            $g_out = self::call_google_gemini_direct_php($ai_keys['geminiKey'], $argon_prompt, $ref_images, $use_econ_1k);
             if (is_array($g_out) && !empty($g_out['bin'])) {
                 $bin = $g_out['bin'];
             }
