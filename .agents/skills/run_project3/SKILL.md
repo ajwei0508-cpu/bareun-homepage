@@ -10,7 +10,7 @@ description: 사용자님이 "3번 실행해줘" 또는 "3번실행해줘"라고
    - `D:\bareun-homepage`가 없으면 `https://github.com/ajwei0508-cpu/bareun-homepage.git`을 클론하고, 있으면 `git pull origin main`을 실행합니다.
 
 2. **전담 에이전트 팀 플러그인 전역 동기화**:
-   - `D:\bareun-homepage\.agents\plugins\bareun-homepage-team` 폴더가 존재하면 `%USERPROFILE%\.gemini\config\plugins\bareun-homepage-team`으로 복사해 새 PC에서도 5인 전문가 서브에이전트(`bareun-art-motion-director`, `bareun-medical-cro-director`, `bareun-3d-deploy-engineer`, `bareun-qa-auditor`, `bareun-ai-seo-auditor`)와 `bareun-homepage-ops` 스킬을 즉시 사용할 수 있게 합니다.
+   - `D:\bareun-homepage\.agents\plugins\bareun-homepage-team` 폴더가 존재하면 `%USERPROFILE%\.gemini\config\plugins\bareun-homepage-team`으로 복사해 새 PC에서도 6인 전문가 서브에이전트(`bareun-art-motion-director`, `bareun-medical-cro-director`, `bareun-3d-deploy-engineer`, `bareun-qa-auditor`, `bareun-ai-seo-auditor`, `bareun-healthnote-evolution-director`)와 `bareun-homepage-ops` 스킬을 즉시 사용할 수 있게 합니다.
 
 3. **최신 작업 인수인계서 확인하기**:
    - `D:\bareun-homepage\HANDOFF_LATEST.md` 및 `D:\bareun-homepage\AGENTS.md`를 읽어 최신 상태와 절대 보호 규칙(10대 동결 파일 무변경 · B2B/본점 격리 · 이미지 0원 규칙)을 숙지합니다.
