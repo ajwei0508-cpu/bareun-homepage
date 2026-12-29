@@ -140,6 +140,121 @@ const server = http.createServer((req, res) => {
     maybeTrackGeoAiCrawler(req, reqPath);
   }
 
+  // API Endpoint: Local External Platform Profile Copy Editor (Isolated local-only studio)
+  if (reqPath === '/api/external-profile-copy') {
+    const extCopyPath = path.join(__dirname, 'external-profile-copy.json');
+    const extDefaultPath = path.join(__dirname, 'external-profile-copy.default.json');
+    const ALLOWED_KEYS = ['google_map', 'korea_apps', 'youtube_channel', 'youtube_default'];
+    const jsonHeaders = {
+      'Content-Type': 'application/json; charset=UTF-8',
+      'Cache-Control': 'no-store, no-cache, must-revalidate'
+    };
+
+    if (req.method === 'GET') {
+      try {
+        const readPath = fs.existsSync(extCopyPath) ? extCopyPath : extDefaultPath;
+        if (!fs.existsSync(readPath)) {
+          res.writeHead(404, jsonHeaders);
+          res.end(JSON.stringify({ ok: false, error: '초기 소개문 파일(external-profile-copy.default.json)이 없습니다.' }));
+          return;
+        }
+        const data = JSON.parse(fs.readFileSync(readPath, 'utf8'));
+        res.writeHead(200, jsonHeaders);
+        res.end(JSON.stringify({ ok: true, data }));
+      } catch (err) {
+        res.writeHead(500, jsonHeaders);
+        res.end(JSON.stringify({ ok: false, error: err.message }));
+      }
+      return;
+    }
+
+    if (req.method === 'POST') {
+      const MAX_BYTES = 512 * 1024;
+      let body = '';
+      let aborted = false;
+      req.on('data', chunk => {
+        if (aborted) return;
+        body += chunk.toString('utf8');
+        if (Buffer.byteLength(body, 'utf8') > MAX_BYTES) {
+          aborted = true;
+          res.writeHead(413, jsonHeaders);
+          res.end(JSON.stringify({ ok: false, error: '요청 크기가 허용 한도(512KB)를 초과했습니다.' }));
+          req.destroy();
+        }
+      });
+      req.on('end', () => {
+        if (aborted) return;
+        let payload;
+        try {
+          payload = JSON.parse(body || '{}');
+        } catch {
+          res.writeHead(400, jsonHeaders);
+          res.end(JSON.stringify({ ok: false, error: '잘못된 JSON 형식입니다.' }));
+          return;
+        }
+        try {
+          const action = payload.action || 'save';
+          if (action === 'reset_default') {
+            if (!fs.existsSync(extDefaultPath)) {
+              throw new Error('기본 소개문 파일(external-profile-copy.default.json)이 없습니다.');
+            }
+            const defData = JSON.parse(fs.readFileSync(extDefaultPath, 'utf8'));
+            defData.updatedAt = new Date().toISOString();
+            fs.writeFileSync(extCopyPath, JSON.stringify(defData, null, 2) + '\n', 'utf8');
+            res.writeHead(200, jsonHeaders);
+            res.end(JSON.stringify({ ok: true, data: defData, savedAt: defData.updatedAt, message: '초기 추천 문안으로 복원했습니다.' }));
+            return;
+          }
+          if (action === 'reset_single') {
+            const key = String(payload.key || '');
+            if (!ALLOWED_KEYS.includes(key)) {
+              res.writeHead(400, jsonHeaders);
+              res.end(JSON.stringify({ ok: false, error: '지원하지 않는 플랫폼 키입니다.' }));
+              return;
+            }
+            if (!fs.existsSync(extDefaultPath)) {
+              throw new Error('기본 소개문 파일(external-profile-copy.default.json)이 없습니다.');
+            }
+            const defData = JSON.parse(fs.readFileSync(extDefaultPath, 'utf8'));
+            const curData = fs.existsSync(extCopyPath)
+              ? JSON.parse(fs.readFileSync(extCopyPath, 'utf8'))
+              : JSON.parse(JSON.stringify(defData));
+            if (!curData.platforms) curData.platforms = {};
+            if (!curData.platforms[key]) {
+              curData.platforms[key] = JSON.parse(JSON.stringify(defData.platforms[key]));
+            } else {
+              curData.platforms[key].text = defData.platforms[key].text;
+            }
+            curData.updatedAt = new Date().toISOString();
+            fs.writeFileSync(extCopyPath, JSON.stringify(curData, null, 2) + '\n', 'utf8');
+            res.writeHead(200, jsonHeaders);
+            res.end(JSON.stringify({ ok: true, data: curData, savedAt: curData.updatedAt, message: '해당 플랫폼 문안을 초기화했습니다.' }));
+            return;
+          }
+
+          const nextData = payload.data;
+          if (!nextData || typeof nextData !== 'object' || !nextData.common || typeof nextData.common !== 'object' || !nextData.platforms || typeof nextData.platforms !== 'object') {
+            res.writeHead(400, jsonHeaders);
+            res.end(JSON.stringify({ ok: false, error: 'data.common 및 data.platforms 객체가 필요합니다.' }));
+            return;
+          }
+          nextData.updatedAt = new Date().toISOString();
+          fs.writeFileSync(extCopyPath, JSON.stringify(nextData, null, 2) + '\n', 'utf8');
+          res.writeHead(200, jsonHeaders);
+          res.end(JSON.stringify({ ok: true, data: nextData, savedAt: nextData.updatedAt }));
+        } catch (err) {
+          res.writeHead(500, jsonHeaders);
+          res.end(JSON.stringify({ ok: false, error: err.message }));
+        }
+      });
+      return;
+    }
+
+    res.writeHead(405, jsonHeaders);
+    res.end(JSON.stringify({ ok: false, error: 'Method Not Allowed' }));
+    return;
+  }
+
   // API Endpoint: Editable Clinic Explore Menu Table Studio (Read / Instant Build / Fast Cafe24 Deploy / Reset)
   if (reqPath === '/api/clinic-menu-config') {
     const cfgPath = path.join(__dirname, 'clinic-explore-menu-config.json');
@@ -1730,4 +1845,5 @@ server.listen(PORT, () => {
   console.log(`   - 3D Menu Table Builder Studio: http://localhost:${PORT}/clinic-menu-editor.html`);
   console.log(`   - 11 Detail Pages Custom Studio: http://localhost:${PORT}/detail-pages-editor.html`);
   console.log(`   - B2B Master Landing Page:       http://localhost:${PORT}/b2b-landing.html`);
+  console.log(`   - External Profile Copy Editor:  http://localhost:${PORT}/external-profile-editor.html`);
 });

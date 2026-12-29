@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231F5A4B'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='18' font-family='sans-serif' font-weight='700' fill='%23FFFFFF'%3E%EB%B0%94%3C/text%3E%3C/svg%3E">
+  <title>외부 플랫폼 소개문 즉석 편집 스튜디오 | 바른한의원 대전본점</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    @property --fade-start {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+    @property --fade-end {
+      syntax: "<length>";
+      inherits: false;
+      initial-value: 0px;
+    }
+
+    :root {
+      --bg: #F7F5F0;
+      --bg-subtle: #EFECE5;
+      --surface: #FFFFFF;
+      --ink: #18201D;
+      --ink-soft: #4F5B56;
+      --ink-muted: #707B76;
+      --line: #E0DBD0;
+      --line-strong: #C9C2B3;
+      --accent: #1F5A4B;
+      --accent-hover: #17463A;
+      --accent-soft: #EAF3F0;
+      --danger: #C23B2B;
+      --danger-soft: #FDF0EE;
+      --danger-line: #F0C4BE;
+      --amber: #9E6312;
+      --amber-soft: #FCF5E8;
+      --amber-line: #ECD4A4;
+      --ok: #1F6B4E;
+      --ok-soft: #ECF6F1;
+      --ok-line: #BFE0D1;
+      --shadow-sm: 0 1px 2px rgba(24, 32, 29, 0.04), 0 4px 14px rgba(24, 32, 29, 0.03);
+      --shadow-md: 0 8px 28px rgba(24, 32, 29, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 90% 420px at 50% -120px, rgba(31, 90, 75, 0.055), transparent 70%),
+        var(--bg);
+      overflow-x: clip;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ===== Top Header ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 245, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .save-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--ok-soft);
+      color: var(--ok);
+      border: 1px solid var(--ok-line);
+      white-space: nowrap;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .save-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      flex: none;
+    }
+
+    .save-pill[data-state="saving"] {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: var(--amber-line);
+    }
+
+    .save-pill[data-state="error"] {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-line);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-inline-size: 24px;
+      min-block-size: 36px;
+      padding: 0 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.1s;
+    }
+
+    .btn[hidden] {
+      display: none;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #B4AB99;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: #BDD8D0;
+      color: var(--accent);
+    }
+
+    .btn-soft:hover {
+      background: #DFECE8;
+      border-color: #9DC4B8;
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      border-color: var(--danger-line);
+      color: var(--danger);
+    }
+
+    .btn-danger-soft:hover {
+      background: #FAE4E0;
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-soft);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      border-color: transparent;
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      min-block-size: 30px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* ===== Main Workspace Layout ===== */
+    .workspace {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 20px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .editor-col,
+    .side-col {
+      min-width: 0;
+    }
+
+    .side-col {
+      position: sticky;
+      top: 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: clip;
+    }
+
+    /* ===== Accessible Tabs ===== */
+    .tabs-bar-wrap {
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 6px 8px 0;
+    }
+
+    .tabs.view-all .tabs-bar-wrap {
+      display: none;
+    }
+
+    .tablist {
+      display: flex;
+      align-items: stretch;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: inline proximity;
+      --fade-size: 2.25rem;
+      --fade-dir: right;
+      --fade-start-pos: 0;
+      --fade-end-pos: 100%;
+      scroll-padding-inline: var(--fade-size);
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: reveal-fade-start linear both, hide-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+
+    .tablist::-webkit-scrollbar {
+      display: none;
+    }
+
+    @keyframes reveal-fade-start {
+      to { --fade-start: var(--fade-size); }
+    }
+
+    @keyframes hide-fade-end {
+      from { --fade-end: var(--fade-size); }
+    }
+
+    @supports not (animation-timeline: scroll()) {
+      .tablist {
+        mask: none;
+        animation: none;
+        transition: --fade-start 0.2s, --fade-end 0.2s;
+      }
+      .tablist.more-start { --fade-start: var(--fade-size); }
+      .tablist.more-end { --fade-end: var(--fade-size); }
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: none;
+      scroll-snap-align: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 15px 14px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    .tab-btn[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 10px 0;
+      border-block-end: 3px solid var(--accent);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      background: var(--bg-subtle);
+      color: var(--ink-soft);
+    }
+
+    .tab-badge[data-tone="danger"] {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .tab-badge[data-tone="amber"] {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .tab-badge[data-tone="ok"] {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    /* Tab Panels: zero padding/border/bg on the panel element itself for hidden="until-found" safety */
+    .panels-stack {
+      display: block;
+    }
+
+    .tabs.view-all .panels-stack {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-group {
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    .panel-title-group h2 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .panel-hint {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .counter-box {
+      flex: none;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 155px;
+    }
+
+    .counter-main {
+      font-size: 13px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .counter-main.is-over {
+      color: var(--danger);
+    }
+
+    .counter-main.is-near {
+      color: var(--amber);
+    }
+
+    .counter-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .meter-fill.is-near { background: #C88322; }
+    .meter-fill.is-over { background: var(--danger); }
+
+    /* Editor Textarea */
+    .editor-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: -8px;
+      flex-wrap: wrap;
+    }
+
+    .editor-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
+    }
+
+    .spell-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .editor-textarea {
+      field-sizing: content;
+      width: 100%;
+      height: auto;
+      min-block-size: 13lh;
+      max-block-size: 38lh;
+      padding: 18px 20px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line-strong);
+      background: #FCFBF9;
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.78;
+      letter-spacing: -0.005em;
+      resize: vertical;
+      transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+    }
+
+    .editor-textarea:hover {
+      border-color: #B4AB99;
+    }
+
+    .editor-textarea:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 90, 75, 0.11);
+    }
+
+    /* Action Row & Accessible Copy Button */
+    .action-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .copy {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-button {
+      min-inline-size: 24px;
+      min-block-size: 36px;
+    }
+
+    .copy-icon {
+      display: inline-flex;
+      width: 15px;
+      height: 15px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .copy-button .icon-check { display: none; }
+    .copy-button[data-copied] .icon-copy { display: none; }
+    .copy-button[data-copied] .icon-check { display: inline-flex; }
+    .copy-button[data-copied] {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+    .copy-button[data-failed] {
+      background: var(--danger-soft);
+      border-color: var(--danger-line);
+      color: var(--danger);
+    }
+
+    .copy-tip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+      background: var(--ok-soft);
+      border: 1px solid var(--ok-line);
+      opacity: 0;
+      transform: translateY(2px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .copy-tip:empty {
+      padding: 0;
+      border-width: 0;
+    }
+
+    .copy-button[data-copied] + .copy-tip,
+    .copy-button[data-failed] + .copy-tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .copy-button[data-failed] + .copy-tip {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: var(--danger-line);
+    }
+
+    /* ===== Live 3-Layer Guard Panel ===== */
+    .guard-box {
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #FAF9F6;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .guard-box[data-tone="ok"] {
+      background: var(--ok-soft);
+      border-color: var(--ok-line);
+    }
+
+    .guard-box[data-tone="amber"] {
+      background: var(--amber-soft);
+      border-color: var(--amber-line);
+    }
+
+    .guard-box[data-tone="danger"] {
+      background: var(--danger-soft);
+      border-color: var(--danger-line);
+    }
+
+    .guard-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .guard-box[data-tone="ok"] .guard-title { color: var(--ok); }
+    .guard-box[data-tone="amber"] .guard-title { color: var(--amber); }
+    .guard-box[data-tone="danger"] .guard-title { color: var(--danger); }
+
+    .guard-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .guard-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+
+    .chip-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .hit-chip {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid currentColor;
+    }
+
+    .hit-chip.is-danger { color: var(--danger); }
+    .hit-chip.is-amber { color: var(--amber); }
+
+    /* ===== First-Fold Preview ===== */
+    .fold-preview {
+      border-radius: 12px;
+      border: 1px dashed var(--line-strong);
+      background: var(--bg);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fold-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .fold-body {
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      color: var(--ink);
+    }
+
+    .fold-visible {
+      color: var(--ink);
+    }
+
+    .fold-cutoff-tag {
+      display: inline-block;
+      margin: 0 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #BDD8D0;
+      vertical-align: middle;
+    }
+
+    .fold-hidden {
+      color: #8A938E;
+    }
+
+    /* ===== Right Sidebar Cards ===== */
+    .side-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .side-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .side-card h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .side-sub {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .common-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .common-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .common-field label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .common-input-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .common-input-row input {
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+      background: #FCFBF9;
+      font-size: 12.5px;
+      color: var(--ink);
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .common-input-row input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #FFFFFF;
+    }
+
+    .common-copy-wrap {
+      flex: none;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .common-copy-wrap .copy-tip {
+      position: absolute;
+      inset-inline-end: 0;
+      inset-block-end: calc(100% + 5px);
+      z-index: 20;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .icon-btn {
+      min-inline-size: 32px;
+      min-block-size: 32px;
+      padding: 0 7px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .icon-btn[data-copied] {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+
+    .icon-btn .icon-check { display: none; }
+    .icon-btn[data-copied] .icon-copy { display: none; }
+    .icon-btn[data-copied] .icon-check { display: inline-flex; }
+
+    /* Checklist */
+    .check-progress {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FCFBF9;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s;
+    }
+
+    .check-item:hover {
+      background: var(--bg);
+    }
+
+    .check-item.is-done {
+      background: var(--ok-soft);
+      border-color: var(--ok-line);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 2px 0 0;
+      accent-color: var(--accent);
+      flex: none;
+      cursor: pointer;
+    }
+
+    .check-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .check-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .check-item.is-done .check-name {
+      text-decoration: line-through;
+      color: var(--ok);
+    }
+
+    .check-note {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Next Step Banner */
+    .next-banner {
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #183E34 0%, #1F5A4B 100%);
+      color: #F4F8F6;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .next-banner strong {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .next-banner p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: rgba(244, 248, 246, 0.9);
+      overflow-wrap: anywhere;
+    }
+
+    .next-banner code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #FFFFFF;
+    }
+
+    .sync-toast {
+      position: fixed;
+      inset-inline-end: 20px;
+      inset-block-end: 20px;
+      z-index: 80;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(24, 32, 29, 0.24);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: min(380px, calc(100vw - 40px));
+    }
+
+    .sync-toast.is-show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1020px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .side-col {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 12px 14px;
+      }
+      .header-actions {
+        width: 100%;
+      }
+      .header-actions .btn {
+        flex: 1 1 auto;
+        padding: 0 10px;
+        font-size: 12px;
+      }
+      .workspace {
+        padding: 14px 12px 48px;
+        gap: 16px;
+      }
+      .panel-card {
+        padding: 16px 14px;
+      }
+      .counter-box {
+        text-align: left;
+        width: 100%;
+      }
+      .editor-textarea {
+        font-size: 15px;
+        padding: 14px;
+      }
+      .action-row .btn {
+        font-size: 12.5px;
+      }
+      .copy-tip {
+        font-size: 11.5px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-eyebrow">
+          <span>BAREUN KOREAN MEDICINE CLINIC</span>
+          <span aria-hidden="true">·</span>
+          <span>LOCAL PROFILE DESK</span>
+        </div>
+        <div class="brand-title-row">
+          <h1>외부 플랫폼 소개문 즉석 편집 스튜디오</h1>
+          <span id="saveStatus" class="save-pill" data-state="saved" role="status" aria-live="polite">불러오는 중…</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="toggleViewBtn" class="btn btn-soft">📑 4종 한눈에 보기</button>
+        <button type="button" id="saveNowBtn" class="btn btn-primary">💾 지금 저장</button>
+        <button type="button" id="downloadTxtBtn" class="btn">⬇ 전체 TXT 다운로드</button>
+        <button type="button" id="resetAllBtn" class="btn btn-ghost">↺ 전체 초기문안 복원</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="editor-col" aria-label="플랫폼별 소개문 편집기">
+      <div class="tabs" id="editorTabs">
+        <div class="tabs-bar-wrap">
+          <div class="tablist" role="tablist" aria-label="외부 플랫폼 소개문 탭" id="platformTablist">
+            <button type="button" class="tab-btn" role="tab" id="tab-google_map" aria-selected="true" data-key="google_map">
+              <span>① 구글 지도</span>
+              <span class="tab-badge" id="badge-google_map" data-tone="ok">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-korea_apps" aria-selected="false" tabindex="-1" data-key="korea_apps">
+              <span>② 카카오맵·앱 4종</span>
+              <span class="tab-badge" id="badge-korea_apps" data-tone="ok">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-youtube_channel" aria-selected="false" tabindex="-1" data-key="youtube_channel">
+              <span>③ 유튜브 채널</span>
+              <span class="tab-badge" id="badge-youtube_channel" data-tone="ok">0</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-youtube_default" aria-selected="false" tabindex="-1" data-key="youtube_default">
+              <span>④ 영상 기본설명</span>
+              <span class="tab-badge" id="badge-youtube_default" data-tone="ok">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panels-stack" id="panelsStack"></div>
+      </div>
+    </section>
+
+    <aside class="side-col" aria-label="공통 정보 및 반영 체크리스트">
+      <section class="card side-card">
+        <div class="side-card-head">
+          <h2>공통 정보 마스터 카드</h2>
+          <button type="button" id="syncCommonBtn" class="btn btn-soft btn-sm">🔄 4종 일괄 반영</button>
+        </div>
+        <p class="side-sub">여기서 바꾼 번호·주소·진료시간·링크를 버튼 하나로 4종 본문에 치환합니다. (구글 지도 본문에는 전화·URL을 넣지 않습니다.)</p>
+        <div class="common-list" id="commonList"></div>
+      </section>
+
+      <section class="card side-card">
+        <div class="side-card-head">
+          <h2>6곳 반영 진행 체크리스트</h2>
+          <span class="check-progress" id="checkProgress">0 / 7 완료</span>
+        </div>
+        <p class="side-sub">체크 상태는 문안과 함께 <code>external-profile-copy.json</code>에 자동 저장됩니다.</p>
+        <div class="checklist" id="checklistContainer"></div>
+      </section>
+
+      <section class="next-banner" aria-label="다음 단계 안내">
+        <strong>수정 후 다음 단계 안내</strong>
+        <p>여기서 편집하시면 자동으로 <code>homepage/external-profile-copy.json</code>에 저장됩니다. 수정이 끝나면 채팅창에 다시 붙여 넣지 마시고 <strong>“저장된 소개문으로 6곳 반영해 줘”</strong>라고만 말씀해 주세요.</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="sync-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const API_URL = '/api/external-profile-copy';
+      const LOCAL_BACKUP_KEY = 'bareun_ext_profile_backup_v1';
+      const PLATFORM_KEYS = ['google_map', 'korea_apps', 'youtube_channel', 'youtube_default'];
+
+      const COMMON_META = [
+        { key: 'clinicName', label: '공식 상호', copyable: false, syncGoogle: true },
+        { key: 'director', label: '대표원장', copyable: false, syncGoogle: true },
+        { key: 'phone', label: '대표번호 (구글 전용란 별도 입력)', copyable: true, syncGoogle: false },
+        { key: 'address', label: '도로명 주소', copyable: true, syncGoogle: true },
+        { key: 'weekdayHours', label: '평일 진료시간', copyable: false, syncGoogle: false },
+        { key: 'weekendHours', label: '토·공휴일 진료시간', copyable: false, syncGoogle: false },
+        { key: 'homepage', label: '공식 홈페이지', copyable: true, syncGoogle: false },
+        { key: 'naverBooking', label: '네이버 예약 링크', copyable: false, syncGoogle: false },
+        { key: 'kakao', label: '카카오톡 상담 링크', copyable: false, syncGoogle: false },
+        { key: 'naverBlog', label: '활성 네이버 블로그', copyable: true, syncGoogle: false },
+        { key: 'youtube', label: '공식 유튜브 채널', copyable: false, syncGoogle: false }
+      ];
+
+      const CHECKLIST_META = [
+        { key: 'youtube_channel', name: '유튜브 채널 정보', note: '③번 문안 반영 + 공식 링크 4종' },
+        { key: 'youtube_default', name: '유튜브 업로드 기본 설명란', note: '④번 문안 자동 꼬리말 설정' },
+        { key: 'google_map', name: '구글 지도 (비즈니스 프로필)', note: '①번 문안(본문 번호·URL 없음) + 전용란 별도 입력' },
+        { key: 'kakao_map', name: '카카오맵', note: '②번 문안 + 전화·홈페이지 전용란' },
+        { key: 'goodoc', name: '굿닥', note: '②번 문안 + 진료과목·번호 확인' },
+        { key: 'modoodoc', name: '모두닥', note: '②번 문안 + 번호·위치 확인' },
+        { key: 'namanui_doctor', name: '나만의닥터', note: '②번 문안 + 번호·진료시간 확인' }
+      ];
+
+      const DANGER_TERMS = ['042-', '042 ', '0504', '완치', '100%', '보장', '국내 최초', '유일', '최고', '무조건', '확정'];
+      const AMBER_TERMS = ['혁신적', '최첨단', '프리미엄', '체계적인', '과학적인', '솔루션', '그치지 않고', '단순한', '넘어', '실현합니다', '최선을 다하겠습니다', 'HRV', 'DITI', 'APG', 'CITES', 'GMP'];
+
+      const PHONE_RE = /0\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4}/g;
+      const URL_RE = /(?:https?:\/\/|www\.)\S+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|kr|me|net)(?:\/\S*)?/gi;
+
+      let state = null;
+      let prevCommonSnapshot = null;
+      let activeKey = 'google_map';
+      let viewAll = false;
+      let saveTimer = null;
+      let lastToastTimer = null;
+      let lastCopyMsg = '';
+      const copyTimers = new WeakMap();
+
+      const saveStatusEl = document.getElementById('saveStatus');
+      const editorTabsEl = document.getElementById('editorTabs');
+      const tablistEl = document.getElementById('platformTablist');
+      const panelsStackEl = document.getElementById('panelsStack');
+      const commonListEl = document.getElementById('commonList');
+      const checklistEl = document.getElementById('checklistContainer');
+      const checkProgressEl = document.getElementById('checkProgress');
+      const toggleViewBtn = document.getElementById('toggleViewBtn');
+      const saveNowBtn = document.getElementById('saveNowBtn');
+      const downloadTxtBtn = document.getElementById('downloadTxtBtn');
+      const resetAllBtn = document.getElementById('resetAllBtn');
+      const syncCommonBtn = document.getElementById('syncCommonBtn');
+      const toastEl = document.getElementById('toast');
+
+      const COPY_SVG = '<svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      function showToast(msg) {
+        clearTimeout(lastToastTimer);
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        lastToastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+      }
+
+      function formatTime(iso) {
+        const d = iso ? new Date(iso) : new Date();
+        if (Number.isNaN(d.getTime())) return '';
+        return d.toLocaleTimeString('ko-KR', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+
+      function setSaveStatus(status, text) {
+        saveStatusEl.dataset.state = status;
+        saveStatusEl.textContent = text;
+      }
+
+      function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ===== Copy Button (Invoker Commands + Feature-Detected Fallback) ===== */
+      function legacyCopy(text) {
+        const previousFocus = document.activeElement;
+        const field = Object.assign(document.createElement('textarea'), { value: text });
+        field.setAttribute('readonly', '');
+        field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+        document.body.append(field);
+        field.select();
+        try {
+          return document.execCommand('copy');
+        } finally {
+          field.remove();
+          previousFocus?.focus?.({ preventScroll: true });
+        }
+      }
+
+      function reportCopy(button, ok) {
+        const tip = button.nextElementSibling;
+        if (!tip) return;
+        clearTimeout(copyTimers.get(button));
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        let message = ok ? '복사됨' : '복사 실패';
+        if (message === lastCopyMsg) message += '\u00A0';
+        lastCopyMsg = message;
+        tip.textContent = '';
+        void button.offsetWidth;
+        button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+        requestAnimationFrame(() => { tip.textContent = message; });
+        copyTimers.set(button, setTimeout(() => {
+          button.removeAttribute('data-copied');
+          button.removeAttribute('data-failed');
+          tip.textContent = '';
+        }, 2000));
+      }
+
+      async function copyTarget(button, target) {
+        const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+        if (!text) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else if (!legacyCopy(text)) {
+            throw new Error('Copy failed');
+          }
+          reportCopy(button, true);
+        } catch {
+          try {
+            if (!legacyCopy(text)) throw new Error('Copy failed');
+            reportCopy(button, true);
+          } catch {
+            reportCopy(button, false);
+          }
+        }
+      }
+
+      if ('CommandEvent' in window) {
+        document.addEventListener('command', (event) => {
+          if (event.command === '--copy') copyTarget(event.source, event.target);
+        }, true);
+      } else {
+        document.addEventListener('click', (event) => {
+          if (event.defaultPrevented) return;
+          const button = event.target.closest('button[command="--copy"]');
+          if (!button) return;
+          const target = document.getElementById(button.getAttribute('commandfor'));
+          if (target) copyTarget(button, target);
+        });
+      }
+
+      /* ===== 3-Layer Real-Time Guard Analysis ===== */
+      function analyzeText(key, text) {
+        const meta = state.platforms[key];
+        const dangerTerms = [];
+        const phoneHits = [];
+        const urlHits = [];
+        const amberTerms = [];
+
+        const lower = text.toLowerCase();
+        for (const term of DANGER_TERMS) {
+          if (lower.includes(term.toLowerCase())) dangerTerms.push(term.trim());
+        }
+        if (meta.forbidPhoneAndUrl) {
+          const pm = text.match(PHONE_RE) || [];
+          const um = text.match(URL_RE) || [];
+          for (const p of pm) if (!phoneHits.includes(p)) phoneHits.push(p);
+          for (const u of um) if (!urlHits.includes(u)) urlHits.push(u);
+        }
+        for (const term of AMBER_TERMS) {
+          if (lower.includes(term.toLowerCase())) amberTerms.push(term);
+        }
+
+        const dangerCount = dangerTerms.length + phoneHits.length + urlHits.length;
+        const amberCount = amberTerms.length;
+        const totalIssues = dangerCount + amberCount;
+        const tone = dangerCount > 0 ? 'danger' : (amberCount > 0 ? 'amber' : 'ok');
+
+        return { dangerTerms, phoneHits, urlHits, amberTerms, dangerCount, amberCount, totalIssues, tone };
+      }
+
+      function renderGuard(key) {
+        const meta = state.platforms[key];
+        const text = meta.text || '';
+        const res = analyzeText(key, text);
+
+        // Tab badge
+        const badge = document.getElementById('badge-' + key);
+        if (badge) {
+          badge.dataset.tone = res.tone;
+          badge.textContent = res.totalIssues === 0 ? 'OK' : String(res.totalIssues);
+        }
+
+        // Counter & meter
+        const len = text.length;
+        const noSpaceLen = text.replace(/\s/g, '').length;
+        const max = meta.maxChars || 1000;
+        const pct = Math.min(100, Math.round((len / max) * 100));
+        const counterMain = document.getElementById('counter-main-' + key);
+        const counterSub = document.getElementById('counter-sub-' + key);
+        const meterFill = document.getElementById('meter-' + key);
+        if (counterMain) {
+          counterMain.textContent = `현재 ${len.toLocaleString()}자 / 한도 ${max.toLocaleString()}자`;
+          counterMain.classList.toggle('is-over', len > max);
+          counterMain.classList.toggle('is-near', len <= max && len >= Math.round(max * 0.9));
+        }
+        if (counterSub) {
+          counterSub.textContent = `공백 제외 ${noSpaceLen.toLocaleString()}자 · 첫 접힘선 ${meta.foldChars}자`;
+        }
+        if (meterFill) {
+          meterFill.style.width = pct + '%';
+          meterFill.classList.toggle('is-over', len > max);
+          meterFill.classList.toggle('is-near', len <= max && len >= Math.round(max * 0.9));
+        }
+
+        // Dynamic strip button for Google Maps
+        const stripBtn = document.getElementById('strip-btn-' + key);
+        if (stripBtn) {
+          stripBtn.hidden = !(res.phoneHits.length > 0 || res.urlHits.length > 0);
+        }
+
+        // Guard panel
+        const box = document.getElementById('guard-' + key);
+        if (box) {
+          box.dataset.tone = res.tone;
+          if (res.totalIssues === 0) {
+            box.innerHTML = '<div class="guard-title"><span>✅ AI 티 0건 · 의료법 / 구번호 / 정책 안전</span></div>';
+          } else {
+            const items = [];
+            if (res.dangerTerms.length > 0) {
+              items.push(
+                '<li class="guard-item"><span>🔴</span><div><strong>의료법·구번호 주의 표현:</strong> <span class="chip-wrap">' +
+                res.dangerTerms.map(t => `<span class="hit-chip is-danger">${escapeHtml(t)}</span>`).join('') +
+                '</span></div></li>'
+              );
+            }
+            if (res.phoneHits.length > 0) {
+              items.push(
+                '<li class="guard-item"><span>🔴</span><div><strong>구글 지도 본문 전화번호 감지:</strong> <span class="chip-wrap">' +
+                res.phoneHits.map(t => `<span class="hit-chip is-danger">${escapeHtml(t)}</span>`).join('') +
+                '</span> — 전용 전화번호란에만 입력하세요.</div></li>'
+              );
+            }
+            if (res.urlHits.length > 0) {
+              items.push(
+                '<li class="guard-item"><span>🔴</span><div><strong>구글 지도 본문 링크(URL) 감지:</strong> <span class="chip-wrap">' +
+                res.urlHits.map(t => `<span class="hit-chip is-danger">${escapeHtml(t)}</span>`).join('') +
+                '</span> — 전용 웹사이트란에만 입력하세요.</div></li>'
+              );
+            }
+            if (res.amberTerms.length > 0) {
+              items.push(
+                '<li class="guard-item"><span>🟡</span><div><strong>AI 티·전문약어 감지:</strong> <span class="chip-wrap">' +
+                res.amberTerms.map(t => `<span class="hit-chip is-amber">${escapeHtml(t)}</span>`).join('') +
+                '</span></div></li>'
+              );
+            }
+            const headline = res.dangerCount > 0
+              ? `⚠️ 수정 권장: 정책·의료법·구번호 ${res.dangerCount}건 / AI 티 ${res.amberCount}건`
+              : `🟡 AI 티·전문약어 ${res.amberCount}건 확인 권장`;
+            box.innerHTML = `<div class="guard-title"><span>${headline}</span></div><ul class="guard-list">${items.join('')}</ul>`;
+          }
+        }
+
+        // First-fold preview
+        const foldBody = document.getElementById('fold-' + key);
+        if (foldBody) {
+          const foldN = meta.foldChars || 200;
+          if (text.length <= foldN) {
+            foldBody.innerHTML = `<span class="fold-visible">${escapeHtml(text)}</span>`;
+          } else {
+            const head = text.slice(0, foldN);
+            const tail = text.slice(foldN);
+            foldBody.innerHTML = `<span class="fold-visible">${escapeHtml(head)}</span><span class="fold-cutoff-tag">… 더보기 접힘선 (${foldN}자)</span><span class="fold-hidden">${escapeHtml(tail)}</span>`;
+          }
+        }
+      }
+
+      /* ===== Render Panels, Common Card & Checklist ===== */
+      function buildPanels() {
+        panelsStackEl.innerHTML = PLATFORM_KEYS.map((key, idx) => {
+          const p = state.platforms[key];
+          const hiddenAttr = (!viewAll && key !== activeKey) ? ' hidden="until-found"' : '';
+          const stripHtml = key === 'google_map'
+            ? `<button type="button" class="btn btn-danger-soft btn-sm" id="strip-btn-${key}" hidden>🧹 전화번호·링크 자동 제거</button>`
+            : '';
+
+          return `
+            <div role="tabpanel" id="panel-${key}" aria-labelledby="tab-${key}" data-key="${key}"${hiddenAttr}>
+              <article class="panel-card">
+                <div class="panel-head">
+                  <div class="panel-title-group">
+                    <h2>${escapeHtml(p.label)}</h2>
+                    <p class="panel-hint">${escapeHtml(p.hint)}</p>
+                  </div>
+                  <div class="counter-box">
+                    <div class="counter-main" id="counter-main-${key}"></div>
+                    <div class="meter-track" aria-hidden="true"><div class="meter-fill" id="meter-${key}"></div></div>
+                    <div class="counter-sub" id="counter-sub-${key}"></div>
+                  </div>
+                </div>
+
+                <div class="editor-label-row">
+                  <label class="editor-label" for="ta-${key}">직접 수정할 소개문 (타이핑하면 0.6초 뒤 파일에 자동 저장됩니다)</label>
+                  <label class="spell-toggle">
+                    <input type="checkbox" data-spell-for="${key}">
+                    <span>맞춤법 밑줄 켜기</span>
+                  </label>
+                </div>
+
+                <textarea id="ta-${key}" class="editor-textarea" data-key="${key}" spellcheck="false" aria-label="${escapeHtml(p.label)} 본문"></textarea>
+
+                <div class="action-row">
+                  <span class="copy">
+                    <button type="button" class="btn btn-primary copy-button" command="--copy" commandfor="ta-${key}">
+                      <span class="copy-icon">${COPY_SVG}</span>
+                      <span>이 소개문 복사</span>
+                    </button>
+                    <span class="copy-tip" role="status"></span>
+                  </span>
+                  <button type="button" class="btn" data-reset-single="${key}">↺ 이 플랫폼만 초기화</button>
+                  ${stripHtml}
+                </div>
+
+                <div class="guard-box" id="guard-${key}" data-tone="ok" aria-live="polite"></div>
+
+                <div class="fold-preview">
+                  <div class="fold-head">
+                    <span>실제 화면 접힘선 미리보기</span>
+                    <span>${idx === 0 ? '구글 모바일/PC 검색 약 250자' : idx === 1 ? '카카오맵·병원앱 첫 화면 약 130자' : idx === 2 ? '유튜브 채널 정보 약 200자' : '영상 설명란 “…더보기” 전 약 160자'}</span>
+                  </div>
+                  <div class="fold-body" id="fold-${key}"></div>
+                </div>
+              </article>
+            </div>
+          `;
+        }).join('');
+
+        for (const key of PLATFORM_KEYS) {
+          const ta = document.getElementById('ta-' + key);
+          ta.value = state.platforms[key].text || '';
+          ta.addEventListener('input', () => {
+            state.platforms[key].text = ta.value;
+            renderGuard(key);
+            scheduleAutoSave();
+          });
+          renderGuard(key);
+        }
+
+        // Spellcheck toggles
+        panelsStackEl.querySelectorAll('input[data-spell-for]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const ta = document.getElementById('ta-' + cb.dataset.spellFor);
+            if (ta) ta.spellcheck = cb.checked;
+          });
+        });
+
+        // Single-platform reset buttons
+        panelsStackEl.querySelectorAll('button[data-reset-single]').forEach(btn => {
+          btn.addEventListener('click', () => resetSingle(btn.dataset.resetSingle));
+        });
+
+        // Google phone/url stripper
+        const stripBtn = document.getElementById('strip-btn-google_map');
+        if (stripBtn) {
+          stripBtn.addEventListener('click', () => {
+            const ta = document.getElementById('ta-google_map');
+            const cleaned = ta.value
+              .replace(PHONE_RE, '')
+              .replace(URL_RE, '')
+              .replace(/[ \t]{2,}/g, ' ')
+              .replace(/[ \t]+\n/g, '\n')
+              .replace(/^(?:전화|문자|대표번호|상담|홈페이지|예약|블로그|카카오톡)[^:\n]*:\s*$/gm, '')
+              .replace(/\n{3,}/g, '\n\n')
+              .trim();
+            ta.value = cleaned;
+            state.platforms.google_map.text = cleaned;
+            renderGuard('google_map');
+            scheduleAutoSave();
+            showToast('구글 지도 본문에서 전화번호·링크를 제거했습니다.');
+          });
+        }
+
+        // Sync hidden="until-found" find-in-page matches back to selected tab
+        panelsStackEl.querySelectorAll('[role="tabpanel"]').forEach(panel => {
+          panel.addEventListener('beforematch', () => {
+            if (!viewAll && panel.dataset.key) selectTab(panel.dataset.key, false);
+          });
+        });
+      }
+
+      function buildCommonCard() {
+        commonListEl.innerHTML = COMMON_META.map(meta => {
+          const val = state.common[meta.key] || '';
+          const copyBtn = meta.copyable
+            ? `<span class="common-copy-wrap"><button type="button" class="icon-btn" command="--copy" commandfor="common-${meta.key}" aria-label="${escapeHtml(meta.label)} 복사"><span class="copy-icon">${COPY_SVG}</span></button><span class="copy-tip" role="status"></span></span>`
+            : '';
+          return `
+            <div class="common-field">
+              <label for="common-${meta.key}">${escapeHtml(meta.label)}</label>
+              <div class="common-input-row">
+                <input id="common-${meta.key}" type="text" data-common-key="${meta.key}" value="${escapeHtml(val)}">
+                ${copyBtn}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        commonListEl.querySelectorAll('input[data-common-key]').forEach(input => {
+          input.addEventListener('input', () => {
+            state.common[input.dataset.commonKey] = input.value;
+            scheduleAutoSave();
+          });
+        });
+      }
+
+      function buildChecklist() {
+        if (!state.checklist || typeof state.checklist !== 'object') state.checklist = {};
+        checklistEl.innerHTML = CHECKLIST_META.map(item => {
+          const checked = Boolean(state.checklist[item.key]);
+          return `
+            <label class="check-item${checked ? ' is-done' : ''}" data-check-wrap="${item.key}">
+              <input type="checkbox" data-check-key="${item.key}"${checked ? ' checked' : ''}>
+              <span class="check-text">
+                <span class="check-name">${escapeHtml(item.name)}</span>
+                <span class="check-note">${escapeHtml(item.note)}</span>
+              </span>
+            </label>
+          `;
+        }).join('');
+
+        checklistEl.querySelectorAll('input[data-check-key]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const key = cb.dataset.checkKey;
+            state.checklist[key] = cb.checked;
+            cb.closest('.check-item')?.classList.toggle('is-done', cb.checked);
+            updateChecklistProgress();
+            scheduleAutoSave();
+          });
+        });
+        updateChecklistProgress();
+      }
+
+      function updateChecklistProgress() {
+        const done = CHECKLIST_META.filter(m => Boolean(state.checklist[m.key])).length;
+        checkProgressEl.textContent = `${done} / ${CHECKLIST_META.length} 완료`;
+      }
+
+      /* ===== Tab Selection & Keyboard Navigation ===== */
+      function selectTab(key, moveFocus = false) {
+        activeKey = key;
+        const tabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+        for (const tab of tabs) {
+          const selected = tab.dataset.key === key;
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          if (selected) {
+            tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            if (moveFocus) tab.focus();
+          }
+        }
+        if (!viewAll) {
+          for (const pk of PLATFORM_KEYS) {
+            const panel = document.getElementById('panel-' + pk);
+            if (!panel) continue;
+            if (pk === key) panel.removeAttribute('hidden');
+            else panel.setAttribute('hidden', 'until-found');
+          }
+        }
+      }
+
+      tablistEl.addEventListener('click', (e) => {
+        const tab = e.target.closest('[role="tab"]');
+        if (tab) selectTab(tab.dataset.key, false);
+      });
+
+      tablistEl.addEventListener('keydown', (e) => {
+        const tabs = Array.from(tablistEl.querySelectorAll('[role="tab"]'));
+        const idx = tabs.indexOf(document.activeElement);
+        if (idx === -1) return;
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx !== -1) {
+          e.preventDefault();
+          selectTab(tabs[nextIdx].dataset.key, true);
+        }
+      });
+
+      // Fallback edge-fade detector for browsers without scroll-driven animations
+      if (!CSS.supports('animation-timeline', 'scroll()')) {
+        const first = tablistEl.firstElementChild;
+        const last = tablistEl.lastElementChild;
+        if (first && last) {
+          const io = new IntersectionObserver(entries => {
+            for (const { target, intersectionRatio } of entries) {
+              tablistEl.classList.toggle(target === first ? 'more-start' : 'more-end', intersectionRatio < 1);
+            }
+          }, { root: tablistEl, threshold: 1, rootMargin: '1px' });
+          io.observe(first);
+          io.observe(last);
+        }
+      }
+
+      /* ===== View Mode Toggle ===== */
+      toggleViewBtn.addEventListener('click', () => {
+        viewAll = !viewAll;
+        editorTabsEl.classList.toggle('view-all', viewAll);
+        toggleViewBtn.textContent = viewAll ? '🗂 탭으로 보기' : '📑 4종 한눈에 보기';
+        for (const pk of PLATFORM_KEYS) {
+          const panel = document.getElementById('panel-' + pk);
+          if (!panel) continue;
+          if (viewAll || pk === activeKey) panel.removeAttribute('hidden');
+          else panel.setAttribute('hidden', 'until-found');
+        }
+      });
+
+      /* ===== Save / Reset / Common Sync / Download ===== */
+      function writeLocalBackup() {
+        try {
+          localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      function scheduleAutoSave() {
+        writeLocalBackup();
+        setSaveStatus('saving', '저장 중…');
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { saveToServer(false); }, 600);
+      }
+
+      async function saveToServer(explicit) {
+        clearTimeout(saveTimer);
+        writeLocalBackup();
+        setSaveStatus('saving', '저장 중…');
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'save', data: state })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json.error || '저장 실패');
+          state.updatedAt = json.savedAt || json.data?.updatedAt || new Date().toISOString();
+          setSaveStatus('saved', `파일 자동 저장됨 · ${formatTime(state.updatedAt)}`);
+          if (explicit) showToast('external-profile-copy.json에 저장했습니다.');
+        } catch (err) {
+          setSaveStatus('error', '로컬 백업만 저장됨 (서버 확인 필요)');
+          if (explicit) showToast('서버 저장 오류: ' + err.message);
+        }
+      }
+
+      async function resetSingle(key) {
+        if (!confirm(`"${state.platforms[key].label}" 문안을 초기 추천안으로 되돌릴까요?`)) return;
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'reset_single', key })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json.error || '초기화 실패');
+          state = json.data;
+          const ta = document.getElementById('ta-' + key);
+          if (ta) ta.value = state.platforms[key].text;
+          renderGuard(key);
+          writeLocalBackup();
+          setSaveStatus('saved', `파일 자동 저장됨 · ${formatTime(state.updatedAt)}`);
+          showToast('해당 플랫폼 문안을 초기 추천안으로 복원했습니다.');
+        } catch (err) {
+          showToast('초기화 실패: ' + err.message);
+        }
+      }
+
+      async function resetAll() {
+        if (!confirm('4종 소개문과 공통 정보를 모두 초기 추천안으로 복원할까요?')) return;
+        try {
+          const res = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'reset_default' })
+          });
+          const json = await res.json();
+          if (!res.ok || !json.ok) throw new Error(json.error || '복원 실패');
+          state = json.data;
+          prevCommonSnapshot = JSON.parse(JSON.stringify(state.common));
+          buildCommonCard();
+          buildPanels();
+          buildChecklist();
+          writeLocalBackup();
+          setSaveStatus('saved', `파일 자동 저장됨 · ${formatTime(state.updatedAt)}`);
+          showToast('전체 초기 추천 문안으로 복원했습니다.');
+        } catch (err) {
+          showToast('복원 실패: ' + err.message);
+        }
+      }
+
+      function syncCommonIntoTexts() {
+        if (!prevCommonSnapshot) {
+          prevCommonSnapshot = JSON.parse(JSON.stringify(state.common));
+          showToast('기준 공통 정보를 갱신했습니다. 값을 바꾼 뒤 다시 눌러 주세요.');
+          return;
+        }
+        let changedCount = 0;
+        const replacedFields = [];
+
+        for (const meta of COMMON_META) {
+          const oldVal = (prevCommonSnapshot[meta.key] || '').trim();
+          const newVal = (state.common[meta.key] || '').trim();
+          if (!oldVal || oldVal === newVal) continue;
+          let fieldTouched = false;
+          for (const pk of PLATFORM_KEYS) {
+            if (pk === 'google_map' && !meta.syncGoogle) continue;
+            const curText = state.platforms[pk].text || '';
+            const nextText = curText.replace(new RegExp(escapeRegExp(oldVal), 'g'), newVal);
+            if (nextText !== curText) {
+              state.platforms[pk].text = nextText;
+              const ta = document.getElementById('ta-' + pk);
+              if (ta) ta.value = nextText;
+              renderGuard(pk);
+              changedCount++;
+              fieldTouched = true;
+            }
+          }
+          if (fieldTouched) replacedFields.push(meta.label);
+        }
+
+        prevCommonSnapshot = JSON.parse(JSON.stringify(state.common));
+        if (changedCount > 0) {
+          scheduleAutoSave();
+          showToast(`${replacedFields.join(', ')} 변경을 ${changedCount}개 본문에 반영했습니다.`);
+        } else {
+          showToast('본문에서 교체할 이전 공통 값이 없습니다.');
+        }
+      }
+
+      function downloadAllTxt() {
+        const today = new Date().toISOString().slice(0, 10);
+        const lines = [
+          '바른한의원 대전본점 — 외부 플랫폼 소개문 모음 (' + today + ')',
+          '========================================================',
+          '',
+          '[0. 공통 입력 정보]',
+          ...COMMON_META.map(m => `- ${m.label}: ${state.common[m.key] || ''}`),
+          ''
+        ];
+        for (const pk of PLATFORM_KEYS) {
+          const p = state.platforms[pk];
+          lines.push('--------------------------------------------------------');
+          lines.push(p.label + ` (${(p.text || '').length}자 / 한도 ${p.maxChars}자)`);
+          lines.push('--------------------------------------------------------');
+          lines.push(p.text || '');
+          lines.push('');
+        }
+        const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `바른한의원_외부플랫폼_소개문_${today}.txt`;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('전체 소개문 TXT 파일을 내려받았습니다.');
+      }
+
+      saveNowBtn.addEventListener('click', () => saveToServer(true));
+      resetAllBtn.addEventListener('click', resetAll);
+      syncCommonBtn.addEventListener('click', syncCommonIntoTexts);
+      downloadTxtBtn.addEventListener('click', downloadAllTxt);
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          saveToServer(true);
+        }
+      });
+
+      /* ===== Initial Load ===== */
+      async function init() {
+        try {
+          const res = await fetch(API_URL, { cache: 'no-store' });
+          const json = await res.json();
+          if (!res.ok || !json.ok || !json.data) throw new Error(json.error || '불러오기 실패');
+          state = json.data;
+          setSaveStatus('saved', `파일 자동 저장됨 · ${formatTime(state.updatedAt)}`);
+        } catch (err) {
+          const backup = localStorage.getItem(LOCAL_BACKUP_KEY);
+          if (backup) {
+            state = JSON.parse(backup);
+            setSaveStatus('error', '브라우저 백업본으로 열림');
+            showToast('서버 연결이 안 되어 브라우저 백업본을 불러왔습니다.');
+          } else {
+            setSaveStatus('error', '소개문 불러오기 실패');
+            showToast('오류: ' + err.message);
+            return;
+          }
+        }
+        prevCommonSnapshot = JSON.parse(JSON.stringify(state.common));
+        buildCommonCard();
+        buildPanels();
+        buildChecklist();
+        selectTab(activeKey, false);
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
