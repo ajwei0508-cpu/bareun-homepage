@@ -2974,8 +2974,13 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             '부작용 없', '부작용 0', '근본 치료', '기적', '재발 없',
             '확실한 효과', '탁월한 효과', '즉각적', '국내 최초', '무료 체험', '치료 후기', '전후 사진'
         );
+        $safe_gijeok_compounds = array(
+            '정기적', '주기적', '장기적', '단기적', '유기적', '초기적',
+            '동기적', '후기적', '말기적', '전기적', '자기적', '무기적', '세기적'
+        );
         foreach ($forbidden_promo as $word) {
-            if (strpos($joined, $word) !== false) {
+            $haystack = ($word === '기적') ? str_replace($safe_gijeok_compounds, ' ', $joined) : $joined;
+            if (strpos($haystack, $word) !== false) {
                 $errors[] = '[2차·의료법] 상업적·단정적 금지어 검출: ' . $word;
             }
         }
@@ -3031,6 +3036,16 @@ class Bareun_Member_Private_QnA_V6_Plugin {
         );
     }
 
+    public static function clean_illust_caption_php($raw) {
+        $s = trim((string) $raw);
+        if ($s === '') {
+            return '';
+        }
+        $s = preg_replace('/(^|[\s—·:\-])슬롯\s*[①②③123]\s*[:·\-]?\s*/u', '$1', $s);
+        $s = preg_replace('/(^|[\s·,(])(뇌|뒷목|자궁|복부|허리|방광|허벅지|무릎|모근|디스크)\s+\2(\s)/u', '$1$2$3', $s);
+        return trim(preg_replace('/\s{2,}/u', ' ', $s));
+    }
+
     private static function auto_sanitize_text_recursive($val, $replacements, $jargon_pair_map = array()) {
         if (is_string($val)) {
             $cleaned = strtr($val, $replacements);
@@ -3046,6 +3061,7 @@ class Bareun_Member_Private_QnA_V6_Plugin {
                     }
                     $cleaned = implode('', $parts);
                 }
+                $cleaned = preg_replace('/(^|[\s·,(])(뇌|뒷목|자궁|복부|허리|방광|허벅지|무릎|모근|디스크)\s+\2(\s)/u', '$1$2$3', $cleaned);
             }
             $cleaned = preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]/u', '', $cleaned);
             return trim(preg_replace('/\s{2,}/u', ' ', $cleaned));
@@ -3084,6 +3100,19 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             '전후 사진'     => '변화 기록',
             '즉각적인'      => '빠른',
             '즉각적'        => '신속한',
+            '정기적'        => '정기적',
+            '주기적'        => '주기적',
+            '장기적'        => '장기적',
+            '단기적'        => '단기적',
+            '유기적'        => '유기적',
+            '초기적'        => '초기적',
+            '동기적'        => '동기적',
+            '후기적'        => '후기적',
+            '말기적'        => '말기적',
+            '전기적'        => '전기적',
+            '자기적'        => '자기적',
+            '무기적'        => '무기적',
+            '세기적'        => '세기적',
             '기적적인'      => '눈에 띄는',
             '기적'          => '변화',
             '상담받아'      => '점검해 보아',
@@ -3108,20 +3137,33 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             '할인'          => '부담 완화',
             '이벤트'        => '안내'
         );
-        // 3차 괄호 밖 단독 전문 용어 -> 쉬운 일상어(표준 의학 용어) 자동 병기 치환
+        // 3차 괄호 밖 단독 전문 용어 -> 쉬운 일상어(표준 의학 용어) 자동 병기 치환 (선행 부위명 중복 방지 포함)
         $jargon_pair_map = array(
-            '내장지방세포'  => '복부 안쪽 내장지방(내장지방세포)',
-            '장상피화생'    => '위 점막 만성 변화(장상피화생)',
-            '아로마타제'    => '성호르몬 전환 효소(아로마타제)',
-            '후두하근'      => '뒷목 깊은 속근육(후두하근)',
-            '나선동맥'      => '자궁 내막 미세혈관(나선동맥)',
-            '시상하부'      => '뇌 자율신경 중추(시상하부)',
-            '대퇴골'        => '허벅지 뼈(대퇴골)',
-            '골단판'        => '성장 연골판(골단판)',
-            '추간판'        => '허리 물렁뼈(추간판)',
-            '수핵'          => '디스크 중심 말랑층(수핵)',
-            '모유두'        => '모근 뿌리 세포(모유두)',
-            '배뇨근'        => '방광 벽 수축 근육(배뇨근)'
+            '복부 내장지방세포'  => '복부 안쪽 내장지방(내장지방세포)',
+            '내장지방세포'       => '복부 안쪽 내장지방(내장지방세포)',
+            '위 점막 장상피화생' => '위 점막 만성 변화(장상피화생)',
+            '위 장상피화생'      => '위 점막 만성 변화(장상피화생)',
+            '장상피화생'         => '위 점막 만성 변화(장상피화생)',
+            '아로마타제'         => '성호르몬 전환 효소(아로마타제)',
+            '뒷목 후두하근'      => '뒷목 깊은 속근육(후두하근)',
+            '후두하근'           => '뒷목 깊은 속근육(후두하근)',
+            '자궁 나선동맥'      => '자궁 내막 미세혈관(나선동맥)',
+            '나선동맥'           => '자궁 내막 미세혈관(나선동맥)',
+            '뇌 시상하부'        => '뇌 자율신경 중추(시상하부)',
+            '시상하부'           => '뇌 자율신경 중추(시상하부)',
+            '허벅지 대퇴골'      => '허벅지 뼈(대퇴골)',
+            '대퇴골'             => '허벅지 뼈(대퇴골)',
+            '무릎 골단판'        => '무릎 성장 연골판(골단판)',
+            '성장 골단판'        => '성장 연골판(골단판)',
+            '골단판'             => '성장 연골판(골단판)',
+            '허리 추간판'        => '허리 물렁뼈(추간판)',
+            '추간판'             => '허리 물렁뼈(추간판)',
+            '디스크 수핵'        => '디스크 중심 말랑층(수핵)',
+            '수핵'               => '디스크 중심 말랑층(수핵)',
+            '모근 모유두'        => '모근 뿌리 세포(모유두)',
+            '모유두'             => '모근 뿌리 세포(모유두)',
+            '방광 배뇨근'        => '방광 벽 수축 근육(배뇨근)',
+            '배뇨근'             => '방광 벽 수축 근육(배뇨근)'
         );
 
         $skip_keys = array('id', 'enabled', 'partId', 'publishDate', 'lastReviewed', 'auditPassed', 'source', 'schemaVersion', 'topicSlug', 'reviewedByDirector');
@@ -3282,7 +3324,7 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             . "   - 슬롯 ②(mechanismPrompt): 해부·생리 원리를 캐시미어 아이보리(#FAF8F3)와 샴페인 골드(#C5A059) 톤으로 시각화한 3D 메디컬 일러스트 (글자·라벨 0%).\n"
             . "   - 슬롯 ③(routinePrompt — 커스텀 스튜디오 등록 셀카 1:1 동일 얼굴 고정 · 85mm 정면~15° 상반신 클로즈업 실사): **반드시 한글로 작성**하며, 따뜻한 캐시미어 아이보리 톤의 깔끔한 아웃포커싱 배경 앞에서 순백색 한의사 가운(명찰·로고·글씨 0%)을 입은 커스텀 스튜디오 등록 셀카와 100% 동일한 한의사 1명이 **상체와 얼굴을 카메라 정면(0°~15° 이내, 측면 90° 금지)**으로 향한 채 이번 글의 핵심 생활 관리 기준을 온화한 표정과 단정한 손짓으로 안내하는 16:9 85mm 가슴 위 상반신 클로즈업 실사 포트레이트 (글자·워터마크 0%).\n\n"
             . "[출력 JSON 스키마 (순수 JSON 객체만 반환)]\n"
-            . "{\"keyword\":\"핵심대표키워드\",\"topicSlug\":\"english-kebab-slug\",\"specificTheme\":\"구체화된 세부 생활 주제명\",\"consumerKeywords\":[\"핵심증상어1\",\"핵심증상어2\",\"구어체질문어3\",\"구어체질문어4\",\"관리탐색어5\"],\"title\":\"앞20자핵심증상어 포함 공감 질문 타이틀(32~42자)?\",\"seoTitle\":\"앞15자핵심증상어 검색 최적화 타이틀(26~35자)\",\"metaDescription\":\"완결 2문장 검색 요약(110~145자, 숫자1개이상).\",\"directAnswer\":\"첫문장 결론+수치 포함 2~3문장 핵심 직답(180~250자).\",\"empathyHeading\":\"소비자 검색 문장형 도입 H2?\",\"deepTitle\":\"몸속 원인을 묻는 고유 질문형 H2?\",\"checkHeading\":\"핵심키워드 포함 최근 2주 자가점검 H2\",\"faqHeading\":\"핵심키워드 자주 묻는 질문 (FAQ)\",\"empathy\":[\"일상 공감 대사 1줄\",\"일상 공감 대사 2줄\"],\"truth\":[\"핵심 원인 1줄\",\"핵심 원인 2줄\"],\"deepMechanism\":[{\"h3\":\"1번 원리 질문형 소제목?\",\"body\":\"첫 문장 직답 + 쉬운말(의학용어) + 정량수치 포함 220~320자 3~4문장\"},{\"h3\":\"2번 일상 습관 소제목?\",\"body\":\"일상 습관 영향 220~320자 3~4문장\"},{\"h3\":\"3번 악순환 신호 소제목?\",\"body\":\"누적 악순환 220~320자 3~4문장\"},{\"h3\":\"4번 회복 실천 기준 소제목?\",\"body\":\"구체적 회복 기준 220~320자 3~4문장\"}],\"clinicalObservation\":\"진료 현장에서 관찰되는 패턴·동반신호·2주 변화·통합기준 4문장(260~360자, 금지어 0%)\",\"comparisonTable\":{\"heading\":\"핵심키워드 부담 습관 vs 권장 생활 기준 한눈에 비교\",\"intro\":\"비교표 핵심 요약 1문장\",\"headers\":[\"관리 항목\",\"부담이 쌓이는 습관\",\"권장 생활 기준 (수치)\",\"기대되는 몸의 변화\"],\"rows\":[[\"시간 기준\",\"피할 습관\",\"구체적 수치 포함 권장 기준\",\"몸의 변화\"],[\"자세·동작\",\"피할 습관\",\"구체적 수치 포함 권장 기준\",\"몸의 변화\"],[\"식습관·온도\",\"피할 습관\",\"구체적 수치 포함 권장 기준\",\"몸의 변화\"],[\"수면·회복\",\"피할 습관\",\"구체적 수치 포함 권장 기준\",\"몸의 변화\"]],\"recommendedRowIndex\":0},\"myth\":[\"흔한 오해 바로잡기 1줄\",\"올바른 생활 기준 2줄\"],\"check\":[\"오늘 밤 1분 관찰 기준 1\",\"오늘 밤 1분 관찰 기준 2\"],\"selfCheckItems\":[\"빈도·시간 포함 자가점검 1\",\"자가점검 2\",\"자가점검 3\",\"자가점검 4\",\"자가점검 5\"],\"redFlags\":[\"구체 기간·위험신호 1\",\"대면 확인 신호 2\",\"대면 확인 신호 3\"],\"faqItems\":[{\"q\":\"수치·기준을 묻는 소비자 질문 1?\",\"a\":\"정량 기준 포함 명확한 직답 120~190자\"},{\"q\":\"비교·구별을 묻는 소비자 질문 2?\",\"a\":\"명확한 구별 직답 120~190자\"},{\"q\":\"대처·진찰 시점을 묻는 질문 3?\",\"a\":\"2~4주 기준·주의신호 포함 직답 120~190자\"}],\"citation\":\"위 화이트리스트 중 가장 부합하는 검증 공신력 기관 기준 1개\",\"empathyIllustCaption\":\"슬롯 ① 일상 공감 화보 한글 캡션\",\"deepIllustCaption\":\"슬롯 ② 원리 도해 화보 한글 캡션\",\"routineIllustCaption\":\"슬롯 ③ 바른 생활 관리 기준을 안내하는 한의사\",\"empathyPrompt\":\"16:9 warm cashmere ivory #FAF8F3 lifestyle editorial photo prompt without any text or face closeup\",\"mechanismPrompt\":\"16:9 clean 3D medical editorial illustration on warm ivory #FAF8F3 with champagne gold #C5A059 accents, zero text\",\"routinePrompt\":\"따뜻한 캐시미어 아이보리 톤의 깔끔한 아웃포커싱 배경 앞에서, 순백색 한의사 가운을 입은 한의사가 상체와 얼굴을 카메라 정면 15° 이내로 향한 채 온화한 미소와 단정한 손짓으로 바른 생활 리듬과 관리 기준을 차분히 안내하는 85mm 가슴 위 상반신 클로즈업 인물 실사 포트레이트\"}";
+            . "{\"keyword\":\"핵심대표키워드\",\"topicSlug\":\"english-kebab-slug\",\"specificTheme\":\"구체화된 세부 생활 주제명\",\"consumerKeywords\":[\"핵심증상어1\",\"핵심증상어2\",\"구어체질문어3\",\"구어체질문어4\",\"관리탐색어5\"],\"title\":\"앞20자핵심증상어 포함 공감 질문 타이틀(32~42자)?\",\"seoTitle\":\"앞15자핵심증상어 검색 최적화 타이틀(26~35자)\",\"metaDescription\":\"완결 2문장 검색 요약(110~145자, 숫자1개이상).\",\"directAnswer\":\"첫문장 결론+수치 포함 2~3문장 핵심 직답(180~250자).\",\"empathyHeading\":\"소비자 검색 문장형 도입 H2?\",\"deepTitle\":\"몸속 원인을 묻는 고유 질문형 H2?\",\"checkHeading\":\"핵심키워드 포함 최근 2주 자가점검 H2\",\"faqHeading\":\"핵심키워드 자주 묻는 질문 (FAQ)\",\"empathy\":[\"일상 공감 대사 1줄\",\"일상 공감 대사 2줄\"],\"truth\":[\"핵심 원인 1줄\",\"핵심 원인 2줄\"],\"deepMechanism\":[{\"h3\":\"1번 원리 질문형 소제목?\",\"body\":\"첫 문장 직답 + 쉬운말(의학용어) + 정량수치 포함 220~320자 3~4문장\"},{\"h3\":\"2번 일상 습관 소제목?\",\"body\":\"일상 습관 영향 220~320자 3~4문장\"},{\"h3\":\"3번 악순환 신호 소제목?\",\"body\":\"누적 악순환 220~320자 3~4문장\"},{\"h3\":\"4번 회복 실천 기준 소제목?\",\"body\":\"구체적 회복 기준 220~320자 3~4문장\"}],\"clinicalObservation\":\"진료 현장에서 관찰되는 패턴·동반신호·2주 변화·통합기준 4문장(260~360자, 금지어 0%)\",\"comparisonTable\":{\"heading\":\"핵심키워드 부담 습관 vs 권장 생활 기준 한눈에 비교\",\"intro\":\"비교표 핵심 요약 1문장\",\"headers\":[\"관리 항목\",\"부담이 쌓이는 습관\",\"권장 생활 기준 (수치)\",\"기대되는 몸의 변화\"],\"rows\":[[\"시간 기준\",\"피할 습관\",\"구체적 수치 포함 권장 기준\",\"몸의 변화\"],[\"자세·동작\",\"피할 습관\",\"구체적 수치 포함 권장 기준\",\"몸의 변화\"],[\"식습관·온도\",\"피할 습관\",\"구체적 수치 포함 권장 기준\",\"몸의 변화\"],[\"수면·회복\",\"피할 습관\",\"구체적 수치 포함 권장 기준\",\"몸의 변화\"]],\"recommendedRowIndex\":0},\"myth\":[\"흔한 오해 바로잡기 1줄\",\"올바른 생활 기준 2줄\"],\"check\":[\"오늘 밤 1분 관찰 기준 1\",\"오늘 밤 1분 관찰 기준 2\"],\"selfCheckItems\":[\"빈도·시간 포함 자가점검 1\",\"자가점검 2\",\"자가점검 3\",\"자가점검 4\",\"자가점검 5\"],\"redFlags\":[\"구체 기간·위험신호 1\",\"대면 확인 신호 2\",\"대면 확인 신호 3\"],\"faqItems\":[{\"q\":\"수치·기준을 묻는 소비자 질문 1?\",\"a\":\"정량 기준 포함 명확한 직답 120~190자\"},{\"q\":\"비교·구별을 묻는 소비자 질문 2?\",\"a\":\"명확한 구별 직답 120~190자\"},{\"q\":\"대처·진찰 시점을 묻는 질문 3?\",\"a\":\"2~4주 기준·주의신호 포함 직답 120~190자\"}],\"citation\":\"위 화이트리스트 중 가장 부합하는 검증 공신력 기관 기준 1개\",\"empathyIllustCaption\":\"일상 속 불편 순간을 담은 자연스러운 한글 설명 1문장\",\"deepIllustCaption\":\"몸속 해부·생리 원리를 설명하는 한글 도해 캡션 1문장\",\"routineIllustCaption\":\"바른 생활 관리 기준을 안내하는 한의사\",\"empathyPrompt\":\"16:9 warm cashmere ivory #FAF8F3 lifestyle editorial photo prompt without any text or face closeup\",\"mechanismPrompt\":\"16:9 clean 3D medical editorial illustration on warm ivory #FAF8F3 with champagne gold #C5A059 accents, zero text\",\"routinePrompt\":\"따뜻한 캐시미어 아이보리 톤의 깔끔한 아웃포커싱 배경 앞에서, 순백색 한의사 가운을 입은 한의사가 상체와 얼굴을 카메라 정면 15° 이내로 향한 채 온화한 미소와 단정한 손짓으로 바른 생활 리듬과 관리 기준을 차분히 안내하는 85mm 가슴 위 상반신 클로즈업 인물 실사 포트레이트\"}";
 
         $feedback = '';
         $verified_candidate = null;
@@ -3530,9 +3572,9 @@ class Bareun_Member_Private_QnA_V6_Plugin {
                 'citation'             => $acad_basis,
                 'academicBasis'        => $acad_basis,
                 'deepReference'        => '참고 기준 · ' . $acad_basis,
-                'empathyIllustCaption' => sanitize_text_field($parsed['empathyIllustCaption'] ?? ($selected['partLabel'] . ' 일상 공감 장면')),
-                'deepIllustCaption'    => sanitize_text_field($parsed['deepIllustCaption'] ?? ($selected['partLabel'] . ' 핵심 기전 도해')),
-                'routineIllustCaption' => sanitize_text_field($parsed['routineIllustCaption'] ?? ($selected['partLabel'] . ' 바른 생활 관리 기준을 안내하는 한의사')),
+                'empathyIllustCaption' => self::clean_illust_caption_php(sanitize_text_field($parsed['empathyIllustCaption'] ?? ($selected['partLabel'] . ' 일상 공감 장면'))),
+                'deepIllustCaption'    => self::clean_illust_caption_php(sanitize_text_field($parsed['deepIllustCaption'] ?? ($selected['partLabel'] . ' 핵심 기전 도해'))),
+                'routineIllustCaption' => self::clean_illust_caption_php(sanitize_text_field($parsed['routineIllustCaption'] ?? ($selected['partLabel'] . ' 바른 생활 관리 기준을 안내하는 한의사'))),
                 'auditPassed'          => true,
                 'source'               => 'gemini-master-v3-director'
             );
@@ -4314,6 +4356,11 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             if ($part !== '' && $part !== 'all' && ($n['partId'] ?? '') !== $part) continue;
             $nid = (string) ($n['id'] ?? '');
             $n['views'] = ($nid !== '' && isset($note_views[$nid])) ? (int) $note_views[$nid] : 0;
+            foreach (array('empathyIllustCaption', 'deepIllustCaption', 'routineIllustCaption', 'empathyIllustAlt', 'deepIllustAlt', 'routineIllustAlt') as $ck) {
+                if (isset($n[$ck]) && is_string($n[$ck]) && $n[$ck] !== '') {
+                    $n[$ck] = self::clean_illust_caption_php($n[$ck]);
+                }
+            }
             $published[] = $n;
         }
         return new \WP_REST_Response(array(
@@ -5011,8 +5058,32 @@ class Bareun_Master_SEO_Engine_V1 {
         }
     }
 
+    private static function clean_illust_caption_php($raw) {
+        $s = trim((string) $raw);
+        if ($s === '') {
+            return '';
+        }
+        $s = preg_replace('/(^|[\s—·:\-])슬롯\s*[①②③123]\s*[:·\-]?\s*/u', '$1', $s);
+        $s = preg_replace('/(^|[\s·,(])(뇌|뒷목|자궁|복부|허리|방광|허벅지|무릎|모근|디스크)\s+\2(\s)/u', '$1$2$3', $s);
+        return trim(preg_replace('/\s{2,}/u', ' ', $s));
+    }
+
     private static function strip_ai_emojis_php($raw) {
         $s = preg_replace('/[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE0F}]/u', '', (string) $raw);
+        $s = strtr($s, array(
+            '정변화으로' => '정기적으로',
+            '정변화인'   => '정기적인',
+            '정변화'     => '정기적',
+            '주변화으로' => '주기적으로',
+            '주변화인'   => '주기적인',
+            '장변화으로' => '장기적으로',
+            '장변화인'   => '장기적인',
+            '단변화으로' => '단기적으로',
+            '단변화인'   => '단기적인',
+            '유변화으로' => '유기적으로',
+            '유변화인'   => '유기적인'
+        ));
+        $s = preg_replace('/(^|[\s·,(])(뇌|뒷목|자궁|복부|허리|방광|허벅지|무릎|모근|디스크)\s+\2(\s)/u', '$1$2$3', $s);
         return trim(preg_replace('/\s{2,}/u', ' ', $s));
     }
 
@@ -5257,10 +5328,10 @@ class Bareun_Master_SEO_Engine_V1 {
 
         $empathy_urls    = $resolve_slot_fn($target['empathyIllustImg'] ?? '');
         $routine_urls    = $resolve_slot_fn($target['routineIllustImg'] ?? '');
-        $empathy_caption = trim((string) ($target['empathyIllustCaption'] ?? ''));
-        $empathy_alt     = trim((string) ($target['empathyIllustAlt'] ?? ($part_label . ' 일상 공감 장면 — ' . ($empathy_caption !== '' ? $empathy_caption : $theme))));
-        $routine_caption = trim((string) ($target['routineIllustCaption'] ?? ''));
-        $routine_alt     = trim((string) ($target['routineIllustAlt'] ?? ($part_label . ' 전후 실천 루틴 비교 — ' . ($routine_caption !== '' ? $routine_caption : $theme))));
+        $empathy_caption = self::clean_illust_caption_php($target['empathyIllustCaption'] ?? '');
+        $empathy_alt     = self::clean_illust_caption_php($target['empathyIllustAlt'] ?? ($part_label . ' 일상 공감 장면 — ' . ($empathy_caption !== '' ? $empathy_caption : $theme)));
+        $routine_caption = self::clean_illust_caption_php($target['routineIllustCaption'] ?? '');
+        $routine_alt     = self::clean_illust_caption_php($target['routineIllustAlt'] ?? ($part_label . ' 전후 실천 루틴 비교 — ' . ($routine_caption !== '' ? $routine_caption : $theme)));
         $consumer_kws    = array();
         if (isset($target['consumerKeywords']) && is_array($target['consumerKeywords'])) {
             foreach ($target['consumerKeywords'] as $ckw) {
@@ -5277,8 +5348,8 @@ class Bareun_Master_SEO_Engine_V1 {
         $explorer_part_url = self::CANONICAL_ORIGIN . '/body-explorer/?part=' . rawurlencode($part_id) . '&note=' . rawurlencode($clean_id);
         $director_avatar = $gh_raw . 'webp/card_1_director.webp';
 
-        $deep_caption = trim((string) ($target['deepIllustCaption'] ?? ($part_label . ' 해부 생리 모식도')));
-        $deep_alt     = trim((string) ($target['deepIllustAlt'] ?? ($part_label . ' — ' . $deep_caption)));
+        $deep_caption = self::clean_illust_caption_php($target['deepIllustCaption'] ?? ($part_label . ' 해부 생리 모식도'));
+        $deep_alt     = self::clean_illust_caption_php($target['deepIllustAlt'] ?? ($part_label . ' — ' . $deep_caption));
         $merged_kws   = array_values(array_unique(array_filter(array_merge(
             array($keyword, $part_label, $theme),
             $consumer_kws,
