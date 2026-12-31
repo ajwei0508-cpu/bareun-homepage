@@ -1,0 +1,28 @@
+name: Bareun Weekly Health-Note Cloud Monitor
+
+on:
+  schedule:
+    # Every Monday & Thursday at 10:00 KST (01:00 UTC)
+    - cron: '0 1 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-healthnote-survival-audit:
+    name: Live 2-Day Publishing, Credit Health, 3-Slot Images & Typo Guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run Live Health-Note Survival & Visual Hygiene Check (0 KRW)
+        run: node homepage/weekly-healthnote-check.js

@@ -1,0 +1,37 @@
+name: Bareun Homepage Safety Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  p0-and-isolation-safety-gate:
+    name: Principle Docs, 31 P0 Checks, B2B Isolation & 10 Frozen Locks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Verify Principle Docs, B2B Isolation & 10 Frozen Files Guard
+        run: node homepage/ci-principles-and-b2b-check.js
+
+      - name: Run 31 P0 Local Safety & Hygiene Checks
+        working-directory: homepage
+        run: node p0-verify.js --mode=local
+
+      - name: Verify Weekly Health-Note Monitor Script Syntax
+        run: node -c homepage/weekly-healthnote-check.js

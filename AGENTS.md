@@ -43,3 +43,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 4. **GitHub 항상 자동 푸시 & 바른한의원 홈페이지 항상 실서버 자동 배포 (2026-12-16 · 영구 적용)**:
    - 바른한의원 홈페이지 코드 수정·재빌드·로컬 검증이 완료되면 사용자의 추가 지시를 기다리지 말고 **반드시 자동으로 ① `git add`(`.env`, `cloud-config.json`, `auto-blog-run-log.json` 등 민감 파일·런타임 로그 제외) → `git commit` → `git push origin main` ② 카페24 실서버 배포(`node deploy-cafe24.js`) 및 실서버 라이브 검증(`node p0-verify.js --mode=live`)**까지 일괄 완료할 것.
    - 단, AEO·SEO·GEO·자동포스팅 절대 동결 파일 9종 임의 수정 금지 규칙(1번) 및 유료 API 금지 규칙(3번)은 변함없이 엄격히 준수할 것.
+5. **핵심 원칙 문서 3종 & GitHub 자동 안전문 (2026-12-31 · 영구 적용)**:
+   - 모든 에이전트는 작업 시작 전 아래 3종 기준 문서를 프로젝트의 단일 진실 원본으로 참조한다:
+     - `docs/PRODUCT.md`: 본점/B2B 2트랙 정체성, 의사결정 우선순위, Y안 건강글 기준, 2단계 자율 운영 기준
+     - `docs/DESIGN.md`: 브랜드 색감, 원장 얼굴·복장 기준, 화보 3장 위생, 60fps 모션, 모바일 390px·쉬운 한국어 원칙
+     - `docs/SECURITY.md`: 10대 동결 파일 보호, 본점/B2B 완전 격리, 0원 유료 API 차단, Zero-PII·위협 모델
+   - `.github/workflows/safety-gate.yml`이 모든 `push`·`pull_request`마다 3종 기준 문서 존재, `p0-verify.js --mode=local` 31개 검증, B2B 격리(`noindex, nofollow` & 구 `042-` 0건), 10대 동결 파일 무단 변경 여부를 자동 검사하며, `.github/workflows/weekly-healthnote-monitor.yml`이 매주 월·목 오전 10시(KST) 클라우드에서 건강글 자동 발행 생존·화보·오타를 자동 감시한다.
