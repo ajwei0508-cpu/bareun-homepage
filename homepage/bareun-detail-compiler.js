@@ -2239,6 +2239,251 @@ function buildPageHtml(page) {
     return applyDevToArticle(renderRawPlateHtml());
   }).join('\n');
 
+  const isAlopeciaHub = (resolvedPageSlug === 'hairloss-alopecia');
+  const alopeciaExtraPlateCount = isAlopeciaHub ? 2 : 0;
+  const alopeciaBadge1 = String(activePlates.length + 1).padStart(2, '0');
+  const alopeciaBadge2 = String(activePlates.length + 2).padStart(2, '0');
+
+  const alopeciaClinicalPlatesHtml = !isAlopeciaHub ? '' : `
+        <!-- [BAREUN_ALOPECIA_TRIAGE_CARD_START] -->
+        <article class="project-details-item is-clean-plate is-alopecia-clinical-plate" id="alopecia-triage-card" data-dev-item-id="alopecia-triage" data-fullscreen itemscope itemtype="https://schema.org/MedicalWebPage">
+          <span class="tiny-card-num-badge">${alopeciaBadge1}</span>
+          <section class="alop-shell" aria-labelledby="alop-triage-heading">
+            <header class="alop-header">
+              <div class="alop-head-top">
+                <span class="alop-eyebrow">✦ CLINICAL TRIAGE &amp; SALT REFERENCE · 대전 원형탈모 자가체크</span>
+                <span class="alop-badge-pill">초기 · 다발성 · 사행성 · 소아 감별</span>
+              </div>
+              <h2 class="alop-heading" id="alop-triage-heading">내 원형탈모 유형·SALT 면적 참고 &amp; <em>피부과·한방 진료 기준</em></h2>
+              <p class="alop-sub">현재 탈모반 유형과 진행 신호를 선택하시면 참고용 SALT(두피 탈모 면적) 구간과 <strong>피부과 우선 의뢰 기준 vs 한방 병행·관리 기준</strong>을 바로 확인하실 수 있습니다.</p>
+            </header>
+            <div class="alop-scroll-body">
+              <form class="alop-triage-form" id="alop-triage-form" onsubmit="return false;">
+                <fieldset class="alop-fieldset">
+                  <legend class="alop-legend">1. 현재 탈모반 유형과 범위 (1개 선택)</legend>
+                  <div class="alop-choice-grid">
+                    <label class="alop-choice-card" for="alop-type-single">
+                      <input type="radio" id="alop-type-single" name="alopType" value="single" checked>
+                      <span class="alop-choice-body">
+                        <strong>초기 단발성 (동전 크기 1개)</strong>
+                        <small>SALT 참고 &lt;10% · 두피 1곳에 국한</small>
+                      </span>
+                    </label>
+                    <label class="alop-choice-card" for="alop-type-multi">
+                      <input type="radio" id="alop-type-multi" name="alopType" value="multi">
+                      <span class="alop-choice-body">
+                        <strong>다발성 (2곳 이상 여러 부위)</strong>
+                        <small>SALT 참고 10~24% · 2개 이상 산발</small>
+                      </span>
+                    </label>
+                    <label class="alop-choice-card" for="alop-type-ophiasis">
+                      <input type="radio" id="alop-type-ophiasis" name="alopType" value="ophiasis">
+                      <span class="alop-choice-body">
+                        <strong>사행성 (귀 뒤·목선 따라 확산)</strong>
+                        <small>SALT 참고 25~49% · 모발선 경계 진행</small>
+                      </span>
+                    </label>
+                    <label class="alop-choice-card" for="alop-type-extensive">
+                      <input type="radio" id="alop-type-extensive" name="alopType" value="extensive">
+                      <span class="alop-choice-body">
+                        <strong>광범위(50%+) · 눈썹 동반 · 소아/청소년</strong>
+                        <small>SALT 참고 50%+ 또는 특수군 정밀평가</small>
+                      </span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset class="alop-fieldset">
+                  <legend class="alop-legend">2. 진행·동반 신호 (해당 항목 모두 선택)</legend>
+                  <div class="alop-signal-grid">
+                    <label class="alop-signal-chip" for="alop-sig-expand">
+                      <input type="checkbox" id="alop-sig-expand" name="alopSig" value="expand">
+                      <span>4주 이상 크기가 커지거나 새 부위가 생김</span>
+                    </label>
+                    <label class="alop-signal-chip" for="alop-sig-pull">
+                      <input type="checkbox" id="alop-sig-pull" name="alopSig" value="pull">
+                      <span>경계 머리카락을 살짝 당기면 힘없이 빠짐</span>
+                    </label>
+                    <label class="alop-signal-chip" for="alop-sig-nail">
+                      <input type="checkbox" id="alop-sig-nail" name="alopSig" value="nail">
+                      <span>손톱 점상 함몰(패임) 또는 두피 가려움·열감</span>
+                    </label>
+                    <label class="alop-signal-chip" for="alop-sig-relapse">
+                      <input type="checkbox" id="alop-sig-relapse" name="alopSig" value="relapse">
+                      <span>피부과 치료 후 재발 반복 또는 극심한 스트레스·불면</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </form>
+
+              <div class="alop-result-box" id="alop-triage-output" aria-live="polite" aria-atomic="true">
+                <div class="alop-result-head">
+                  <span class="alop-result-tier is-mild" id="alop-res-tier">참고 1단계 · 초기 단발성 (SALT &lt;10% 참고)</span>
+                  <span class="alop-result-route" id="alop-res-route">권장 방향: 200배 확대경 활성도 확인 후 경과 관찰 또는 한방 자율신경 관리</span>
+                </div>
+                <p class="alop-result-desc" id="alop-res-desc">초기 단발성 소규모 병변은 유발 스트레스가 해소되면 자연 회복되기도 하나, 200배 두피 확대경으로 경계부 감탄부호 모발(진행 신호) 유무를 먼저 확인해 경과 관찰과 조기 관리 여부를 판단하는 것이 안전합니다.</p>
+                <div class="alop-result-checks" id="alop-res-checks">우선 확인 항목: 200배 두피 확대경(경계 모낭 활성도) · 표준화 사진 크기 계측 · 자율신경(HRV)</div>
+              </div>
+
+              <div class="alop-types-section">
+                <h3 class="alop-sec-title">대전 원형탈모 4대 유형별 특징 및 진료 초점</h3>
+                <div class="alop-types-grid">
+                  <div class="alop-type-card">
+                    <strong>① 초기 단발성 원형탈모</strong>
+                    <p>동전 크기 1개 병변. 4주 간격 표준화 사진과 확대경으로 경계 확대 여부를 확인하며 불필요한 과잉 자극을 피합니다.</p>
+                  </div>
+                  <div class="alop-type-card">
+                    <strong>② 다발성 · 사행성 원형탈모</strong>
+                    <p>2곳 이상 번지거나 귀 뒤·목선을 따라 확산. 급속 진행 시 피부과 표준치료 우선 평가와 전신 면역·수면 협진을 함께 검토합니다.</p>
+                  </div>
+                  <div class="alop-type-card">
+                    <strong>③ 재발성 원형탈모</strong>
+                    <p>호전과 재발이 반복되는 유형. 수면 리듬·교감신경 과항진(HRV)·상열감 등 반복 유발 인자를 정밀 점검해 장기 관리 계획을 세웁니다.</p>
+                  </div>
+                  <div class="alop-type-card">
+                    <strong>④ 소아 · 청소년 원형탈모</strong>
+                    <p>성장기 아이에게 발생하는 원형탈모. 국소 통증·자극 부담을 최소화하고 소화기 면역·수면 안정 및 보호자 경과 관찰 기준을 안내합니다.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <footer class="alop-footer">
+              <span class="alop-foot-note">※ 본 체크는 내원 전 참고용이며, 정확한 감별·진단은 대면 진찰로 결정됩니다.</span>
+              <button type="button" class="clinic-faq-consult-btn" id="alop-triage-cta-btn" onclick="event.stopPropagation(); if(window.openConsultModal)window.openConsultModal();">
+                <span>💬 이 체크 결과로 대표원장 1:1 상담</span>
+              </button>
+            </footer>
+          </section>
+        </article>
+        <!-- [BAREUN_ALOPECIA_TRIAGE_CARD_END] -->
+
+        <!-- [BAREUN_ALOPECIA_PROTOCOL_CARD_START] -->
+        <article class="project-details-item is-clean-plate is-alopecia-clinical-plate" id="alopecia-protocol-card" data-dev-item-id="alopecia-protocol" data-fullscreen itemscope itemtype="https://schema.org/MedicalWebPage">
+          <span class="tiny-card-num-badge">${alopeciaBadge2}</span>
+          <section class="alop-shell" aria-labelledby="alop-protocol-heading">
+            <header class="alop-header">
+              <div class="alop-head-top">
+                <span class="alop-eyebrow">✦ CLINICAL SYSTEM &amp; TRANSPARENCY · 6단계 진료 체계 · 피부과 비교</span>
+                <span class="alop-badge-pill">바른한의원 대전본점 · 대전 대덕구 비래동</span>
+              </div>
+              <h2 class="alop-heading" id="alop-protocol-heading">바른 원형탈모 <em>6단계 표준 진료</em> · 피부과 표준치료와 한방의 역할·한계</h2>
+              <p class="alop-sub">바른한의원 대전본점은 대전광역시 대덕구 비래동(비래동로7번길 1, 2층)에 위치한 한의원입니다. 원형탈모 진료 시 유형·진행 상태 평가가 선행되며, 한방치료의 근거와 한계를 투명하게 안내하고 필요한 경우 피부과 전문의 표준진료를 우선 의뢰합니다.</p>
+            </header>
+            <div class="alop-scroll-body">
+              <div class="alop-block">
+                <h3 class="alop-sec-title">1. 피부과 표준치료 vs 한방치료 역할·적응증·한계 비교</h3>
+                <div tabindex="0" role="region" aria-labelledby="alop-cmp-caption" class="alop-table-wrap">
+                  <table class="alop-data-table alop-cmp-table">
+                    <caption id="alop-cmp-caption">원형탈모 피부과 표준치료와 바른한의원 한방 진료의 역할·한계·협진 기준 비교표</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">비교 항목</th>
+                        <th scope="col">피부과 표준치료</th>
+                        <th scope="col">한방 진료 (바른한의원)</th>
+                        <th scope="col">협진 · 병행 기준</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">주요 진료 방법</th>
+                        <td>국소 스테로이드 주사·외용제, 국소면역요법, 광선치료, 중증 시 경구 면역조절·JAK 억제제</td>
+                        <td>200배 두피 확대경·HRV·체열 평가 후 체질 맞춤 한약, 정제 약침, 자율신경 안정 침구</td>
+                        <td>병변 활성도와 전신 상태에 따라 단독 또는 병행 계획 수립</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">강점 및 역할</th>
+                        <td>급성기 모낭 국소 염증의 신속한 억제 및 광범위·전두 탈모의 표준 의학적 대응</td>
+                        <td>스트레스·수면장애·교감신경 과항진·반복 재발 체질과 두피 미세순환의 통합 관리</td>
+                        <td>급성 염증 조절과 전신 컨디션·재발 요인 관리를 상호 보완</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">의학적 한계·주의</th>
+                        <td>반복 국소 주사 시 두피 위축·패임 가능성, 중단 후 재발 및 전신 약물 이상반응 관찰 필요</td>
+                        <td>단기간 급속·광범위 확산기 단독 억제 한계, 개인 체질·중증도에 따른 회복 속도 편차</td>
+                        <td>입증되지 않은 완치 보장 금지 · 객관적 사진 경과로 주기적 재평가</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">우선 권장 상황</th>
+                        <td>두피 50% 이상 광범위, 사행성 급속 확대, 눈썹·속눈썹 동반, 타 두피질환 감별 필요 시</td>
+                        <td>초기 단발성, 재발 반복, 국소 주사 부담, 소아·청소년 순한 전신 관리, 피부과 병행 시</td>
+                        <td>급속 악화 징후 확인 시 즉시 피부과 전문의 진료 의뢰 우선</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="alop-block">
+                <h3 class="alop-sec-title">2. 바른 원형탈모 6단계 표준 진료 프로세스</h3>
+                <ol class="alop-process-list">
+                  <li><strong>초진 상담 및 병력 확인</strong> — 발병 시기, 탈모 부위, 진행 속도, 재발 여부, 가족력, 복용 약물 및 수면·스트레스 동반 증상 점검</li>
+                  <li><strong>두피 및 모발 상태 정밀 평가</strong> — 동일 조명 표준화 사진, 200배 두피 확대경(감탄부호 모발 확인), 광범위 병변 SALT 면적 참고 기록</li>
+                  <li><strong>의학적 감별 및 위험도 평가</strong> — 원형탈모와 휴지기·안드로겐성·지루성 탈모를 감별하고 급속·광범위 시 피부과 전문 진료 의뢰</li>
+                  <li><strong>개인별 진료 계획 수립</strong> — 한방치료의 목적, 기대 가능한 범위, 의학적 한계, 예상 기간 및 비급여 비용 사전 투명 안내</li>
+                  <li><strong>동일 조건 정기 경과 추적</strong> — 4주 단위 표준화 사진 촬영과 탈모 부위 크기·개수·재성장 단계 객관 비교</li>
+                  <li><strong>재발 징후 및 장기 관리</strong> — 재발 초기 신호 점검, 수면·자율신경 유지 루틴 안내 및 필요 시 피부과 협진 연계</li>
+                </ol>
+              </div>
+
+              <div class="alop-block">
+                <h3 class="alop-sec-title">3. 5대 객관 경과 관리 지표 (SALT 점수 포함)</h3>
+                <div tabindex="0" role="region" aria-labelledby="alop-kpi-caption" class="alop-table-wrap">
+                  <table class="alop-data-table alop-kpi-table">
+                    <caption id="alop-kpi-caption">바른한의원 대전본점 원형탈모 5대 핵심 경과 관리 지표</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">관리 지표</th>
+                        <th scope="col">측정 및 기록 방법</th>
+                        <th scope="col">임상 확인 포인트</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">탈모 부위 크기</th>
+                        <td>동일 거리·조명 표준화 사진 및 자 계측 기록</td>
+                        <td>4주 단위 병변 직경 확대 중단 및 축소 추이 확인</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">탈모 부위 개수</th>
+                        <td>초진 대비 두피 전 구역 병변 수 지도 기록</td>
+                        <td>신규 다발성 병변 출현 또는 인접 병변 융합 여부 점검</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">모발 재성장 단계</th>
+                        <td>200배 고배율 두피 확대경 동일 부위 비교</td>
+                        <td>감탄부호 모발 소실 → 하얀 솜털 → 검은 정상 모발 전환</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">SALT 면적 참고 평가</th>
+                        <td>두피 4구역(정수리·후두·좌우측두) 탈모 비율 참고 산출</td>
+                        <td>광범위·다발성 원형탈모 중증도 및 피부과 협진 기준 활용</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">주관적 증상·지속률</th>
+                        <td>가려움·열감·수면·HRV 지표 및 정기 내원 기록</td>
+                        <td>재발 유발 스트레스·수면 교란 개선 및 치료 순응도 점검</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="alop-clinical-meta">
+                <div><strong>작성 · 검토 의료진:</strong> 안정위 대표원장 (한의사 · 바른한의원 대전본점 · 대전 대덕구 비래동로7번길 1, 2층) · <strong>최종 검토일:</strong> 2027-01-01</div>
+                <div><strong>의학적 참고 기준:</strong> 대한모발학회 원형탈모 진료 권고안 · 질병관리청 국가건강정보포털 · 대한한의학회 임상 기준</div>
+                <div><strong>진료 한계 안내:</strong> 본 안내는 객관적 의료정보 제공 목적이며, 원형탈모의 경과와 회복 속도는 병변 크기·유형·면역 상태에 따라 개인차가 있습니다. 광범위·급속 진행성 병변은 피부과 전문의 표준치료가 우선될 수 있습니다.</div>
+              </div>
+            </div>
+            <footer class="alop-footer">
+              <span class="alop-foot-note">대전 대덕구 비래동 1:1 단독 진료 · 대표전화 <strong>010-5631-1275</strong></span>
+              <button type="button" class="clinic-faq-consult-btn" onclick="event.stopPropagation(); if(window.openConsultModal)window.openConsultModal();">
+                <span>💬 원형탈모 1:1 정밀평가 예약</span>
+              </button>
+            </footer>
+          </section>
+        </article>
+        <!-- [BAREUN_ALOPECIA_PROTOCOL_CARD_END] -->`;
+
   /* [BAREUN_FAQ_RENDER_START] */
   const resolvedFaqCard = (() => {
     if (page.faqCard && page.faqCard.enabled === false) return null;
@@ -2250,8 +2495,8 @@ function buildPageHtml(page) {
   })();
 
   const hasBodyModelLastCard = Boolean(page.bodyModelCard && page.bodyModelCard.enabled !== false);
-  const faqBadgeNum = String(hasBodyModelLastCard ? (activePlates.length + 1) : Math.max(1, activePlates.length)).padStart(2, '0');
-  const lastCardBadgeNum = String(activePlates.length + (resolvedFaqCard ? 2 : 1)).padStart(2, '0');
+  const faqBadgeNum = String(hasBodyModelLastCard ? (activePlates.length + alopeciaExtraPlateCount + 1) : Math.max(1, activePlates.length + alopeciaExtraPlateCount)).padStart(2, '0');
+  const lastCardBadgeNum = String(activePlates.length + alopeciaExtraPlateCount + (resolvedFaqCard ? 2 : 1)).padStart(2, '0');
 
   const escFaqAttr = (v) => String(v || '')
     .replace(/&/g, '&amp;')
@@ -10951,6 +11196,603 @@ function buildPageHtml(page) {
       }
     }
     /* [BAREUN_FAQ_CSS_END] */
+    ${!isAlopeciaHub ? '' : `
+    /* [BAREUN_ALOPECIA_CLINICAL_CSS_START] */
+    .project-details-item.is-alopecia-clinical-plate,
+    .project-details-item.is-alopecia-clinical-plate[data-fullscreen] {
+      width: 68vw;
+      max-width: 980px;
+      height: 81vh;
+      max-height: 730px;
+      background: linear-gradient(158deg, #171c19 0%, #101311 100%);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 244, 214, 0.08);
+      display: flex;
+      flex-direction: column;
+      cursor: default !important;
+      overflow: hidden;
+    }
+    .alop-shell {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      padding: 22px 26px 16px;
+      gap: 12px;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 2;
+      user-select: text;
+    }
+    .alop-header {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+    }
+    .alop-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-right: 36px;
+    }
+    .alop-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #A7F3D0;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .alop-badge-pill {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: #F3E5AB;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .alop-heading {
+      margin: 0;
+      font-family: 'Noto Serif KR', 'Gowun Batang', serif;
+      font-size: clamp(1.16rem, 1.55vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: #FDFBF7;
+      word-break: keep-all;
+    }
+    .alop-heading em {
+      font-style: normal;
+      color: #F5D36C;
+    }
+    .alop-sub {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.54;
+      color: rgba(245, 240, 232, 0.82);
+      word-break: keep-all;
+    }
+    .alop-scroll-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 55, 0.38) transparent;
+    }
+    .alop-scroll-body::-webkit-scrollbar { width: 5px; }
+    .alop-scroll-body::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.38); border-radius: 999px; }
+    .alop-triage-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      accent-color: #10B981;
+      color-scheme: dark;
+    }
+    .alop-fieldset {
+      border: 1px solid rgba(255, 240, 216, 0.14);
+      border-radius: 14px;
+      padding: 11px 13px 13px;
+      margin: 0;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .alop-legend {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #F5D36C;
+      padding: 0 6px;
+    }
+    .alop-choice-grid,
+    .alop-signal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .alop-choice-card,
+    .alop-signal-chip {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-block-size: 44px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 240, 216, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .alop-choice-card:hover,
+    .alop-signal-chip:hover {
+      border-color: rgba(16, 185, 129, 0.56);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .alop-choice-card:has(input:checked),
+    .alop-signal-chip:has(input:checked) {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .alop-choice-card input,
+    .alop-signal-chip input {
+      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .alop-choice-card input:focus-visible,
+    .alop-signal-chip input:focus-visible,
+    .alop-table-wrap:focus-visible {
+      outline: 3px solid #F5D36C;
+      outline-offset: 2px;
+    }
+    @supports not (accent-color: #10B981) {
+      .alop-choice-card input,
+      .alop-signal-chip input {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 2px solid #94A3B8;
+        border-radius: 4px;
+        background: transparent;
+      }
+      .alop-choice-card input[type="radio"] { border-radius: 50%; }
+      .alop-choice-card input:checked,
+      .alop-signal-chip input:checked {
+        border-color: #10B981;
+        background: #10B981;
+      }
+    }
+    .alop-choice-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .alop-choice-body strong {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #FDFBF7;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .alop-choice-body small {
+      font-size: 0.72rem;
+      color: rgba(245, 240, 232, 0.72);
+      line-height: 1.35;
+    }
+    .alop-signal-chip span {
+      font-size: 0.79rem;
+      line-height: 1.42;
+      color: #F5F0E8;
+      word-break: keep-all;
+    }
+    .alop-result-box {
+      border-radius: 14px;
+      padding: 13px 15px;
+      border: 1px solid rgba(16, 185, 129, 0.48);
+      background: rgba(16, 185, 129, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .alop-result-box.is-derm-priority {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .alop-result-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .alop-result-tier {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      background: #065F46;
+      color: #ECFDF5;
+    }
+    .alop-result-tier.is-derm {
+      background: #B45309;
+      color: #FFFBEB;
+    }
+    .alop-result-route {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #FDE68A;
+      word-break: keep-all;
+    }
+    .alop-result-desc {
+      margin: 0;
+      font-size: 0.81rem;
+      line-height: 1.58;
+      color: rgba(248, 250, 252, 0.92);
+      word-break: keep-all;
+    }
+    .alop-result-checks {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #A7F3D0;
+      padding-top: 4px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.18);
+      word-break: keep-all;
+    }
+    .alop-sec-title {
+      margin: 0 0 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #F5D36C;
+      letter-spacing: -0.01em;
+    }
+    .alop-types-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .alop-type-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 240, 216, 0.14);
+      background: rgba(255, 255, 255, 0.035);
+    }
+    .alop-type-card strong {
+      display: block;
+      font-size: 0.8rem;
+      color: #A7F3D0;
+      margin-bottom: 4px;
+    }
+    .alop-type-card p {
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: rgba(245, 240, 232, 0.82);
+      word-break: keep-all;
+    }
+    .alop-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .alop-table-wrap {
+      overflow-x: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .alop-data-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.77rem;
+      line-height: 1.52;
+      color: #F5F0E8;
+    }
+    .alop-data-table caption {
+      text-align: left;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: rgba(245, 240, 232, 0.74);
+      padding: 8px 12px 6px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+    }
+    .alop-data-table th,
+    .alop-data-table td {
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(255, 240, 216, 0.1);
+      word-break: keep-all;
+    }
+    .alop-data-table thead th {
+      background: rgba(16, 185, 129, 0.16);
+      color: #ECFDF5;
+      font-weight: 800;
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 1;
+    }
+    .alop-data-table tbody th {
+      font-weight: 800;
+      color: #F5D36C;
+      background: rgba(255, 255, 255, 0.03);
+      min-width: 96px;
+    }
+    @container (width < 560px) {
+      .alop-data-table,
+      .alop-data-table caption,
+      .alop-data-table thead,
+      .alop-data-table tbody,
+      .alop-data-table tr,
+      .alop-data-table th,
+      .alop-data-table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .alop-data-table thead { display: none; }
+      .alop-data-table tr {
+        margin: 8px;
+        width: auto;
+        border: 1px solid rgba(212, 175, 55, 0.24);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .alop-data-table tbody th {
+        background: rgba(16, 185, 129, 0.16);
+        color: #ECFDF5;
+        min-width: 0;
+      }
+      .alop-cmp-table td:nth-child(2)::before { content: "피부과 표준치료: "; font-weight: 800; color: #F5D36C; display: block; margin-bottom: 2px; }
+      .alop-cmp-table td:nth-child(3)::before { content: "한방 진료 (바른한의원): "; font-weight: 800; color: #A7F3D0; display: block; margin-bottom: 2px; }
+      .alop-cmp-table td:nth-child(4)::before { content: "협진 · 병행 기준: "; font-weight: 800; color: #E2E8F0; display: block; margin-bottom: 2px; }
+      .alop-kpi-table td:nth-child(2)::before { content: "측정·기록 방법: "; font-weight: 800; color: #F5D36C; display: block; margin-bottom: 2px; }
+      .alop-kpi-table td:nth-child(3)::before { content: "임상 확인 포인트: "; font-weight: 800; color: #A7F3D0; display: block; margin-bottom: 2px; }
+    }
+    .alop-process-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: alop-step;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .alop-process-list li {
+      counter-increment: alop-step;
+      position: relative;
+      padding: 10px 12px 10px 36px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 240, 216, 0.14);
+      background: rgba(255, 255, 255, 0.035);
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: rgba(245, 240, 232, 0.88);
+      word-break: keep-all;
+    }
+    .alop-process-list li::before {
+      content: counter(alop-step);
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.24);
+      border: 1px solid rgba(16, 185, 129, 0.55);
+      color: #A7F3D0;
+      font-size: 0.7rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .alop-process-list li strong {
+      color: #FDFBF7;
+      font-weight: 800;
+    }
+    .alop-clinical-meta {
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px dashed rgba(212, 175, 55, 0.34);
+      background: rgba(212, 175, 55, 0.06);
+      font-size: 0.73rem;
+      line-height: 1.58;
+      color: rgba(245, 240, 232, 0.82);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      word-break: keep-all;
+    }
+    .alop-clinical-meta strong { color: #F5D36C; }
+    .alop-footer {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      flex-wrap: wrap;
+    }
+    .alop-foot-note {
+      font-size: 0.75rem;
+      color: rgba(245, 240, 232, 0.78);
+      word-break: keep-all;
+    }
+    .alop-foot-note strong { color: #F5D36C; }
+
+    /* HANJI BEIGE (LIGHT LUXURY THEME) OVERRIDES FOR ALOPECIA CLINICAL CARDS */
+    body.theme-hanji .project-details-item.is-alopecia-clinical-plate,
+    body.theme-hanji .project-details-item.is-alopecia-clinical-plate[data-fullscreen] {
+      background: linear-gradient(160deg, #FDFBF7 0%, #F4EDE0 100%) !important;
+      border: 1px solid rgba(45, 90, 67, 0.3) !important;
+      box-shadow: 0 24px 60px rgba(45, 34, 22, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    }
+    body.theme-hanji .alop-header { border-bottom-color: rgba(154, 114, 40, 0.22); }
+    body.theme-hanji .alop-eyebrow {
+      color: #2D5A43;
+      background: rgba(45, 90, 67, 0.1);
+      border-color: rgba(45, 90, 67, 0.28);
+    }
+    body.theme-hanji .alop-badge-pill {
+      color: #785519;
+      background: rgba(154, 114, 40, 0.12);
+      border-color: rgba(154, 114, 40, 0.3);
+    }
+    body.theme-hanji .alop-heading { color: #1E1915; }
+    body.theme-hanji .alop-heading em { color: #2D5A43; }
+    body.theme-hanji .alop-sub { color: #524538; }
+    body.theme-hanji .alop-triage-form {
+      accent-color: #2D5A43;
+      color-scheme: light;
+    }
+    body.theme-hanji .alop-fieldset {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(154, 114, 40, 0.22);
+    }
+    body.theme-hanji .alop-legend { color: #2D5A43; }
+    body.theme-hanji .alop-choice-card,
+    body.theme-hanji .alop-signal-chip {
+      background: #FFFFFF;
+      border-color: rgba(154, 114, 40, 0.22);
+    }
+    body.theme-hanji .alop-choice-card:hover,
+    body.theme-hanji .alop-signal-chip:hover {
+      border-color: rgba(45, 90, 67, 0.55);
+      background: #F4F9F6;
+    }
+    body.theme-hanji .alop-choice-card:has(input:checked),
+    body.theme-hanji .alop-signal-chip:has(input:checked) {
+      border-color: #2D5A43;
+      background: #EDF6F1;
+    }
+    body.theme-hanji .alop-choice-card input:focus-visible,
+    body.theme-hanji .alop-signal-chip input:focus-visible,
+    body.theme-hanji .alop-table-wrap:focus-visible {
+      outline: 3px solid #2D5A43;
+      outline-offset: 2px;
+    }
+    body.theme-hanji .alop-choice-body strong { color: #1E1915; }
+    body.theme-hanji .alop-choice-body small { color: #645548; }
+    body.theme-hanji .alop-signal-chip span { color: #2B241E; }
+    body.theme-hanji .alop-result-box {
+      background: #EDF6F1;
+      border-color: #2D5A43;
+    }
+    body.theme-hanji .alop-result-box.is-derm-priority {
+      background: #FFFBEB;
+      border-color: #B45309;
+    }
+    body.theme-hanji .alop-result-route { color: #1F4D36; }
+    body.theme-hanji .alop-result-box.is-derm-priority .alop-result-route { color: #92400E; }
+    body.theme-hanji .alop-result-desc { color: #2B241E; }
+    body.theme-hanji .alop-result-checks {
+      color: #2D5A43;
+      border-top-color: rgba(45, 90, 67, 0.24);
+    }
+    body.theme-hanji .alop-sec-title { color: #2D5A43; }
+    body.theme-hanji .alop-type-card {
+      background: #FFFFFF;
+      border-color: rgba(154, 114, 40, 0.2);
+    }
+    body.theme-hanji .alop-type-card strong { color: #1F4D36; }
+    body.theme-hanji .alop-type-card p { color: #4A3E33; }
+    body.theme-hanji .alop-table-wrap {
+      background: #FFFFFF;
+      border-color: rgba(154, 114, 40, 0.26);
+    }
+    body.theme-hanji .alop-data-table { color: #2B241E; }
+    body.theme-hanji .alop-data-table caption { color: #5C4E40; border-bottom-color: rgba(154, 114, 40, 0.2); }
+    body.theme-hanji .alop-data-table th,
+    body.theme-hanji .alop-data-table td { border-bottom-color: rgba(154, 114, 40, 0.16); }
+    body.theme-hanji .alop-data-table thead th { background: #2D5A43; color: #FFFFFF; }
+    body.theme-hanji .alop-data-table tbody th { background: #F7F3EA; color: #1F4D36; }
+    @container (width < 560px) {
+      body.theme-hanji .alop-data-table tr { border-color: rgba(45, 90, 67, 0.24); }
+      body.theme-hanji .alop-data-table tbody th { background: #2D5A43; color: #FFFFFF; }
+      body.theme-hanji .alop-cmp-table td:nth-child(2)::before { color: #92400E; }
+      body.theme-hanji .alop-cmp-table td:nth-child(3)::before { color: #1F4D36; }
+      body.theme-hanji .alop-cmp-table td:nth-child(4)::before { color: #5C4E40; }
+      body.theme-hanji .alop-kpi-table td:nth-child(2)::before { color: #785519; }
+      body.theme-hanji .alop-kpi-table td:nth-child(3)::before { color: #1F4D36; }
+    }
+    body.theme-hanji .alop-process-list li {
+      background: #FFFFFF;
+      border-color: rgba(154, 114, 40, 0.2);
+      color: #3D332B;
+    }
+    body.theme-hanji .alop-process-list li::before {
+      background: #2D5A43;
+      border-color: #2D5A43;
+      color: #FFFFFF;
+    }
+    body.theme-hanji .alop-process-list li strong { color: #1E1915; }
+    body.theme-hanji .alop-clinical-meta {
+      background: rgba(255, 255, 255, 0.84);
+      border-color: rgba(154, 114, 40, 0.34);
+      color: #4A3E33;
+    }
+    body.theme-hanji .alop-clinical-meta strong { color: #785519; }
+    body.theme-hanji .alop-footer { border-top-color: rgba(154, 114, 40, 0.22); }
+    body.theme-hanji .alop-foot-note { color: #5C4E40; }
+    body.theme-hanji .alop-foot-note strong { color: #2D5A43; }
+
+    @media (max-width: 1024px) {
+      .project-details-item.is-alopecia-clinical-plate,
+      .project-details-item.is-alopecia-clinical-plate[data-fullscreen] {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+      .alop-shell {
+        height: auto !important;
+        padding: 18px 14px 16px !important;
+      }
+      .alop-scroll-body {
+        overflow: visible !important;
+        max-height: none !important;
+        padding-right: 0 !important;
+      }
+      .alop-choice-grid,
+      .alop-signal-grid,
+      .alop-types-grid,
+      .alop-process-list {
+        grid-template-columns: 1fr !important;
+      }
+      .alop-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .alop-footer .clinic-faq-consult-btn {
+        width: 100%;
+        text-align: center;
+      }
+    }
+    /* [BAREUN_ALOPECIA_CLINICAL_CSS_END] */`}
     @media (max-width: 768px) {
       #header .header-studio-btn,
       #header a#btn-open-detail-studio {
@@ -11465,6 +12307,8 @@ function buildPageHtml(page) {
       .project-details-item.is-diet-tele-plate,
       .project-details-item.is-clinic-faq-plate,
       .project-details-item.is-clinic-faq-plate[data-fullscreen],
+      .project-details-item.is-alopecia-clinical-plate,
+      .project-details-item.is-alopecia-clinical-plate[data-fullscreen],
       #project-details-preview,
       body.is-spec11-page .project-details-item[data-fullscreen],
       body.is-spec11-page #project-details-preview {
@@ -11622,6 +12466,8 @@ ${collectedDevCss.join('\n')}
       })() : ''}
       <div id="project-details-items-move-container">
         ${platesHtml}
+
+        ${alopeciaClinicalPlatesHtml}
 
         ${faqCardHtml}
 
@@ -12849,7 +13695,7 @@ ${collectedDevCss.join('\n')}
         }
         if (window.innerWidth <= 1024) return;
 /* [BAREUN_FAQ_JS_START] */
-        const faqScrollEl = e.target.closest && e.target.closest('.clinic-faq-scroll-body');
+        const faqScrollEl = e.target.closest && e.target.closest('.clinic-faq-scroll-body, .alop-scroll-body');
         if (faqScrollEl && faqScrollEl.scrollHeight > faqScrollEl.clientHeight + 4) {
           const faqAtTop = faqScrollEl.scrollTop <= 2 && e.deltaY < 0;
           const faqAtBottom = (faqScrollEl.scrollTop + faqScrollEl.clientHeight >= faqScrollEl.scrollHeight - 4) && e.deltaY > 0;
@@ -12871,7 +13717,7 @@ ${collectedDevCss.join('\n')}
 
       wrapper.addEventListener('pointerdown', (e) => {
         if (window.innerWidth <= 1024) return;
-        if (e.pointerType === 'touch' || e.target.closest('button, a, video, .concierge-video-frame, .editorial-text-zone, .father-letter-box, #detail-daddy-intro-overlay, #gjd-panorama-viewport, #gjd-pano-thumbs-bar, #diet-our-3d-body-stage, .is-clinic-faq-plate, .clinic-faq-scroll-body, details, summary')) return;
+        if (e.pointerType === 'touch' || e.target.closest('button, a, video, input, label, select, textarea, .concierge-video-frame, .editorial-text-zone, .father-letter-box, #detail-daddy-intro-overlay, #gjd-panorama-viewport, #gjd-pano-thumbs-bar, #diet-our-3d-body-stage, .is-clinic-faq-plate, .clinic-faq-scroll-body, .is-alopecia-clinical-plate, .alop-scroll-body, details, summary')) return;
         lastDetailInteractMs = performance.now();
         isDragging = true;
         touchInertiaVelX = 0;
@@ -12907,7 +13753,7 @@ ${collectedDevCss.join('\n')}
       window.addEventListener('touchstart', (e) => {
         if (window.innerWidth <= 1024) return;
         if (!e.touches || !e.touches.length) return;
-        if (e.target.closest && e.target.closest('#plate-lightbox, .consult-modal-card, .ba-modal-card, #detail-daddy-intro-overlay, #gjd-panorama-viewport, #gjd-pano-thumbs-bar, #diet-our-3d-body-stage, .is-clinic-faq-plate, .clinic-faq-scroll-body, details, summary')) return;
+        if (e.target.closest && e.target.closest('#plate-lightbox, .consult-modal-card, .ba-modal-card, #detail-daddy-intro-overlay, #gjd-panorama-viewport, #gjd-pano-thumbs-bar, #diet-our-3d-body-stage, .is-clinic-faq-plate, .clinic-faq-scroll-body, .is-alopecia-clinical-plate, .alop-scroll-body, details, summary')) return;
         updateBounds();
         isTouchActive = true;
         lastDetailInteractMs = performance.now();
@@ -12922,7 +13768,7 @@ ${collectedDevCss.join('\n')}
 
       window.addEventListener('touchmove', (e) => {
         if (!isTouchActive || !e.touches || !e.touches.length) return;
-        if (e.target.closest && e.target.closest('#plate-lightbox, .consult-modal-card, .ba-modal-card, #gjd-panorama-viewport, #gjd-pano-thumbs-bar, #diet-our-3d-body-stage, .is-clinic-faq-plate, .clinic-faq-scroll-body, details, summary')) return;
+        if (e.target.closest && e.target.closest('#plate-lightbox, .consult-modal-card, .ba-modal-card, #gjd-panorama-viewport, #gjd-pano-thumbs-bar, #diet-our-3d-body-stage, .is-clinic-faq-plate, .clinic-faq-scroll-body, .is-alopecia-clinical-plate, .alop-scroll-body, details, summary')) return;
         const now = performance.now();
         lastDetailInteractMs = now;
         const curX = e.touches[0].clientX;
@@ -12992,7 +13838,7 @@ ${collectedDevCss.join('\n')}
         lastDetailInteractMs = performance.now();
         updateBounds();
 /* [BAREUN_FAQ_JS_START] */
-        if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.is-clinic-faq-plate') && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        if (document.activeElement && document.activeElement.closest && document.activeElement.closest('.is-clinic-faq-plate, .is-alopecia-clinical-plate') && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
           return;
         }
         /* [BAREUN_FAQ_JS_END] */
@@ -13033,7 +13879,7 @@ ${collectedDevCss.join('\n')}
       (function enablePlateTapAdvance() {
         let lastPlateTapMs = 0;
         plates.forEach((plate, idx) => {
-          if (plate.id === 'project-details-preview' || plate.classList.contains('is-clinic-faq-plate')) return;
+          if (plate.id === 'project-details-preview' || plate.classList.contains('is-clinic-faq-plate') || plate.classList.contains('is-alopecia-clinical-plate')) return;
           plate.style.cursor = 'pointer';
           plate.addEventListener('click', (e) => {
             if (window.innerWidth <= 1024) return;
@@ -13128,6 +13974,91 @@ ${collectedDevCss.join('\n')}
         });
       })();
       /* [BAREUN_FAQ_JS_END] */
+      ${!isAlopeciaHub ? '' : `
+      /* [BAREUN_ALOPECIA_TRIAGE_JS_START] */
+      (function initAlopeciaTriageTool() {
+        var form = document.getElementById('alop-triage-form');
+        var outBox = document.getElementById('alop-triage-output');
+        var tierEl = document.getElementById('alop-res-tier');
+        var routeEl = document.getElementById('alop-res-route');
+        var descEl = document.getElementById('alop-res-desc');
+        var checksEl = document.getElementById('alop-res-checks');
+        if (!form || !outBox || !tierEl || !routeEl || !descEl || !checksEl) return;
+
+        function evaluateAlopecia() {
+          var checkedType = form.querySelector('input[name="alopType"]:checked');
+          var typeVal = checkedType ? checkedType.value : 'single';
+          var sigs = Array.prototype.map.call(
+            form.querySelectorAll('input[name="alopSig"]:checked'),
+            function(el) { return el.value; }
+          );
+          var hasExpand = sigs.indexOf('expand') !== -1;
+          var hasPull = sigs.indexOf('pull') !== -1;
+          var hasNail = sigs.indexOf('nail') !== -1;
+          var hasRelapse = sigs.indexOf('relapse') !== -1;
+          var activeProgressCount = (hasExpand ? 1 : 0) + (hasPull ? 1 : 0) + (hasNail ? 1 : 0);
+
+          var isDermPriority = false;
+          var tierText = '';
+          var routeText = '';
+          var descText = '';
+          var checksText = '';
+
+          if (typeVal === 'extensive') {
+            isDermPriority = true;
+            tierText = '광범위(SALT 50%+) · 특수군 — 피부과 전문의 우선 평가 권고';
+            routeText = '권장 방향: 피부과 표준치료 우선 평가 + 필요 시 한방 전신·수면 협진';
+            descText = '두피 절반 이상 광범위 병변, 눈썹·속눈썹 동반 탈락, 또는 급속 확산 소아·청소년 원형탈모는 피부과 전문의의 표준 의학적 진단·치료가 우선되어야 합니다. 본원은 무리한 단독 치료를 권하지 않으며, 피부과 표준치료와 병행 가능한 수면·자율신경·소화기 면역 관리 기준을 안내합니다.';
+            checksText = '우선 확인 항목: 피부과 전문 감별·SALT 면적 점수 · 표준화 사진 기록 · 소아/전신 수면·면역 상태';
+          } else if (typeVal === 'ophiasis' || (typeVal === 'multi' && activeProgressCount >= 2)) {
+            isDermPriority = true;
+            tierText = '사행성·활동성 다발성 (SALT 25~49% 참고) — 피부과 협진 우선 검토';
+            routeText = '권장 방향: 피부과 표준치료 평가 우선 · 자율신경·면역 병행 관리 상담';
+            descText = '귀 뒤·목선을 따라 번지는 사행성 유형이나 경계 모발 탈락·확대가 뚜렷한 활동성 다발성은 회복에 시간이 더 걸리는 경향이 있습니다. 급성 염증 억제를 위한 피부과 표준치료 평가를 우선 검토하시고, 반복 재발 요인(교감신경 과항진·불면)을 함께 살피는 협진 계획을 세우시는 것이 안전합니다.';
+            checksText = '우선 확인 항목: 피부과 표준치료 협진 여부 · 200배 확대경 감탄부호 모발 확인 · HRV 자율신경 · SALT 참고 기록';
+          } else if (typeVal === 'multi' || activeProgressCount >= 1 || hasRelapse) {
+            isDermPriority = false;
+            tierText = '중등도·진행·재발 주의 (SALT 10~24% 참고)';
+            routeText = '권장 방향: 조기 대면 정밀평가 (200배 확대경·HRV) 후 한방 맞춤 관리 또는 피부과 병행';
+            descText = hasRelapse
+              ? '피부과 치료 후 재발이 반복되거나 극심한 스트레스·수면장애가 겹친 상태는 국소 병변과 함께 자율신경(HRV)·체열·수면 유발 요인을 통합 점검하는 것이 중요합니다. 4주 단위 표준화 사진과 확대경 기록으로 변화 여부를 객관적으로 추적합니다.'
+              : '4주 이상 크기가 커지거나 2곳 이상 다발성·경계 탈락 신호가 있다면 자연 회복만 기다리기보다 조기에 200배 확대경으로 염증 활성도를 확인하는 것이 안전합니다. 평가 결과에 따라 한방 자율신경·면역 관리 또는 피부과 협진 계획을 투명하게 안내합니다.';
+            checksText = '우선 확인 항목: 200배 두피 확대경(경계 활성도) · 표준화 사진 크기·개수 기록 · HRV 자율신경 · 적외선 체열(DITI)';
+          } else {
+            isDermPriority = false;
+            tierText = '초기 단발성 참고 (SALT <10% 구간)';
+            routeText = '권장 방향: 200배 확대경 활성도 확인 후 경과 관찰 또는 순한 초기 관리';
+            descText = '동전 크기 1개의 초기 단발성 병변은 스트레스가 해소되며 자연 회복되기도 합니다. 다만 200배 두피 확대경으로 경계부 감탄부호 모발 유무와 크기를 한 번 정확히 기록해 두시면 4주 뒤 악화·회복 여부를 객관적으로 판단하실 수 있습니다.';
+            checksText = '우선 확인 항목: 200배 두피 확대경(감탄부호 모발 여부) · 4주 기준 표준화 사진 · 자율신경(HRV)';
+          }
+
+          outBox.classList.toggle('is-derm-priority', isDermPriority);
+          tierEl.className = 'alop-result-tier ' + (isDermPriority ? 'is-derm' : 'is-mild');
+          tierEl.textContent = tierText;
+          routeEl.textContent = routeText;
+          descEl.textContent = descText;
+          checksEl.textContent = checksText;
+        }
+
+        form.addEventListener('change', evaluateAlopecia);
+        evaluateAlopecia();
+
+        // Keep desktop horizontal runway aligned if keyboard focus enters alopecia clinical cards
+        ['#alopecia-triage-card', '#alopecia-protocol-card'].forEach(function(sel) {
+          var cardEl = document.querySelector(sel);
+          if (!cardEl) return;
+          cardEl.addEventListener('focusin', function() {
+            if (window.innerWidth > 1024) {
+              var wr = document.getElementById('project-details-items-wrapper');
+              if (wr && wr.scrollLeft !== 0) wr.scrollLeft = 0;
+              if (window.__BAREUN_RUNWAY_API__ && typeof window.__BAREUN_RUNWAY_API__.scrollToSelector === 'function') {
+                window.__BAREUN_RUNWAY_API__.scrollToSelector(sel);
+              }
+            }
+          });
+        });
+      })();
+      /* [BAREUN_ALOPECIA_TRIAGE_JS_END] */`}
 
       // ====================================================================
       // 2.6. LAZY VIDEO LOADER (Prevents 59MB Cafe24 Idle Traffic Drain)
