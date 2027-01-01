@@ -2640,22 +2640,30 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             array(
                 'partId'       => 'cervical',
                 'partLabel'    => '뒷목 · 두피 혈관',
-                'targetReader' => '머리 빠짐·정수리 열감·거북목을 겪는 30~50대 성인',
-                'medicalTerms' => '뒷목 깊은 근육(후두하근), 모근 뿌리 세포(모유두), 두피 피지샘, 경추 굽이(경추 전만)',
+                'targetReader' => '원형탈모·머리 빠짐·정수리 열감·거북목을 겪는 성인 및 소아·청소년 보호자',
+                'medicalTerms' => '뒷목 깊은 근육(후두하근), 모근 뿌리 세포(모유두), 탈모 면적 점수(SALT), 진행 신호 모발(감탄부호 모발), 자가면역 반응(T세포), 자율신경 균형(교감·부교감신경)',
                 'trustedCitations' => array(
-                    '질병관리청 국가건강정보포털 · 탈모증 및 지루피부염 생활 관리 기준',
-                    '대한한의학회 · 경추부 근긴장 및 두피 열감·모발 건강 임상 기준',
+                    '대한모발학회 · 원형탈모 진료 권고안 및 경과 관찰 기준',
+                    '질병관리청 국가건강정보포털 · 원형탈모증·탈모증 및 지루피부염 생활 관리 기준',
+                    '대한한의학회 · 경추부 근긴장 및 두피 열감·모발·자율신경 건강 임상 기준',
                     '국민건강보험공단 건강정보 · 두피 위생 및 모발 주기 관리 안내'
                 ),
                 'themes'       => array(
+                    '동전 모양 원형탈모 1개, 4주 자연회복 관찰 vs 즉시 진찰 기준은?',
+                    '원형탈모와 일반 탈모·지루성두피염, 30초 구별 체크 기준은?',
+                    '다발성·사행성 원형탈모로 번지는 경계 모발(감탄부호 모발) 신호는?',
+                    '피부과 스테로이드 국소 주사와 한방 자율신경 관리, 병행·차이 기준은?',
+                    '원형탈모 재발이 6개월~1년 뒤 반복되는 수면·교감신경 원인은?',
+                    '소아·청소년 원형탈모 발견 시 부모가 먼저 점검할 5가지 기준은?',
+                    '원형탈모 회복기 하얀 솜털이 검은 머리로 바뀌는 기간과 관리 기준은?',
+                    '원형탈모 탈모 면적 점수(SALT)와 4주 간격 사진 경과 기록법은?',
                     '정수리 열감·두피열과 가르마 탈모 초기 신호 구별',
                     '거북목·뒷목 뻐근함이 두피 혈류와 모발 가늘어짐에 미치는 영향',
                     '지루성 두피 가려움·각질과 저녁 머리 감기·드라이 기준',
                     '다이어트 후·출산 후 3개월 급격한 여성 탈모 회복 기준',
-                    '탈모샴푸·검은콩 오해와 모근 영양·수면 재생 황금 시간',
-                    '환절기·스트레스 원형·휴지기 탈모 정상 개수 자가점검'
+                    '탈모샴푸·검은콩 오해와 모근 영양·수면 재생 황금 시간'
                 ),
-                'seasonMap'    => array(1 => 1, 2 => 2, 3 => 1, 4 => 2, 5 => 3, 6 => 0, 7 => 0, 8 => 4, 9 => 5, 10 => 0, 11 => 1, 12 => 2)
+                'seasonMap'    => array(1 => 0, 2 => 1, 3 => 2, 4 => 3, 5 => 4, 6 => 5, 7 => 6, 8 => 7, 9 => 0, 10 => 2, 11 => 4, 12 => 1)
             ),
             array(
                 'partId'       => 'lumbar',
@@ -3289,6 +3297,14 @@ class Bareun_Member_Private_QnA_V6_Plugin {
         $cur_month_kr = (int) current_time('n') . '월';
         $trusted_cites_str = !empty($selected['trustedCitations']) ? implode(' / ', $selected['trustedCitations']) : '질병관리청 국가건강정보포털 / 대한한의학회 표준임상진료지침';
         $med_terms_str = !empty($selected['medicalTerms']) ? (string) $selected['medicalTerms'] : '쉬운 일상어(표준 의학 용어)';
+        $alopecia_extra_guidance = '';
+        if (preg_match('/원형\s*탈모|동전\s*모양|면역\s*탈모|SALT/u', $theme)) {
+            $trusted_cites_str = '대한모발학회 원형탈모 진료 권고안 / 질병관리청 국가건강정보포털 · 원형탈모증 생활 관리 기준 / 대한한의학회 임상 기준';
+            $med_terms_str = '탈모 면적 점수(SALT), 진행 신호 모발(감탄부호 모발), 자가면역 반응(T세포), 자율신경 균형(교감·부교감신경)';
+            $alopecia_extra_guidance = "[원형탈모 의학적 균형 필수 지침]\n"
+                . "- 한방 관리의 역할과 의학적 한계를 투명하게 서술하고, 급속 확대·두피 50% 이상 광범위·사행성·눈썹 동반 탈락 시에는 피부과 전문의 표준치료(국소 스테로이드·면역요법·경구 치료) 평가가 우선됨을 균형 있게 명시할 것.\n"
+                . "- 완치·재발 없음·100% 발모 등 과장 표현을 절대 금지하고, 4주 간격 동일 조건 사진 기록·경계 모발 관찰·수면·스트레스 관리 기준을 구체적 수치와 함께 안내할 것.\n\n";
+        }
 
         $base_prompt = "[역할 정의 — 마스터 세팅 v3.0 (AEO · GEO · SEO · 소비자 검색 심리 최상위 설계)]\n"
             . "너는 15년 이상 임상 현장에서 환자를 살펴온 한의학 수석 메디컬 에디터이자, 구글 AI 개요·네이버 AI 브리핑·챗GPT 검색 인용과 대한민국 의료법 제56조를 완벽히 준수하는 수석 팩트체커야.\n"
@@ -3299,6 +3315,7 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             . "- 타깃 독자: " . $selected['targetReader'] . "\n"
             . "- 권장 의학 용어 괄호 병기 예시: " . $med_terms_str . "\n"
             . "- 검증된 공신력 출처 화이트리스트(이 중에서만 citation 선택, 미확인 논문/통계 창작 절대 금지): " . $trusted_cites_str . "\n\n"
+            . $alopecia_extra_guidance
             . $dedup_block
             . "[필수 반영 핵심 규칙 — 마스터 세팅 v3.0]\n"
             . "1. 소비자 검색 직격 제목 투트랙 (Front-Loading + 4대 황금 공식 중 1택):\n"
@@ -4063,6 +4080,25 @@ class Bareun_Member_Private_QnA_V6_Plugin {
                 <button type="button" class="button button-primary" style="background:#9E772B;border-color:#85621E;" onclick="bareunQueueAction('generate_draft', {partId:'<?php echo esc_js($next_part['partId']); ?>', themeHint: document.getElementById('bareunHintInput').value})">✨ 다음 예정 초안 미리 생성 (검토용)</button>
                 <button type="button" class="button" onclick="bareunQueueAction('set_hold', {hold: <?php echo $is_hold ? 'false' : 'true'; ?>})"><?php echo $is_hold ? '▶ 보류 해제 (자동발행 재개)' : '⏸ 자동발행 일시 보류'; ?></button>
               </div>
+              <details style="margin-top:12px;background:#FAF8F3;border:1px solid #E5DFD3;border-radius:10px;padding:10px 12px;">
+                <summary style="cursor:pointer;font-size:12px;font-weight:800;color:#2D5A43;">📌 원형탈모 8편 집중 시리즈 1클릭 힌트 선택 (뒷목·두피 순번 자동 탑재됨)</summary>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+                  <?php
+                  $alop_presets = array(
+                      '동전 모양 원형탈모 1개, 4주 자연회복 관찰 vs 즉시 진찰 기준은?',
+                      '원형탈모와 일반 탈모·지루성두피염, 30초 구별 체크 기준은?',
+                      '다발성·사행성 원형탈모로 번지는 경계 모발(감탄부호 모발) 신호는?',
+                      '피부과 스테로이드 국소 주사와 한방 자율신경 관리, 병행·차이 기준은?',
+                      '원형탈모 재발이 6개월~1년 뒤 반복되는 수면·교감신경 원인은?',
+                      '소아·청소년 원형탈모 발견 시 부모가 먼저 점검할 5가지 기준은?',
+                      '원형탈모 회복기 하얀 솜털이 검은 머리로 바뀌는 기간과 관리 기준은?',
+                      '원형탈모 탈모 면적 점수(SALT)와 4주 간격 사진 경과 기록법은?'
+                  );
+                  foreach ($alop_presets as $idx_ap => $ap_txt) : ?>
+                    <button type="button" class="button button-small" style="font-size:11px;height:auto;line-height:1.4;padding:4px 8px;white-space:normal;text-align:left;" onclick="document.getElementById('bareunHintInput').value=<?php echo esc_attr(wp_json_encode($ap_txt)); ?>; bareunQueueAction('set_hint', {themeHint: document.getElementById('bareunHintInput').value});"><?php echo esc_html(($idx_ap + 1) . '. ' . $ap_txt); ?></button>
+                  <?php endforeach; ?>
+                </div>
+              </details>
             </div>
             <div style="background:#FFF;border:1px solid #E5DFD3;border-radius:14px;padding:18px 20px;">
               <h2 style="margin:0 0 10px;font-size:15px;">2. 최근 자동발행 엔진 실행 기록</h2>
@@ -4609,6 +4645,7 @@ class Bareun_Master_SEO_Engine_V1 {
                     array('@type' => 'MedicalTherapy', 'name' => '바른 소아 키성장 · 성조숙증 · 무방사선 초음파 성장판 클리닉', 'url' => self::CANONICAL_ORIGIN . '/growth/'),
                     array('@type' => 'MedicalTherapy', 'name' => '바른 식욕ZERO · 내장지방 · 산후 다이어트 클리닉', 'url' => self::CANONICAL_ORIGIN . '/diet-zero/'),
                     array('@type' => 'MedicalTherapy', 'name' => '바른 4대 유형 탈모(남성·원형·여성·지루성두피염) 모근재생 클리닉', 'url' => self::CANONICAL_ORIGIN . '/hairloss/'),
+                    array('@type' => 'MedicalTherapy', 'name' => '대전 원형탈모(초기·다발성·재발성·소아) 진료·경과관리 클리닉', 'url' => self::CANONICAL_ORIGIN . '/hairloss-alopecia/'),
                     array('@type' => 'MedicalTherapy', 'name' => '식약처 CITES 인증 정품 사향 황제공진단 · 만성피로 클리닉', 'url' => self::CANONICAL_ORIGIN . '/gongjindan/'),
                     array('@type' => 'MedicalTherapy', 'name' => '만성 전립선염 · 전립선비대증 · 야간뇨 · 과민성방광 클리닉', 'url' => self::CANONICAL_ORIGIN . '/prostate/')
                 );
@@ -4718,7 +4755,7 @@ class Bareun_Master_SEO_Engine_V1 {
             array('loc' => self::CANONICAL_ORIGIN . '/diet-zero/',          'lastmod' => '2026-12-04T09:00:00+09:00'),
             array('loc' => self::CANONICAL_ORIGIN . '/hairloss/',           'lastmod' => '2026-12-04T09:00:00+09:00'),
             array('loc' => self::CANONICAL_ORIGIN . '/hairloss-male/',      'lastmod' => '2026-12-04T09:00:00+09:00'),
-            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-alopecia/',  'lastmod' => '2026-12-04T09:00:00+09:00'),
+            array('loc' => self::CANONICAL_ORIGIN . '/hairloss-alopecia/',  'lastmod' => '2027-01-01T22:00:00+09:00'),
             array('loc' => self::CANONICAL_ORIGIN . '/hairloss-female/',    'lastmod' => '2026-12-04T09:00:00+09:00'),
             array('loc' => self::CANONICAL_ORIGIN . '/hairloss-seborrheic/','lastmod' => '2026-12-04T09:00:00+09:00'),
             array('loc' => self::CANONICAL_ORIGIN . '/gongjindan/',         'lastmod' => '2026-12-04T09:00:00+09:00'),
@@ -5523,6 +5560,7 @@ class Bareun_Master_SEO_Engine_V1 {
                         array('@type' => 'MedicalTherapy', 'name' => '바른 소아 키성장 · 성조숙증 · 무방사선 초음파 성장판 클리닉', 'url' => self::CANONICAL_ORIGIN . '/growth/'),
                         array('@type' => 'MedicalTherapy', 'name' => '바른 식욕ZERO · 내장지방 · 산후 다이어트 클리닉', 'url' => self::CANONICAL_ORIGIN . '/diet-zero/'),
                         array('@type' => 'MedicalTherapy', 'name' => '바른 4대 유형 탈모(남성·원형·여성·지루성두피염) 모근재생 클리닉', 'url' => self::CANONICAL_ORIGIN . '/hairloss/'),
+                        array('@type' => 'MedicalTherapy', 'name' => '대전 원형탈모(초기·다발성·재발성·소아) 진료·경과관리 클리닉', 'url' => self::CANONICAL_ORIGIN . '/hairloss-alopecia/'),
                         array('@type' => 'MedicalTherapy', 'name' => '식약처 CITES 인증 정품 사향 황제공진단 · 만성피로 클리닉', 'url' => self::CANONICAL_ORIGIN . '/gongjindan/'),
                         array('@type' => 'MedicalTherapy', 'name' => '만성 전립선염 · 전립선비대증 · 야간뇨 · 과민성방광 클리닉', 'url' => self::CANONICAL_ORIGIN . '/prostate/')
                     ),
