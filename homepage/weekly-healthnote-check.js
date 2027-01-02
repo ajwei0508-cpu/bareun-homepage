@@ -133,6 +133,7 @@ async function main() {
   // 3. Inspect latest 5 live health-note HTML pages + 3 images each
   const targets = healthPosts.slice(0, INSPECT_COUNT);
   const visualAuditFiles = [];
+  const bespokeDirectorQueue = [];
   for (let i = 0; i < targets.length; i++) {
     const p = targets[i];
     const pDate = String(p.date || '').slice(0, 10);
@@ -177,6 +178,12 @@ async function main() {
             visualAuditFiles.push({ postDate: pDate, slug: p.slug, slot: si + 1, url: imgUrl, localPath: localFile });
           }
         }
+        const slot3Url = figureImgs[2] || '';
+        if (/raw\.githubusercontent\.com\/ajwei0508-cpu\/bareun-homepage\/main\/homepage\/webp\//i.test(slot3Url)) {
+          const cleanNoteId = String(p.slug || '').replace(/^health-note-/i, '');
+          const cleanTitle = String(p.title && p.title.rendered ? p.title.rendered : '').replace(/<[^>]+>/g, '').trim();
+          bespokeDirectorQueue.push({ postDate: pDate, noteId: cleanNoteId, title: cleanTitle, currentSlot3: slot3Url });
+        }
       } catch (e) {}
     }
 
@@ -207,6 +214,12 @@ async function main() {
     console.log('\n=== VISUAL EYE-CHECK FILES (INSPECT EVERY FILE WITH read_file) ===');
     for (const vf of visualAuditFiles) {
       console.log(`EYE_CHECK | ${vf.postDate} | slot${vf.slot} | ${vf.slug} | ${vf.localPath}`);
+    }
+  }
+  if (bespokeDirectorQueue.length > 0) {
+    console.log('\n=== BESPOKE 0-KRW DIRECTOR PORTRAIT UPGRADE QUEUE (MASTER-MARKETING RECIPE) ===');
+    for (const bq of bespokeDirectorQueue) {
+      console.log(`NEEDS_BESPOKE_DIRECTOR | ${bq.postDate} | ${bq.noteId} | ${bq.title}`);
     }
   }
 
