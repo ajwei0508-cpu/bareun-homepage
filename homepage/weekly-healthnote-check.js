@@ -17,9 +17,21 @@
  *  3. Public REST feed (`bareun/v1/body-notes`) returns ok=true with 0 slot-label leaks
  */
 
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
+
 const ORIGIN = process.env.BAREUN_LIVE_ORIGIN || 'https://www.bareunhaniwon.com';
 const MAX_STALE_DAYS = Number(process.env.BAREUN_MAX_STALE_DAYS || 4);
 const INSPECT_COUNT = Number(process.env.BAREUN_INSPECT_COUNT || 5);
+const VISUAL_AUDIT_POST_COUNT = Number(process.env.BAREUN_VISUAL_AUDIT_COUNT || 3);
+const VISUAL_AUDIT_DIR = path.resolve(__dirname, '..', 'docs', 'weekly-visual-audit');
+const FORBIDDEN_IMAGE_PATTERNS = [
+  /bareun_hn_.*_dir_/i,
+  /detail_director_consult\.webp/i,
+  /director_exam_card1_ultrasound\.webp/i,
+  /director_exam_card5_bodyfat_inbody\.webp/i
+];
 
 const checks = [];
 function record(name, pass, detail) {
@@ -120,6 +132,7 @@ async function main() {
 
   // 3. Inspect latest 5 live health-note HTML pages + 3 images each
   const targets = healthPosts.slice(0, INSPECT_COUNT);
+  const visualAuditFiles = [];
   for (let i = 0; i < targets.length; i++) {
     const p = targets[i];
     const pDate = String(p.date || '').slice(0, 10);
@@ -139,10 +152,33 @@ async function main() {
       .slice(0, 3);
 
     const imgResults = [];
+    const forbiddenHits = [];
     for (const u of figureImgs) {
       imgResults.push(await checkImageAlive(u));
+      if (FORBIDDEN_IMAGE_PATTERNS.some((rx) => rx.test(u))) {
+        forbiddenHits.push(u);
+      }
     }
     const brokenImgs = imgResults.filter((r) => !r.ok);
+
+    // Download newest posts' 3 figure images locally for mandatory AI eye-check (extra limbs, wrong subject, distorted face)
+    if (i < VISUAL_AUDIT_POST_COUNT) {
+      try {
+        fs.mkdirSync(VISUAL_AUDIT_DIR, { recursive: true });
+        for (let si = 0; si < figureImgs.length; si++) {
+          const imgUrl = figureImgs[si];
+          const ext = /\.webp(\?|$)/i.test(imgUrl) ? 'webp' : (/\.png(\?|$)/i.test(imgUrl) ? 'png' : 'jpg');
+          const safeSlug = String(p.slug || ('post_' + i)).replace(/[^a-z0-9\-]/gi, '').slice(0, 48);
+          const localFile = path.join(VISUAL_AUDIT_DIR, `p${i + 1}_${pDate}_${safeSlug}_slot${si + 1}.${ext}`);
+          const r = await fetchWithTimeout(imgUrl, { method: 'GET' }, 15000);
+          if (r.ok) {
+            const buf = Buffer.from(await r.arrayBuffer());
+            fs.writeFileSync(localFile, buf);
+            visualAuditFiles.push({ postDate: pDate, slug: p.slug, slot: si + 1, url: imgUrl, localPath: localFile });
+          }
+        }
+      } catch (e) {}
+    }
 
     // Direct answer numeric check (informational metric for winning-logic tracking)
     const daMatch = html.match(/class=["']direct-answer-capsule["'][^>]*>([\s\S]*?)<\/p>/i);
@@ -157,13 +193,21 @@ async function main() {
       typoLeaks === 0 &&
       legacy042 === 0 &&
       figureImgs.length >= 3 &&
-      brokenImgs.length === 0;
+      brokenImgs.length === 0 &&
+      forbiddenHits.length === 0;
 
     record(
       `Live Note #${i + 1} (${pDate} · ${p.slug})`,
       pageOk,
-      `HTTP=${res.status}, phpErr=${phpErr}, slot=${slotLeaks}, typo=${typoLeaks}, 042=${legacy042}, imgs=${imgResults.length - brokenImgs.length}/${figureImgs.length}, numericLead=${hasNumericFirstSentence}`
+      `HTTP=${res.status}, phpErr=${phpErr}, slot=${slotLeaks}, typo=${typoLeaks}, 042=${legacy042}, imgs=${imgResults.length - brokenImgs.length}/${figureImgs.length}, forbiddenImgs=${forbiddenHits.length}, numericLead=${hasNumericFirstSentence}`
     );
+  }
+
+  if (visualAuditFiles.length > 0) {
+    console.log('\n=== VISUAL EYE-CHECK FILES (INSPECT EVERY FILE WITH read_file) ===');
+    for (const vf of visualAuditFiles) {
+      console.log(`EYE_CHECK | ${vf.postDate} | slot${vf.slot} | ${vf.slug} | ${vf.localPath}`);
+    }
   }
 
   const failed = checks.filter((c) => !c.pass);

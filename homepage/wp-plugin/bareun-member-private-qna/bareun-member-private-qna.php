@@ -3641,15 +3641,15 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             }
         }
 
-        // Master Marketing 0-KRW Curated Real Director Ahn Portrait Vault per body part (18 verified white-coat portraits, zero AI face tell)
+        // Master Marketing 0-KRW Curated Real Director Ahn Portrait Vault per body part (100% eye-verified white-coat portraits, zero AI face tell, zero non-portrait graphics)
         $director_real_pools = array(
-            'knee'       => array('webp/director_exam_card1_ultrasound.webp', 'webp/life_1d_growth_clinic.webp', 'webp/director_hero_consult_clean.webp'),
-            'cervical'   => array('webp/detail_hair_story4_pulse_routine.webp', 'webp/detail_chuna_cervical.webp', 'webp/detail_hair_pharmacopuncture.webp', 'webp/detail_director_consult.webp'),
-            'lumbar'     => array('webp/card_2_chuna.webp', 'webp/chuna_minimal_card7_hand_palpation_herb.webp', 'webp/detail_director_consult.webp'),
+            'knee'       => array('webp/life_1d_growth_clinic.webp', 'webp/director_hero_consult_clean.webp', 'webp/card_1_director.webp'),
+            'cervical'   => array('webp/detail_hair_story4_pulse_routine.webp', 'webp/detail_chuna_cervical.webp', 'webp/detail_hair_pharmacopuncture.webp', 'webp/director_hero_consult_clean.webp'),
+            'lumbar'     => array('webp/chuna_minimal_card7_hand_palpation_herb.webp', 'webp/card_2_chuna.webp', 'webp/director_hero_consult_clean.webp'),
             'gongjindan' => array('webp/detail_director_herbs.webp', 'webp/director_hero_consult_clean.webp', 'webp/card_1_director.webp'),
             'syncope'    => array('webp/detail_director_pulse.webp', 'webp/detail_director_story2_both_wrists_pulse.webp', 'webp/director_hero_consult_clean.webp'),
             'digest'     => array('webp/detail_director_story2_clean.webp', 'webp/detail_director_pulse.webp', 'webp/detail_director_story4_clean.webp'),
-            'gut'        => array('webp/director_exam_card5_bodyfat_inbody.webp', 'webp/director_hero_consult_clean.webp', 'webp/detail_director_story2_clean.webp'),
+            'gut'        => array('webp/card_1_director.webp', 'webp/director_hero_consult_clean.webp', 'webp/detail_director_story2_clean.webp'),
             'uterus'     => array('webp/detail_director_story2_both_wrists_pulse.webp', 'webp/detail_director_pulse.webp', 'webp/detail_director_story4_clean.webp'),
             'prostate'   => array('webp/card_7_prostate.webp', 'webp/prostate_minimal_card7_pulse_custom_herb.webp', 'webp/card_1_director.webp')
         );
