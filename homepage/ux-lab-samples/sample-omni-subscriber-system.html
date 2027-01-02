@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>바른한의원 10인 권위자 연구 · 체험 샘플 (글자체 · 1초 구독함 · 60초 촬영 대본)</title>
+  <link rel="icon" href="data:," />
+  <title>바른한의원 건강글 검색 노출 업그레이드 미리보기 (내부 연결 · 첫 줄 숫자 · 카톡 알림함)</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" />
@@ -17,9 +18,11 @@
       --ink-900: #161412;
       --ink-700: #35302A;
       --ink-500: #5E564D;
-      --gold-ink: #7A5818;
+      --gold-ink: #6E4F14;
       --gold-rule: #C5A059;
-      --hairline: rgba(22, 20, 18, 0.1);
+      --warn-bg: #FCF4F2;
+      --warn-ink: #8E3026;
+      --hairline: rgba(22, 20, 18, 0.11);
       --ease: cubic-bezier(0.23, 1, 0.32, 1);
     }
 
@@ -31,33 +34,33 @@
       color: var(--ink-700);
       font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
       line-height: 1.72;
-      letter-spacing: -0.014em;
+      letter-spacing: -0.015em;
       word-break: keep-all;
       overflow-wrap: break-word;
       overflow-x: clip;
     }
 
-    .wrap { max-width: 780px; margin: 0 auto; padding: 24px 18px 80px; }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 24px 18px 72px; }
 
     .hero {
-      padding: 20px 0 24px;
+      padding: 18px 0 22px;
       border-bottom: 1.5px solid var(--ink-900);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .kicker {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: var(--gold-ink);
       margin-bottom: 8px;
     }
     h1 {
       margin: 0 0 10px;
       font-family: 'Noto Serif KR', serif;
-      font-size: clamp(1.5rem, 4vw, 2.15rem);
+      font-size: clamp(1.48rem, 4vw, 2.08rem);
       font-weight: 700;
-      line-height: 1.28;
+      line-height: 1.3;
       letter-spacing: -0.03em;
       color: var(--ink-900);
       text-wrap: balance;
@@ -66,16 +69,15 @@
       margin: 0;
       font-size: 0.96rem;
       color: var(--ink-500);
-      max-width: 38rem;
+      max-width: 40rem;
       text-wrap: pretty;
     }
 
-    /* Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin: 20px 0 24px;
+      margin: 18px 0 24px;
       background: rgba(22, 20, 18, 0.05);
       padding: 5px;
       border-radius: 14px;
@@ -86,12 +88,13 @@
       background: transparent;
       color: var(--ink-500);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      padding: 12px 8px;
+      line-height: 1.3;
+      padding: 11px 6px;
       border-radius: 10px;
       cursor: pointer;
-      min-height: 44px;
+      min-height: 48px;
       transition: background 0.22s var(--ease), color 0.22s var(--ease), transform 0.14s var(--ease), box-shadow 0.22s var(--ease);
     }
     .tab-btn:active { transform: scale(0.97); }
@@ -112,449 +115,455 @@
     .sec-title {
       margin: 0 0 6px;
       font-family: 'Noto Serif KR', serif;
-      font-size: 1.32rem;
+      font-size: 1.3rem;
       font-weight: 600;
       color: var(--ink-900);
-      letter-spacing: -0.024em;
+      letter-spacing: -0.025em;
       text-wrap: balance;
     }
-    .sec-desc { margin: 0 0 18px; font-size: 0.92rem; color: var(--ink-500); }
-
-    /* Before/After Switch */
-    .ba-switch {
-      display: inline-flex;
-      gap: 6px;
-      margin-bottom: 16px;
-      padding: 4px;
-      border-radius: 999px;
-      background: rgba(22, 20, 18, 0.06);
-    }
-    .ba-btn {
-      border: 0;
-      background: transparent;
+    .sec-desc {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
       color: var(--ink-500);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 9px 16px;
-      min-height: 40px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s var(--ease);
     }
-    .ba-btn:active { transform: scale(0.97); }
-    .ba-btn.is-active { background: var(--forest); color: #FAF8F3; }
 
-    .preview-frame {
+    /* Compare Grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
       background: var(--paper);
       border: 1px solid var(--hairline);
       border-radius: 16px;
-      padding: 22px 20px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 10px 28px rgba(22,20,18,0.04);
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(22, 20, 18, 0.04);
     }
-    .before-box {
-      border: 1px solid rgba(22,20,18,0.14);
-      border-radius: 10px;
-      padding: 16px;
-      background: #F6F3EC;
-      font-size: 15.36px;
-      line-height: 1.78;
-      letter-spacing: 0;
-      color: #444;
-      word-break: normal;
+    .card-bad {
+      background: var(--warn-bg);
+      border-color: rgba(142, 48, 38, 0.2);
     }
-    .before-label { font-size: 12.5px; color: #9E772B; font-weight: 700; margin-bottom: 6px; }
-
-    .after-monograph {
-      border-top: 2px solid var(--ink-900);
-      border-bottom: 1px solid var(--hairline);
-      padding: 20px 0 18px;
-    }
-    .da-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1px;
-      background: var(--hairline);
-      border-top: 1.5px solid var(--ink-900);
-      border-bottom: 1px solid var(--hairline);
-      margin: 16px 0;
-    }
-    .da-kpi-item { background: #FFFDF8; padding: 14px 10px; text-align: center; }
-    .da-kpi-num {
-      display: block;
-      font-family: 'Noto Serif KR', serif;
-      font-size: clamp(1.22rem, 4.2vw, 1.55rem);
-      font-weight: 700;
-      color: var(--ink-900);
-      line-height: 1.15;
-      font-variant-numeric: tabular-nums;
-    }
-    .da-kpi-label { display: block; margin-top: 4px; font-size: 0.78rem; font-weight: 600; color: var(--gold-ink); }
-    .after-p {
-      max-width: 38rem;
-      margin: 0 0 14px;
-      font-size: 0.98rem;
-      line-height: 1.74;
-      color: var(--ink-700);
-      text-wrap: pretty;
-    }
-    .after-note { font-size: 0.81rem; color: var(--ink-500); margin: 8px 0 0; }
-
-    .metric-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .metric-pill {
+    .card-good {
       background: var(--forest-soft);
-      border-radius: 12px;
-      padding: 12px 10px;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
+      border-color: rgba(27, 59, 43, 0.2);
     }
-    .metric-pill strong { display: block; font-size: 0.94rem; color: var(--forest); }
-    .metric-pill span { font-size: 0.76rem; color: var(--ink-500); }
-
-    /* Subscriber Cards */
-    .sub-shell {
-      background: var(--paper);
-      border: 1px solid var(--hairline);
-      border-radius: 20px;
-      padding: 24px 20px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 12px 32px rgba(27,59,43,0.06);
-    }
-    .sub-badge {
+    .badge {
       display: inline-block;
       font-size: 0.74rem;
       font-weight: 700;
-      color: var(--forest);
-      background: var(--forest-soft);
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-    .sub-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      text-decoration: none;
-      border-radius: 16px;
-      padding: 18px 16px;
-      border: 1px solid var(--hairline);
-      min-height: 132px;
-      transition: transform 0.16s var(--ease), box-shadow 0.2s var(--ease);
-    }
-    .sub-card:active { transform: scale(0.97); }
-    .sub-card.kakao { background: #FFF9D6; color: #191919; border-color: rgba(25,25,25,0.08); }
-    .sub-card.yt { background: #1B3B2B; color: #FAF8F3; border-color: rgba(197,160,89,0.28); }
-    .sub-card-tag { font-size: 0.76rem; font-weight: 800; opacity: 0.86; }
-    .sub-card-title { font-size: 1.04rem; font-weight: 800; line-height: 1.35; }
-    .sub-card-desc { font-size: 0.82rem; line-height: 1.5; opacity: 0.86; }
-    .sub-card-cta { font-size: 0.82rem; font-weight: 800; }
+    .badge-bad { background: rgba(142, 48, 38, 0.12); color: var(--warn-ink); }
+    .badge-good { background: rgba(27, 59, 43, 0.14); color: var(--forest); }
 
-    .save-row {
+    /* Hub link mock */
+    .hub-box {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      padding: 20px 18px;
       margin-top: 14px;
+    }
+    .hub-head {
       display: flex;
+      justify-content: space-between;
+      align-items: baseline;
       gap: 8px;
-      flex-wrap: wrap;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
-    .save-btn {
-      flex: 1 1 180px;
-      min-height: 46px;
-      border-radius: 12px;
-      border: 1px solid var(--hairline);
-      background: #F4EFE4;
+    .hub-head h3 {
+      margin: 0;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.08rem;
       color: var(--ink-900);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s var(--ease), background 0.18s var(--ease);
     }
-    .save-btn:active { transform: scale(0.97); }
-    .law-note {
-      margin: 14px 0 0;
+    .hub-head span {
       font-size: 0.8rem;
-      color: var(--ink-500);
-      border-top: 1px dashed var(--hairline);
-      padding-top: 12px;
+      font-weight: 600;
+      color: var(--gold-ink);
+      white-space: nowrap;
     }
-
-    /* Script & Camera Cue Sheet */
-    .cue-card {
-      background: var(--paper);
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .cue-row {
+    .hub-list {
       display: grid;
-      grid-template-columns: 78px 1fr;
-      gap: 12px;
-      padding: 15px 16px;
-      border-top: 1px solid var(--hairline);
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
-    .cue-row:first-child { border-top: 0; }
-    .cue-time {
-      font-variant-numeric: tabular-nums;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--forest);
-    }
-    .cue-stage { display: block; font-size: 0.72rem; color: var(--gold-ink); font-weight: 700; margin-top: 2px; }
-    .cue-script { margin: 0 0 6px; font-size: 0.96rem; font-weight: 600; color: var(--ink-900); line-height: 1.58; }
-    .cue-dir { margin: 0; font-size: 0.8rem; color: var(--ink-500); line-height: 1.5; }
-
-    .setup-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .setup-item {
-      background: var(--paper);
+    .hub-item {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--hanji);
       border: 1px solid var(--hairline);
       border-radius: 12px;
-      padding: 14px;
+      padding: 13px 14px;
+      transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
     }
-    .setup-item strong { display: block; font-size: 0.86rem; color: var(--forest); margin-bottom: 4px; }
-    .setup-item span { font-size: 0.82rem; color: var(--ink-700); line-height: 1.52; }
-
-    .footer-meta {
-      margin-top: 32px;
-      padding-top: 16px;
-      border-top: 1px solid var(--hairline);
+    .hub-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-rule);
+      box-shadow: 0 8px 18px rgba(22, 20, 18, 0.06);
+    }
+    .hub-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 5px;
+    }
+    .hub-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-900);
+      line-height: 1.42;
+      margin: 0 0 4px;
+    }
+    .hub-meta {
       font-size: 0.78rem;
       color: var(--ink-500);
+      margin: 0;
+    }
+
+    /* Typography & numeric summary */
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0 16px;
+    }
+    .metric-cell {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .metric-num {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+    }
+    .metric-label {
+      font-size: 0.76rem;
+      color: var(--ink-500);
+      margin-top: 3px;
+    }
+    .prose-before {
+      font-size: 0.87rem;
+      line-height: 1.5;
+      color: #6B6258;
+      margin: 0;
+    }
+    .prose-after {
+      font-size: 0.98rem;
+      line-height: 1.78;
+      color: var(--ink-900);
+      margin: 0;
+    }
+    .prose-after strong {
+      color: var(--forest);
+      background: linear-gradient(transparent 62%, rgba(197, 160, 89, 0.28) 62%);
+    }
+    .table-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .t-card {
+      background: var(--paper);
+      border: 1px solid var(--hairline);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .t-card .t-k { font-size: 0.75rem; font-weight: 700; color: var(--gold-ink); margin-bottom: 4px; }
+    .t-card .t-v { font-size: 0.94rem; font-weight: 700; color: var(--ink-900); margin-bottom: 4px; }
+    .t-card .t-d { font-size: 0.81rem; color: var(--ink-500); line-height: 1.48; margin: 0; }
+
+    /* Reader retention card */
+    .sub-box {
+      background: var(--paper);
+      border: 1.5px solid var(--forest);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 30px rgba(27, 59, 43, 0.08);
+    }
+    .sub-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--gold-ink);
+      margin-bottom: 6px;
+    }
+    .sub-title {
+      margin: 0 0 8px;
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink-900);
+      line-height: 1.35;
+    }
+    .sub-desc {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--ink-700);
+    }
+    .sub-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.14s var(--ease), opacity 0.18s var(--ease), background 0.18s var(--ease);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--forest);
+      color: #FFFDF8;
+    }
+    .btn-secondary {
+      background: var(--hanji);
+      color: var(--ink-900);
+      border-color: rgba(22, 20, 18, 0.22);
+    }
+    .copy-toast {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--forest);
+      min-height: 1.3em;
+    }
+    .quiet-note {
+      margin: 14px 0 0;
+      padding-top: 12px;
+      border-top: 1px dashed var(--hairline);
+      font-size: 0.82rem;
+      color: var(--ink-500);
+    }
+
+    .footer-meta {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.8rem;
+      color: var(--ink-500);
       display: flex;
-      justify-content: space-between;
       flex-wrap: wrap;
+      justify-content: space-between;
       gap: 8px;
     }
 
-    @media (max-width: 600px) {
-      .tabs { gap: 4px; }
-      .tab-btn { font-size: 0.78rem; padding: 10px 4px; }
-      .sub-grid, .setup-grid { grid-template-columns: 1fr; }
-      .cue-row { grid-template-columns: 64px 1fr; padding: 13px 12px; gap: 10px; }
-      .metric-strip { gap: 6px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .panel { animation: none; }
-      .tab-btn, .ba-btn, .sub-card, .save-btn { transition: none; }
+    @media (max-width: 640px) {
+      .wrap { padding: 18px 14px 64px; }
+      .compare-grid, .hub-list, .table-cards, .sub-actions { grid-template-columns: 1fr; }
+      .metric-row { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .metric-num { font-size: 1.12rem; }
+      .tab-btn { font-size: 0.8rem; padding: 10px 4px; }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
     <header class="hero">
-      <span class="kicker">바른한의원 대전본점 · 10인 권위자 체험 샘플 (실서버 무영향)</span>
-      <h1>끝까지 읽고, 구독하고,<br>바로 찍을 수 있는 3가지 기준</h1>
-      <p class="hero-sub">역류성식도염 수면 자세 글을 바탕으로 만든 실제 체험판입니다. 아래 탭을 눌러 비교해 보세요.</p>
+      <span class="kicker">바른한의원 대전본점 · 건강글 단독 노출 집중 체험 샘플</span>
+      <h1>홈페이지 건강글이 검색 1순위로 잘 뜨게 만드는 3가지 개선 미리보기</h1>
+      <p class="hero-sub">실서버 점검(건강글 총 129편 기준)에서 찾은 병목을 해결해, 네이버·구글·AI 검색에서 새 건강글이 빠짐없이 연결되고 끝까지 읽히도록 설계했습니다.</p>
     </header>
 
-    <nav class="tabs" role="tablist" aria-label="체험 샘플 선택">
-      <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="typo">① 글자체·완독률</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sub">② 1초 단골 구독함</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="script">③ 60초 촬영 대본</button>
+    <nav class="tabs" role="tablist" aria-label="건강글 노출 개선 항목">
+      <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-links" id="tab-links">1. 내부 연결망</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-typo" id="tab-typo">2. 첫 줄 숫자·완독</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-sub" id="tab-sub">3. 카톡 글 알림함</button>
     </nav>
 
-    <!-- TAB 1: TYPOGRAPHY -->
-    <section class="panel is-active" id="panel-typo" role="tabpanel">
-      <h2 class="sec-title">읽다가 나가지 않게 만드는 한글 조판</h2>
-      <p class="sec-desc">버튼을 눌러 예전 밀집 문단과 새 3열 수치 조판을 직접 비교해 보세요.</p>
+    <!-- Tab 1: Internal Links -->
+    <section class="panel is-active" id="panel-links" role="tabpanel" aria-labelledby="tab-links">
+      <h2 class="sec-title">외딴섬 상태의 새 건강글을 메인·진료 페이지와 자동 연결</h2>
+      <p class="sec-desc">지금은 메인과 진료 페이지 첫 화면에 새 건강글 바로가기가 하나도 없어, 검색 로봇과 환자 모두 새 글을 지나치기 쉽습니다.</p>
 
-      <div class="ba-switch" role="group" aria-label="전후 비교">
-        <button type="button" class="ba-btn is-active" data-ba="after">새 조판 (권장)</button>
-        <button type="button" class="ba-btn" data-ba="before">예전 밀집 문단</button>
+      <div class="compare-grid">
+        <article class="card card-bad">
+          <span class="badge badge-bad">현재 상태 (실서버 측정)</span>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-900);">
+            메인 첫 화면 건강글 연결: <strong>0개</strong><br />
+            추나·성장·전립선·탈모 페이지 연결: <strong>각 0개</strong><br />
+            인체모형 페이지 신규 15편 연결: <strong>0개</strong>
+          </p>
+        </article>
+        <article class="card card-good">
+          <span class="badge badge-good">적용 후 모습</span>
+          <p style="margin:0; font-size:0.9rem; color:var(--ink-900);">
+            메인 첫 화면: <strong>최신 건강글 6편 자동 표시</strong><br />
+            25개 진료 페이지 하단: <strong>부위 맞춤 최신 4편 연결</strong><br />
+            인체모형 페이지: <strong>전체 신규 건강글 목록 자동 연결</strong>
+          </p>
+        </article>
       </div>
 
-      <div class="preview-frame">
-        <div id="ba-after">
-          <div class="after-monograph">
-            <span class="kicker">30초 핵심 결론 · 야간 위산 역류 생활 수칙</span>
-            <h3 style="margin:0 0 4px;font-family:'Noto Serif KR',serif;font-size:1.32rem;font-weight:600;line-height:1.34;color:#161412;text-wrap:balance;">
-              밤에 신물이 올라올 때는<br>방향 · 각도 · 공복 세 가지만 먼저 맞춰보세요
-            </h3>
-            <div class="da-kpi-grid" role="list">
-              <div class="da-kpi-item" role="listitem">
-                <span class="da-kpi-num">왼쪽</span>
-                <span class="da-kpi-label">권장 수면 방향</span>
-              </div>
-              <div class="da-kpi-item" role="listitem">
-                <span class="da-kpi-num">15°</span>
-                <span class="da-kpi-label">상체 완만 기울기</span>
-              </div>
-              <div class="da-kpi-item" role="listitem">
-                <span class="da-kpi-num">3시간</span>
-                <span class="da-kpi-label">취침 전 공복 간격</span>
-              </div>
-            </div>
-            <p class="after-p">
-              위장은 왼쪽 갈비뼈 아래로 치우친 주머니 구조입니다. <strong style="color:#161412;">왼쪽으로 누우면</strong> 위산이 위 깊은 쪽에 머물러 식도 입구와의 접촉이 줄어들 수 있습니다.
-            </p>
-            <p class="after-p" style="margin-bottom:0;">
-              목만 높이지 말고 <strong style="color:#161412;">등 위쪽부터 약 15도</strong> 받쳐주며, 저녁 식사는 잠들기 3시간 전에 마치길 권해드립니다.
-            </p>
-            <p class="after-note">*일반 건강 정보이며 개인별 차이가 있을 수 있습니다. 2주 넘게 반복되면 대면 진찰을 권장합니다.</p>
-          </div>
+      <div class="hub-box" aria-label="진료 페이지 하단 최신 건강글 카드 예시">
+        <div class="hub-head">
+          <h3>원장 감수 최신 건강글</h3>
+          <span>이 부위 관련 글 자동 연결 예시</span>
         </div>
-
-        <div id="ba-before" style="display:none;">
-          <div class="before-box">
-            <div class="before-label">바쁜 일상을 위한 30초 핵심 결론</div>
-            야간 위산 역류가 잦을 때는 오른쪽보다 왼쪽으로 눕는 자세가 유리하며, 이는 우리 몸의 위장이 왼쪽 갈비뼈 아래쪽으로 볼록하게 치우쳐 있어 식도 입구보다 아래에 위치하기 때문입니다. 또한 침대 헤드나 삼각 쿠션을 이용해 상체를 15도 정도 완만하게 높여주면 중력의 도움을 받아 역류를 줄이는 데 도움이 되며, 음식이 위에서 비워지는 시간을 고려해 취침 전 최소 3시간은 공복을 유지하는 것이 권장됩니다.
-          </div>
+        <div class="hub-list">
+          <a class="hub-item" href="https://www.bareunhaniwon.com/health-note-digest-reflux-sleep-posture-20270101/" target="_blank" rel="noopener">
+            <span class="hub-tag">위장 · 역류성식도염</span>
+            <p class="hub-title">오른쪽으로 누우면 왜 새벽마다 목이 탈까요?</p>
+            <p class="hub-meta">왼쪽 수면 자세와 야식 3시간 공백 기준</p>
+          </a>
+          <a class="hub-item" href="https://www.bareunhaniwon.com/health-note-syncope-dawn-awakening-autonomic-s-20261230/" target="_blank" rel="noopener">
+            <span class="hub-tag">자율신경 · 수면</span>
+            <p class="hub-title">새벽에 자주 깨고 다시 잠들기 어려운 이유</p>
+            <p class="hub-meta">체온 리듬과 저녁 생활 습관 점검 기준</p>
+          </a>
+          <a class="hub-item" href="https://www.bareunhaniwon.com/health-note-uterus-irregular-cycle-menopausal-20261204/" target="_blank" rel="noopener">
+            <span class="hub-tag">여성 · 생리불순</span>
+            <p class="hub-title">생리 주기가 들쭉날쭉하고 얼굴에 열감이 오를 때는?</p>
+            <p class="hub-meta">21~35일 정상 주기 범위와 병원 확인 기준</p>
+          </a>
+          <a class="hub-item" href="https://www.bareunhaniwon.com/health-note-gongjindan-gongjindan-morning-empty-s-20261214/" target="_blank" rel="noopener">
+            <span class="hub-tag">공진단 · 피로</span>
+            <p class="hub-title">공진단 먹는 시간, 아침 공복이 좋은 이유는?</p>
+            <p class="hub-meta">섭취 간격과 개인 체질별 주의 사항</p>
+          </a>
         </div>
-      </div>
-
-      <div class="metric-strip">
-        <div class="metric-pill"><strong>314 → 354px</strong><span>휴대폰 본문 폭 +12.7%</span></div>
-        <div class="metric-pill"><strong>3.88 → 5.8:1</strong><span>금색 글씨 명도 대비</span></div>
-        <div class="metric-pill"><strong>0.5초 스캔</strong><span>왼쪽 · 15° · 3시간 직답</span></div>
       </div>
     </section>
 
-    <!-- TAB 2: SUBSCRIBER MAGNET -->
-    <section class="panel" id="panel-sub" role="tabpanel">
-      <h2 class="sec-title">예약 안 하는 97% 독자를 단골로 남기는 구독함</h2>
-      <p class="sec-desc">할인·강요 없이 “유용한 생활 기준을 편하게 받아본다”는 가치만으로 구독을 이끕니다.</p>
+    <!-- Tab 2: Numeric Lead & Typography -->
+    <section class="panel" id="panel-typo" role="tabpanel" aria-labelledby="tab-typo">
+      <h2 class="sec-title">AI가 먼저 인용하는 ‘첫 줄 숫자 결론’과 편안한 글자 간격</h2>
+      <p class="sec-desc">실측 결과 최신 15편 중 5편이 첫 문장에 숫자가 빠졌습니다. 첫 줄에 핵심 숫자를 고정하고, 모바일에서 술술 읽히는 여백으로 바꿉니다.</p>
 
-      <div class="sub-shell">
-        <span class="sub-badge">예약 강요 없음 · 의료법 안전 설계</span>
-        <h3 style="margin:0 0 6px;font-family:'Noto Serif KR',serif;font-size:1.3rem;color:#161412;text-wrap:balance;">아빠 한의사의 계절 건강 기준,<br>헷갈릴 때 다시 보시게 담아두세요</h3>
-        <p style="margin:0;font-size:0.9rem;color:#5E564D;">지금 당장 내원하지 않으셔도 괜찮습니다. 꼭 필요한 생활 수치와 수면·식습관 요약만 조용히 전해드립니다.</p>
-
-        <div class="sub-grid">
-          <a class="sub-card kakao" href="https://pf.kakao.com/_ykxcLK" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="sub-card-tag">카카오톡 채널</div>
-              <div class="sub-card-title">주 1회 3줄 건강 노트 받아보기</div>
-              <div class="sub-card-desc">광고 문자 없이 새 건강글과 계절 수칙 핵심 3줄만 도착합니다.</div>
-            </div>
-            <div class="sub-card-cta">채널 소식받기 →</div>
-          </a>
-          <a class="sub-card yt" href="https://www.youtube.com/@bareunhaniwon?sub_confirmation=1" target="_blank" rel="noopener noreferrer">
-            <div>
-              <div class="sub-card-tag">공식 유튜브 @bareunhaniwon</div>
-              <div class="sub-card-title">60초 생활 수치 영상 모아보기</div>
-              <div class="sub-card-desc">어려운 몸속 원리를 원장님이 1분 안에 쉽게 풀어드립니다.</div>
-            </div>
-            <div class="sub-card-cta">무료 구독하기 →</div>
-          </a>
+      <div class="metric-row" aria-label="핵심 수치 한눈에 보기">
+        <div class="metric-cell">
+          <div class="metric-num">21~35일</div>
+          <div class="metric-label">성인 생리 주기 범위</div>
         </div>
-
-        <div class="save-row">
-          <button type="button" class="save-btn" id="btn-copy-link">이 글 링크 저장 · 가족에게 공유</button>
-          <button type="button" class="save-btn" id="btn-bookmark-tip">다음 편: 새벽 2~3시 깨는 이유</button>
+        <div class="metric-cell">
+          <div class="metric-num">3시간</div>
+          <div class="metric-label">식후 취침 전 공백</div>
         </div>
-        <p class="law-note">의료법 제56조·제27조 안전 안내: 친구추가 조건 할인·쿠폰·선착순 혜택·치료 후기성 문구는 일절 사용하지 않습니다.</p>
+        <div class="metric-cell">
+          <div class="metric-num">15°</div>
+          <div class="metric-label">수면 상체 완만 각도</div>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <article class="card card-bad">
+          <span class="badge badge-bad">기존 첫 문장 (숫자 누락)</span>
+          <p class="prose-before">역류성식도염으로 새벽마다 목이 타는 이유는 위산이 식도로 역류하기 쉬운 수면 자세와 짧은 야식 공백 때문입니다. 저녁 식사 후 바로 눕는 습관이 반복되면 증상이 악화될 수 있으며 생활 관리가 필요합니다.</p>
+        </article>
+        <article class="card card-good">
+          <span class="badge badge-good">개선 첫 문장 (숫자 직답)</span>
+          <p class="prose-after">역류성식도염의 새벽 목 따가움은 <strong>취침 3시간 전 식사 종료</strong>와 <strong>왼쪽으로 눕는 15도 상체 각도</strong>만 점검해도 부담을 줄이는 데 도움이 됩니다.</p>
+        </article>
+      </div>
+
+      <div class="table-cards" aria-label="모바일 카드형 비교표 예시">
+        <div class="t-card">
+          <div class="t-k">기준 01 · 저녁 시간</div>
+          <div class="t-v">잠들기 3시간 전</div>
+          <p class="t-d">위 배출 시간을 확보해 새벽 위산 역류 부담을 낮춥니다.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-k">기준 02 · 수면 방향</div>
+          <div class="t-v">왼쪽으로 눕기</div>
+          <p class="t-d">위 구조상 식도 연결부가 위 내용물보다 위쪽에 놓입니다.</p>
+        </div>
+        <div class="t-card">
+          <div class="t-k">기준 03 · 병원 확인</div>
+          <div class="t-v">2주 이상 지속 시</div>
+          <p class="t-d">삼킴 곤란·체중 감소가 동반되면 내시경 진료가 우선입니다.</p>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 3: 60-SECOND SCRIPT & CINEMATOGRAPHY -->
-    <section class="panel" id="panel-script" role="tabpanel">
-      <h2 class="sec-title">그대로 읽으면 딱 60초 · 역류성식도염 수면 자세</h2>
-      <p class="sec-desc">대본 작가(#8)와 촬영감독(#9)이 만든 이번 주 실전 촬영 시트입니다.</p>
+    <!-- Tab 3: Text-Only Reader Subscription -->
+    <section class="panel" id="panel-sub" role="tabpanel" aria-labelledby="tab-sub">
+      <h2 class="sec-title">부담 없이 다시 찾아 읽게 하는 ‘카톡 3줄 글 알림함’</h2>
+      <p class="sec-desc">건강글을 읽으러 온 97%의 독자는 지금 당장 예약할 마음이 없습니다. 할인 광고 없이 새 건강글을 편하게 받아보고 저장하는 칸만 둡니다.</p>
 
-      <div class="cue-card" aria-label="60초 촬영 대본">
-        <div class="cue-row">
-          <div class="cue-time">0–3초<span class="cue-stage">첫 3초 훅</span></div>
-          <div>
-            <p class="cue-script">“밤에 누우면 목이 쓰린데, 베개만 높이고 계신가요?”</p>
-            <p class="cue-dir">렌즈 정면 응시 · 목 아래 가볍게 짚기 · 자막: 누우면 목 쓰림 / 베개만 높이세요?</p>
-          </div>
-        </div>
-        <div class="cue-row">
-          <div class="cue-time">3–15초<span class="cue-stage">오해 짚기</span></div>
-          <div>
-            <p class="cue-script">“오른쪽으로 누우면 오히려 속이 더 쓰릴 수 있어요. 우리 위장은 왼쪽으로 볼록한 J자 주머니라, 오른쪽으로 누우면 위산이 식도 입구로 쏠리기 쉽습니다.”</p>
-            <p class="cue-dir">오른손으로 J자 모양 그리기 · 슬롯 ① 일상 사진 2.5초 인서트</p>
-          </div>
-        </div>
-        <div class="cue-row">
-          <div class="cue-time">15–35초<span class="cue-stage">몸속 원리</span></div>
-          <div>
-            <p class="cue-script">“반대로 왼쪽으로 누우면 중력이 위산을 아래로 잡아줍니다. 이때 베개만 겹치면 목이 꺾여 배가 눌리니까, 등부터 상체가 10~15도 완만하게 높아지게 받쳐주세요.”</p>
-            <p class="cue-dir">왼손으로 완만한 경사 시연 · 슬롯 ② 백자·골드 3D 위·식도 도해 4초 인서트</p>
-          </div>
-        </div>
-        <div class="cue-row">
-          <div class="cue-time">35–50초<span class="cue-stage">숫자 수칙</span></div>
-          <div>
-            <p class="cue-script">“여기에 딱 하나, 잠들기 3시간 전엔 음식을 비워두세요. 야식이 당기면 따뜻한 물 한두 모금으로 달래고, 2주 넘게 계속 쓰리다면 꼭 진료로 원인을 살펴보세요.”</p>
-            <p class="cue-dir">손가락 3(3시간) 제스처 · 편안한 미소 · 106% 미세 줌</p>
-          </div>
-        </div>
-        <div class="cue-row">
-          <div class="cue-time">50–60초<span class="cue-stage">연재 구독</span></div>
-          <div>
-            <p class="cue-script">“오늘 밤, 왼쪽 눕기와 3시간 공백만 기억하세요. 다음 편엔 새벽 2~3시 깨는 불면증 이야기를 들려드릴게요. 구독해 두시고 편히 보세요.”</p>
-            <p class="cue-dir">양손 포개고 따뜻한 눈인사 · 끝 1초 여운</p>
-          </div>
-        </div>
-      </div>
+      <div class="sub-box">
+        <div class="sub-eyebrow">바른한의원 대전본점 · 원장 감수 건강글 알림</div>
+        <h3 class="sub-title">다음 새 건강글, 3줄 요약만 카톡으로 편하게 받아보세요</h3>
+        <p class="sub-desc">광고·할인 메시지 없이 계절과 증상에 맞는 생활 건강글만 차분하게 보내 드립니다. 필요할 때 언제든 다시 꺼내 볼 수 있게 이 글 주소도 바로 복사할 수 있습니다.</p>
 
-      <div class="setup-grid">
-        <div class="setup-item"><strong>창가 45° 자연광 · 형광등 끄기</strong><span>쉬폰 커튼으로 빛을 부드럽게 펴고 천장 형광등을 5분만 끄면 흰 가운이 누렇게 변하지 않습니다.</span></div>
-        <div class="setup-item"><strong>2배(50mm) 눈높이 · 1.5m 거리</strong><span>원장님과 뒷벽은 1.2m 이상 띄우고, 화면 속 얼굴이 아니라 카메라 렌즈를 바라봅니다.</span></div>
-        <div class="setup-item"><strong>골드 안경 반사 방지 각도</strong><span>턱을 3~5° 살짝 숙이고 고개를 10°만 틀면 창문 반사가 눈동자를 가리지 않습니다.</span></div>
-        <div class="setup-item"><strong>복장 · 마이크 · 안전 여백</strong><span>흰 가운 + 흰 셔츠 + 무늬 없는 딥네이비 넥타이. 자막은 화면 아래 35% 위쪽에 배치합니다.</span></div>
+        <div class="sub-actions">
+          <a class="btn btn-primary" href="https://pf.kakao.com/_ykxcLK" target="_blank" rel="noopener">카카오톡 새 글 소식 받기</a>
+          <button class="btn btn-secondary" type="button" id="copy-note-url">이 건강글 주소 복사하기</button>
+        </div>
+        <div class="copy-toast" id="copy-toast" aria-live="polite"></div>
+
+        <p class="quiet-note">
+          안내: 본 건강글은 이해를 돕기 위한 일반 건강 정보이며 개인에 따라 증상과 회복 경과가 다를 수 있습니다. 급성 통증·발열 등 이상 신호가 지속되면 가까운 의료기관 진료를 먼저 받으시기 바랍니다. (문의: 010-5631-1275)
+        </p>
       </div>
     </section>
 
     <footer class="footer-meta">
-      <span>바른한의원 대전본점 · 010-5631-1275 · 비용 0원 체험 샘플</span>
-      <span>실서버·핵심 보호 파일 0건 수정 · 의료법 제56조 준수</span>
+      <span>미리보기 전용 페이지 (검색 비노출 · 실서버 미반영)</span>
+      <span>바른한의원 대전본점 · 대전 대덕구 비래동로7번길 1, 2층</span>
     </footer>
   </main>
 
   <script>
     (function () {
-      var tabs = document.querySelectorAll('.tab-btn');
-      var panels = document.querySelectorAll('.panel');
-      tabs.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var id = btn.getAttribute('data-tab');
-          tabs.forEach(function (t) {
-            var on = t === btn;
-            t.classList.toggle('is-active', on);
-            t.setAttribute('aria-selected', on ? 'true' : 'false');
-          });
-          panels.forEach(function (p) {
-            p.classList.toggle('is-active', p.id === 'panel-' + id);
-          });
-        });
-      });
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
 
-      var baBtns = document.querySelectorAll('.ba-btn');
-      var baAfter = document.getElementById('ba-after');
-      var baBefore = document.getElementById('ba-before');
-      baBtns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          var mode = b.getAttribute('data-ba');
-          baBtns.forEach(function (x) { x.classList.toggle('is-active', x === b); });
-          baAfter.style.display = mode === 'after' ? 'block' : 'none';
-          baBefore.style.display = mode === 'before' ? 'block' : 'none';
+      function activateTab(btn) {
+        var targetId = btn.getAttribute('aria-controls');
+        tabs.forEach(function (t) {
+          var active = t === btn;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
         });
-      });
-
-      var copyBtn = document.getElementById('btn-copy-link');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', function () {
-          var url = 'https://www.bareunhaniwon.com/health-note-digest-reflux-sleep-posture-20270101/';
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(url).catch(function () {});
-          }
-          var orig = copyBtn.textContent;
-          copyBtn.textContent = '링크 복사 완료! 가족 카톡에 붙여넣어 보세요';
-          setTimeout(function () { copyBtn.textContent = orig; }, 2200);
+        panels.forEach(function (p) {
+          p.classList.toggle('is-active', p.id === targetId);
         });
       }
 
-      var tipBtn = document.getElementById('btn-bookmark-tip');
-      if (tipBtn) {
-        tipBtn.addEventListener('click', function () {
-          window.open('https://www.bareunhaniwon.com/health-note-syncope-dawn-awakening-autonomic-s-20261230/', '_blank', 'noopener');
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () { activateTab(btn); });
+      });
+
+      var copyBtn = document.getElementById('copy-note-url');
+      var toast = document.getElementById('copy-toast');
+      if (copyBtn && toast) {
+        copyBtn.addEventListener('click', function () {
+          var sampleUrl = 'https://www.bareunhaniwon.com/health-note-digest-reflux-sleep-posture-20270101/';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(sampleUrl).then(function () {
+              toast.textContent = '주소가 복사되었습니다. 카톡 나와의 채팅에 붙여넣어 보관하세요.';
+            }).catch(function () {
+              toast.textContent = '복사 준비 완료: ' + sampleUrl;
+            });
+          } else {
+            toast.textContent = '복사 준비 완료: ' + sampleUrl;
+          }
         });
       }
     })();
