@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>(주)바른컨설팅 · 한의원 B2B 1차 아웃리치 · AI 진단 · 2차 VIP 클로징 생성기</title>
+  <title>(주)바른스타터 · 한의원 B2B 1차 아웃리치 · AI 진단 · 2차 VIP 클로징 생성기</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230E1014'/%3E%3Crect x='4' y='4' width='8' height='8' fill='%23DC6A38'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -145,7 +145,7 @@
   <header class="topbar">
     <div class="topbar-in">
       <div class="brand">
-        <strong>(주)바른컨설팅</strong>
+        <strong>(주)바른스타터</strong>
         <span class="mono">OUTREACH V2 · 한의원 전문</span>
       </div>
       <nav class="top-links">
@@ -175,9 +175,10 @@
         <span class="panel-k mono">BASE HOST</span>
       </div>
       <div class="host-row">
-        <button type="button" class="host-btn active" data-host="gh">GitHub Pages 독립 URL</button>
+        <button type="button" class="host-btn active" data-host="corp">(주)바른스타터 공식 URL</button>
+        <button type="button" class="host-btn" data-host="gh">GitHub Pages 임시 URL</button>
         <button type="button" class="host-btn" data-host="cur">현재 접속 서버</button>
-        <input class="host-input mono" id="baseUrl" type="text" value="https://ajwei0508-cpu.github.io/bareun-homepage/homepage/" aria-label="기준 URL">
+        <input class="host-input mono" id="baseUrl" type="text" value="https://bareunstarter.com/" aria-label="기준 URL">
       </div>
     </section>
 
@@ -300,11 +301,12 @@
   </main>
 
   <footer>
-    (주)바른컨설팅 · 바른 메디웹 B2B 내부 영업 도구 (<code>noindex, nofollow</code> · 공식 한의원 SEO와 100% 분리)
+    (주)바른스타터 · 직통 010-8877-0508 · B2B 내부 영업 도구 (<code>noindex, nofollow</code> · 공식 한의원 SEO와 100% 분리)
   </footer>
 
   <script>
     (function () {
+      const CORP_BASE = 'https://bareunstarter.com/';
       const GH_BASE = 'https://ajwei0508-cpu.github.io/bareun-homepage/homepage/';
       const CUR_BASE = window.location.href.replace(/[^/]*(\?.*)?$/, '');
       const baseEl = document.getElementById('baseUrl');
@@ -330,14 +332,17 @@
       }
 
       function makeGuideUrl(dest, clinic, doc) {
+        const b = normBase();
+        const isStarter = b.includes('bareunstarter.com');
         if (dest === 'studio') {
-          const u = new URL(normBase() + 'b2b-studio-demo.html');
+          const u = new URL(isStarter ? (b + 'demo') : (b + 'b2b-studio-demo.html'));
           u.searchParams.set('src', 'outreach');
           if (clinic) u.searchParams.set('clinic', clinic);
           if (doc) u.searchParams.set('doc', doc);
           return u.toString();
         }
-        const u = new URL(normBase() + 'b2b-landing.html');
+        const u = new URL(isStarter ? (b + 'start') : (b + 'b2b-landing.html'));
+        if (isStarter) u.searchParams.set('service', 'bundle');
         u.searchParams.set('src', 'outreach');
         return u.toString();
       }
@@ -360,13 +365,13 @@
           : '';
 
         if (ver === 'B') {
-          return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n요즘 환자분들이 "${r} ${kw} 한의원"을 네이버뿐 아니라 챗GPT·구글 제미나이에 직접 물어보고 내원하는 비율이 빠르게 늘고 있습니다.\n\n블로그·플레이스만으로는 AI가 병원 정보를 구조적으로 읽지 못해 추천에서 빠지기 쉽습니다. 실제 구글 제미나이·챗GPT 추천 실증 화면과 매주 1~2회 의료법 검수 칼럼·스레드 자동화 구조를 정리해 드립니다.\n\n▶ ${gLbl}:\n${gUrl}${wlBlock}`;
+          return `${d}, 안녕하세요. (주)바른스타터(010-8877-0508)입니다.\n\n요즘 환자분들이 "${r} ${kw} 한의원"을 네이버뿐 아니라 챗GPT·구글 제미나이에 직접 물어보고 내원하는 비율이 빠르게 늘고 있습니다.\n\n블로그·플레이스만으로는 AI가 병원 정보를 구조적으로 읽지 못해 추천에서 빠지기 쉽습니다. 실제 구글 제미나이·챗GPT 추천 실증 화면과 매주 1~2회 의료법 검수 칼럼·스레드 자동화 구조를 정리해 드립니다.\n\n▶ ${gLbl}:\n${gUrl}${wlBlock}`;
         }
         if (ver === 'C') {
-          return `${d}, 이번에 우리 한의원 홈페이지 갈아엎으면서 다른 원장님들도 똑같이 쓰실 수 있게 (주)바른컨설팅으로 정찰제 시스템화해 봤습니다.\n\n도메인·카페24는 100% 원장님 명의이고, 구독 유지 시 셀프 스튜디오·주간 건강글·스레드 자동화·향후 기본 템플릿 무료 제공까지 다 넣었습니다.\n\n남의 사진에 이름만 바꾼 시안 대신 실제 운영 화면으로 편하게 구경해 보세요!\n\n▶ ${gLbl}:\n${gUrl}${wlBlock}`;
+          return `${d}, 이번에 우리 한의원 홈페이지 갈아엎으면서 다른 원장님들도 똑같이 쓰실 수 있게 (주)바른스타터(010-8877-0508)로 정찰제 시스템화해 봤습니다.\n\n도메인·카페24는 100% 원장님 명의이고, 구독 유지 시 셀프 스튜디오·주간 건강글·스레드 자동화·향후 기본 템플릿 무료 제공까지 다 넣었습니다.\n\n남의 사진에 이름만 바꾼 시안 대신 실제 운영 화면으로 편하게 구경해 보세요!\n\n▶ ${gLbl}:\n${gUrl}${wlBlock}`;
         }
         if (ver === 'D') {
-          return `${d}, 관심 가져 주셔서 감사합니다! (주)바른컨설팅입니다.\n\n남의 병원 사진이 들어간 시안은 의미가 없다고 생각합니다. 원장님 스마트폰 셀카 1장만 동의하에 보내주시면, 5분 안에 원장님 얼굴이 자연스럽게 들어간 ${c} 메인 시안 1컷을 무료로 제작해 보내드리겠습니다.\n*(초상권 안심 · 사전 동의 없이는 절대 합성/활용하지 않습니다)*\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 본 계약 시 원장님 얼굴 고정 AI 화보 15컷(+30만 원) 확장 가능${wlBlock}`;
+          return `${d}, 관심 가져 주셔서 감사합니다! (주)바른스타터(010-8877-0508)입니다.\n\n남의 병원 사진이 들어간 시안은 의미가 없다고 생각합니다. 원장님 스마트폰 셀카 1장만 동의하에 보내주시면, 5분 안에 원장님 얼굴이 자연스럽게 들어간 ${c} 메인 시안 1컷을 무료로 제작해 보내드리겠습니다.\n*(초상권 안심 · 사전 동의 없이는 절대 합성/활용하지 않습니다)*\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 본 계약 시 원장님 얼굴 고정 AI 화보 15컷(+30만 원) 확장 가능${wlBlock}`;
         }
         if (ver === 'E') {
           return `${d}, 안녕하세요. 바른한의원 대전본점 안정위입니다.\n\n방금 챗GPT·제미나이에 "${r} ${kw} 한의원"을 검색해 보니, 옆 동네 일부 한의원은 추천 목록에 뜨는데 ${c}은 빠져 있더라고요.\n\n영업 링크 아니고요, 혹시 필요하시면 1장짜리 캡처 진단표 편하게 보내드릴까요?`;
@@ -374,7 +379,7 @@
         if (ver === 'F') {
           return `${d}, 지난번 안내드린 내용 잘 보셨나요? 진료 바쁘실 텐데 부담 드려 죄송합니다.\n\n혹시 원장님 스마트폰 셀카 1장만 동의하에 보내주시면 ${c} 간판과 원장님 얼굴이 들어간 메인 시안 1컷을 무료로 먼저 보여드리겠습니다. 창립 5호점 한정 특전(AI 화보 15컷 또는 기존 글 이관 무료)도 아직 남아 있어 편하실 때 말씀 주세요!\n\n▶ ${gLbl}:\n${gUrl}${wlBlock}`;
         }
-        return `${d}, 안녕하세요. (주)바른컨설팅입니다.\n\n외주 견적 1,000만 원대 부담을 줄이고, 대전 16년차 대표원장이 232일간 실제 환자 유입으로 검증한 한의원 전문 홈페이지 시스템입니다.\n\n남의 사진에 이름만 바꾼 어색한 시안 대신, 실제 AI 검색 1위 증거와 작동 샘플을 먼저 확인해 보세요.\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 실제 가동 레퍼런스(바른한의원 대전본점):\nhttps://www.bareunhaniwon.com/${wlBlock}`;
+        return `${d}, 안녕하세요. (주)바른스타터(010-8877-0508)입니다.\n\n외주 견적 1,000만 원대 부담을 줄이고, 대전 16년차 대표원장이 232일간 실제 환자 유입으로 검증한 한의원 전문 홈페이지 시스템입니다.\n\n남의 사진에 이름만 바꾼 어색한 시안 대신, 실제 AI 검색 1위 증거와 작동 샘플을 먼저 확인해 보세요.\n\n▶ ${gLbl}:\n${gUrl}\n\n▶ 실제 가동 레퍼런스(바른한의원 대전본점):\nhttps://www.bareunhaniwon.com/${wlBlock}`;
       }
 
       function copyText(text, btn) {
@@ -418,7 +423,7 @@
       document.querySelectorAll('.host-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.host-btn').forEach(b => b.classList.toggle('active', b === btn));
-          baseEl.value = btn.dataset.host === 'gh' ? GH_BASE : CUR_BASE;
+          baseEl.value = btn.dataset.host === 'corp' ? CORP_BASE : btn.dataset.host === 'gh' ? GH_BASE : CUR_BASE;
           renderSingle();
         });
       });
