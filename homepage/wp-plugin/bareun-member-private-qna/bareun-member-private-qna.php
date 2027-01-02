@@ -2903,6 +2903,14 @@ class Bareun_Member_Private_QnA_V6_Plugin {
         if (count($empathy) !== 2 || count($truth) !== 2 || count($myth) !== 2 || count($check) !== 2) {
             $errors[] = '[1차·형식] 1~4번 항목은 각각 정확히 2줄(관찰 기준 2가지)이어야 합니다.';
         }
+        $direct_ans_chk = trim((string) ($note['directAnswer'] ?? ''));
+        $first_sent_chk = $direct_ans_chk;
+        if (preg_match('/^(.+?[.!?。…])(?:\s|$)/u', $direct_ans_chk, $fs_m)) {
+            $first_sent_chk = trim($fs_m[1]);
+        }
+        if ($direct_ans_chk === '' || !preg_match('/\d/u', $first_sent_chk)) {
+            $errors[] = '[1차·수치직답] directAnswer의 첫 번째 문장에 반드시 구체적인 숫자 기준(시간·온도·각도·일수·횟수 등)이 최소 1개 이상 포함되어야 합니다.';
+        }
 
         $extra_chunks = array(
             (string) ($note['seoTitle'] ?? ''),
@@ -3599,7 +3607,23 @@ class Bareun_Member_Private_QnA_V6_Plugin {
             $check_res = self::validate_body_note_three_stage($candidate);
             if (!$check_res['passed']) {
                 $healed_candidate = self::auto_sanitize_body_note_candidate($candidate, $theme);
-                $healed_check     = self::validate_body_note_three_stage($healed_candidate);
+                // Only on final attempt: if the ONLY issue is missing digit in sentence 1 while directAnswer already contains a real clinical number, merge sentence 1 & 2 safely.
+                $healed_check = self::validate_body_note_three_stage($healed_candidate);
+                if (
+                    !$healed_check['passed'] &&
+                    $attempt === 3 &&
+                    count($healed_check['errors']) === 1 &&
+                    strpos((string) $healed_check['errors'][0], '[1차·수치직답]') !== false
+                ) {
+                    $da_orig = trim((string) ($healed_candidate['directAnswer'] ?? ''));
+                    if ($da_orig !== '' && preg_match('/\d/u', $da_orig)) {
+                        $da_merged = preg_replace('/^([^.!?。…]+)[.!?。…]\s+/u', '$1, ', $da_orig, 1);
+                        if (is_string($da_merged) && $da_merged !== $da_orig) {
+                            $healed_candidate['directAnswer'] = $da_merged;
+                            $healed_check = self::validate_body_note_three_stage($healed_candidate);
+                        }
+                    }
+                }
                 if ($healed_check['passed']) {
                     $candidate = $healed_candidate;
                     $candidate['source'] = 'gemini-master-v3-director-healed';
@@ -3777,7 +3801,16 @@ class Bareun_Member_Private_QnA_V6_Plugin {
         // Selective page cache purge ONLY for /body-explorer/ & this note (isolated try/catch so cache helpers can NEVER abort sitemap or rotation!)
         if (function_exists('wpsc_delete_url_cache')) {
             try {
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/');
                 @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/body-explorer/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/chuna/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/growth/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/diet-zero/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/hairloss/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/hairloss-alopecia/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/gongjindan/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/prostate/');
+                @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/director/');
                 @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/health-note-' . $clean_nid . '/');
                 @wpsc_delete_url_cache(self::CANONICAL_ORIGIN . '/feed/');
             } catch (\Throwable $e) {}
@@ -4584,6 +4617,7 @@ class Bareun_Master_SEO_Engine_V1 {
         add_action('wp_head', array(__CLASS__, 'render_head_seo'), 1);
         add_action('wp_enqueue_scripts', array(__CLASS__, 'dequeue_unused_theme_head_bloat'), 9999);
         add_filter('the_content', array(__CLASS__, 'filter_optimize_body_explorer_head_cfg'), 5);
+        add_filter('the_content', array(__CLASS__, 'filter_inject_latest_health_notes_ssr'), 6);
         add_action('wp_footer', array(__CLASS__, 'render_footer_qna_ssr'), 99);
 
         // Eliminate Astra theme duplicate H1 & oversized featured thumbnail in DOM
@@ -5595,7 +5629,7 @@ class Bareun_Master_SEO_Engine_V1 {
                     'image'         => $director_avatar,
                     'url'           => self::CANONICAL_ORIGIN . '/director/',
                     'worksFor'      => array('@id' => self::CANONICAL_ORIGIN . '/#clinic'),
-                    'knowsAbout'    => array('소아 키 성장', '성조숙증 예방', '초음파 성장판 관찰', '추나요법', '두피열 탈모', '황제공진단 만성피로', '자율신경 어지럼·수면', '기능성 소화불량·담적·역류성식도염', '체지방·부종 대사관리', '여성 하복부 냉증·생리통', '전립선·야간뇨 배뇨관리'),
+                    'knowsAbout'    => array('소아 키 성장', '성조숙증 예방', '초음파 성장판 관찰', '추나요법', '두피열 탈모', '황제공진단 만성피로', '자율신경 어지럼·수면', '기능성 소화불량·담적·역류성식도염', '체지방·부종 대사관리', '여성 하복부 냉증·생리통', '생리불순·주기 불균형', '갱년기 안면홍조·자율신경 열감', '전립선·야간뇨 배뇨관리'),
                     'sameAs'        => array('https://www.youtube.com/@bareunhaniwon', 'https://blog.naver.com/wei0508')
                 ),
                 array(
@@ -5723,7 +5757,7 @@ class Bareun_Master_SEO_Engine_V1 {
         }
         ?>
   <style>
-    :root { --bg-paper:#FAF8F3; --bg-card:#FFFFFF; --bg-warm:#F4EFE4; --ink-900:#161412; --ink-700:#3A352F; --ink-500:#6B6359; --gold-600:#9E772B; --gold-500:#C5A059; --gold-200:#E7D7B4; --gold-50:#FDF9EE; --espresso:#14110F; --border-soft:#E8E1D3; --emerald-bg:#ECFDF5; --emerald-ink:#065F46; --rose-bg:#FFF1F2; --rose-ink:#9F1239; }
+    :root { --bg-paper:#FAF8F3; --bg-card:#FFFFFF; --bg-warm:#F4EFE4; --ink-900:#161412; --ink-700:#3A352F; --ink-500:#5A5248; --gold-600:#7A5818; --gold-500:#C5A059; --gold-200:#E7D7B4; --gold-50:#FDF9EE; --espresso:#14110F; --border-soft:#E8E1D3; --emerald-bg:#ECFDF5; --emerald-ink:#065F46; --rose-bg:#FFF1F2; --rose-ink:#9F1239; }
     * { box-sizing:border-box; } html { scroll-behavior:smooth; }
     body { margin:0; background:var(--bg-paper); color:var(--ink-900); font-family:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,sans-serif; line-height:1.78; -webkit-font-smoothing:antialiased; }
     .clinic-top-header { background:#FFFFFF; border-bottom:1px solid var(--border-soft); padding:14px 20px; position:sticky; top:0; z-index:100; }
@@ -5763,7 +5797,7 @@ class Bareun_Master_SEO_Engine_V1 {
     .content-section { background:var(--bg-card); border:1px solid var(--border-soft); border-radius:18px; padding:26px 26px; margin-bottom:20px; }
     .content-section h2 { margin:0 0 14px; font-family:'Noto Serif KR',serif; font-size:1.2rem; font-weight:800; color:var(--ink-900); line-height:1.45; word-break:keep-all; }
     .content-section h3 { margin:20px 0 8px; font-size:1rem; font-weight:800; color:var(--ink-900); }
-    .content-section p { margin:0 0 14px; font-size:0.96rem; color:var(--ink-700); word-break:keep-all; }
+    .content-section p { margin:0 0 14px; font-size:0.96rem; color:var(--ink-700); line-height:1.84; letter-spacing:-0.012em; word-break:keep-all; }
     .content-section p:last-child { margin-bottom:0; }
     .myth-truth-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
     .mt-card { padding:15px 16px; border-radius:13px; font-size:0.9rem; line-height:1.66; word-break:keep-all; }
@@ -5850,9 +5884,19 @@ class Bareun_Master_SEO_Engine_V1 {
     .bareun-emblem-emerald { background:linear-gradient(135deg,#065F46 0%,#047857 100%); color:#ECFDF5; border:1px solid #34D399; }
     .bareun-emblem-rose { background:linear-gradient(135deg,#9F1239 0%,#BE123C 100%); color:#FFF1F2; border:1px solid #FDA4AF; }
     .bareun-emblem-slate { background:linear-gradient(135deg,#1E293B 0%,#334155 100%); color:#F8FAFC; border:1px solid #94A3B8; }
+    .reader-subscribe-card { margin-top:22px; padding:22px 20px; border-radius:16px; background:#FAF6EC; border:1.5px solid #1B3B2B; box-shadow:0 8px 22px rgba(27,59,43,0.07); }
+    .reader-sub-eyebrow { font-size:0.77rem; font-weight:800; color:#7A5818; margin-bottom:5px; }
+    .reader-sub-title { display:block; font-family:'Noto Serif KR',serif; font-size:1.12rem; font-weight:700; color:#161412; line-height:1.38; margin-bottom:7px; word-break:keep-all; }
+    .reader-sub-desc { margin:0 0 14px; font-size:0.9rem; color:#3A352F; line-height:1.68; word-break:keep-all; }
+    .reader-sub-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .reader-sub-btn { appearance:none; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:11px 14px; border-radius:11px; font-size:0.88rem; font-weight:800; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:transform 0.15s ease, opacity 0.15s ease; }
+    .reader-sub-btn:hover { transform:translateY(-1px); }
+    .reader-sub-kakao { background:#1B3B2B; color:#FFFDF8; }
+    .reader-sub-copy { background:#FFFFFF; color:#161412; border-color:#D8CBB2; }
+    .reader-sub-copy.is-copied { background:#065F46; color:#FFFFFF; border-color:#34D399; }
     .content-section h2, .clinical-obs-header, .mt-tag, .redflag-title, .ref-box-lead { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
     .ref-box-lead { display:inline-flex; gap:6px; vertical-align:middle; }
-    @media (max-width:720px) { .myth-truth-grid, .cluster-grid { grid-template-columns:1fr; } .editorial-header, .content-section { padding:20px 18px; } }
+    @media (max-width:720px) { .article-shell { padding:20px 14px 80px; } .myth-truth-grid, .cluster-grid, .reader-sub-actions { grid-template-columns:1fr; } .editorial-header, .content-section { padding:20px 16px; } }
   </style>
 </head>
 <body>
@@ -6119,6 +6163,16 @@ class Bareun_Master_SEO_Engine_V1 {
             <div class="cluster-kicker"><?php echo esc_html($secondary_hub['name']); ?></div>
             <div class="cluster-title"><?php echo esc_html($secondary_hub['title']); ?></div>
           </a>
+        </div>
+
+        <div class="reader-subscribe-card" id="bareun-reader-subscribe-box" aria-label="새 건강글 카톡 알림 및 주소 보관">
+          <div class="reader-sub-eyebrow">바른한의원 대전본점 · 원장 감수 건강글 알림</div>
+          <strong class="reader-sub-title">다음 새 건강글, 카톡 3줄 요약으로 편하게 받아보세요</strong>
+          <p class="reader-sub-desc">할인·광고 메시지 없이 계절과 증상에 맞는 생활 건강글만 차분하게 보내 드립니다. 필요할 때 다시 꺼내 보실 수 있도록 이 글 주소도 복사해 보관해 보세요.</p>
+          <div class="reader-sub-actions">
+            <a href="<?php echo esc_url($kk_url); ?>" target="_blank" rel="noopener noreferrer" class="reader-sub-btn reader-sub-kakao">카카오톡 새 건강글 소식 받기</a>
+            <button type="button" onclick="copyStandaloneShareLink(this)" class="reader-sub-btn reader-sub-copy"><span data-share-label="1">이 건강글 주소 복사·보관하기</span></button>
+          </div>
         </div>
 
         <div class="official-channels-bar">
@@ -6431,6 +6485,194 @@ class Bareun_Master_SEO_Engine_V1 {
             return substr($content, 0, $pos) . $cfg_script . substr($content, $pos);
         }
         return $content . "\n" . $cfg_script;
+    }
+
+    public static function filter_inject_latest_health_notes_ssr($content) {
+        if (is_admin() || self::is_b2b_or_sample_page()) {
+            return $content;
+        }
+        if (!is_front_page() && !is_home() && !is_singular('page')) {
+            return $content;
+        }
+        if (!is_string($content) || $content === '' || strpos($content, 'id="bareun-ssr-latest-notes-hub"') !== false) {
+            return $content;
+        }
+
+        $slug = 'home';
+        if (!is_front_page() && !is_home()) {
+            $post = get_queried_object();
+            if (!$post || empty($post->post_name)) {
+                return $content;
+            }
+            $slug = strtolower((string) $post->post_name);
+        }
+        if (in_array($slug, array('b2b', 'sample', 'b2b-landing', 'sales-pitch'), true)) {
+            return $content;
+        }
+
+        $sources = array();
+        $live_body = get_option('bareun_body_3d_notes_v1', array());
+        if (is_array($live_body)) {
+            foreach ($live_body as $bn) {
+                $sources[] = $bn;
+            }
+        }
+        $hn_cfg = get_option('bareun_health_notes_cfg_v1', null);
+        if (is_array($hn_cfg) && !empty($hn_cfg['notes']) && is_array($hn_cfg['notes'])) {
+            foreach ($hn_cfg['notes'] as $hn) {
+                $sources[] = $hn;
+            }
+        }
+
+        $by_id = array();
+        foreach ($sources as $item) {
+            if (!is_array($item) || (isset($item['enabled']) && $item['enabled'] === false) || empty($item['id'])) {
+                continue;
+            }
+            $nid = strtolower(preg_replace('/[^a-z0-9\-]/i', '', (string) $item['id']));
+            if ($nid === '' || isset($by_id[$nid])) {
+                continue;
+            }
+            $pdate = trim((string) ($item['publishDate'] ?? ''));
+            if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $pdate)) {
+                if (preg_match('/(\d{4})(\d{2})(\d{2})$/', $nid, $dm)) {
+                    $pdate = $dm[1] . '-' . $dm[2] . '-' . $dm[3];
+                } else {
+                    $pdate = '2026-11-01';
+                }
+            }
+            $title = trim((string) ($item['questionTitle'] ?? $item['title'] ?? $nid));
+            $part_id = strtolower(trim((string) ($item['partId'] ?? '')));
+            $part_label = trim((string) ($item['partLabel'] ?? '건강 칼럼'));
+            $kw = trim((string) ($item['keyword'] ?? ''));
+            $by_id[$nid] = array(
+                'id'        => $nid,
+                'title'     => self::strip_ai_emojis_php($title),
+                'date'      => $pdate,
+                'partId'    => $part_id,
+                'partLabel' => self::strip_ai_emojis_php($part_label),
+                'keyword'   => self::strip_ai_emojis_php($kw)
+            );
+        }
+
+        if (empty($by_id)) {
+            return $content;
+        }
+
+        $all_notes = array_values($by_id);
+        usort($all_notes, function ($a, $b) {
+            if ($a['date'] !== $b['date']) {
+                return strcmp($b['date'], $a['date']);
+            }
+            return strcmp($b['id'], $a['id']);
+        });
+
+        $limit = 4;
+        $match_all = false;
+        if ($slug === 'home' || $slug === 'story-3d') {
+            $limit = 6;
+            $match_all = true;
+        } elseif ($slug === 'body-explorer' || $slug === 'ask-doctor') {
+            $limit = 24;
+            $match_all = true;
+        }
+
+        $selected = array();
+        $used_ids = array();
+        if ($match_all) {
+            $selected = array_slice($all_notes, 0, $limit);
+        } else {
+            foreach ($all_notes as $n) {
+                $pid = $n['partId'];
+                $blob = mb_strtolower($n['title'] . ' ' . $n['keyword'] . ' ' . $n['partLabel'], 'UTF-8');
+                $hit = false;
+                if ($slug === 'growth') {
+                    $hit = ($pid === 'knee');
+                } elseif (in_array($slug, array('chuna', 'chuna-yakchim', 'traffic-accident', 'knee-joint'), true)) {
+                    $hit = in_array($pid, array('lumbar', 'cervical', 'knee'), true);
+                } elseif ($slug === 'tmj-asymmetry') {
+                    $hit = in_array($pid, array('cervical', 'syncope'), true);
+                } elseif (in_array($slug, array('hairloss', 'hairloss-male', 'hairloss-alopecia', 'hairloss-female', 'hairloss-seborrheic'), true)) {
+                    $hit = ($pid === 'cervical' || (bool) preg_match('/탈모|두피|모발|원형|지루성|가르마|모근/u', $blob));
+                } elseif ($slug === 'diet-zero') {
+                    $hit = in_array($pid, array('gut', 'digest'), true);
+                } elseif ($slug === 'gastritis-reflux') {
+                    $hit = ($pid === 'digest');
+                } elseif ($slug === 'prostate') {
+                    $hit = ($pid === 'prostate');
+                } elseif ($slug === 'gongjindan') {
+                    $hit = in_array($pid, array('gongjindan', 'syncope'), true);
+                } elseif (in_array($slug, array('headache-dizziness', 'rhinitis', 'ultrasound-yakchim'), true)) {
+                    $hit = in_array($pid, array('syncope', 'cervical'), true);
+                } elseif (in_array($slug, array('infertility', 'cold-hands-feet'), true)) {
+                    $hit = ($pid === 'uterus');
+                } elseif (in_array($slug, array('lifting-compare', 'hifu-lifting'), true)) {
+                    $hit = in_array($pid, array('uterus', 'syncope', 'cervical'), true);
+                } else {
+                    $hit = true;
+                }
+                if ($hit) {
+                    $selected[] = $n;
+                    $used_ids[$n['id']] = true;
+                    if (count($selected) >= $limit) {
+                        break;
+                    }
+                }
+            }
+            if (count($selected) < $limit) {
+                foreach ($all_notes as $n) {
+                    if (isset($used_ids[$n['id']])) {
+                        continue;
+                    }
+                    $selected[] = $n;
+                    $used_ids[$n['id']] = true;
+                    if (count($selected) >= $limit) {
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (empty($selected)) {
+            return $content;
+        }
+
+        $items_html = '';
+        foreach ($selected as $sn) {
+            $href = self::CANONICAL_ORIGIN . '/health-note-' . rawurlencode($sn['id']) . '/';
+            $items_html .= '<li style="margin:4px 0;line-height:1.48;"><a href="' . esc_url($href) . '" style="color:#FDE68A;text-decoration:underline;font-weight:600;">' . esc_html($sn['title']) . '</a> <span style="color:rgba(245,240,232,0.72);font-size:11px;">(' . esc_html($sn['partLabel']) . ' · ' . esc_html($sn['date']) . ')</span></li>';
+        }
+        $hub_html = '<div id="bareun-ssr-latest-notes-hub" class="bareun-ssr-latest-notes" style="margin-top:14px;padding-top:10px;border-top:1px solid rgba(197,160,89,0.28);">'
+            . '<h3 style="font-size:13px;font-weight:700;color:#E7C983;margin:0 0 6px;">안정위 대표원장 감수 · 최신 건강 칼럼</h3>'
+            . '<ul style="margin:0;padding-left:18px;font-size:12px;">' . $items_html . '</ul>'
+            . '</div>';
+
+        // Inject inside existing closed <details> dossier so initial server HTML exposes links in top 15KB with 0px layout/height change!
+        $dossier_pos = stripos($content, 'id="bareun-geo-ssr-top-dossier"');
+        if ($dossier_pos !== false) {
+            $close_marker = '</div></details></section>';
+            $close_pos = stripos($content, $close_marker, $dossier_pos);
+            if ($close_pos !== false) {
+                return substr($content, 0, $close_pos) . $hub_html . substr($content, $close_pos);
+            }
+            $sec_end = stripos($content, '</section>', $dossier_pos);
+            if ($sec_end !== false) {
+                $det_end = strripos(substr($content, $dossier_pos, $sec_end - $dossier_pos), '</details>');
+                if ($det_end !== false) {
+                    $abs_det = $dossier_pos + $det_end;
+                    $div_before = strripos(substr($content, $dossier_pos, $det_end), '</div>');
+                    $insert_at = ($div_before !== false) ? ($dossier_pos + $div_before) : $abs_det;
+                    return substr($content, 0, $insert_at) . $hub_html . substr($content, $insert_at);
+                }
+            }
+        }
+
+        // Safe collapsed fallback if a clinic page lacks #bareun-geo-ssr-top-dossier
+        $fallback_wrap = '<details id="bareun-ssr-latest-notes-hub" style="position:fixed;left:12px;bottom:10px;z-index:87;max-width:calc(100vw - 24px);font-size:11px;background:rgba(20,18,16,0.92);color:#F5F0E8;border:1px solid rgba(197,160,89,0.45);border-radius:12px;padding:6px 10px;">'
+            . '<summary style="cursor:pointer;font-weight:700;color:#FDE68A;">최신 건강 칼럼 (' . count($selected) . '편)</summary>'
+            . '<div style="margin-top:6px;max-height:50vh;overflow-y:auto;"><ul style="margin:0;padding-left:16px;font-size:12px;">' . $items_html . '</ul></div>'
+            . '</details>';
+        return $content . "\n" . $fallback_wrap;
     }
 
     public static function send_security_headers() {
