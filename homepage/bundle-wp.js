@@ -50,6 +50,7 @@ const wpReset = [
 
 const ghBase = 'https://raw.githubusercontent.com/ajwei0508-cpu/bareun-homepage/main/homepage/';
 const ASSET_VER = 'art2612p5';
+const MOTION_VER = 'craft2701';
 
 function minifyJsSafe(code) {
   try {
@@ -277,7 +278,7 @@ function rewriteAssetsForWP(html, label) {
     // Inline local JS configs first so zero external raw.githubusercontent.com JS requests happen
     .replace(/<script\s+src="clinic-template-config\.js"><\/script>/gi, () => clinicConfigCode ? `<script>\n${clinicConfigCode}\n</script>` : '')
     .replace(/<script\s+src="visit-tracker\.js"><\/script>/gi, () => visitTrackerCode ? `<script>\n${visitTrackerCode}\n</script>` : '')
-    .replace(/<script\s+src="bareun-luxury-motion\.js"><\/script>/gi, () => `<script defer src="https://cdn.jsdelivr.net/gh/ajwei0508-cpu/bareun-homepage@main/homepage/bareun-luxury-motion.js?v=${ASSET_VER}"></script>`)
+    .replace(/<script\s+src="bareun-luxury-motion\.js"><\/script>/gi, () => `<script defer src="https://cdn.jsdelivr.net/gh/ajwei0508-cpu/bareun-homepage@main/homepage/bareun-luxury-motion.js?v=${MOTION_VER}"></script>`)
     .replace(/<script\s+src="soften-ko\.js"><\/script>/gi, () => softenKoCode ? `<script>\n${softenKoCode}\n</script>` : '')
     // Rewrite image & asset paths to compressed <92KB WebP on GitHub Raw CDN (supports optional JSON whitespace)
     .replace(new RegExp("(src|img|imgSrc|before|after|beforeImg|afterImg)\\s*:\\s*'(" + assetPrefix + "[^']+)'", 'g'), (_, k, p) => `${k}: '${toGhWebpOrRaw(p)}'`)

@@ -645,14 +645,14 @@
       '}',
       '@media (max-width: 900px) { #bareun-concierge-fab { display: none !important; } }',
 
-      /* PHASE 2: Liquid Glass Modal (Desktop Dialog) & Native Bottom Sheet (Mobile) */
+      /* PHASE 2: Liquid Glass Modal (Desktop Dialog) & Native Bottom Sheet (Mobile) — Emil Kowalski 240ms ease-out + scale(0.95) */
       '#bareun-concierge-modal {',
       '  position: fixed; inset: 0; z-index: 26500;',
       '  display: flex; align-items: center; justify-content: center; padding: 20px;',
       '  background: rgba(8, 10, 9, 0.68);',
       '  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);',
       '  opacity: 0; visibility: hidden; pointer-events: none;',
-      '  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.28s ease;',
+      '  transition: opacity 0.22s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.22s ease;',
       '  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;',
       '  box-sizing: border-box;',
       '}',
@@ -664,10 +664,10 @@
       '  border-radius: 26px;',
       '  background: linear-gradient(155deg, rgba(22, 24, 22, 0.97) 0%, rgba(13, 15, 14, 0.98) 100%);',
       '  border: 1px solid rgba(197, 160, 89, 0.38);',
-      '  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);',
+      '  box-shadow: 0 32px 84px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.12);',
       '  color: #F7F4EE;',
-      '  transform: translate3d(0, 22px, 0) scale(0.98);',
-      '  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);',
+      '  transform: translate3d(0, 14px, 0) scale(0.95);',
+      '  transition: transform 0.24s cubic-bezier(0.23, 1, 0.32, 1);',
       '}',
       '#bareun-concierge-modal.is-open .blm-modal-sheet { transform: translate3d(0, 0, 0) scale(1); }',
       '.blm-sheet-drag-bar {',
@@ -982,13 +982,32 @@
       '  .blm-cta-sub { font-size: 11.5px; padding: 9px 4px; }',
       '}',
 
+      /* CRAFT DESIGN & TASTE LAYER: Emil Kowalski Tactile Motion + Korean Editorial Typography + Impeccable Specular Hairlines */
+      'html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }',
+      'h1, h2, h3, .blm-head-title, .blm-result-title, .blm-inline-h2 { text-wrap: balance; word-break: keep-all; }',
+      'p, .blm-cluster-sub, .blm-hud-mini-desc { text-wrap: pretty; word-break: keep-all; }',
+      'a[href^="tel:"], .blm-trust-val, .blm-dir-metrics strong { font-variant-numeric: tabular-nums; }',
+      '.blm-cluster-card, .blm-sub-btn, .blm-mode-tab, .blm-hud-mini, #bareun-director-hud-widget {',
+      '  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;',
+      '  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);',
+      '}',
+      '#bareun-concierge-fab:active, .blm-cluster-card:active, .blm-sub-btn:active, .blm-mode-tab:active,',
+      '.blm-step-back:active, .blm-head-close:active, #bareun-director-hud-widget:active,',
+      '#project-details-launch-cta:active, .blm-cta-primary:active, .blm-cta-sub:active {',
+      '  transform: scale(0.97) !important;',
+      '}',
+      '#bareun-concierge-fab:focus-visible, .blm-cluster-card:focus-visible, .blm-sub-btn:focus-visible,',
+      '.blm-mode-tab:focus-visible, .blm-head-close:focus-visible, #bareun-director-hud-widget:focus-visible {',
+      '  outline: 2px solid #E5C67E; outline-offset: 3px;',
+      '}',
+
       /* Strict prefers-reduced-motion accessibility guard */
       '@media (prefers-reduced-motion: reduce) {',
       '  #bareun-breathe-atmosphere .blm-aura-orb,',
       '  #bareun-concierge-fab .blm-fab-pulse::after,',
       '  .blm-hrv-wave, .blm-hrv-fill, .blm-us-beam { animation: none !important; }',
       '  .blm-reveal-ready { opacity: 1 !important; transform: none !important; transition: none !important; }',
-      '  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.01ms !important; }',
+      '  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }',
       '}'
     ].join('\n');
     (document.head || document.documentElement).appendChild(style);
